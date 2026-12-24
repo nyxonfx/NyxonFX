@@ -1,0 +1,365 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../app_settings.dart';
+import '../core/android_core.dart';
+import '../core/core_controller.dart';
+import '../l10n/app_localizations.dart';
+import '../ui/about_page.dart';
+import '../ui/accounts_page.dart';
+import '../ui/announcement_panel.dart';
+import '../ui/overview_page.dart';
+import '../ui/servers_page.dart';
+import '../ui/settings_page.dart';
+import '../ui/welcome_page.dart';
+import 'firefox_home.dart';
+import 'nyx_settings_page.dart';
+import 'nyx_theme.dart';
+import 'nyx_widgets.dart';
+import 'onboarding.dart';
+import 'public_configs.dart';
+import 'public_configs_ui.dart';
+import 'themes_page.dart';
+
+/// NyxonFX's phone layout: the splash, the first-run screens, then four
+/// tabs (Home, Configs, Themes, Settings). Home has two halves: Public
+/// Configs and Firefox 50GB (Arman VPN's engine).
+class NyxShell extends StatefulWidget {
+  const NyxShell({
+    super.key,
+    required this.core,
+    required this.settings,
+    this.banner,
+    this.noCore,
+  });
+
+  final CoreController core;
+  final AppSettings settings;
+
+  /// Shown above the page when the core stopped answering.
+  final Widget? banner;
+
+  /// Shown in place of the home page's engine until the core answers.
+  final Widget? noCore;
+
+  @override
+  State<NyxShell> createState() => _NyxShellState();
+}
+
+class _NyxShellState extends State<NyxShell> {
+  /// The splash plays once per start of the app.
+  static bool _splashDone = false;
+
+  /// Auto-connect runs once per start of the app.
+  static bool _autoConnected = false;
+
+  int _tab = 0;
+
+  /// The home page's half: 0 Public Configs, 1 Firefox 50GB.
+  int _mode = 1;
+  PublicConfigStore? _store;
+
+  @override
+  void initState() {
+    super.initState();
+    AndroidCore.homeRequests.addListener(_openHome);
+    widget.core.addListener(_maybeAutoConnect);
+    _loadStore();
+  }
+
+  Future<void> _loadStore() async {
+    final dir =
+        widget.settings.file?.parent.path ??
+        widget.core.status?.dataDir ??
+        Directory.systemTemp.path;
+    final store = await PublicConfigStore.load(dir);
+    if (!mounted) return;
+    setState(() {
+      _store = store;
+      // Someone with configs and no Firefox account starts on them.
+      if (store.configs.isNotEmpty &&
+          (widget.core.accounts?.accounts ?? const []).isEmpty) {
+        _mode = 0;
+      }
+    });
+  }
+
+  void _openHome() => setState(() => _tab = 0);
+
+  /// Settings › Auto-connect: the Firefox engine connects once when the
+  /// app starts, after the first-run screens.
+  void _maybeAutoConnect() {
+    final status = widget.core.status;
+    if (_autoConnected || status == null) return;
+    if (!widget.settings.nyxOnboarded || widget.settings.firstRun) return;
+    _autoConnected = true;
+    if (widget.settings.autoConnect && !status.proxyOn) {
+      widget.core.setOn(true).catchError((Object _) {});
+    }
+  }
+
+  @override
+  void dispose() {
+    AndroidCore.homeRequests.removeListener(_openHome);
+    widget.core.removeListener(_maybeAutoConnect);
+    _store?.dispose();
+    super.dispose();
+  }
+
+  void _push(String title, Widget Function() page) =>
+      Navigator.of(context).push(NyxPage.route(title, page));
+
+  /// An upstream page that follows the core.
+  Widget Function() _live(Widget Function() page) =>
+      () => ListenableBuilder(
+        listenable: widget.core,
+        builder: (context, _) => page(),
+      );
+
+  void _openAccounts() => _push(
+    AppLocalizations.of(context).navAccounts,
+    _live(() => AccountsPage(core: widget.core, settings: widget.settings)),
+  );
+
+  void _openServers() => _push(
+    AppLocalizations.of(context).navServers,
+    _live(() => ServersPage(core: widget.core, settings: widget.settings)),
+  );
+
+  void _openSection(SettingsSection section, String title) => _push(
+    title,
+    _live(
+      () => SettingsPage(
+        core: widget.core,
+        settings: widget.settings,
+        section: section,
+      ),
+    ),
+  );
+
+  void _openClassic() {
+    final l = AppLocalizations.of(context);
+    _push(
+      l.nyxClassicDashboard,
+      _live(
+        () => OverviewPage(
+          core: widget.core,
+          settings: widget.settings,
+          phone: true,
+          onOpenServers: _openServers,
+          onOpenAccounts: _openAccounts,
+          onOpenConnection: () =>
+              _openSection(SettingsSection.connection, l.sectionConnection),
+          onOpenUpstreamProxy: () =>
+              _openSection(SettingsSection.upstreamProxy, l.upstreamProxy),
+          onOpenWarp: () => _openSection(SettingsSection.warp, l.warp),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = widget.settings;
+    if (!_splashDone) {
+      return NyxSplash(onDone: () => setState(() => _splashDone = true));
+    }
+    if (!settings.nyxOnboarded) return NyxRulesPage(settings: settings);
+    if (settings.firstRun && widget.core.status != null) {
+      // Arman VPN's own first run: the country whose sites go directly.
+      return WelcomePage(core: widget.core, settings: settings);
+    }
+    final l = AppLocalizations.of(context);
+    final store = _store;
+    final pages = [
+      (Icons.home_rounded, l.navHome),
+      (Icons.dns_rounded, l.nyxConfigs),
+      (Icons.palette_rounded, l.nyxThemes),
+      (Icons.settings_rounded, l.navSettings),
+    ];
+    Widget titled(String title, Widget child) => Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
+          child: NyxHeader(title: title),
+        ),
+        Expanded(child: child),
+      ],
+    );
+    final Widget page;
+    if (store == null) {
+      page = const Center(child: CircularProgressIndicator());
+    } else {
+      page = switch (_tab) {
+        1 => titled(l.nyxConfigs, ConfigsPage(store: store)),
+        2 => titled(l.nyxThemes, ThemesPage(settings: settings)),
+        3 => titled(
+          l.navSettings,
+          NyxSettingsPage(core: widget.core, settings: settings, store: store),
+        ),
+        _ => _home(context, store),
+      };
+    }
+    return PopScope(
+      canPop: _tab == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = 0);
+      },
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        extendBody: true,
+        body: NyxBackground(
+          child: SafeArea(
+            bottom: false,
+            child: AnnouncementOverlay(
+              settings: settings,
+              onOpenUpdates: () =>
+                  _push(l.checkUpdates, () => AboutPage(core: widget.core)),
+              child: Column(
+                children: [
+                  ?widget.banner,
+                  Expanded(child: page),
+                ],
+              ),
+            ),
+          ),
+        ),
+        bottomNavigationBar: _NyxNavBar(
+          index: _tab,
+          items: pages,
+          onTap: (i) => setState(() => _tab = i),
+        ),
+      ),
+    );
+  }
+
+  Widget _home(BuildContext context, PublicConfigStore store) {
+    final l = AppLocalizations.of(context);
+    return ListenableBuilder(
+      listenable: widget.core,
+      builder: (context, _) => ListView(
+        padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
+        children: [
+          NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
+          const SizedBox(height: 16),
+          NyxSegmented(
+            index: _mode,
+            items: [
+              (Icons.hub_rounded, l.nyxPublicConfigs),
+              (Icons.local_fire_department_rounded, l.nyxFirefox50),
+            ],
+            onChanged: (i) => setState(() => _mode = i),
+          ),
+          const SizedBox(height: 10),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 250),
+            child: _mode == 0
+                ? PublicHome(
+                    key: const ValueKey('public'),
+                    store: store,
+                    onOpenConfigs: () => setState(() => _tab = 1),
+                  )
+                : widget.noCore != null
+                ? SizedBox(
+                    key: const ValueKey('nocore'),
+                    height: 320,
+                    child: widget.noCore,
+                  )
+                : FirefoxHome(
+                    key: const ValueKey('firefox'),
+                    core: widget.core,
+                    settings: widget.settings,
+                    onOpenAccounts: _openAccounts,
+                    onOpenServers: _openServers,
+                    onOpenClassic: _openClassic,
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The glass bar of tilted tabs at the bottom.
+class _NyxNavBar extends StatelessWidget {
+  const _NyxNavBar({
+    required this.index,
+    required this.items,
+    required this.onTap,
+  });
+
+  final int index;
+  final List<(IconData, String)> items;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        child: NyxGlass(
+          skew: -0.04,
+          tilt: false,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: Semantics(
+                    selected: i == index,
+                    button: true,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () => onTap(i),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              items[i].$1,
+                              color: i == index ? accent : NyxColors.muted,
+                              shadows: i == index
+                                  ? [Shadow(color: accent, blurRadius: 12)]
+                                  : null,
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              items[i].$2,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: i == index ? accent : NyxColors.muted,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              height: 3,
+                              width: i == index ? 26 : 0,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(2),
+                                color: accent,
+                                boxShadow: [
+                                  BoxShadow(color: accent, blurRadius: 6),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

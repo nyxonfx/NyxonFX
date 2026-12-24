@@ -47,6 +47,29 @@ Future<void> startAddAccount(
   }
 }
 
+/// NyxonFX's Firefox 50GB page: the in-app browser at Mozilla's account
+/// page, to sign in or, with [signUp], to create an account. The user
+/// fills Mozilla's own form; once it signs in, the core takes the session
+/// as for any browser sign-in. Where there is no in-app browser, the form
+/// (sign in) or Mozilla's page in the browser (sign up).
+Future<void> openFirefoxAccountBrowser(
+  BuildContext context,
+  CoreController core, {
+  bool signUp = false,
+}) async {
+  if (browserSignInSupported) {
+    await Navigator.of(context, rootNavigator: true).push<void>(
+      MaterialPageRoute(
+        builder: (_) => BrowserSignInPage(core: core, signUp: signUp),
+      ),
+    );
+  } else if (signUp) {
+    await openLink(context, firefoxAccountSignUpUrl);
+  } else {
+    await showSignInDialog(context, core);
+  }
+}
+
 Future<void> _openBrowserSignIn(
   NavigatorState navigator,
   CoreController core,
@@ -199,10 +222,20 @@ class FxaWebChannel {
 /// Signs an account in inside the app's browser view: the person uses
 /// Mozilla's own page, and the captured session goes to the core.
 class BrowserSignInPage extends StatefulWidget {
-  const BrowserSignInPage({super.key, required this.core, this.email = ''});
+  const BrowserSignInPage({
+    super.key,
+    required this.core,
+    this.email = '',
+    this.signUp = false,
+  });
 
   final CoreController core;
   final String email;
+
+  /// NyxonFX: opened to create a new account. Mozilla's page is the same
+  /// (a new email address leads to its sign-up form); the title and a
+  /// hint say so.
+  final bool signUp;
 
   @override
   State<BrowserSignInPage> createState() => _BrowserSignInPageState();
@@ -459,12 +492,29 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
       // No way to the form up here: two sign-in offers at once mislead.
       // The form stays only on the error screen, for when the browser
       // view itself cannot run.
-      appBar: AppBar(title: Text(l.signInMethodBrowser)),
+      appBar: AppBar(
+        title: Text(
+          widget.signUp ? l.nyxCreateFirefoxAccount : l.signInMethodBrowser,
+        ),
+      ),
       body: _error != null
           ? _Problem(message: _error!, onUseForm: _useForm)
           : Stack(
               children: [
-                if (view != null) Positioned.fill(child: view),
+                if (view != null)
+                  Positioned.fill(
+                    child: Column(
+                      children: [
+                        if (widget.signUp)
+                          MaterialBanner(
+                            content: Text(l.nyxSignUpHint),
+                            leading: const Icon(Icons.info_outline_rounded),
+                            actions: const [SizedBox.shrink()],
+                          ),
+                        Expanded(child: view),
+                      ],
+                    ),
+                  ),
                 if (_loading || view == null)
                   const Positioned(
                     top: 0,

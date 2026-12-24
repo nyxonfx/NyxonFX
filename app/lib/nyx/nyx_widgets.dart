@@ -1,0 +1,931 @@
+import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../ui/widgets.dart' show OwnTopBar;
+import 'nyx_look.dart';
+import 'nyx_theme.dart';
+
+/// The deep navy space behind the pages: a glow of the accent at the top,
+/// stars, and an aurora that drifts when the look's animated background is
+/// on.
+class NyxBackground extends StatefulWidget {
+  const NyxBackground({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  State<NyxBackground> createState() => _NyxBackgroundState();
+}
+
+class _NyxBackgroundState extends State<NyxBackground>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _drift = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 28),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final animated = NyxScope.of(context).look.animatedBackground;
+    // Tests and reduced motion get a still sky.
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (animated && !still) {
+      if (!_drift.isAnimating) _drift.repeat();
+    } else {
+      _drift.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _drift.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _drift,
+            builder: (context, _) => CustomPaint(
+              painter: _SpacePainter(accent: accent, t: _drift.value),
+            ),
+          ),
+        ),
+        widget.child,
+      ],
+    );
+  }
+}
+
+class _SpacePainter extends CustomPainter {
+  _SpacePainter({required this.accent, required this.t});
+
+  final Color accent;
+  final double t;
+
+  static final _stars = List.generate(90, (i) {
+    final r = math.Random(i * 7919 + 13);
+    return (r.nextDouble(), r.nextDouble(), r.nextDouble());
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [NyxColors.deep, NyxColors.navy, NyxColors.space],
+          stops: [0, 0.45, 1],
+        ).createShader(rect),
+    );
+    // The aurora: two soft blobs of the accent drifting slowly.
+    final a = t * 2 * math.pi;
+    void blob(Offset c, double radius, double alpha) => canvas.drawCircle(
+      c,
+      radius,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            accent.withValues(alpha: alpha),
+            accent.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromCircle(center: c, radius: radius)),
+    );
+    blob(
+      Offset(
+        size.width * (0.25 + 0.1 * math.sin(a)),
+        size.height * (0.12 + 0.04 * math.cos(a)),
+      ),
+      size.width * 0.75,
+      0.22,
+    );
+    blob(
+      Offset(
+        size.width * (0.85 + 0.08 * math.cos(a * 1.3)),
+        size.height * (0.62 + 0.05 * math.sin(a)),
+      ),
+      size.width * 0.6,
+      0.12,
+    );
+    final star = Paint();
+    for (final (x, y, z) in _stars) {
+      final twinkle = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(a * 3 + z * 20));
+      star.color = Colors.white.withValues(alpha: 0.15 + 0.55 * z * twinkle);
+      canvas.drawCircle(
+        Offset(x * size.width, (y * size.height + t * 12 * z) % size.height),
+        0.5 + 1.1 * z,
+        star,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SpacePainter old) => old.t != t || old.accent != accent;
+}
+
+/// A frosted glass card with a glowing neon border; with the look's 3D
+/// depth on, a tilted parallelogram in perspective (its content upright).
+class NyxGlass extends StatelessWidget {
+  const NyxGlass({
+    super.key,
+    required this.child,
+    this.skew = -0.08,
+    this.padding = const EdgeInsets.all(16),
+    this.radius = 22,
+    this.color,
+    this.glow = 1,
+    this.selected = false,
+    this.onTap,
+    this.tilt = true,
+  });
+
+  final Widget child;
+
+  /// The parallelogram's lean (radians-like, Matrix4.skewX); 0 is upright.
+  final double skew;
+  final EdgeInsetsGeometry padding;
+  final double radius;
+
+  /// The border's color; the accent by default.
+  final Color? color;
+
+  /// How strong the neon glow is, 0 to 1.
+  final double glow;
+
+  /// A chosen card: filled with its color.
+  final bool selected;
+  final VoidCallback? onTap;
+
+  /// Whether the 3D look tilts it back a little (perspective).
+  final bool tilt;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = NyxScope.of(context);
+    final look = scope.look;
+    final neon = color ?? scope.accent;
+    final lean = look.depth3d ? skew : 0.0;
+    final shape = BorderRadius.circular(radius);
+    final opacity = look.glassOpacity;
+    Widget body = Padding(padding: padding, child: child);
+    if (lean != 0) {
+      // The card leans; its content does not.
+      body = Transform(
+        alignment: Alignment.center,
+        transform: Matrix4.skewX(-lean),
+        child: body,
+      );
+    }
+    if (onTap != null) {
+      body = Material(
+        type: MaterialType.transparency,
+        child: InkWell(onTap: onTap, borderRadius: shape, child: body),
+      );
+    }
+    final surface = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: shape,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: selected
+              ? [
+                  neon.withValues(alpha: 0.55 + 0.35 * opacity),
+                  neon.withValues(alpha: 0.25 + 0.3 * opacity),
+                ]
+              : [
+                  Colors.white.withValues(alpha: 0.16 * opacity + 0.02),
+                  Colors.white.withValues(alpha: 0.03 * opacity),
+                ],
+        ),
+        border: Border.all(
+          color: neon.withValues(alpha: selected ? 0.95 : 0.25 + 0.5 * glow),
+          width: selected ? 1.8 : 1.3,
+        ),
+      ),
+      child: body,
+    );
+    Widget card = DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: shape,
+        boxShadow: [
+          if (glow > 0)
+            BoxShadow(
+              color: neon.withValues(alpha: (selected ? 0.55 : 0.28) * glow),
+              blurRadius: selected ? 26 : 18,
+              spreadRadius: -2,
+            ),
+          if (look.depth3d)
+            const BoxShadow(
+              color: Color(0x99000000),
+              offset: Offset(0, 14),
+              blurRadius: 26,
+              spreadRadius: -6,
+            ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: shape,
+        child: look.blur > 0.5
+            ? BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: look.blur, sigmaY: look.blur),
+                child: surface,
+              )
+            : surface,
+      ),
+    );
+    if (!look.depth3d) return card;
+    final m = Matrix4.identity();
+    if (tilt) {
+      m
+        ..setEntry(3, 2, 0.0011)
+        ..rotateX(0.05);
+    }
+    m.multiply(Matrix4.skewX(lean));
+    return Transform(alignment: Alignment.center, transform: m, child: card);
+  }
+}
+
+/// The NyxonFX shield in the preset's color (the launcher icon's art).
+class NyxLogo extends StatelessWidget {
+  const NyxLogo({super.key, this.size = 40, this.glow = true});
+
+  final double size;
+  final bool glow;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = NyxScope.of(context);
+    final image = ClipRRect(
+      borderRadius: BorderRadius.circular(size * 0.24),
+      child: Image.asset(
+        scope.look.iconPreset.asset,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        // No asset in a test bundle: a plain shield.
+        errorBuilder: (_, _, _) =>
+            Icon(Icons.shield_rounded, size: size, color: scope.accent),
+      ),
+    );
+    if (!glow) return image;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(size * 0.24),
+        boxShadow: [
+          BoxShadow(
+            color: scope.accent.withValues(alpha: 0.55),
+            blurRadius: size * 0.45,
+          ),
+        ],
+      ),
+      child: image,
+    );
+  }
+}
+
+/// "NyxonFX" with "FX" in the accent.
+class NyxWordmark extends StatelessWidget {
+  const NyxWordmark({super.key, this.size = 22});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    final style = TextStyle(
+      fontSize: size,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 0.3,
+      color: NyxColors.text,
+      fontFamily: 'Inter',
+    );
+    // The name reads left to right in Persian too.
+    return Text.rich(
+      TextSpan(
+        children: [
+          TextSpan(text: 'Nyxon', style: style),
+          TextSpan(
+            text: 'FX',
+            style: style.copyWith(
+              color: accent,
+              shadows: [Shadow(color: accent, blurRadius: 12)],
+            ),
+          ),
+        ],
+      ),
+      textDirection: TextDirection.ltr,
+    );
+  }
+}
+
+/// The glass bar at the top of a page: the logo and name, or a title.
+class NyxHeader extends StatelessWidget {
+  const NyxHeader({super.key, this.title, this.trailing, this.leading});
+
+  final String? title;
+  final Widget? trailing;
+  final Widget? leading;
+
+  @override
+  Widget build(BuildContext context) => NyxGlass(
+    skew: -0.04,
+    tilt: false,
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    child: SizedBox(
+      height: 40,
+      child: Row(
+        children: [
+          ?leading,
+          if (title == null) ...[
+            const NyxLogo(size: 34),
+            const SizedBox(width: 10),
+            const NyxWordmark(),
+          ] else
+            Expanded(
+              child: Text(
+                title!,
+                textAlign: leading == null ? TextAlign.center : TextAlign.start,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 1.2,
+                  color: NyxScope.of(context).accent,
+                  shadows: [
+                    Shadow(
+                      color: NyxScope.of(context).accent.withValues(alpha: 0.7),
+                      blurRadius: 14,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          if (title == null) const Spacer(),
+          ?trailing,
+        ],
+      ),
+    ),
+  );
+}
+
+/// Two (or more) tilted glass tiles side by side, one chosen.
+class NyxSegmented extends StatelessWidget {
+  const NyxSegmented({
+    super.key,
+    required this.index,
+    required this.items,
+    required this.onChanged,
+  });
+
+  final int index;
+  final List<(IconData, String)> items;
+  final ValueChanged<int> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    return Row(
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(width: 10),
+          Expanded(
+            child: NyxGlass(
+              skew: -0.14,
+              selected: i == index,
+              onTap: () => onChanged(i),
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    items[i].$1,
+                    size: 30,
+                    color: i == index ? onAccent(accent) : accent,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    items[i].$2,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                      color: i == index ? onAccent(accent) : NyxColors.text,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// The glowing 3D power button, with an orbit ring around it.
+class NyxPowerButton extends StatefulWidget {
+  const NyxPowerButton({
+    super.key,
+    required this.on,
+    required this.busy,
+    required this.onTap,
+    this.size = 150,
+    this.semanticLabel,
+  });
+
+  final bool on;
+  final bool busy;
+  final VoidCallback? onTap;
+  final double size;
+  final String? semanticLabel;
+
+  @override
+  State<NyxPowerButton> createState() => _NyxPowerButtonState();
+}
+
+class _NyxPowerButtonState extends State<NyxPowerButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 6),
+  );
+  bool _down = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(NyxPowerButton old) {
+    super.didUpdateWidget(old);
+    _sync();
+  }
+
+  void _sync() {
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final moving = !still && (widget.on || widget.busy);
+    if (moving && !_spin.isAnimating) {
+      _spin.repeat();
+    } else if (!moving) {
+      _spin.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _spin.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = NyxScope.of(context);
+    final accent = scope.accent;
+    final glow = widget.on ? NyxColors.good : accent;
+    final s = widget.size;
+    final depth = scope.look.depth3d;
+    return Semantics(
+      button: true,
+      toggled: widget.on,
+      label: widget.semanticLabel,
+      child: GestureDetector(
+        onTapDown: (_) => setState(() => _down = true),
+        onTapCancel: () => setState(() => _down = false),
+        onTapUp: (_) => setState(() => _down = false),
+        onTap: widget.onTap,
+        child: AnimatedScale(
+          scale: _down ? 0.94 : 1,
+          duration: const Duration(milliseconds: 120),
+          child: SizedBox(
+            width: s * 1.6,
+            height: s * 1.15,
+            child: AnimatedBuilder(
+              animation: _spin,
+              builder: (context, _) => CustomPaint(
+                painter: _OrbitPainter(
+                  color: glow,
+                  accent: accent,
+                  t: _spin.value,
+                  depth: depth,
+                ),
+                child: Center(
+                  child: Container(
+                    width: s,
+                    height: s,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        center: depth
+                            ? const Alignment(-0.3, -0.4)
+                            : Alignment.center,
+                        colors: [
+                          Color.lerp(NyxColors.deep, glow, 0.35)!,
+                          NyxColors.navy,
+                          NyxColors.space,
+                        ],
+                        stops: const [0, 0.6, 1],
+                      ),
+                      border: Border.all(
+                        color: glow.withValues(alpha: 0.95),
+                        width: 3,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: glow.withValues(
+                            alpha: widget.on ? 0.75 : 0.45,
+                          ),
+                          blurRadius: widget.on ? 46 : 28,
+                          spreadRadius: widget.on ? 4 : 0,
+                        ),
+                        if (depth)
+                          const BoxShadow(
+                            color: Color(0xCC000000),
+                            offset: Offset(0, 18),
+                            blurRadius: 24,
+                          ),
+                      ],
+                    ),
+                    child: Center(
+                      child: widget.busy
+                          ? SizedBox.square(
+                              dimension: s * 0.36,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 4,
+                                color: glow,
+                              ),
+                            )
+                          : Icon(
+                              Icons.power_settings_new_rounded,
+                              size: s * 0.44,
+                              color: Colors.white,
+                              shadows: [Shadow(color: glow, blurRadius: 18)],
+                            ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OrbitPainter extends CustomPainter {
+  _OrbitPainter({
+    required this.color,
+    required this.accent,
+    required this.t,
+    required this.depth,
+  });
+
+  final Color color;
+  final Color accent;
+  final double t;
+  final bool depth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final rect = Rect.fromCenter(
+      center: c,
+      width: size.width * 0.98,
+      height: size.height * (depth ? 0.42 : 0.98),
+    );
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.rotate(depth ? -0.32 : 0);
+    canvas.translate(-c.dx, -c.dy);
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.2
+      ..shader = SweepGradient(
+        transform: GradientRotation(t * 2 * math.pi),
+        colors: [
+          color.withValues(alpha: 0),
+          color.withValues(alpha: 0.9),
+          accent.withValues(alpha: 0.6),
+          color.withValues(alpha: 0),
+        ],
+        stops: const [0, 0.35, 0.6, 1],
+      ).createShader(rect)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 2.5);
+    canvas.drawOval(rect, ring);
+    canvas.drawOval(
+      rect.deflate(8),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = color.withValues(alpha: 0.18),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_OrbitPainter old) =>
+      old.t != t || old.color != color || old.depth != depth;
+}
+
+/// A quota ring: [fraction] used, in a sweep of the accent, [child] inside.
+class NyxRing extends StatelessWidget {
+  const NyxRing({
+    super.key,
+    required this.fraction,
+    required this.child,
+    this.size = 200,
+    this.colors,
+  });
+
+  final double fraction;
+  final Widget child;
+  final double size;
+  final List<Color>? colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    return SizedBox.square(
+      dimension: size,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(end: fraction.clamp(0, 1)),
+        duration: const Duration(milliseconds: 700),
+        curve: Curves.easeOutCubic,
+        builder: (context, v, _) => CustomPaint(
+          painter: _RingPainter(
+            fraction: v,
+            colors: colors ?? [accent, Color.lerp(accent, Colors.white, 0.35)!],
+          ),
+          child: Center(child: child),
+        ),
+      ),
+    );
+  }
+}
+
+class _RingPainter extends CustomPainter {
+  _RingPainter({required this.fraction, required this.colors});
+
+  final double fraction;
+  final List<Color> colors;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = (Offset.zero & size).deflate(14);
+    canvas.drawArc(
+      rect,
+      0,
+      2 * math.pi,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 14
+        ..color = Colors.white.withValues(alpha: 0.08),
+    );
+    if (fraction <= 0) return;
+    final sweep = 2 * math.pi * fraction;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 14
+      ..strokeCap = StrokeCap.round
+      ..shader = SweepGradient(
+        startAngle: -math.pi / 2,
+        endAngle: -math.pi / 2 + 2 * math.pi,
+        colors: colors,
+        transform: const GradientRotation(-math.pi / 2),
+      ).createShader(rect);
+    canvas.drawArc(
+      rect,
+      -math.pi / 2,
+      sweep,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 22
+        ..strokeCap = StrokeCap.round
+        ..color = colors.first.withValues(alpha: 0.3)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
+    );
+    canvas.drawArc(rect, -math.pi / 2, sweep, false, paint);
+  }
+
+  @override
+  bool shouldRepaint(_RingPainter old) =>
+      old.fraction != fraction || old.colors != colors;
+}
+
+/// A tilted neon button: filled with the accent, or glass.
+class NyxButton extends StatelessWidget {
+  const NyxButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.filled = false,
+    this.color,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final bool filled;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final neon = color ?? NyxScope.of(context).accent;
+    final fg = filled ? onAccent(neon) : NyxColors.text;
+    return Opacity(
+      opacity: onPressed == null ? 0.5 : 1,
+      child: NyxGlass(
+        skew: -0.12,
+        tilt: false,
+        selected: filled,
+        color: neon,
+        radius: 16,
+        onTap: onPressed,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(icon, size: 20, color: fg),
+              const SizedBox(width: 8),
+            ],
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: fg,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A group of rows in one glass card, under its [title].
+class NyxGroup extends StatelessWidget {
+  const NyxGroup({super.key, required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: NyxGlass(
+      skew: -0.03,
+      tilt: false,
+      padding: const EdgeInsets.fromLTRB(6, 12, 6, 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 12, bottom: 4),
+            child: Text(
+              title,
+              style: const TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: NyxColors.text,
+              ),
+            ),
+          ),
+          ...children,
+        ],
+      ),
+    ),
+  );
+}
+
+/// A settings row: icon, title, an optional value, and a switch or chevron.
+class NyxRow extends StatelessWidget {
+  const NyxRow({
+    super.key,
+    required this.icon,
+    required this.title,
+    this.value,
+    this.subtitle,
+    this.onTap,
+    this.toggle,
+    this.onToggle,
+  });
+
+  final IconData icon;
+  final String title;
+  final String? value;
+  final String? subtitle;
+  final VoidCallback? onTap;
+  final bool? toggle;
+  final ValueChanged<bool>? onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    return ListTile(
+      dense: true,
+      visualDensity: VisualDensity.compact,
+      leading: Icon(icon, color: accent),
+      title: Text(
+        title,
+        style: const TextStyle(fontSize: 15.5, color: NyxColors.text),
+      ),
+      subtitle: subtitle == null
+          ? null
+          : Text(subtitle!, style: const TextStyle(color: NyxColors.muted)),
+      onTap: onTap ?? (onToggle == null ? null : () => onToggle!(!toggle!)),
+      trailing: toggle != null
+          ? Switch(value: toggle!, onChanged: onToggle)
+          : Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (value != null)
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 140),
+                    child: Text(
+                      value!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: accent,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                if (onTap != null)
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: NyxColors.muted,
+                  ),
+              ],
+            ),
+    );
+  }
+}
+
+/// A page of its own (pushed), on the space background, under a header.
+class NyxPage extends StatelessWidget {
+  const NyxPage({super.key, required this.title, required this.child});
+
+  final String title;
+  final Widget child;
+
+  static Route<void> route(String title, Widget Function() page) =>
+      MaterialPageRoute<void>(
+        builder: (_) => NyxPage(title: title, child: page()),
+      );
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: Colors.transparent,
+    body: NyxBackground(
+      child: SafeArea(
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(14, 8, 14, 6),
+              child: NyxHeader(
+                title: title,
+                leading: IconButton(
+                  icon: const BackButtonIcon(),
+                  color: NyxColors.text,
+                  tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+              ),
+            ),
+            // Upstream pages leave out their own title under this header.
+            Expanded(child: OwnTopBar(child: child)),
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+/// The look a test or a page without a scope uses.
+const defaultLook = NyxLook();

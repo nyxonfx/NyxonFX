@@ -9,6 +9,8 @@ import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../core/models.dart';
 import '../l10n/app_localizations.dart';
+import '../nyx/nyx_shell.dart';
+import '../nyx/nyx_theme.dart';
 import 'about_page.dart';
 import 'announcement_panel.dart';
 import 'accounts_page.dart';
@@ -113,15 +115,26 @@ class VpnApp extends StatelessWidget {
           ThemeMode.system =>
             MediaQuery.platformBrightnessOf(context) == Brightness.dark,
         };
-        return Theme(
-          data: _theme(dark ? Brightness.dark : Brightness.light, locale),
-          // A clear ring around what a remote or the keyboard chose.
-          child: FocusRing(
-            atStart: Platform.isAndroid && AndroidCore.isTv,
-            child: StillWhenHidden(
-              child: Platform.isAndroid && AndroidCore.isTv
-                  ? Shortcuts(shortcuts: _tvArrows, child: child!)
-                  : child!,
+        // NyxonFX on Android: the dark neon glass theme in the look's
+        // accent, whatever the system's brightness.
+        final theme = Platform.isAndroid
+            ? nyxThemeData(
+                settings.look.accent,
+                font: languageFont(locale.languageCode),
+              )
+            : _theme(dark ? Brightness.dark : Brightness.light, locale);
+        return NyxScope(
+          look: settings.look,
+          child: Theme(
+            data: theme,
+            // A clear ring around what a remote or the keyboard chose.
+            child: FocusRing(
+              atStart: Platform.isAndroid && AndroidCore.isTv,
+              child: StillWhenHidden(
+                child: Platform.isAndroid && AndroidCore.isTv
+                    ? Shortcuts(shortcuts: _tvArrows, child: child!)
+                    : child!,
+              ),
             ),
           ),
         );
@@ -195,6 +208,17 @@ class _ShellState extends State<Shell> {
       final needsAttention = (core.accounts?.accounts ?? const [])
           .where((a) => a.enabled && a.needsSignIn)
           .length;
+      // NyxonFX's phone layout: its own splash, first run, and tabs.
+      if (Platform.isAndroid && !AndroidCore.isTv) {
+        return NyxShell(
+          core: core,
+          settings: widget.settings,
+          banner: core.unavailable != null && status != null
+              ? const _LostBanner()
+              : null,
+          noCore: status == null ? _NoCore(core: core) : null,
+        );
+      }
       if (widget.settings.firstRun && status != null) {
         return WelcomePage(core: core, settings: widget.settings);
       }

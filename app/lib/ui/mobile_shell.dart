@@ -135,7 +135,7 @@ class _MobileShellState extends State<MobileShell> {
                 phone: true,
               )
             : _readable(
-                _SettingsList(
+                MobileSettingsList(
                   onOpenServers: openServers,
                   onOpenAccounts: openAccounts,
                   push: _push,
@@ -204,8 +204,9 @@ class _MobileShellState extends State<MobileShell> {
 
 /// The Settings tab: what the app manages, the groups of settings, and the
 /// app's own pages.
-class _SettingsList extends StatefulWidget {
-  const _SettingsList({
+class MobileSettingsList extends StatefulWidget {
+  const MobileSettingsList({
+    super.key,
     required this.onOpenServers,
     required this.onOpenAccounts,
     required this.push,
@@ -220,10 +221,10 @@ class _SettingsList extends StatefulWidget {
   final AppSettings settings;
 
   @override
-  State<_SettingsList> createState() => _SettingsListState();
+  State<MobileSettingsList> createState() => _MobileSettingsListState();
 }
 
-class _SettingsListState extends State<_SettingsList> {
+class _MobileSettingsListState extends State<MobileSettingsList> {
   /// What was typed, folded for matching; empty shows the whole list.
   String _query = '';
   final _search = TextEditingController();
@@ -310,68 +311,60 @@ class _SettingsListState extends State<_SettingsList> {
         // Language and theme first, what someone looks for before anything
         // else, with which country and account; then how the traffic goes,
         // what helps when Mozilla is blocked, and the app itself.
-        section(
-          SettingsSection.general,
-          Icons.tune_rounded,
-          l.sectionGeneral,
-        ),
+        section(SettingsSection.general, Icons.tune_rounded, l.sectionGeneral),
         row(Icons.public_rounded, l.navServers, onOpenServers),
         row(Icons.people_outline_rounded, l.navAccounts, onOpenAccounts),
       ]),
       ?group(l.groupNetwork, [
-          section(
-            SettingsSection.connection,
-            Icons.vpn_lock_outlined,
-            l.sectionConnection,
-          ),
-          section(
-            SettingsSection.routing,
-            Icons.alt_route_rounded,
-            l.sectionRouting,
-          ),
-          section(SettingsSection.dns, Icons.dns_rounded, l.sectionDns),
-        ]),
+        section(
+          SettingsSection.connection,
+          Icons.vpn_lock_outlined,
+          l.sectionConnection,
+        ),
+        section(
+          SettingsSection.routing,
+          Icons.alt_route_rounded,
+          l.sectionRouting,
+        ),
+        section(SettingsSection.dns, Icons.dns_rounded, l.sectionDns),
+      ]),
       ?group(l.sectionBypass, [
-          section(SettingsSection.warp, Icons.cloud_outlined, l.warp),
-          section(SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
-          section(
-            SettingsSection.fragment,
-            Icons.content_cut_rounded,
-            l.tlsFragment,
-          ),
-          section(
-            SettingsSection.upstreamProxy,
-            Icons.lan_outlined,
-            l.upstreamProxy,
-          ),
-        ]),
+        section(SettingsSection.warp, Icons.cloud_outlined, l.warp),
+        section(SettingsSection.relay, Icons.cloud_sync_outlined, l.apiRelay),
+        section(
+          SettingsSection.fragment,
+          Icons.content_cut_rounded,
+          l.tlsFragment,
+        ),
+        section(
+          SettingsSection.upstreamProxy,
+          Icons.lan_outlined,
+          l.upstreamProxy,
+        ),
+      ]),
       ?group(l.groupApp, [
+        section(SettingsSection.usage, Icons.data_usage_rounded, l.dataUsage),
+        row(
+          Icons.receipt_long_outlined,
+          l.navLogs,
+          () => push(l.navLogs, () => LogsPage(core: core)),
+        ),
+        row(
+          Icons.info_outline_rounded,
+          l.navAbout,
+          () => push(l.navAbout, () => AboutPage(core: core)),
+        ),
+        // The app's port and the web dashboard: computers only (a narrow
+        // window shows this layout too); last of all.
+        if (!Platform.isAndroid)
           section(
-            SettingsSection.usage,
-            Icons.data_usage_rounded,
-            l.dataUsage,
+            SettingsSection.advanced,
+            Icons.build_outlined,
+            l.sectionAdvanced,
           ),
-          row(
-            Icons.receipt_long_outlined,
-            l.navLogs,
-            () => push(l.navLogs, () => LogsPage(core: core)),
-          ),
-          row(
-            Icons.info_outline_rounded,
-            l.navAbout,
-            () => push(l.navAbout, () => AboutPage(core: core)),
-          ),
-          // The app's port and the web dashboard: computers only (a narrow
-          // window shows this layout too); last of all.
-          if (!Platform.isAndroid)
-            section(
-              SettingsSection.advanced,
-              Icons.build_outlined,
-              l.sectionAdvanced,
-            ),
-          // The way back for someone whose changes broke the connection.
-          (l.resetSettings, ResetSettingsTile(core: core)),
-        ]),
+        // The way back for someone whose changes broke the connection.
+        (l.resetSettings, ResetSettingsTile(core: core)),
+      ]),
     ];
     return ListView(
       padding: pagePadding(context),
@@ -397,9 +390,8 @@ class _SettingsListState extends State<_SettingsList> {
               suffixIcon: _search.text.isEmpty
                   ? null
                   : IconButton(
-                      tooltip: MaterialLocalizations.of(
-                        context,
-                      ).deleteButtonTooltip,
+                      tooltip: MaterialLocalizations.of(context)
+                          .deleteButtonTooltip,
                       icon: const Icon(Icons.close_rounded),
                       onPressed: () => setState(() {
                         _search.clear();

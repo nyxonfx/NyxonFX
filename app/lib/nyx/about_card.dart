@@ -1,0 +1,70 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../app_info.dart';
+import '../l10n/app_localizations.dart';
+import '../ui/widgets.dart';
+import 'nyx_theme.dart';
+import 'nyx_widgets.dart';
+
+/// NyxonFX's own source, which GPL-3.0 keeps open.
+const nyxSourceUrl = 'https://github.com/$githubRepo';
+
+/// The upstream project NyxonFX is built on.
+const upstreamSourceUrl = 'https://github.com/armanlife/arman-vpn-client';
+
+/// Who made what: NyxonFX is an unofficial client, not Mozilla's, built on
+/// Arman VPN, under the GPL-3.0 like it.
+class NyxAboutCard extends StatelessWidget {
+  const NyxAboutCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return NyxGlass(
+      skew: -0.05,
+      tilt: false,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [NyxLogo(size: 44), SizedBox(width: 12), NyxWordmark()],
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l.nyxUnofficial,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: NyxColors.text),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l.nyxCredits,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            children: [
+              TextButton.icon(
+                onPressed: () => openLink(context, nyxSourceUrl),
+                icon: const Icon(Icons.code_rounded, size: 18),
+                label: Text(l.nyxSourceCode),
+              ),
+              TextButton.icon(
+                onPressed: () => openLink(context, upstreamSourceUrl),
+                icon: const Icon(Icons.favorite_outline_rounded, size: 18),
+                label: const Text(
+                  'Arman VPN',
+                  textDirection: TextDirection.ltr,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

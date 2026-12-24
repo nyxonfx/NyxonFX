@@ -1,202 +1,137 @@
-<div align="center">
+<p align="center">
+  <img src="docs/nyxonfx/banner.png" alt="NyxonFX" width="100%">
+</p>
 
-**🇺🇸 English** &nbsp;/&nbsp; [🇨🇳 简体中文](docs/readme/README_zh.md) &nbsp;/&nbsp; [🇷🇺 Русский](docs/readme/README_ru.md) &nbsp;/&nbsp; [🇮🇷 فارسی](docs/readme/README_fa.md)
+<h1 align="center">NyxonFX</h1>
 
-</div>
-<br>
+<p align="center">
+  <b>A free VPN for Android in 3D neon glass.</b><br>
+  Firefox's free 50 GB, public configs, and more free sources, in one app.
+</p>
 
-<p align="center"><img src="docs/images/logo.png" width="128" alt="Arman VPN"></p>
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-8B3DFF?style=for-the-badge" alt="License: GPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Android-7.0%2B-39FF88?style=for-the-badge&logo=android&logoColor=white" alt="Android 7.0+">
+  <a href="https://github.com/nyxonfx/NyxonFX/releases/latest"><img src="https://img.shields.io/github/v/release/nyxonfx/NyxonFX?style=for-the-badge&color=00E5FF&label=release" alt="Latest release"></a>
+  <a href="https://t.me/nyxonfx"><img src="https://img.shields.io/badge/Telegram-@nyxonfx-2AABEE?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
+</p>
 
-<h1 align="center">Arman VPN</h1>
+<p align="center">
+  <a href="#english">English</a> · <a href="#فارسی">فارسی</a>
+</p>
 
-<p align="center"><b>Unofficial project.</b> Arman VPN is an independent project. It is not made, owned, sponsored, or endorsed by Mozilla, and is not affiliated with Mozilla in any way. See the <a href="#disclaimer">disclaimer</a>.</p>
+> **Unofficial.** NyxonFX is not made, affiliated with, or endorsed by Mozilla.
+> It is built on [Arman VPN](https://github.com/armanlife/arman-vpn-client) and,
+> like it, is free software under the GPL-3.0.
 
-<div align="center">
+---
 
-[![Downloads](https://img.shields.io/github/downloads/armanlife/arman-vpn-client/total?style=flat-square&logo=github&label=Downloads)](https://github.com/armanlife/arman-vpn-client/releases)
-[![Last Version](https://img.shields.io/github/v/release/armanlife/arman-vpn-client?style=flat-square&label=Version)](https://github.com/armanlife/arman-vpn-client/releases/latest)
-[![License](https://img.shields.io/github/license/armanlife/arman-vpn-client?style=flat-square&label=License)](LICENSE)
-[![Telegram](https://img.shields.io/badge/Telegram-ArmanVPNClient-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/ArmanVPNClient)
+<a id="english"></a>
 
-</div>
+## ✨ Features
 
-## What is Arman VPN?
-
-**Arman VPN** is a free, open-source VPN that works with a Firefox Account. It carries your internet traffic through Mozilla's servers, on **Fastly**'s infrastructure, over secure **HTTP/1.1, HTTP/2, and HTTP/3** tunnels.
-
-For **Android, Windows, macOS, and Linux**; completely free, with no ads.
-
-<p align="center"><a href="https://raw.githubusercontent.com/armanlife/arman-vpn-client/main/docs/screenshots/main.webp" target="_blank"><img src="docs/screenshots/main.webp" width="720" alt="Arman VPN"></a></p>
-
-## 🚀 Main features
-
-✈️ Cross-platform: Android, Windows, macOS, and Linux
-
-📺 Android TV: works with the remote control
-
-⭐ Very easy to use, with a simple interface
-
-🆓 Free: 50 GB a month for every Firefox Account
-
-🌐 Mozilla's servers: choose a country with a ping test, or let the app pick the best server
-
-⚡ Fast, stable connections over HTTP/1.1, HTTP/2, and HTTP/3
-
-🦊 Looks like Firefox: connections to Mozilla start with Firefox's own TLS fingerprint (uTLS)
-
-🔀 Smart routing (split tunneling): choose the sites and apps that skip the VPN
-
-🧱 If your network blocks the connection: TLS fragmentation, upstream SOCKS5 proxy, and a [relay server](docs/relay/README.md)
-
-💾 Backup and import: your accounts and settings in one file, for another device or a server
-
-⚙️ Advanced connection options: IPv4, IPv6, or dual-stack, and a custom MTU
-
-🔒 Encrypted DNS (DNS over HTTPS)
-
-🌍 15 languages, including English, Persian, Chinese, and Russian
-
-🌙 Light and dark themes
-
-🛡 Open source, secure, and community-driven
-
-🔄 Automatic updates
+| | |
+| --- | --- |
+| 🧊 **3D neon glass UI** | Deep-space background, frosted glass cards, glowing neon borders, tilted 3D frames and a glowing 3D power button. |
+| 🎨 **Themes & colors** | Six neon presets (Cyber Cyan, Neon Violet, Toxic Green, Hot Magenta, Solar Gold, Ice Blue), **any custom color**, glass opacity and blur sliders, 3D depth and animated background switches. |
+| 🖼️ **Icon follows the theme** | The NFX launcher icon changes color with your theme (a custom color takes the nearest preset). |
+| 🔥 **Firefox 50 GB** | Arman VPN's engine: free Firefox accounts give 50 GB a month each. **Create Firefox Account** and **Sign in** open Mozilla's own page in the in-app browser; several accounts switch automatically before one runs out. |
+| 🌐 **Public configs** (Hiddify-style) | Add subscription links and `vless` / `vmess` / `trojan` / `ss` / `hysteria2` / `tuic` links, test pings, pick the fastest. **Connecting through them is coming soon** (import, storage and ping work today). |
+| 🆓 **More free sources** | Proton VPN (free sign-up in the in-app browser, then import its config), WireGuard and OpenVPN file import, Lantern listed. **Config import works; the built-in tunnel for these is coming soon.** |
+| 💜 **VIP & Gemini** | The fastest config wears a VIP badge (unlocked with a ⭐ on this repo); configs marked for Gemini glow gold. |
+| ⚙️ **Full settings** | Auto-connect, kill switch (Always-on VPN), per-app split tunnel, DNS, routing, MTU, WARP and anti-censorship options from Arman VPN, Quick Settings tile, Samsung Edge panel guide, import/export, logs. |
+| 🌍 **فارسی / English** | Full Persian (right to left) and English. |
 
 ## 📸 Screenshots
 
+The app as it renders today:
+
 <p align="center">
-<img src="docs/screenshots/phone_01.webp" width="240" alt="Home">&nbsp;&nbsp;
-<img src="docs/screenshots/phone_02.webp" width="240" alt="Servers">&nbsp;&nbsp;
-<img src="docs/screenshots/phone_03.webp" width="240" alt="Settings">
+  <img src="docs/nyxonfx/app/firefox_en.jpg" width="200" alt="Firefox 50GB">
+  <img src="docs/nyxonfx/app/public_en.jpg" width="200" alt="Public configs">
+  <img src="docs/nyxonfx/app/themes_en.jpg" width="200" alt="Themes">
+  <img src="docs/nyxonfx/app/settings_en.jpg" width="200" alt="Settings">
 </p>
+
+Design previews (concept art the app is built from; the real screens differ in details):
+
+| | | | |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/nyxonfx/v3_01_splash.jpg" width="180"><br>Splash | <img src="docs/nyxonfx/v3_02_rules.jpg" width="180"><br>Before you start | <img src="docs/nyxonfx/v3_03_home_hiddify.jpg" width="180"><br>Public configs | <img src="docs/nyxonfx/v3_04_home_firefox.jpg" width="180"><br>Firefox 50GB |
+| <img src="docs/nyxonfx/v3_05_browser.jpg" width="180"><br>In-app browser | <img src="docs/nyxonfx/v3_06_settings.jpg" width="180"><br>Settings | <img src="docs/nyxonfx/v3_07_themes.jpg" width="180"><br>Themes | <img src="docs/nyxonfx/v3_08_support.jpg" width="180"><br>Support |
 
 ## 📥 Download
 
-<table>
-<thead>
-<tr><th>System</th><th>Download</th></tr>
-</thead>
-<tbody>
-<tr><td>Android</td><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/APK-ARMv8-2da44e?logo=android&logoColor=white" alt="APK ARMv8"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Android-armeabi-v7a.apk"><img src="https://img.shields.io/badge/APK-ARMv7-4ac26b?logo=android&logoColor=white" alt="APK ARMv7"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Android-x86_64.apk"><img src="https://img.shields.io/badge/APK-x64-6fdd8b?logo=android&logoColor=white" alt="APK x64"></a></td></tr>
-<tr><td>Android TV</td><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Android-universal.apk"><img src="https://img.shields.io/badge/APK-Universal-1a7f37?logo=android&logoColor=white" alt="APK Universal"></a></td></tr>
-<tr><td>Windows</td><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Windows-Setup-x64.exe"><img src="https://img.shields.io/badge/Setup-x64-0550ae?logo=windows&logoColor=white" alt="Setup x64"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Windows-x64.zip"><img src="https://img.shields.io/badge/Portable-x64-0969da" alt="Portable x64"></a></td></tr>
-<tr><td>macOS</td><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-macOS.dmg"><img src="https://img.shields.io/badge/DMG-Universal-24292f?logo=apple&logoColor=white" alt="DMG Universal"></a></td></tr>
-<tr><td rowspan="3">Linux</td><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Linux-x86_64.AppImage"><img src="https://img.shields.io/badge/AppImage-x86__64-d1580a?logo=linux&logoColor=white" alt="AppImage x86_64"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Linux-aarch64.AppImage"><img src="https://img.shields.io/badge/AppImage-ARM64-d1580a?logo=linux&logoColor=white" alt="AppImage ARM64"></a></td></tr>
-<tr><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Linux-amd64.deb"><img src="https://img.shields.io/badge/DEB-amd64-a80030?logo=debian&logoColor=white" alt="DEB amd64"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Linux-arm64.deb"><img src="https://img.shields.io/badge/DEB-ARM64-a80030?logo=debian&logoColor=white" alt="DEB ARM64"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Linux-x86_64.rpm"><img src="https://img.shields.io/badge/RPM-x86__64-294172?logo=fedora&logoColor=white" alt="RPM x86_64"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/Arman-VPN-Linux-aarch64.rpm"><img src="https://img.shields.io/badge/RPM-ARM64-294172?logo=fedora&logoColor=white" alt="RPM ARM64"></a></td></tr>
-<tr><td><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/arman-vpn-core-linux-amd64.tar.gz"><img src="https://img.shields.io/badge/Core-amd64-f0883e?logo=linux&logoColor=white" alt="Core amd64"></a><br><a href="https://github.com/armanlife/arman-vpn-client/releases/latest/download/arman-vpn-core-linux-arm64.tar.gz"><img src="https://img.shields.io/badge/Core-ARM64-f0883e?logo=linux&logoColor=white" alt="Core ARM64"></a></td></tr>
-</tbody>
-</table>
+Get the APK from **[Releases](https://github.com/nyxonfx/NyxonFX/releases)**.
+`arm64-v8a` fits almost every phone; `universal` works everywhere.
+NyxonFX installs beside Arman VPN (its own app id, `com.nyxonfx.vpn`).
 
-**Which file should I download?**
+## 🛠️ Build from source
 
-- **Android:** if you are not sure, take **Universal**; it installs on every phone. **ARMv8** is for most of today's phones and is smaller.
-- **Windows:** **Setup** is a normal installer; **Portable** needs no install and runs from any folder.
-- **Linux:** the app for a desktop; **Core** (not for a desktop) for a server, managed from a web panel.
-- **A server, in Docker:** the core image from the same release tag. See [Docker](#docker).
+NyxonFX builds like Arman VPN: Go + gomobile for the core, Flutter for the
+app. See [docs/NYXONFX.md](docs/NYXONFX.md) for the exact commands, what is
+still coming, and how the release build is shrunk and obfuscated;
+[app/README.md](app/README.md) and
+[core/doc/DEVELOPMENT.md](core/doc/DEVELOPMENT.md) for the details from upstream.
+On GitHub, **Actions › Build › Run workflow** builds the APKs.
 
-## 💻 Install and update on Linux and macOS
+## 💬 Support
 
-> Windows and Android users don't need this section: take the installer from the "Download" table above.
+- Telegram: **[@nyxonfx](https://t.me/nyxonfx)**
+- Email: **[nyxonfx@gmail.com](mailto:nyxonfx@gmail.com)**
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/armanlife/arman-vpn-client/main/install.sh | bash
-```
+## 🙏 Credits
 
-### 🌐 Web panel
+- Created & designed by **Ramin**.
+- Built on **[Arman VPN](https://github.com/armanlife/arman-vpn-client)** by armanlife and its
+  contributors: the Go core, the Firefox account engine, WARP, the Android VPN service.
+  Their original README is in the [upstream repository](https://github.com/armanlife/arman-vpn-client#readme).
+- Fonts: Inter and Vazirmatn (SIL OFL). Flags: flag-icons (MIT).
 
-For Linux servers, Arman VPN has a **web panel** that opens in any browser and has everything the app has: managing accounts and data, choosing a server and testing delay, the connection test, the live log, and every setting.
+## 📄 License
 
-<p align="center"><img src="docs/screenshots/web.webp" width="720" alt="Web panel"></p>
+[GNU GPL-3.0](LICENSE). The full source stays open: you may use, study,
+change and share it under the same license.
 
-- **Panel address:** `http://SERVER-IP:10820/app/`, with a username and password. The exact address is shown at the end of the install.
-- **Proxy:** SOCKS5 and HTTP on port `10810`, with a username and password of its own.
+**Disclaimer:** NyxonFX is an unofficial client. It is not affiliated with,
+sponsored or endorsed by Mozilla, Proton, Lantern or Google. "Firefox" is a
+trademark of the Mozilla Foundation. Use it lawfully.
 
-### ⌨️ Managing from the terminal
+---
 
-On the server, run `sudo arman-vpn` to open the management menu:
+<div dir="rtl" align="right">
 
-```text
-$ sudo arman-vpn
+<a id="فارسی"></a>
 
-  Arman VPN
-  ────────────────────────────────────────────────────────────────────────────
-    Service     ● running
-    Autostart   on
-  ────────────────────────────────────────────────────────────────────────────
-   0) Exit
-  ────────────────────────────────────────────────────────────────────────────
-   1) Update                                   arman-vpn update
-   2) Uninstall                                arman-vpn uninstall
-  ────────────────────────────────────────────────────────────────────────────
-   3) Set panel login                          arman-vpn panel
-   4) View panel info                          arman-vpn panel-info
-  ────────────────────────────────────────────────────────────────────────────
-   5) Status                                   arman-vpn status
-   6) Start                                    arman-vpn start
-   7) Stop                                     arman-vpn stop
-   8) Restart                                  arman-vpn restart
-   9) Show the log                             arman-vpn logs
-  ────────────────────────────────────────────────────────────────────────────
-  10) Enable autostart                         arman-vpn enable
-  11) Disable autostart                        arman-vpn disable
-  ────────────────────────────────────────────────────────────────────────────
-  12) Add a Firefox Account                    arman-vpn add-account
-  13) List the accounts                        arman-vpn list-accounts
-  ────────────────────────────────────────────────────────────────────────────
-  Enter a number [0-13]:
-```
+## ✨ NyxonFX به فارسی
 
-## OpenWrt routers
+یک VPN رایگان برای اندروید با طراحی شیشه‌ای نئونی سه‌بعدی. ۵۰ گیگ رایگان فایرفاکس، کانفیگ‌های عمومی و منابع رایگان دیگر، همه در یک برنامه.
 
-To install on an OpenWrt router, see the [OpenWrt guide](docs/OPENWRT.md).
+> **غیررسمی:** NyxonFX ساخته یا تاییدشده از سوی Mozilla نیست و هیچ وابستگی به آن ندارد. این برنامه بر پایه [Arman VPN](https://github.com/armanlife/arman-vpn-client) ساخته شده و مانند آن، نرم‌افزار آزاد تحت مجوز GPL-3.0 است.
 
-## Docker
+### امکانات
 
-The Linux core (the proxy and the web panel) is also a container image. A release tag `vX.Y.Z`, the same tag as the downloads above, publishes `ghcr.io/<owner>/<repository>:<version>`, plus the `v` form, the major and minor, and `latest`. The owner and repository are the GitHub repository that runs the workflow. The example uses the upstream name.
+- 🧊 **رابط شیشه‌ای نئونی سه‌بعدی:** پس‌زمینه فضایی، کارت‌های شیشه مات، حاشیه‌های نئونی درخشان، قاب‌های کج سه‌بعدی و دکمه روشن/خاموش درخشان.
+- 🎨 **تم‌ها و رنگ‌ها:** شش تم نئونی، **هر رنگ دلخواه**، تنظیم کدری و تاری شیشه، عمق سه‌بعدی و پس‌زمینه متحرک.
+- 🖼️ **آیکون هم‌رنگ تم:** آیکون NFX برنامه با تم شما تغییر رنگ می‌دهد.
+- 🔥 **فایرفاکس ۵۰ گیگ:** هر حساب رایگان فایرفاکس ماهانه ۵۰ گیگ دارد. «ساخت حساب فایرفاکس» و «ورود» صفحه خود موزیلا را در مرورگر داخل برنامه باز می‌کنند و چند حساب پیش از تمام شدن، خودکار جابه‌جا می‌شوند.
+- 🌐 **کانفیگ‌های عمومی (به سبک Hiddify):** افزودن لینک اشتراک و لینک‌های `vless` / `vmess` / `trojan` / `ss` / `hysteria2` / `tuic`، پینگ و انتخاب سریع‌ترین. **اتصال از طریق آن‌ها به‌زودی** (واردکردن، ذخیره و پینگ از همین حالا کار می‌کند).
+- 🆓 **منابع رایگان بیشتر:** Proton VPN (ثبت‌نام رایگان در مرورگر داخل برنامه و سپس واردکردن کانفیگ)، واردکردن فایل WireGuard و OpenVPN، و Lantern. **واردکردن کار می‌کند؛ تونل داخلی آن‌ها به‌زودی.**
+- 💜 **VIP و Gemini:** سریع‌ترین کانفیگ نشان VIP می‌گیرد (با ⭐ دادن به همین مخزن باز می‌شود) و کانفیگ‌های مخصوص Gemini طلایی می‌درخشند.
+- ⚙️ **تنظیمات کامل:** اتصال خودکار، کیل‌سوییچ، تونل تقسیمی برای هر برنامه، DNS، مسیریابی، MTU، WARP و گزینه‌های ضدسانسور Arman VPN، کاشی تنظیمات سریع، راهنمای پنل Edge سامسونگ، ورود/خروج کانفیگ و لاگ‌ها.
+- 🌍 **فارسی و انگلیسی** کامل.
 
-```bash
-docker run -d --name arman-vpn --restart unless-stopped \
-  -p 10820:10820 -p 127.0.0.1:10810:10810 \
-  -v arman-vpn:/var/lib/arman-vpn \
-  ghcr.io/armanlife/arman-vpn-client:latest
-```
+### دانلود
 
-The first start prints a panel login and a proxy login. Accounts and settings stay in the `arman-vpn` volume. See the [Docker guide](docs/DOCKER.md).
+فایل APK را از **[Releases](https://github.com/nyxonfx/NyxonFX/releases)** بگیرید. نسخه `arm64-v8a` برای تقریباً همه گوشی‌ها مناسب است و `universal` روی همه کار می‌کند.
 
-## Known limitations
+### پشتیبانی
 
-<details>
-<summary>What Mozilla's servers do not carry</summary>
+- تلگرام: **[‎@nyxonfx](https://t.me/nyxonfx)**
+- ایمیل: **[nyxonfx@gmail.com](mailto:nyxonfx@gmail.com)**
 
-- **TCP:** ports 80, 443, 8080, and 8443 only. Other ports, such as mail (25, 465, 587, 993) and SSH (22), are refused. Git over SSH to GitHub is the exception: it goes through port 443 by itself.
-- **UDP:** ports 80, 443, 3478, 8080, 8443, and 49152-65534 only. Calls and games on other ports do not go through. Browsers and most apps work normally.
+### سپاس و مجوز
 
-</details>
+ساخت و طراحی: **رامین**. بر پایه **[Arman VPN](https://github.com/armanlife/arman-vpn-client)** و همه مشارکت‌کنندگان آن. منتشرشده تحت مجوز [GNU GPL-3.0](LICENSE)؛ کد منبع کامل باز می‌ماند.
 
-## Special thanks
-
-Our sincere thanks to **Mozilla** and **Fastly**. Mozilla has always stood for a free, open, and private internet, and Fastly's fast and reliable network reaches people all over the world. This project stands on their work, and we are deeply grateful for it. Neither is involved in this project; see the [disclaimer](#disclaimer).
-
-## Acknowledgements
-
-Arman VPN is built on the work of these open-source projects:
-
-- [Flutter](https://flutter.dev)
-- [Go](https://go.dev)
-- [quic-go](https://github.com/quic-go/quic-go)
-- [uTLS](https://github.com/refraction-networking/utls)
-- [sing-tun](https://github.com/SagerNet/sing-tun)
-- [gVisor](https://gvisor.dev)
-- [Aether](https://github.com/CluvexStudio/Aether)
-- [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel)
-- [Iran-v2ray-rules](https://github.com/Chocolate4U/Iran-v2ray-rules)
-- [v2ray-rules-dat](https://github.com/Loyalsoldier/v2ray-rules-dat)
-- [iran-hosted-domains](https://github.com/bootmortis/iran-hosted-domains)
-
-Thanks also to everyone who has contributed to this project, by reporting a problem, testing a build, sharing an idea, or helping other users.
-
-## Disclaimer
-
-This app is an independent, unofficial client, made and maintained by its own developer. It is not a Mozilla product: Mozilla did not make it, does not own, sponsor, or endorse it, and has no part in its development or support. Questions and problems about the app belong in this repository, not with Mozilla.
-
-You sign in with your own Mozilla account. The account's terms, data limit, and availability are set by Mozilla. Your password and sign-in tokens stay on your device.
+</div>

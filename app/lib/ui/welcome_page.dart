@@ -33,9 +33,13 @@ class _WelcomePageState extends State<WelcomePage> {
   void initState() {
     super.initState();
     final system = PlatformDispatcher.instance.locale;
-    _language = widget.settings.language.isNotEmpty
+    final language = widget.settings.language.isNotEmpty
         ? widget.settings.language
         : AppSettings.languageFor(system);
+    // NyxonFX offers Persian and English only.
+    _language = AppSettings.pickerLanguages.contains(language)
+        ? language
+        : 'en';
     _region =
         widget.settings.firstRunRegion ??
         AppSettings.suggestedRegion(_language, system.countryCode);
@@ -115,7 +119,7 @@ class _WelcomePageState extends State<WelcomePage> {
                     ),
                     onChanged: (v) => _pickLanguage(v!),
                     items: [
-                      for (final code in AppSettings.supportedLanguages)
+                      for (final code in AppSettings.pickerLanguages)
                         DropdownMenuItem(
                           value: code,
                           child: LanguageLabel(code),

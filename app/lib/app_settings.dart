@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'nyx/nyx_look.dart';
+
 /// What the window's close button does.
 enum CloseAction { ask, tray, quit }
 
@@ -26,6 +28,16 @@ class AppSettings extends ChangeNotifier {
 
   /// True until the user finished the welcome page.
   bool firstRun = false;
+
+  /// NyxonFX: the theme (preset or custom color, glass, 3D, background).
+  NyxLook look = const NyxLook();
+
+  /// NyxonFX: the user accepted the rules and went through the
+  /// permissions (and, on a Samsung phone, the Edge panel step).
+  bool nyxOnboarded = false;
+
+  /// NyxonFX: the user confirmed adding the app to Samsung's Edge panel.
+  bool edgePanelConfirmed = false;
 
   /// Android's first-run routing suggestion, prepared before the welcome
   /// page opens. Empty means no region; null keeps desktop suggestions.
@@ -125,6 +137,11 @@ class AppSettings extends ChangeNotifier {
     'vi',
     'bn',
   ];
+
+  /// The languages NyxonFX's language menus offer: Persian and English.
+  /// The others in [supportedLanguages] still load (a saved choice, the
+  /// system's language) but are not offered.
+  static const pickerLanguages = ['fa', 'en'];
 
   /// Languages written right to left.
   static const rtlLanguages = {'fa', 'ar'};
@@ -227,6 +244,9 @@ class AppSettings extends ChangeNotifier {
         s.closeAction =
             CloseAction.values.asNameMap()[j['close']] ?? CloseAction.ask;
         s.firstRun = j['welcome_done'] != true;
+        s.look = NyxLook.fromJson(j['nyx_look']);
+        s.nyxOnboarded = j['nyx_onboarded'] == true;
+        s.edgePanelConfirmed = j['edge_panel_confirmed'] == true;
         s.showPublicIp = j['show_public_ip'] == true;
         s.showAppModeSwitch = j['show_app_mode_switch'] == true;
         s.signInMethod =
@@ -288,6 +308,9 @@ class AppSettings extends ChangeNotifier {
     CloseAction? closeAction,
     SignInMethod? signInMethod,
     bool? firstRun,
+    NyxLook? look,
+    bool? nyxOnboarded,
+    bool? edgePanelConfirmed,
     bool? showPublicIp,
     bool? showAppModeSwitch,
     DateTime? lowQuotaDismissedAt,
@@ -329,6 +352,9 @@ class AppSettings extends ChangeNotifier {
     this.announcementAcknowledged =
         announcementAcknowledged ?? this.announcementAcknowledged;
     this.firstRun = firstRun ?? this.firstRun;
+    this.look = look ?? this.look;
+    this.nyxOnboarded = nyxOnboarded ?? this.nyxOnboarded;
+    this.edgePanelConfirmed = edgePanelConfirmed ?? this.edgePanelConfirmed;
     this.language = language ?? this.language;
     this.themeMode = themeMode ?? this.themeMode;
     this.closeAction = closeAction ?? this.closeAction;
@@ -368,6 +394,9 @@ class AppSettings extends ChangeNotifier {
         'close': closeAction.name,
         'signin_method': signInMethod.name,
         'welcome_done': !firstRun,
+        'nyx_look': look.toJson(),
+        'nyx_onboarded': nyxOnboarded,
+        'edge_panel_confirmed': edgePanelConfirmed,
         'show_public_ip': showPublicIp,
         'show_app_mode_switch': showAppModeSwitch,
         'low_quota_dismissed_at': lowQuotaDismissedAt?.toIso8601String(),

@@ -10,7 +10,7 @@ class AppLocalizationsFa extends AppLocalizations {
   AppLocalizationsFa([String locale = 'fa']) : super(locale);
 
   @override
-  String get appTitle => 'Arman VPN';
+  String get appTitle => 'NyxonFX';
 
   @override
   String get navOverview => 'نمای کلی';
@@ -2109,4 +2109,413 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'تنظیمات به حالت پیش‌فرض برگشت';
+
+  @override
+  String get nyxConnect => 'اتصال';
+
+  @override
+  String get nyxDisconnect => 'قطع اتصال';
+
+  @override
+  String get nyx3dDepth => 'جلوه‌های عمق سه‌بعدی';
+
+  @override
+  String get nyxAcceptContinue => 'می‌پذیرم و ادامه';
+
+  @override
+  String get nyxAcceptNeeded => 'برای ادامه، قوانین را بپذیرید.';
+
+  @override
+  String get nyxAcceptTerms => 'قوانین را می‌پذیرم';
+
+  @override
+  String get nyxAccountsBackup => 'حساب‌های فایرفاکس و پشتیبان';
+
+  @override
+  String get nyxAddConfig => 'افزودن کانفیگ';
+
+  @override
+  String get nyxAddConfigHint =>
+      'لینک اشتراک یا یک یا چند لینک کانفیگ (vless، vmess، trojan، ss، hysteria2، tuic) را، هر کدام در یک خط، وارد کنید.';
+
+  @override
+  String get nyxAddConfigTitle => 'افزودن کانفیگ‌ها';
+
+  @override
+  String get nyxAdvanced => 'همه تنظیمات شبکه';
+
+  @override
+  String get nyxAdvancedHint =>
+      'WARP، رله، فرگمنت TLS، پراکسی بالادستی و بیشتر';
+
+  @override
+  String nyxAllConfigs(int count) {
+    return 'همه $count کانفیگ';
+  }
+
+  @override
+  String get nyxAllow => 'اجازه';
+
+  @override
+  String get nyxAllowed => 'مجاز';
+
+  @override
+  String get nyxAnimatedBackground => 'پس‌زمینه متحرک';
+
+  @override
+  String get nyxAutoConnect => 'اتصال خودکار هنگام اجرا';
+
+  @override
+  String get nyxAutoSwitch => 'جابه‌جایی خودکار پیش از پر شدن';
+
+  @override
+  String get nyxBeforeYouStart => 'پیش از شروع';
+
+  @override
+  String get nyxBlurStrength => 'شدت تاری';
+
+  @override
+  String nyxCacheCleared(String size) {
+    return 'حافظه موقت پاک شد ($size)';
+  }
+
+  @override
+  String get nyxClassicDashboard => 'داشبورد کلاسیک';
+
+  @override
+  String get nyxClearCache => 'پاک کردن حافظه موقت';
+
+  @override
+  String get nyxConfigs => 'کانفیگ‌ها';
+
+  @override
+  String nyxConfigsAdded(int count) {
+    return '$count کانفیگ اضافه شد';
+  }
+
+  @override
+  String nyxConfigsCount(int count) {
+    return 'کانفیگ‌ها ($count)';
+  }
+
+  @override
+  String get nyxConfigsEmpty =>
+      'هنوز کانفیگی ندارید. لینک اشتراک اضافه کنید یا لینک کانفیگ را بچسبانید.';
+
+  @override
+  String get nyxConnecting => 'در حال اتصال…';
+
+  @override
+  String get nyxCore => 'هسته / پروتکل';
+
+  @override
+  String get nyxCoreValue => 'فایرفاکس · sing-box به‌زودی';
+
+  @override
+  String get nyxCreateFirefoxAccount => 'ساخت حساب فایرفاکس';
+
+  @override
+  String get nyxCredits =>
+      'بر پایه Arman VPN (armanlife/arman-vpn-client). نرم‌افزار آزاد تحت مجوز GNU GPL-3.0؛ کد منبع باز می‌ماند.';
+
+  @override
+  String get nyxCustomColor => 'رنگ دلخواه';
+
+  @override
+  String get nyxCustomDns => 'DNS دلخواه';
+
+  @override
+  String get nyxData => 'داده‌ها';
+
+  @override
+  String get nyxDelete => 'حذف';
+
+  @override
+  String get nyxEdgeConfirm => 'NyxonFX را به پنل Edge اضافه کردم';
+
+  @override
+  String get nyxEdgeNeeded =>
+      'برای ادامه، NyxonFX را به پنل Edge اضافه و تایید کنید.';
+
+  @override
+  String get nyxEdgeNotOpened =>
+      'تنظیمات باز نشد. خودتان به تنظیمات › صفحه‌نمایش › پنل‌های Edge بروید.';
+
+  @override
+  String get nyxEdgeOpen => 'باز کردن تنظیمات پنل Edge';
+
+  @override
+  String get nyxEdgeOpenedDisplay =>
+      'تنظیمات صفحه‌نمایش باز شد: پنل‌های Edge را بزنید.';
+
+  @override
+  String get nyxEdgeOpenedSettings =>
+      'تنظیمات باز شد: به صفحه‌نمایش › پنل‌های Edge بروید.';
+
+  @override
+  String get nyxEdgePanel => 'پنل Edge';
+
+  @override
+  String get nyxEdgePanelShortcut => 'میان‌بر پنل Edge';
+
+  @override
+  String get nyxEdgeStep1 =>
+      'پنل‌های Edge را روشن کنید و «ویرایش» پنل برنامه‌ها را باز کنید.';
+
+  @override
+  String get nyxEdgeStep2 =>
+      'NyxonFX را در فهرست پیدا کنید و به داخل پنل بکشید.';
+
+  @override
+  String get nyxEdgeStep3 => 'به اینجا برگردید و پایین تایید کنید.';
+
+  @override
+  String get nyxEdgeTitle => 'افزودن NyxonFX به پنل Edge سامسونگ';
+
+  @override
+  String get nyxEmail => 'ایمیل';
+
+  @override
+  String get nyxEngineMissingText =>
+      'کانفیگ‌های شما ذخیره شده و قابل پینگ هستند، اما موتوری که از طریق آن‌ها وصل می‌شود (sing-box) هنوز در این نسخه نیست و در نسخه‌های بعدی می‌آید. فعلا برای اتصال از «فایرفاکس ۵۰ گیگ» استفاده کنید.';
+
+  @override
+  String get nyxEngineMissingTitle => 'به‌زودی';
+
+  @override
+  String get nyxEngineNote =>
+      'اتصال از طریق کانفیگ‌های عمومی به‌زودی می‌آید؛ این نسخه آن‌ها را ذخیره، وارد و پینگ می‌کند.';
+
+  @override
+  String get nyxExportConfigs => 'خروجی کانفیگ‌ها (کپی)';
+
+  @override
+  String nyxExported(int count) {
+    return '$count لینک کانفیگ کپی شد';
+  }
+
+  @override
+  String get nyxFaq => 'پرسش‌های متداول';
+
+  @override
+  String get nyxFaq50A =>
+      'هر حساب رایگان فایرفاکس (موزیلا) سهمیه داده ماهانه دارد. با یک یا چند حساب وارد شوید؛ NyxonFX از یکی استفاده می‌کند و پیش از تمام شدن، به بعدی می‌رود.';
+
+  @override
+  String get nyxFaq50Q => 'طرح ۵۰ گیگابایتی چطور کار می‌کند؟';
+
+  @override
+  String get nyxFaqConfigsA =>
+      'به «کانفیگ‌ها» بروید، «افزودن کانفیگ» را بزنید و لینک اشتراک یا لینک کانفیگ را بچسبانید. پینگ بگیرید و یکی را انتخاب کنید.';
+
+  @override
+  String get nyxFaqConfigsQ => 'چطور کانفیگ اضافه کنم؟';
+
+  @override
+  String get nyxFaqProblemsA =>
+      'مکان یا کانفیگ دیگری امتحان کنید، WARP را در «همه تنظیمات شبکه» روشن کنید و لاگ‌ها (تنظیمات › لاگ‌ها) را در تلگرام برای ما بفرستید.';
+
+  @override
+  String get nyxFaqProblemsQ => 'مشکلات اتصال';
+
+  @override
+  String get nyxFirefox50 => 'فایرفاکس ۵۰ گیگ';
+
+  @override
+  String nyxFreePlan(String limit) {
+    return 'طرح رایگان $limit';
+  }
+
+  @override
+  String get nyxGlass => 'شیشه';
+
+  @override
+  String get nyxGlassOpacity => 'کدری شیشه';
+
+  @override
+  String get nyxIconFollowsTheme => 'آیکون برنامه از تم پیروی می‌کند.';
+
+  @override
+  String nyxIconNearest(String preset) {
+    return 'آیکون برنامه از نزدیک‌ترین تم استفاده می‌کند: $preset.';
+  }
+
+  @override
+  String get nyxImport => 'وارد کردن';
+
+  @override
+  String get nyxImportConfigs => 'وارد کردن کانفیگ‌ها';
+
+  @override
+  String get nyxKillSwitch => 'کیل‌سوییچ (VPN همیشه روشن)';
+
+  @override
+  String get nyxKillSwitchHint =>
+      'در تنظیمات VPN اندروید، «VPN همیشه روشن» و «مسدود کردن اتصال‌های بدون VPN» را برای NyxonFX روشن کنید.';
+
+  @override
+  String nyxLeft(String size) {
+    return '$size باقی‌مانده';
+  }
+
+  @override
+  String nyxMs(int ms) {
+    return '$ms میلی‌ثانیه';
+  }
+
+  @override
+  String get nyxNoConfigYet => 'کانفیگی انتخاب نشده';
+
+  @override
+  String get nyxNoFirefoxAccount =>
+      'هنوز حساب فایرفاکس ندارید. پایین یکی بسازید یا وارد شوید.';
+
+  @override
+  String get nyxNotConnected => 'متصل نیست';
+
+  @override
+  String get nyxNothingImported => 'کانفیگ تازه‌ای پیدا نشد';
+
+  @override
+  String get nyxNotifications => 'اعلان‌ها';
+
+  @override
+  String get nyxOpensInAppBrowser =>
+      'صفحه موزیلا در مرورگر داخل برنامه باز می‌شود';
+
+  @override
+  String get nyxPaste => 'چسباندن';
+
+  @override
+  String get nyxPermBackground => 'اجرا در پس‌زمینه';
+
+  @override
+  String get nyxPermNotifications => 'اعلان‌ها';
+
+  @override
+  String get nyxPermVpn => 'اتصال VPN';
+
+  @override
+  String get nyxPermissions => 'مجوزها';
+
+  @override
+  String get nyxPingFailed => 'ناموفق';
+
+  @override
+  String get nyxPresetCyberCyan => 'فیروزه‌ای سایبری';
+
+  @override
+  String get nyxPresetHotMagenta => 'سرخابی داغ';
+
+  @override
+  String get nyxPresetIceBlue => 'آبی یخی';
+
+  @override
+  String get nyxPresetNeonViolet => 'بنفش نئونی';
+
+  @override
+  String get nyxPresetSolarGold => 'طلایی خورشیدی';
+
+  @override
+  String get nyxPresetToxicGreen => 'سبز فسفری';
+
+  @override
+  String get nyxPublicConfigs => 'کانفیگ‌های عمومی';
+
+  @override
+  String get nyxQuickTile => 'کاشی تنظیمات سریع';
+
+  @override
+  String get nyxQuickTileHint => 'روشن و خاموش کردن NyxonFX از نوار اعلان';
+
+  @override
+  String nyxRenewsInDays(int days) {
+    return 'تمدید در $days روز';
+  }
+
+  @override
+  String get nyxRequired => 'الزامی';
+
+  @override
+  String get nyxResponseTime => 'زمان پاسخ: حداکثر ۲۴ ساعت';
+
+  @override
+  String get nyxRule1 => 'بدون استفاده غیرقانونی';
+
+  @override
+  String get nyxRule2 => 'NyxonFX داده‌های شما را ثبت نمی‌کند';
+
+  @override
+  String get nyxRule3 => 'استفاده منصفانه از ترافیک رایگان';
+
+  @override
+  String get nyxRule4 => 'برنامه غیررسمی، بدون وابستگی به Mozilla';
+
+  @override
+  String get nyxSeeAll => 'دیدن همه';
+
+  @override
+  String get nyxSignIn => 'ورود';
+
+  @override
+  String get nyxSignUpHint =>
+      'یک ایمیل تازه وارد کنید تا حساب رایگان فایرفاکس بسازید و مراحل موزیلا را دنبال کنید. پس از ورود، NyxonFX آن را فعال می‌کند.';
+
+  @override
+  String get nyxSourceCode => 'کد منبع';
+
+  @override
+  String get nyxSpeedInNotification => 'سرعت در اعلان';
+
+  @override
+  String get nyxSplitTunnel => 'پراکسی برای هر برنامه (تونل تقسیمی)';
+
+  @override
+  String nyxSubscriptionFailed(String error) {
+    return 'به‌روزرسانی ناموفق بود: $error';
+  }
+
+  @override
+  String nyxSubscriptionUpdated(int count) {
+    return 'اشتراک به‌روز شد: $count مورد تازه';
+  }
+
+  @override
+  String get nyxSubscriptions => 'اشتراک‌ها';
+
+  @override
+  String get nyxSupport => 'پشتیبانی';
+
+  @override
+  String get nyxTelegram => 'تلگرام';
+
+  @override
+  String get nyxTermsTitle => 'شرایط و قوانین';
+
+  @override
+  String get nyxTestAllPings => 'پینگ همه';
+
+  @override
+  String get nyxThemes => 'تم‌ها و رنگ‌ها';
+
+  @override
+  String get nyxTileHint =>
+      'نوار اعلان را پایین بکشید، مداد را بزنید و کاشی NyxonFX را به داخل بکشید.';
+
+  @override
+  String get nyxUnofficial =>
+      'کلاینت غیررسمی. هیچ وابستگی یا تاییدی از سوی Mozilla ندارد.';
+
+  @override
+  String get nyxUpdateSubscription => 'به‌روزرسانی اشتراک';
+
+  @override
+  String nyxUpdatedAgo(String ago) {
+    return 'به‌روزشده $ago';
+  }
+
+  @override
+  String nyxUsedOf(String limit) {
+    return 'مصرف‌شده از $limit';
+  }
 }

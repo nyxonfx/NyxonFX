@@ -123,7 +123,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Arman VPN'**
+  /// **'NyxonFX'**
   String get appTitle;
 
   /// No description provided for @navOverview.
@@ -1053,7 +1053,7 @@ abstract class AppLocalizations {
   /// No description provided for @unofficialNote.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial client. Not affiliated with Mozilla.'**
+  /// **'Unofficial NyxonFX client, based on Arman VPN. Not affiliated with Mozilla.'**
   String get unofficialNote;
 
   /// No description provided for @closeTitle.
@@ -3737,6 +3737,726 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settings reset'**
   String get resetSettingsDone;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get nyxConnect;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get nyxDisconnect;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'3D depth effects'**
+  String get nyx3dDepth;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Accept & Continue'**
+  String get nyxAcceptContinue;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Accept the rules to continue.'**
+  String get nyxAcceptNeeded;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the rules'**
+  String get nyxAcceptTerms;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox accounts and backup'**
+  String get nyxAccountsBackup;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Add config'**
+  String get nyxAddConfig;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a subscription link, or one or more config links (vless, vmess, trojan, ss, hysteria2, tuic), one per line.'**
+  String get nyxAddConfigHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Add configs'**
+  String get nyxAddConfigTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'All network settings'**
+  String get nyxAdvanced;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'WARP, relay, TLS fragment, upstream proxy, and more'**
+  String get nyxAdvancedHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'All {count} configs'**
+  String nyxAllConfigs(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get nyxAllow;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get nyxAllowed;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Animated background'**
+  String get nyxAnimatedBackground;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-connect on start'**
+  String get nyxAutoConnect;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-switch before full'**
+  String get nyxAutoSwitch;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Before you start'**
+  String get nyxBeforeYouStart;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Blur strength'**
+  String get nyxBlurStrength;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Cache cleared ({size})'**
+  String nyxCacheCleared(String size);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Classic dashboard'**
+  String get nyxClassicDashboard;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Clear cache'**
+  String get nyxClearCache;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Configs'**
+  String get nyxConfigs;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{count} configs added'**
+  String nyxConfigsAdded(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Configs ({count})'**
+  String nyxConfigsCount(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No configs yet. Add a subscription link or paste config links.'**
+  String get nyxConfigsEmpty;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting…'**
+  String get nyxConnecting;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Core / protocol'**
+  String get nyxCore;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox · sing-box soon'**
+  String get nyxCoreValue;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Create Firefox Account'**
+  String get nyxCreateFirefoxAccount;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Based on Arman VPN (armanlife/arman-vpn-client). Free software under the GNU GPL-3.0: the source stays open.'**
+  String get nyxCredits;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Custom color'**
+  String get nyxCustomColor;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Custom DNS'**
+  String get nyxCustomDns;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get nyxData;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get nyxDelete;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ve added NyxonFX to the Edge panel'**
+  String get nyxEdgeConfirm;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Add NyxonFX to the Edge panel and confirm it to continue.'**
+  String get nyxEdgeNeeded;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the settings. Open Settings › Display › Edge panels yourself.'**
+  String get nyxEdgeNotOpened;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Open Edge panel settings'**
+  String get nyxEdgeOpen;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Display settings opened: tap Edge panels.'**
+  String get nyxEdgeOpenedDisplay;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Settings opened: go to Display › Edge panels.'**
+  String get nyxEdgeOpenedSettings;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Edge panel'**
+  String get nyxEdgePanel;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Edge panel shortcut'**
+  String get nyxEdgePanelShortcut;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Edge panels and open the Apps panel\'s Edit.'**
+  String get nyxEdgeStep1;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Find NyxonFX in the list and drag it into the panel.'**
+  String get nyxEdgeStep2;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Come back here and confirm below.'**
+  String get nyxEdgeStep3;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Add NyxonFX to Samsung Edge panel'**
+  String get nyxEdgeTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get nyxEmail;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your configs are saved and can be pinged, but the engine that connects through them (sing-box) isn\'t in this build yet. It\'s coming in a later version. For now, use Firefox 50GB to connect.'**
+  String get nyxEngineMissingText;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get nyxEngineMissingTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting through public configs is coming soon: this build saves, imports and pings them.'**
+  String get nyxEngineNote;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Export configs (copy)'**
+  String get nyxExportConfigs;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{count} config links copied'**
+  String nyxExported(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get nyxFaq;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Each free Firefox (Mozilla) account comes with a monthly data allowance. Sign in with one or more accounts; NyxonFX uses one and switches to the next before it runs out.'**
+  String get nyxFaq50A;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'How does the 50 GB plan work?'**
+  String get nyxFaq50Q;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Open Configs, tap Add config, and paste a subscription link or config links. Test pings and pick one.'**
+  String get nyxFaqConfigsA;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add configs?'**
+  String get nyxFaqConfigsQ;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Try another location or config, turn on WARP in All network settings, and send us your logs (Settings › Logs) on Telegram.'**
+  String get nyxFaqProblemsA;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connection problems'**
+  String get nyxFaqProblemsQ;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB'**
+  String get nyxFirefox50;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Free {limit} plan'**
+  String nyxFreePlan(String limit);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Glass'**
+  String get nyxGlass;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Glass opacity'**
+  String get nyxGlassOpacity;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The app icon follows the theme.'**
+  String get nyxIconFollowsTheme;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The app icon uses the nearest preset: {preset}.'**
+  String nyxIconNearest(String preset);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get nyxImport;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Import configs'**
+  String get nyxImportConfigs;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Kill switch (Always-on VPN)'**
+  String get nyxKillSwitch;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'In Android\'s VPN settings, turn on Always-on VPN and Block connections without VPN for NyxonFX.'**
+  String get nyxKillSwitchHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{size} left'**
+  String nyxLeft(String size);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{ms} ms'**
+  String nyxMs(int ms);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No config chosen'**
+  String get nyxNoConfigYet;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No Firefox account yet. Create one or sign in below.'**
+  String get nyxNoFirefoxAccount;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get nyxNotConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No new configs found'**
+  String get nyxNothingImported;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get nyxNotifications;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Opens Mozilla\'s page in the in-app browser'**
+  String get nyxOpensInAppBrowser;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get nyxPaste;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Run in background'**
+  String get nyxPermBackground;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get nyxPermNotifications;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'VPN connection'**
+  String get nyxPermVpn;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Permissions'**
+  String get nyxPermissions;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'timeout'**
+  String get nyxPingFailed;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Cyber Cyan'**
+  String get nyxPresetCyberCyan;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Hot Magenta'**
+  String get nyxPresetHotMagenta;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Ice Blue'**
+  String get nyxPresetIceBlue;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Neon Violet'**
+  String get nyxPresetNeonViolet;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Gold'**
+  String get nyxPresetSolarGold;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Toxic Green'**
+  String get nyxPresetToxicGreen;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public Configs'**
+  String get nyxPublicConfigs;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Settings tile'**
+  String get nyxQuickTile;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Turn NyxonFX on or off from the notification shade'**
+  String get nyxQuickTileHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Renews in {days} days'**
+  String nyxRenewsInDays(int days);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get nyxRequired;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Response time: within 24 hours'**
+  String get nyxResponseTime;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No illegal use'**
+  String get nyxRule1;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No data logging by NyxonFX'**
+  String get nyxRule2;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fair use of free traffic'**
+  String get nyxRule3;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Unofficial app, not affiliated with Mozilla'**
+  String get nyxRule4;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get nyxSeeAll;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get nyxSignIn;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a new email address to create your free Firefox account, then follow Mozilla\'s steps. NyxonFX activates it when you\'re signed in.'**
+  String get nyxSignUpHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get nyxSourceCode;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Speed in notification'**
+  String get nyxSpeedInNotification;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Per-app proxy (split tunnel)'**
+  String get nyxSplitTunnel;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t update: {error}'**
+  String nyxSubscriptionFailed(String error);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription updated: {count} new'**
+  String nyxSubscriptionUpdated(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get nyxSubscriptions;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get nyxSupport;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram'**
+  String get nyxTelegram;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Rules'**
+  String get nyxTermsTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test all pings'**
+  String get nyxTestAllPings;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Themes & Colors'**
+  String get nyxThemes;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down the notification shade, tap the pencil, and drag the NyxonFX tile in.'**
+  String get nyxTileHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Unofficial client. Not affiliated with or endorsed by Mozilla.'**
+  String get nyxUnofficial;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Update subscription'**
+  String get nyxUpdateSubscription;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Updated {ago}'**
+  String nyxUpdatedAgo(String ago);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'used of {limit}'**
+  String nyxUsedOf(String limit);
 }
 
 class _AppLocalizationsDelegate

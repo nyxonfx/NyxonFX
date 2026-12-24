@@ -693,7 +693,7 @@ class _SettingsPageState extends State<SettingsPage> {
               : CountryFlag(code: languageFlags[code]!, width: 24),
           options: [
             ('', l.languageSystem, null),
-            for (final code in AppSettings.supportedLanguages)
+            for (final code in AppSettings.pickerLanguages)
               (code, languageNames[code]!, languageStyle(code)),
           ],
         ),

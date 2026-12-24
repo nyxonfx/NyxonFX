@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Arman VPN';
+  String get appTitle => 'NyxonFX';
 
   @override
   String get navOverview => 'Обзор';
@@ -2140,4 +2140,414 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get resetSettingsDone => 'Настройки сброшены';
+
+  @override
+  String get nyxConnect => 'Connect';
+
+  @override
+  String get nyxDisconnect => 'Disconnect';
+
+  @override
+  String get nyx3dDepth => '3D depth effects';
+
+  @override
+  String get nyxAcceptContinue => 'Accept & Continue';
+
+  @override
+  String get nyxAcceptNeeded => 'Accept the rules to continue.';
+
+  @override
+  String get nyxAcceptTerms => 'I accept the rules';
+
+  @override
+  String get nyxAccountsBackup => 'Firefox accounts and backup';
+
+  @override
+  String get nyxAddConfig => 'Add config';
+
+  @override
+  String get nyxAddConfigHint =>
+      'Paste a subscription link, or one or more config links (vless, vmess, trojan, ss, hysteria2, tuic), one per line.';
+
+  @override
+  String get nyxAddConfigTitle => 'Add configs';
+
+  @override
+  String get nyxAdvanced => 'All network settings';
+
+  @override
+  String get nyxAdvancedHint =>
+      'WARP, relay, TLS fragment, upstream proxy, and more';
+
+  @override
+  String nyxAllConfigs(int count) {
+    return 'All $count configs';
+  }
+
+  @override
+  String get nyxAllow => 'Allow';
+
+  @override
+  String get nyxAllowed => 'Allowed';
+
+  @override
+  String get nyxAnimatedBackground => 'Animated background';
+
+  @override
+  String get nyxAutoConnect => 'Auto-connect on start';
+
+  @override
+  String get nyxAutoSwitch => 'Auto-switch before full';
+
+  @override
+  String get nyxBeforeYouStart => 'Before you start';
+
+  @override
+  String get nyxBlurStrength => 'Blur strength';
+
+  @override
+  String nyxCacheCleared(String size) {
+    return 'Cache cleared ($size)';
+  }
+
+  @override
+  String get nyxClassicDashboard => 'Classic dashboard';
+
+  @override
+  String get nyxClearCache => 'Clear cache';
+
+  @override
+  String get nyxConfigs => 'Configs';
+
+  @override
+  String nyxConfigsAdded(int count) {
+    return '$count configs added';
+  }
+
+  @override
+  String nyxConfigsCount(int count) {
+    return 'Configs ($count)';
+  }
+
+  @override
+  String get nyxConfigsEmpty =>
+      'No configs yet. Add a subscription link or paste config links.';
+
+  @override
+  String get nyxConnecting => 'Connecting…';
+
+  @override
+  String get nyxCore => 'Core / protocol';
+
+  @override
+  String get nyxCoreValue => 'Firefox · sing-box soon';
+
+  @override
+  String get nyxCreateFirefoxAccount => 'Create Firefox Account';
+
+  @override
+  String get nyxCredits =>
+      'Based on Arman VPN (armanlife/arman-vpn-client). Free software under the GNU GPL-3.0: the source stays open.';
+
+  @override
+  String get nyxCustomColor => 'Custom color';
+
+  @override
+  String get nyxCustomDns => 'Custom DNS';
+
+  @override
+  String get nyxData => 'Data';
+
+  @override
+  String get nyxDelete => 'Delete';
+
+  @override
+  String get nyxEdgeConfirm => 'I\'ve added NyxonFX to the Edge panel';
+
+  @override
+  String get nyxEdgeNeeded =>
+      'Add NyxonFX to the Edge panel and confirm it to continue.';
+
+  @override
+  String get nyxEdgeNotOpened =>
+      'Couldn\'t open the settings. Open Settings › Display › Edge panels yourself.';
+
+  @override
+  String get nyxEdgeOpen => 'Open Edge panel settings';
+
+  @override
+  String get nyxEdgeOpenedDisplay =>
+      'Display settings opened: tap Edge panels.';
+
+  @override
+  String get nyxEdgeOpenedSettings =>
+      'Settings opened: go to Display › Edge panels.';
+
+  @override
+  String get nyxEdgePanel => 'Edge panel';
+
+  @override
+  String get nyxEdgePanelShortcut => 'Edge panel shortcut';
+
+  @override
+  String get nyxEdgeStep1 =>
+      'Turn on Edge panels and open the Apps panel\'s Edit.';
+
+  @override
+  String get nyxEdgeStep2 =>
+      'Find NyxonFX in the list and drag it into the panel.';
+
+  @override
+  String get nyxEdgeStep3 => 'Come back here and confirm below.';
+
+  @override
+  String get nyxEdgeTitle => 'Add NyxonFX to Samsung Edge panel';
+
+  @override
+  String get nyxEmail => 'Email';
+
+  @override
+  String get nyxEngineMissingText =>
+      'Your configs are saved and can be pinged, but the engine that connects through them (sing-box) isn\'t in this build yet. It\'s coming in a later version. For now, use Firefox 50GB to connect.';
+
+  @override
+  String get nyxEngineMissingTitle => 'Coming soon';
+
+  @override
+  String get nyxEngineNote =>
+      'Connecting through public configs is coming soon: this build saves, imports and pings them.';
+
+  @override
+  String get nyxExportConfigs => 'Export configs (copy)';
+
+  @override
+  String nyxExported(int count) {
+    return '$count config links copied';
+  }
+
+  @override
+  String get nyxFaq => 'FAQ';
+
+  @override
+  String get nyxFaq50A =>
+      'Each free Firefox (Mozilla) account comes with a monthly data allowance. Sign in with one or more accounts; NyxonFX uses one and switches to the next before it runs out.';
+
+  @override
+  String get nyxFaq50Q => 'How does the 50 GB plan work?';
+
+  @override
+  String get nyxFaqConfigsA =>
+      'Open Configs, tap Add config, and paste a subscription link or config links. Test pings and pick one.';
+
+  @override
+  String get nyxFaqConfigsQ => 'How do I add configs?';
+
+  @override
+  String get nyxFaqProblemsA =>
+      'Try another location or config, turn on WARP in All network settings, and send us your logs (Settings › Logs) on Telegram.';
+
+  @override
+  String get nyxFaqProblemsQ => 'Connection problems';
+
+  @override
+  String get nyxFirefox50 => 'Firefox 50GB';
+
+  @override
+  String nyxFreePlan(String limit) {
+    return 'Free $limit plan';
+  }
+
+  @override
+  String get nyxGlass => 'Glass';
+
+  @override
+  String get nyxGlassOpacity => 'Glass opacity';
+
+  @override
+  String get nyxIconFollowsTheme => 'The app icon follows the theme.';
+
+  @override
+  String nyxIconNearest(String preset) {
+    return 'The app icon uses the nearest preset: $preset.';
+  }
+
+  @override
+  String get nyxImport => 'Import';
+
+  @override
+  String get nyxImportConfigs => 'Import configs';
+
+  @override
+  String get nyxKillSwitch => 'Kill switch (Always-on VPN)';
+
+  @override
+  String get nyxKillSwitchHint =>
+      'In Android\'s VPN settings, turn on Always-on VPN and Block connections without VPN for NyxonFX.';
+
+  @override
+  String nyxLeft(String size) {
+    return '$size left';
+  }
+
+  @override
+  String nyxMs(int ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get nyxNoConfigYet => 'No config chosen';
+
+  @override
+  String get nyxNoFirefoxAccount =>
+      'No Firefox account yet. Create one or sign in below.';
+
+  @override
+  String get nyxNotConnected => 'Not connected';
+
+  @override
+  String get nyxNothingImported => 'No new configs found';
+
+  @override
+  String get nyxNotifications => 'Notifications';
+
+  @override
+  String get nyxOpensInAppBrowser =>
+      'Opens Mozilla\'s page in the in-app browser';
+
+  @override
+  String get nyxPaste => 'Paste';
+
+  @override
+  String get nyxPermBackground => 'Run in background';
+
+  @override
+  String get nyxPermNotifications => 'Notifications';
+
+  @override
+  String get nyxPermVpn => 'VPN connection';
+
+  @override
+  String get nyxPermissions => 'Permissions';
+
+  @override
+  String get nyxPingFailed => 'timeout';
+
+  @override
+  String get nyxPresetCyberCyan => 'Cyber Cyan';
+
+  @override
+  String get nyxPresetHotMagenta => 'Hot Magenta';
+
+  @override
+  String get nyxPresetIceBlue => 'Ice Blue';
+
+  @override
+  String get nyxPresetNeonViolet => 'Neon Violet';
+
+  @override
+  String get nyxPresetSolarGold => 'Solar Gold';
+
+  @override
+  String get nyxPresetToxicGreen => 'Toxic Green';
+
+  @override
+  String get nyxPublicConfigs => 'Public Configs';
+
+  @override
+  String get nyxQuickTile => 'Quick Settings tile';
+
+  @override
+  String get nyxQuickTileHint =>
+      'Turn NyxonFX on or off from the notification shade';
+
+  @override
+  String nyxRenewsInDays(int days) {
+    return 'Renews in $days days';
+  }
+
+  @override
+  String get nyxRequired => 'Required';
+
+  @override
+  String get nyxResponseTime => 'Response time: within 24 hours';
+
+  @override
+  String get nyxRule1 => 'No illegal use';
+
+  @override
+  String get nyxRule2 => 'No data logging by NyxonFX';
+
+  @override
+  String get nyxRule3 => 'Fair use of free traffic';
+
+  @override
+  String get nyxRule4 => 'Unofficial app, not affiliated with Mozilla';
+
+  @override
+  String get nyxSeeAll => 'See all';
+
+  @override
+  String get nyxSignIn => 'Sign in';
+
+  @override
+  String get nyxSignUpHint =>
+      'Enter a new email address to create your free Firefox account, then follow Mozilla\'s steps. NyxonFX activates it when you\'re signed in.';
+
+  @override
+  String get nyxSourceCode => 'Source code';
+
+  @override
+  String get nyxSpeedInNotification => 'Speed in notification';
+
+  @override
+  String get nyxSplitTunnel => 'Per-app proxy (split tunnel)';
+
+  @override
+  String nyxSubscriptionFailed(String error) {
+    return 'Couldn\'t update: $error';
+  }
+
+  @override
+  String nyxSubscriptionUpdated(int count) {
+    return 'Subscription updated: $count new';
+  }
+
+  @override
+  String get nyxSubscriptions => 'Subscriptions';
+
+  @override
+  String get nyxSupport => 'Support';
+
+  @override
+  String get nyxTelegram => 'Telegram';
+
+  @override
+  String get nyxTermsTitle => 'Terms & Rules';
+
+  @override
+  String get nyxTestAllPings => 'Test all pings';
+
+  @override
+  String get nyxThemes => 'Themes & Colors';
+
+  @override
+  String get nyxTileHint =>
+      'Pull down the notification shade, tap the pencil, and drag the NyxonFX tile in.';
+
+  @override
+  String get nyxUnofficial =>
+      'Unofficial client. Not affiliated with or endorsed by Mozilla.';
+
+  @override
+  String get nyxUpdateSubscription => 'Update subscription';
+
+  @override
+  String nyxUpdatedAgo(String ago) {
+    return 'Updated $ago';
+  }
+
+  @override
+  String nyxUsedOf(String limit) {
+    return 'used of $limit';
+  }
 }

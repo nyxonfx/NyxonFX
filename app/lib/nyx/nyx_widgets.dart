@@ -295,6 +295,25 @@ class NyxLogo extends StatelessWidget {
   }
 }
 
+/// The NFX mark alone, in the preset's colors (the splash).
+class NyxMark extends StatelessWidget {
+  const NyxMark({super.key, this.size = 160});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = NyxScope.of(context);
+    return Image.asset(
+      'assets/nyx/mark_${scope.look.iconPreset.file}.webp',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => NyxLogo(size: size * 0.8, glow: false),
+    );
+  }
+}
+
 /// "NyxonFX" with "FX" in the accent.
 class NyxWordmark extends StatelessWidget {
   const NyxWordmark({super.key, this.size = 22});
@@ -767,16 +786,19 @@ class NyxButton extends StatelessWidget {
               Icon(icon, size: 20, color: fg),
               const SizedBox(width: 8),
             ],
+            // A long label shrinks rather than cuts off.
             Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: fg,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 15,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    color: fg,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
                 ),
               ),
             ),

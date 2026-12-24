@@ -2134,7 +2134,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get nyxConnecting => 'Connecting…';
 
   @override
-  String get nyxCore => 'Core / protocol';
+  String get nyxCore => 'Core';
 
   @override
   String get nyxCoreValue => 'Firefox · sing-box soon';
@@ -2447,6 +2447,115 @@ class AppLocalizationsZh extends AppLocalizations {
   String nyxUsedOf(String limit) {
     return 'used of $limit';
   }
+
+  @override
+  String get nyxCreatedBy => 'Created & designed by Ramin';
+
+  @override
+  String nyxVersionLine(String version) {
+    return 'NyxonFX $version';
+  }
+
+  @override
+  String get nyxFreeSources => 'Free VPN sources';
+
+  @override
+  String get nyxStageWorks => 'Works';
+
+  @override
+  String get nyxStageImport => 'Import works · tunnel soon';
+
+  @override
+  String get nyxStageSoon => 'Coming soon';
+
+  @override
+  String get nyxProvFirefox => 'Free 50 GB with Firefox accounts';
+
+  @override
+  String get nyxProvPublic => 'Subscriptions and vless/vmess/trojan links';
+
+  @override
+  String get nyxProvProton => 'Free plan: sign up, then import its config';
+
+  @override
+  String get nyxProvWireGuard => 'Import a .conf file or paste it';
+
+  @override
+  String get nyxProvOpenVpn => 'Import an .ovpn file or paste it';
+
+  @override
+  String get nyxProvLantern => 'Its own service; no configs to import yet';
+
+  @override
+  String get nyxProtonSteps =>
+      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard (or OpenVPN) configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard or OpenVPN app.';
+
+  @override
+  String get nyxProtonSignUp => 'Create free account';
+
+  @override
+  String get nyxProtonDownloads => 'Open Proton downloads';
+
+  @override
+  String get nyxImportProfile => 'Import WireGuard / OpenVPN';
+
+  @override
+  String get nyxImportProfileHint =>
+      'Choose a .conf or .ovpn file, or paste its text.';
+
+  @override
+  String get nyxChooseFile => 'Choose file';
+
+  @override
+  String get nyxProfileInvalid => 'That isn\'t a WireGuard or OpenVPN profile';
+
+  @override
+  String nyxProfileAdded(String name) {
+    return 'Added $name';
+  }
+
+  @override
+  String get nyxProfiles => 'WireGuard & OpenVPN profiles';
+
+  @override
+  String get nyxTunnelSoon => 'tunnel soon';
+
+  @override
+  String get nyxVipTitle => 'Unlock the VIP config';
+
+  @override
+  String get nyxVipText =>
+      'The fastest config is VIP. Support NyxonFX with a star on GitHub, then enter your GitHub username to unlock it.';
+
+  @override
+  String get nyxVipStar => 'Star NyxonFX on GitHub';
+
+  @override
+  String get nyxVipUsername => 'GitHub username';
+
+  @override
+  String get nyxVipVerify => 'Verify';
+
+  @override
+  String get nyxVipChecking => 'Checking…';
+
+  @override
+  String get nyxVipUnlocked => 'Thank you! VIP unlocked.';
+
+  @override
+  String get nyxVipNotStarred =>
+      'No star from this user yet. Star the project, then try again.';
+
+  @override
+  String get nyxVipRateLimited =>
+      'GitHub is busy right now. Try again in a few minutes.';
+
+  @override
+  String get nyxVipOffline =>
+      'Couldn\'t reach GitHub. Check the connection and try again.';
+
+  @override
+  String get nyxVipInvalidName => 'Enter a valid GitHub username';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

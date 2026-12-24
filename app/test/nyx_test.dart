@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:arman_vpn/app_settings.dart';
 import 'package:arman_vpn/nyx/nyx_look.dart';
 import 'package:arman_vpn/nyx/nyx_theme.dart';
+import 'package:arman_vpn/nyx/config_badges.dart';
 import 'package:arman_vpn/nyx/public_configs.dart';
+import 'package:arman_vpn/nyx/tunnel_profiles.dart';
 
 void main() {
   test('config links of each protocol are read', () {
@@ -121,5 +123,47 @@ void main() {
     for (final code in AppSettings.pickerLanguages) {
       expect(AppSettings.supportedLanguages, contains(code));
     }
+  });
+
+  test('WireGuard and OpenVPN profiles are read', () {
+    final wg = parseProfile('''
+[Interface]
+PrivateKey = aaa=
+Address = 10.2.0.2/32
+DNS = 10.2.0.1
+
+[Peer]
+PublicKey = bbb=
+AllowedIPs = 0.0.0.0/0
+Endpoint = 185.1.2.3:51820
+''', name: 'NL-FREE#1')!;
+    expect(wg.kind, ProfileKind.wireguard);
+    expect(wg.host, '185.1.2.3');
+    expect(wg.port, 51820);
+    expect(wg.name, 'NL-FREE#1');
+    final ovpn = parseProfile(
+      'client\ndev tun\nproto udp\nremote nl.example.com 1194\n',
+    )!;
+    expect(ovpn.kind, ProfileKind.openvpn);
+    expect(ovpn.host, 'nl.example.com');
+    expect(parseProfile('hello'), isNull);
+    expect(parseProfile('[Interface]\nPrivateKey = x\n'), isNull);
+  });
+
+  test('VIP is the lowest successful ping; Gemini by name', () {
+    final list = parseConfigList(
+      'vless://a@a.example.com:443#A\n'
+      'vless://b@b.example.com:443#Gemini-B\n'
+      'vless://c@c.example.com:443#C',
+    );
+    expect(ConfigBadges.vipId(list), isNull);
+    final pinged = [
+      list[0].withPing(90),
+      list[1].withPing(-1),
+      list[2].withPing(40),
+    ];
+    expect(ConfigBadges.vipId(pinged), list[2].id);
+    expect(ConfigBadges.gemini(list[1]), isTrue);
+    expect(ConfigBadges.gemini(list[0]), isFalse);
   });
 }

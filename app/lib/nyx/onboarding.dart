@@ -81,7 +81,7 @@ class _NyxSplashState extends State<NyxSplash>
                           ),
                         ],
                       ),
-                      child: const NyxLogo(size: 150, glow: false),
+                      child: const NyxMark(size: 190),
                     ),
                   ),
                 ),

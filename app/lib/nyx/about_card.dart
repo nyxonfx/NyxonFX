@@ -68,3 +68,56 @@ class NyxAboutCard extends StatelessWidget {
     );
   }
 }
+
+/// The maker's credit, small and centered at the foot of Settings and
+/// About, with the version under it.
+class NyxCredit extends StatelessWidget {
+  const NyxCredit({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final accent = NyxScope.of(context).accent;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 18),
+      child: Column(
+        children: [
+          Container(
+            width: 46,
+            height: 2,
+            margin: const EdgeInsets.only(bottom: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(1),
+              gradient: LinearGradient(
+                colors: [
+                  accent.withValues(alpha: 0),
+                  accent,
+                  accent.withValues(alpha: 0),
+                ],
+              ),
+            ),
+          ),
+          Text(
+            l.nyxCreatedBy,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: NyxColors.text.withValues(alpha: 0.85),
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.4,
+              shadows: [
+                Shadow(color: accent.withValues(alpha: 0.5), blurRadius: 10),
+              ],
+            ),
+          ),
+          const SizedBox(height: 3),
+          Text(
+            l.nyxVersionLine(appVersion),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -20,6 +20,9 @@ import 'nyx_widgets.dart';
 import 'onboarding.dart';
 import 'public_configs.dart';
 import 'public_configs_ui.dart';
+import 'providers.dart';
+import 'tunnel_profiles.dart';
+import 'config_badges.dart';
 import 'themes_page.dart';
 
 /// NyxonFX's phone layout: the splash, the first-run screens, then four
@@ -59,6 +62,7 @@ class _NyxShellState extends State<NyxShell> {
   /// The home page's half: 0 Public Configs, 1 Firefox 50GB.
   int _mode = 1;
   PublicConfigStore? _store;
+  TunnelProfileStore? _profiles;
 
   @override
   void initState() {
@@ -74,9 +78,12 @@ class _NyxShellState extends State<NyxShell> {
         widget.core.status?.dataDir ??
         Directory.systemTemp.path;
     final store = await PublicConfigStore.load(dir);
+    final profiles = await TunnelProfileStore.load(dir);
+    await VipUnlock.instance.load(dir);
     if (!mounted) return;
     setState(() {
       _store = store;
+      _profiles = profiles;
       // Someone with configs and no Firefox account starts on them.
       if (store.configs.isNotEmpty &&
           (widget.core.accounts?.accounts ?? const []).isEmpty) {
@@ -104,6 +111,7 @@ class _NyxShellState extends State<NyxShell> {
     AndroidCore.homeRequests.removeListener(_openHome);
     widget.core.removeListener(_maybeAutoConnect);
     _store?.dispose();
+    _profiles?.dispose();
     super.dispose();
   }
 
@@ -192,7 +200,24 @@ class _NyxShellState extends State<NyxShell> {
       page = const Center(child: CircularProgressIndicator());
     } else {
       page = switch (_tab) {
-        1 => titled(l.nyxConfigs, ConfigsPage(store: store)),
+        1 => titled(
+          l.nyxConfigs,
+          ConfigsPage(
+            store: store,
+            header: _profiles == null
+                ? null
+                : ProvidersSection(
+                    sources: ProviderContext(
+                      configs: store,
+                      profiles: _profiles!,
+                      openFirefox: () => setState(() {
+                        _tab = 0;
+                        _mode = 1;
+                      }),
+                    ),
+                  ),
+          ),
+        ),
         2 => titled(l.nyxThemes, ThemesPage(settings: settings)),
         3 => titled(
           l.navSettings,

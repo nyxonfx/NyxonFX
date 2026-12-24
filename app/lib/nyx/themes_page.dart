@@ -77,7 +77,7 @@ class ThemesPage extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 1.25,
+              childAspectRatio: 1.15,
               children: [
                 for (final p in NyxPreset.values)
                   _PresetTile(
@@ -247,8 +247,6 @@ class _PresetTile extends StatelessWidget {
             color: selected ? onAccent(preset.color) : NyxColors.text,
           ),
         ),
-        if (selected)
-          Icon(Icons.check_rounded, size: 16, color: onAccent(preset.color)),
       ],
     ),
   );

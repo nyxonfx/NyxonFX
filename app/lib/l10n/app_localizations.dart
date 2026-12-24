@@ -3909,7 +3909,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Core / protocol'**
+  /// **'Core'**
   String get nyxCore;
 
   /// NyxonFX
@@ -4457,6 +4457,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'used of {limit}'**
   String nyxUsedOf(String limit);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Created & designed by Ramin'**
+  String get nyxCreatedBy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NyxonFX {version}'**
+  String nyxVersionLine(String version);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Free VPN sources'**
+  String get nyxFreeSources;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Works'**
+  String get nyxStageWorks;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Import works · tunnel soon'**
+  String get nyxStageImport;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get nyxStageSoon;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Free 50 GB with Firefox accounts'**
+  String get nyxProvFirefox;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions and vless/vmess/trojan links'**
+  String get nyxProvPublic;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Free plan: sign up, then import its config'**
+  String get nyxProvProton;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Import a .conf file or paste it'**
+  String get nyxProvWireGuard;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Import an .ovpn file or paste it'**
+  String get nyxProvOpenVpn;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Its own service; no configs to import yet'**
+  String get nyxProvLantern;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard (or OpenVPN) configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard or OpenVPN app.'**
+  String get nyxProtonSteps;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Create free account'**
+  String get nyxProtonSignUp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Open Proton downloads'**
+  String get nyxProtonDownloads;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Import WireGuard / OpenVPN'**
+  String get nyxImportProfile;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a .conf or .ovpn file, or paste its text.'**
+  String get nyxImportProfileHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get nyxChooseFile;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a WireGuard or OpenVPN profile'**
+  String get nyxProfileInvalid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Added {name}'**
+  String nyxProfileAdded(String name);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'WireGuard & OpenVPN profiles'**
+  String get nyxProfiles;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'tunnel soon'**
+  String get nyxTunnelSoon;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock the VIP config'**
+  String get nyxVipTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The fastest config is VIP. Support NyxonFX with a star on GitHub, then enter your GitHub username to unlock it.'**
+  String get nyxVipText;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Star NyxonFX on GitHub'**
+  String get nyxVipStar;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub username'**
+  String get nyxVipUsername;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get nyxVipVerify;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get nyxVipChecking;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! VIP unlocked.'**
+  String get nyxVipUnlocked;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No star from this user yet. Star the project, then try again.'**
+  String get nyxVipNotStarred;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub is busy right now. Try again in a few minutes.'**
+  String get nyxVipRateLimited;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach GitHub. Check the connection and try again.'**
+  String get nyxVipOffline;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid GitHub username'**
+  String get nyxVipInvalidName;
 }
 
 class _AppLocalizationsDelegate

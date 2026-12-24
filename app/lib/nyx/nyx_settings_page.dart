@@ -366,6 +366,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                           child: NyxAboutCard(),
                         ),
                         Expanded(child: AboutPage(core: core)),
+                        const NyxCredit(),
                       ],
                     ),
                   ),
@@ -373,6 +374,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
               ),
             ],
           ),
+          const NyxCredit(),
         ],
       ),
     );

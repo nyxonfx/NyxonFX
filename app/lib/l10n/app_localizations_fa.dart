@@ -2206,7 +2206,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxConnecting => 'در حال اتصال…';
 
   @override
-  String get nyxCore => 'هسته / پروتکل';
+  String get nyxCore => 'هسته';
 
   @override
   String get nyxCoreValue => 'فایرفاکس · sing-box به‌زودی';
@@ -2518,4 +2518,114 @@ class AppLocalizationsFa extends AppLocalizations {
   String nyxUsedOf(String limit) {
     return 'مصرف‌شده از $limit';
   }
+
+  @override
+  String get nyxCreatedBy => 'ساخت و طراحی: رامین';
+
+  @override
+  String nyxVersionLine(String version) {
+    return 'NyxonFX نسخه $version';
+  }
+
+  @override
+  String get nyxFreeSources => 'منابع VPN رایگان';
+
+  @override
+  String get nyxStageWorks => 'فعال';
+
+  @override
+  String get nyxStageImport => 'واردکردن فعال · تونل به‌زودی';
+
+  @override
+  String get nyxStageSoon => 'به‌زودی';
+
+  @override
+  String get nyxProvFirefox => '۵۰ گیگ رایگان با حساب فایرفاکس';
+
+  @override
+  String get nyxProvPublic => 'اشتراک‌ها و لینک‌های vless/vmess/trojan';
+
+  @override
+  String get nyxProvProton => 'طرح رایگان: ثبت‌نام و سپس واردکردن کانفیگ';
+
+  @override
+  String get nyxProvWireGuard => 'واردکردن فایل ‎.conf یا چسباندن آن';
+
+  @override
+  String get nyxProvOpenVpn => 'واردکردن فایل ‎.ovpn یا چسباندن آن';
+
+  @override
+  String get nyxProvLantern =>
+      'سرویس اختصاصی؛ هنوز کانفیگی برای واردکردن ندارد';
+
+  @override
+  String get nyxProtonSteps =>
+      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard (یا OpenVPN) برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید. اتصال از طریق آن به‌زودی می‌آید؛ تا آن زمان می‌توانید در برنامه WireGuard یا OpenVPN از آن استفاده کنید.';
+
+  @override
+  String get nyxProtonSignUp => 'ساخت حساب رایگان';
+
+  @override
+  String get nyxProtonDownloads => 'باز کردن دانلودهای Proton';
+
+  @override
+  String get nyxImportProfile => 'واردکردن WireGuard / OpenVPN';
+
+  @override
+  String get nyxImportProfileHint =>
+      'یک فایل ‎.conf یا ‎.ovpn انتخاب کنید یا متن آن را بچسبانید.';
+
+  @override
+  String get nyxChooseFile => 'انتخاب فایل';
+
+  @override
+  String get nyxProfileInvalid => 'این یک پروفایل WireGuard یا OpenVPN نیست';
+
+  @override
+  String nyxProfileAdded(String name) {
+    return '$name اضافه شد';
+  }
+
+  @override
+  String get nyxProfiles => 'پروفایل‌های WireGuard و OpenVPN';
+
+  @override
+  String get nyxTunnelSoon => 'تونل به‌زودی';
+
+  @override
+  String get nyxVipTitle => 'باز کردن کانفیگ VIP';
+
+  @override
+  String get nyxVipText =>
+      'سریع‌ترین کانفیگ VIP است. با ستاره دادن به NyxonFX در گیت‌هاب از ما حمایت کنید و سپس نام کاربری گیت‌هاب خود را وارد کنید تا باز شود.';
+
+  @override
+  String get nyxVipStar => 'ستاره به NyxonFX در گیت‌هاب';
+
+  @override
+  String get nyxVipUsername => 'نام کاربری گیت‌هاب';
+
+  @override
+  String get nyxVipVerify => 'بررسی';
+
+  @override
+  String get nyxVipChecking => 'در حال بررسی…';
+
+  @override
+  String get nyxVipUnlocked => 'سپاس! VIP باز شد.';
+
+  @override
+  String get nyxVipNotStarred =>
+      'هنوز ستاره‌ای از این کاربر نیست. به پروژه ستاره بدهید و دوباره امتحان کنید.';
+
+  @override
+  String get nyxVipRateLimited =>
+      'گیت‌هاب الان مشغول است. چند دقیقه دیگر دوباره امتحان کنید.';
+
+  @override
+  String get nyxVipOffline =>
+      'به گیت‌هاب دسترسی نشد. اتصال را بررسی و دوباره امتحان کنید.';
+
+  @override
+  String get nyxVipInvalidName => 'یک نام کاربری معتبر گیت‌هاب وارد کنید';
 }

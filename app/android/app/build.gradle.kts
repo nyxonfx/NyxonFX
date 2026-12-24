@@ -44,8 +44,11 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.arman.firefoxvpn"
+        // NyxonFX's own application id, so it installs beside Arman VPN.
+        // The Kotlin package and the namespace stay com.arman.firefoxvpn
+        // (the native tun2socks binds to that class path, PKGNAME below);
+        // an application id is independent of both.
+        applicationId = "com.nyxonfx.vpn"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // The core's aar is built for API 24 (gomobile bind -androidapi 24).

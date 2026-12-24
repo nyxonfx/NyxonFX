@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launcher icon's background layer: the deep space navy of the
+         NyxonFX theme (tool/nyx/nyx_icons.py). -->
+    <color name="nyx_icon_background">#050814</color>
+</resources>

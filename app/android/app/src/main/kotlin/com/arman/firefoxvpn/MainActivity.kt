@@ -44,6 +44,8 @@ class MainActivity : FlutterActivity() {
     private var pendingSave: Pair<ByteArray, Result>? = null
     // A backup being picked to open.
     private var pendingOpen: Result? = null
+    // NyxonFX's own channel (NyxBridge.kt): icon, permissions, support links.
+    private var nyx: NyxBridge? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         holdPhoneUpright(resources.configuration)
@@ -103,6 +105,7 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        nyx = NyxBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app/android")
         androidChannel = channel
         channel.setMethodCallHandler { call, result ->
@@ -377,6 +380,10 @@ class MainActivity : FlutterActivity() {
         }
         if (requestCode == OPEN_REQUEST) {
             opened(resultCode, data?.data)
+            return
+        }
+        if (requestCode == NyxBridge.VPN_REQUEST) {
+            nyx?.onVpnResult(resultCode)
             return
         }
         if (requestCode != VPN_REQUEST) return

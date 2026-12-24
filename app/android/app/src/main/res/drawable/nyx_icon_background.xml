@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon's background layer: deep navy with a faint glow in
+     the middle, under the NFX mark (tool/nyx/nyx_icons.py). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="54dp"
+        android:centerX="0.5"
+        android:centerY="0.5"
+        android:startColor="#FF1A2050"
+        android:centerColor="#FF0C1030"
+        android:endColor="#FF070A1A" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resource shrinking keeps every launcher icon variant: the
+     activity-aliases switch between them at run time (NyxBridge.kt). -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@mipmap/ic_launcher*,@drawable/nyx_icon_background,@drawable/ic_launcher_monochrome_mark,@drawable/ic_stat_logo" />

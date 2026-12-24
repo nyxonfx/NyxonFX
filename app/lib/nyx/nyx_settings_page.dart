@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app_info.dart';
@@ -20,6 +21,7 @@ import '../ui/widgets.dart';
 import 'about_card.dart';
 import 'edge_panel.dart';
 import 'nyx_platform.dart';
+import 'nyx_tools.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
@@ -48,6 +50,8 @@ class NyxSettingsPage extends StatefulWidget {
 
 class _NyxSettingsPageState extends State<NyxSettingsPage> {
   int? _mtu;
+  bool _iran = false;
+  bool _iranBusy = false;
 
   @override
   void initState() {
@@ -60,7 +64,17 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
       final config = await widget.core.settings();
       final tun = config['tun'];
       final mtu = tun is Map<String, Object?> ? tun['mtu'] : null;
-      if (mounted) setState(() => _mtu = mtu is num ? mtu.toInt() : 0);
+      final routing = config['routing'];
+      final iran =
+          routing is Map<String, Object?> &&
+          routing['enabled'] == true &&
+          routing['region'] == 'ir';
+      if (mounted) {
+        setState(() {
+          _mtu = mtu is num ? mtu.toInt() : 0;
+          _iran = iran;
+        });
+      }
     } on Exception {
       // The core is not there yet; the row shows the default.
     }
@@ -68,6 +82,200 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
 
   void _push(String title, Widget Function() page) =>
       Navigator.of(context).push(NyxPage.route(title, page));
+
+  Future<void> _setIran(bool on) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _iranBusy = true);
+    try {
+      if (on) {
+        final added = await applyIranBypass(widget.core);
+        messenger.showSnackBar(SnackBar(content: Text(l.nyxIranOn(added))));
+      } else {
+        await turnOffIranBypass(widget.core);
+      }
+      if (mounted) setState(() => _iran = on);
+    } on Exception catch (e) {
+      messenger.showSnackBar(SnackBar(content: Text('$e')));
+    } finally {
+      if (mounted) setState(() => _iranBusy = false);
+    }
+  }
+
+  Future<void> _pickConnectionType() async {
+    final l = AppLocalizations.of(context);
+    final current = connectionType();
+    final picked = await showDialog<String>(
+      context: context,
+      builder: (dialog) => SimpleDialog(
+        title: Text(l.nyxConnectionType),
+        children: [
+          for (final (value, label, hint) in [
+            ('vpn', l.nyxTypeVpn, l.nyxTypeVpnHint),
+            ('selected', l.nyxTypePerApp, l.nyxTypePerAppHint),
+            ('proxy', l.nyxTypeProxy, l.nyxTypeProxyHint),
+          ])
+            ListTile(
+              leading: Icon(
+                value == current
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
+              ),
+              title: Text(label),
+              subtitle: Text(hint),
+              onTap: () => Navigator.of(dialog).pop(value),
+            ),
+        ],
+      ),
+    );
+    if (picked == null || picked == current || !mounted) return;
+    await setConnectionType(context, picked);
+    if (picked == 'selected' && mounted) {
+      _push(l.nyxSplitTunnel, () => const BypassAppsPage());
+    }
+    if (mounted) setState(() {});
+  }
+
+  String _typeLabel(AppLocalizations l) => switch (connectionType()) {
+    'proxy' => l.nyxTypeProxy,
+    'selected' => l.nyxTypePerApp,
+    _ => l.nyxTypeVpn,
+  };
+
+  Future<void> _editPing() async {
+    final l = AppLocalizations.of(context);
+    final prefs = NyxPrefs.instance;
+    final url = TextEditingController(text: prefs.testUrl);
+    final timeout = TextEditingController(text: '${prefs.timeoutMs}');
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.nyxPingTest),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: url,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(
+                labelText: l.nyxTestUrl,
+                helperText: l.nyxTestUrlHint,
+                helperMaxLines: 3,
+              ),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: timeout,
+              keyboardType: TextInputType.number,
+              textDirection: TextDirection.ltr,
+              decoration: InputDecoration(labelText: l.nyxTimeoutMs),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(MaterialLocalizations.of(dialog).okButtonLabel),
+          ),
+        ],
+      ),
+    );
+    final u = url.text.trim();
+    final t = int.tryParse(timeout.text.trim());
+    url.dispose();
+    timeout.dispose();
+    if (ok != true) return;
+    final valid = Uri.tryParse(u)?.hasScheme ?? false;
+    await prefs.update(
+      testUrl: valid ? u : NyxPrefs.defaultTestUrl,
+      timeoutMs: t ?? prefs.timeoutMs,
+    );
+    widget.store.pingTimeout = Duration(milliseconds: prefs.timeoutMs);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _pickAutoUpdate() async {
+    final l = AppLocalizations.of(context);
+    final prefs = NyxPrefs.instance;
+    final picked = await showDialog<int>(
+      context: context,
+      builder: (dialog) => SimpleDialog(
+        title: Text(l.nyxAutoUpdate),
+        children: [
+          for (final m in NyxPrefs.updateChoices)
+            ListTile(
+              leading: Icon(
+                m == prefs.autoUpdateMinutes
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
+              ),
+              title: Text(autoUpdateLabel(l, m)),
+              onTap: () => Navigator.of(dialog).pop(m),
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 8),
+            child: Text(
+              l.nyxAutoUpdateHint,
+              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (picked == null) return;
+    await prefs.update(autoUpdateMinutes: picked);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _backup() async {
+    final l = AppLocalizations.of(context);
+    await Clipboard.setData(
+      ClipboardData(text: exportNyxData(widget.settings, widget.store)),
+    );
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.nyxBackupCopied)));
+    }
+  }
+
+  Future<void> _restore() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final text = TextEditingController();
+    final input = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l.nyxRestore),
+        content: TextField(
+          controller: text,
+          minLines: 4,
+          maxLines: 10,
+          textDirection: TextDirection.ltr,
+          decoration: InputDecoration(hintText: l.nyxRestoreHint),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(text.text),
+            child: Text(l.nyxImport),
+          ),
+        ],
+      ),
+    );
+    text.dispose();
+    if (input == null || input.trim().isEmpty) return;
+    final ok = await importNyxData(input, widget.settings, widget.store);
+    messenger.showSnackBar(
+      SnackBar(content: Text(ok ? l.nyxRestored : l.nyxRestoreInvalid)),
+    );
+  }
 
   /// An upstream settings section, on a page of its own.
   void _section(SettingsSection section, String title) => _push(
@@ -177,6 +385,20 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 ),
               if (android)
                 NyxRow(
+                  icon: Icons.device_hub_rounded,
+                  title: l.nyxConnectionType,
+                  value: _typeLabel(l),
+                  onTap: _pickConnectionType,
+                ),
+              NyxRow(
+                icon: Icons.flag_circle_outlined,
+                title: l.nyxBypassIran,
+                subtitle: l.nyxBypassIranHint,
+                toggle: _iran,
+                onToggle: _iranBusy ? null : _setIran,
+              ),
+              if (android)
+                NyxRow(
                   icon: Icons.apps_rounded,
                   title: l.nyxSplitTunnel,
                   onTap: () =>
@@ -243,6 +465,57 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                   ),
                 ),
               ),
+            ],
+          ),
+          NyxGroup(
+            title: l.nyxTools,
+            children: [
+              NyxRow(
+                icon: Icons.radar_rounded,
+                title: l.nyxCleanIp,
+                onTap: () =>
+                    _push(l.nyxCleanIp, () => CleanIpPage(store: widget.store)),
+              ),
+              NyxRow(
+                icon: Icons.network_ping_rounded,
+                title: l.nyxPingTest,
+                value: l.nyxMs(NyxPrefs.instance.timeoutMs),
+                onTap: _editPing,
+              ),
+              NyxRow(
+                icon: Icons.update_rounded,
+                title: l.nyxAutoUpdate,
+                value: autoUpdateLabel(l, NyxPrefs.instance.autoUpdateMinutes),
+                onTap: _pickAutoUpdate,
+              ),
+              NyxRow(
+                icon: Icons.content_cut_rounded,
+                title: l.nyxAntiDpi,
+                onTap: () => _section(SettingsSection.fragment, l.tlsFragment),
+              ),
+              NyxRow(
+                icon: Icons.cloud_outlined,
+                title: l.warp,
+                onTap: () => _section(SettingsSection.warp, l.warp),
+              ),
+              NyxRow(
+                icon: Icons.looks_6_outlined,
+                title: l.nyxIpv6,
+                subtitle: l.nyxIpv6Hint,
+                onTap: () =>
+                    _section(SettingsSection.connection, l.sectionConnection),
+              ),
+              NyxRow(
+                icon: Icons.wifi_protected_setup_rounded,
+                title: l.nyxReconnect,
+                value: l.nyxAutomatic,
+              ),
+              if (android)
+                NyxRow(
+                  icon: Icons.battery_saver_outlined,
+                  title: l.nyxBattery,
+                  onTap: NyxPlatform.requestIgnoreBattery,
+                ),
             ],
           ),
           NyxGroup(
@@ -334,6 +607,16 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 icon: Icons.receipt_long_outlined,
                 title: l.navLogs,
                 onTap: () => _push(l.navLogs, () => LogsPage(core: core)),
+              ),
+              NyxRow(
+                icon: Icons.save_alt_rounded,
+                title: l.nyxBackup,
+                onTap: _backup,
+              ),
+              NyxRow(
+                icon: Icons.settings_backup_restore_rounded,
+                title: l.nyxRestore,
+                onTap: _restore,
               ),
               NyxRow(
                 icon: Icons.cleaning_services_outlined,

@@ -509,6 +509,9 @@ class PublicConfigStore extends ChangeNotifier {
   /// A subscription being fetched now.
   final Set<String> updating = {};
 
+  /// How long a ping waits (Settings › Ping test).
+  Duration pingTimeout = const Duration(seconds: 4);
+
   PublicConfig? get selected =>
       configs.where((c) => c.id == selectedId).firstOrNull;
 
@@ -683,7 +686,7 @@ class PublicConfigStore extends ChangeNotifier {
     if (c.protocol.udp || pinging.contains(c.id)) return;
     pinging.add(c.id);
     notifyListeners();
-    final ms = await tcpPing(c.host, c.port);
+    final ms = await tcpPing(c.host, c.port, timeout: pingTimeout);
     pinging.remove(c.id);
     configs = [
       for (final x in configs)
@@ -704,6 +707,68 @@ class PublicConfigStore extends ChangeNotifier {
     await Future.wait([for (var i = 0; i < 6; i++) worker()]);
   }
 
+  /// Puts [c] on another server address ([host], such as a clean
+  /// Cloudflare IP), keeping everything else; false when its kind of link
+  /// cannot be changed that way.
+  Future<bool> replaceHost(PublicConfig c, String host) async {
+    final uri = withHost(c, host);
+    if (uri == null) return false;
+    final next = parseConfigUri(uri, subscriptionId: c.subscriptionId);
+    if (next == null) return false;
+    configs = [
+      for (final x in configs)
+        if (x.id == c.id) next else if (x.id != next.id) x,
+    ];
+    if (selectedId == c.id) selectedId = next.id;
+    await _save();
+    return true;
+  }
+
   /// All config links, one per line (Export).
   String exportText() => configs.map((c) => c.uri).join('\n');
+}
+
+/// [c]'s link with its server address changed to [host]; the SNI and Host
+/// stay as they were, as a clean IP needs. Null for Shadowsocks.
+String? withHost(PublicConfig c, String host) {
+  try {
+    switch (c.protocol) {
+      case ConfigProtocol.vmess:
+        final body = c.uri.substring('vmess://'.length).split('#').first;
+        final text = decodeBase64Text(body);
+        if (text == null) return null;
+        final j = jsonDecode(text);
+        if (j is! Map<String, Object?>) return null;
+        j['add'] = host;
+        return 'vmess://${base64.encode(utf8.encode(jsonEncode(j)))}';
+      case ConfigProtocol.shadowsocks:
+        return null;
+      default:
+        final at = c.uri.lastIndexOf('@');
+        if (at < 0) return null;
+        final rest = c.uri.substring(at + 1);
+        final end = rest.indexOf(RegExp(r'[?#/]'));
+        final hostPort = end < 0 ? rest : rest.substring(0, end);
+        final colon = hostPort.lastIndexOf(':');
+        if (colon < 0) return null;
+        final h = host.contains(':') ? '[$host]' : host;
+        var tail = end < 0 ? '' : rest.substring(end);
+        // Without an SNI the old name was the SNI: keep it.
+        final oldIsName = InternetAddress.tryParse(c.host) == null;
+        if (oldIsName &&
+            !c.params.containsKey('sni') &&
+            !c.params.containsKey('peer')) {
+          final hash = tail.indexOf('#');
+          final query = hash < 0 ? tail : tail.substring(0, hash);
+          final fragment = hash < 0 ? '' : tail.substring(hash);
+          final sni = 'sni=${Uri.encodeQueryComponent(c.host)}';
+          tail = query.contains('?')
+              ? '$query&$sni$fragment'
+              : '$query?$sni$fragment';
+        }
+        return '${c.uri.substring(0, at + 1)}$h${hostPort.substring(colon)}$tail';
+    }
+  } on FormatException {
+    return null;
+  }
 }

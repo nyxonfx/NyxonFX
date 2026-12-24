@@ -2646,4 +2646,137 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nyxVipInvalidName => 'Enter a valid GitHub username';
+
+  @override
+  String get nyxOff => 'Off';
+
+  @override
+  String nyxEveryMinutes(int minutes) {
+    return 'Every $minutes min';
+  }
+
+  @override
+  String get nyxCleanIp => 'Clean IP scanner';
+
+  @override
+  String get nyxCleanIpHint =>
+      'Scans Cloudflare\'s addresses for the quickest connection on port 443 from your network. Use one as the server address of a config that runs behind Cloudflare (keeps its SNI/Host).';
+
+  @override
+  String get nyxStartScan => 'Start scan';
+
+  @override
+  String get nyxStop => 'Stop';
+
+  @override
+  String get nyxCopy => 'Copy';
+
+  @override
+  String get nyxCopied => 'Copied';
+
+  @override
+  String get nyxApplyToConfig => 'Use in the chosen config';
+
+  @override
+  String nyxIpApplied(String name) {
+    return 'Server address of $name changed';
+  }
+
+  @override
+  String get nyxIpNotApplied =>
+      'Choose a VLESS, VMess, Trojan, Hysteria2 or TUIC config first';
+
+  @override
+  String get nyxPingTest => 'Ping test';
+
+  @override
+  String get nyxTestUrl => 'Test URL';
+
+  @override
+  String get nyxTestUrlHint =>
+      'For the real-delay test once public configs connect; today\'s ping is a TCP connect to the server.';
+
+  @override
+  String get nyxTimeoutMs => 'Timeout (ms)';
+
+  @override
+  String get nyxAutoUpdate => 'Auto-update subscriptions';
+
+  @override
+  String get nyxAutoUpdateHint =>
+      'Runs while NyxonFX is open or its VPN is running; Android may pause it when the app is closed.';
+
+  @override
+  String get nyxAntiDpi => 'Anti-DPI (TLS fragment)';
+
+  @override
+  String get nyxIpv6 => 'IPv6';
+
+  @override
+  String get nyxIpv6Hint => 'IP version, in the connection settings';
+
+  @override
+  String get nyxReconnect => 'Reconnect on network change';
+
+  @override
+  String get nyxAutomatic => 'Automatic';
+
+  @override
+  String get nyxBattery => 'Battery optimization exemption';
+
+  @override
+  String get nyxTools => 'Tools';
+
+  @override
+  String get nyxConnectionType => 'Connection type';
+
+  @override
+  String get nyxTypeVpn => 'VPN (whole device)';
+
+  @override
+  String get nyxTypeVpnHint =>
+      'Every app goes through NyxonFX, except bypassed apps';
+
+  @override
+  String get nyxTypePerApp => 'Per-app';
+
+  @override
+  String get nyxTypePerAppHint => 'Only the apps you choose use the VPN';
+
+  @override
+  String get nyxTypeProxy => 'Proxy only';
+
+  @override
+  String get nyxTypeProxyHint => 'No VPN: apps set to the local proxy use it';
+
+  @override
+  String get nyxBypassIran => 'Bypass Iran';
+
+  @override
+  String get nyxBypassIranHint =>
+      'Iranian sites and apps go directly, so they keep working while connected';
+
+  @override
+  String nyxIranOn(int count) {
+    return 'Bypass Iran is on · $count apps added to the bypass list';
+  }
+
+  @override
+  String get nyxBackup => 'Back up NyxonFX settings & configs';
+
+  @override
+  String get nyxBackupCopied =>
+      'Backup copied as text. Keep it somewhere safe.';
+
+  @override
+  String get nyxRestore => 'Restore from backup';
+
+  @override
+  String get nyxRestoreHint => 'Paste the backup text';
+
+  @override
+  String get nyxRestored => 'Restored';
+
+  @override
+  String get nyxRestoreInvalid => 'That isn\'t a NyxonFX backup';
 }

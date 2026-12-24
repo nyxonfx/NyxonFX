@@ -4655,6 +4655,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter a valid GitHub username'**
   String get nyxVipInvalidName;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get nyxOff;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Every {minutes} min'**
+  String nyxEveryMinutes(int minutes);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Clean IP scanner'**
+  String get nyxCleanIp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Scans Cloudflare\'s addresses for the quickest connection on port 443 from your network. Use one as the server address of a config that runs behind Cloudflare (keeps its SNI/Host).'**
+  String get nyxCleanIpHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Start scan'**
+  String get nyxStartScan;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get nyxStop;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get nyxCopy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get nyxCopied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Use in the chosen config'**
+  String get nyxApplyToConfig;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Server address of {name} changed'**
+  String nyxIpApplied(String name);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a VLESS, VMess, Trojan, Hysteria2 or TUIC config first'**
+  String get nyxIpNotApplied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Ping test'**
+  String get nyxPingTest;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test URL'**
+  String get nyxTestUrl;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'For the real-delay test once public configs connect; today\'s ping is a TCP connect to the server.'**
+  String get nyxTestUrlHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Timeout (ms)'**
+  String get nyxTimeoutMs;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-update subscriptions'**
+  String get nyxAutoUpdate;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Runs while NyxonFX is open or its VPN is running; Android may pause it when the app is closed.'**
+  String get nyxAutoUpdateHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-DPI (TLS fragment)'**
+  String get nyxAntiDpi;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6'**
+  String get nyxIpv6;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'IP version, in the connection settings'**
+  String get nyxIpv6Hint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect on network change'**
+  String get nyxReconnect;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get nyxAutomatic;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Battery optimization exemption'**
+  String get nyxBattery;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get nyxTools;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connection type'**
+  String get nyxConnectionType;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'VPN (whole device)'**
+  String get nyxTypeVpn;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Every app goes through NyxonFX, except bypassed apps'**
+  String get nyxTypeVpnHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Per-app'**
+  String get nyxTypePerApp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Only the apps you choose use the VPN'**
+  String get nyxTypePerAppHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy only'**
+  String get nyxTypeProxy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No VPN: apps set to the local proxy use it'**
+  String get nyxTypeProxyHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Bypass Iran'**
+  String get nyxBypassIran;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian sites and apps go directly, so they keep working while connected'**
+  String get nyxBypassIranHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Bypass Iran is on · {count} apps added to the bypass list'**
+  String nyxIranOn(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Back up NyxonFX settings & configs'**
+  String get nyxBackup;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Backup copied as text. Keep it somewhere safe.'**
+  String get nyxBackupCopied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from backup'**
+  String get nyxRestore;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the backup text'**
+  String get nyxRestoreHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Restored'**
+  String get nyxRestored;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'That isn\'t a NyxonFX backup'**
+  String get nyxRestoreInvalid;
 }
 
 class _AppLocalizationsDelegate

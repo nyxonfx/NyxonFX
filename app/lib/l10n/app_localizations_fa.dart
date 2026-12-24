@@ -2628,4 +2628,139 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxVipInvalidName => 'یک نام کاربری معتبر گیت‌هاب وارد کنید';
+
+  @override
+  String get nyxOff => 'خاموش';
+
+  @override
+  String nyxEveryMinutes(int minutes) {
+    return 'هر $minutes دقیقه';
+  }
+
+  @override
+  String get nyxCleanIp => 'اسکنر IP تمیز';
+
+  @override
+  String get nyxCleanIpHint =>
+      'آدرس‌های کلادفلر را برای سریع‌ترین اتصال روی پورت ۴۴۳ از شبکه شما اسکن می‌کند. یکی را به‌عنوان آدرس سرور کانفیگی که پشت کلادفلر است استفاده کنید (SNI/Host آن حفظ می‌شود).';
+
+  @override
+  String get nyxStartScan => 'شروع اسکن';
+
+  @override
+  String get nyxStop => 'توقف';
+
+  @override
+  String get nyxCopy => 'کپی';
+
+  @override
+  String get nyxCopied => 'کپی شد';
+
+  @override
+  String get nyxApplyToConfig => 'استفاده در کانفیگ انتخاب‌شده';
+
+  @override
+  String nyxIpApplied(String name) {
+    return 'آدرس سرور $name تغییر کرد';
+  }
+
+  @override
+  String get nyxIpNotApplied =>
+      'اول یک کانفیگ VLESS، VMess، Trojan، Hysteria2 یا TUIC انتخاب کنید';
+
+  @override
+  String get nyxPingTest => 'تست پینگ';
+
+  @override
+  String get nyxTestUrl => 'آدرس تست';
+
+  @override
+  String get nyxTestUrlHint =>
+      'برای تست تاخیر واقعی وقتی کانفیگ‌های عمومی متصل شوند؛ پینگ فعلی اتصال TCP به سرور است.';
+
+  @override
+  String get nyxTimeoutMs => 'مهلت (میلی‌ثانیه)';
+
+  @override
+  String get nyxAutoUpdate => 'به‌روزرسانی خودکار اشتراک‌ها';
+
+  @override
+  String get nyxAutoUpdateHint =>
+      'تا وقتی NyxonFX باز است یا VPN آن روشن است اجرا می‌شود؛ اندروید ممکن است با بستن برنامه آن را متوقف کند.';
+
+  @override
+  String get nyxAntiDpi => 'ضد DPI (فرگمنت TLS)';
+
+  @override
+  String get nyxIpv6 => 'IPv6';
+
+  @override
+  String get nyxIpv6Hint => 'نسخه IP، در تنظیمات اتصال';
+
+  @override
+  String get nyxReconnect => 'اتصال دوباره با تغییر شبکه';
+
+  @override
+  String get nyxAutomatic => 'خودکار';
+
+  @override
+  String get nyxBattery => 'معافیت از بهینه‌سازی باتری';
+
+  @override
+  String get nyxTools => 'ابزارها';
+
+  @override
+  String get nyxConnectionType => 'نوع اتصال';
+
+  @override
+  String get nyxTypeVpn => 'VPN (کل دستگاه)';
+
+  @override
+  String get nyxTypeVpnHint =>
+      'همه برنامه‌ها از NyxonFX عبور می‌کنند، به جز برنامه‌های مستثنا';
+
+  @override
+  String get nyxTypePerApp => 'برای هر برنامه';
+
+  @override
+  String get nyxTypePerAppHint =>
+      'فقط برنامه‌هایی که انتخاب می‌کنید از VPN استفاده می‌کنند';
+
+  @override
+  String get nyxTypeProxy => 'فقط پراکسی';
+
+  @override
+  String get nyxTypeProxyHint =>
+      'بدون VPN: برنامه‌هایی که روی پراکسی محلی تنظیم شده‌اند از آن استفاده می‌کنند';
+
+  @override
+  String get nyxBypassIran => 'عبور مستقیم ایران';
+
+  @override
+  String get nyxBypassIranHint =>
+      'سایت‌ها و برنامه‌های ایرانی مستقیم وصل می‌شوند تا هنگام اتصال هم کار کنند';
+
+  @override
+  String nyxIranOn(int count) {
+    return 'عبور مستقیم ایران روشن شد · $count برنامه به فهرست مستثنا اضافه شد';
+  }
+
+  @override
+  String get nyxBackup => 'پشتیبان از تنظیمات و کانفیگ‌های NyxonFX';
+
+  @override
+  String get nyxBackupCopied =>
+      'پشتیبان به‌صورت متن کپی شد. آن را جای امنی نگه دارید.';
+
+  @override
+  String get nyxRestore => 'بازیابی از پشتیبان';
+
+  @override
+  String get nyxRestoreHint => 'متن پشتیبان را بچسبانید';
+
+  @override
+  String get nyxRestored => 'بازیابی شد';
+
+  @override
+  String get nyxRestoreInvalid => 'این یک پشتیبان NyxonFX نیست';
 }

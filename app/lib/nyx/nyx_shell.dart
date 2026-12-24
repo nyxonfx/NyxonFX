@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
@@ -23,6 +24,7 @@ import 'public_configs_ui.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
 import 'config_badges.dart';
+import 'nyx_tools.dart';
 import 'themes_page.dart';
 
 /// NyxonFX's phone layout: the splash, the first-run screens, then four
@@ -64,6 +66,28 @@ class _NyxShellState extends State<NyxShell> {
   PublicConfigStore? _store;
   TunnelProfileStore? _profiles;
 
+  /// Settings › Auto-update: subscriptions are fetched again on this timer
+  /// while the app runs (in the foreground or the background with its
+  /// process alive); there is no background job when Android stops it.
+  Timer? _updates;
+  int _updatesEvery = -1;
+
+  void _scheduleUpdates() {
+    final minutes = NyxPrefs.instance.autoUpdateMinutes;
+    if (minutes == _updatesEvery) return;
+    _updatesEvery = minutes;
+    _updates?.cancel();
+    _updates = null;
+    if (minutes <= 0) return;
+    _updates = Timer.periodic(Duration(minutes: minutes), (_) {
+      final store = _store;
+      if (store == null || store.subscriptions.isEmpty) return;
+      if (store.updating.isNotEmpty) return;
+      // Failures (offline) wait for the next tick.
+      store.updateAll().then((_) {}, onError: (Object _) {});
+    });
+  }
+
   @override
   void initState() {
     super.initState();
@@ -80,10 +104,14 @@ class _NyxShellState extends State<NyxShell> {
     final store = await PublicConfigStore.load(dir);
     final profiles = await TunnelProfileStore.load(dir);
     await VipUnlock.instance.load(dir);
+    await NyxPrefs.instance.load(dir);
+    store.pingTimeout = Duration(milliseconds: NyxPrefs.instance.timeoutMs);
+    NyxPrefs.instance.addListener(_scheduleUpdates);
     if (!mounted) return;
     setState(() {
       _store = store;
       _profiles = profiles;
+      _scheduleUpdates();
       // Someone with configs and no Firefox account starts on them.
       if (store.configs.isNotEmpty &&
           (widget.core.accounts?.accounts ?? const []).isEmpty) {
@@ -112,6 +140,8 @@ class _NyxShellState extends State<NyxShell> {
     widget.core.removeListener(_maybeAutoConnect);
     _store?.dispose();
     _profiles?.dispose();
+    _updates?.cancel();
+    NyxPrefs.instance.removeListener(_scheduleUpdates);
     super.dispose();
   }
 

@@ -122,9 +122,9 @@ class PublicConfig {
     );
   }
 
-  /// The sing-box outbound this config would be (https://sing-box.sagernet.org/configuration/outbound/),
-  /// for the core that is still to come (docs/NYXONFX_PUBLIC_CONFIGS.md).
-  /// Only the common fields: an unusual link may need more.
+  /// The sing-box outbound this config is (https://sing-box.sagernet.org/configuration/outbound/).
+  /// The core reads the link itself ([uri], core/internal/publicbox); this
+  /// stands in only for a link the core cannot read. Only the common fields.
   Map<String, Object?> toSingBoxOutbound() {
     final p = params;
     Map<String, Object?>? tls() {
@@ -512,6 +512,11 @@ class PublicConfigStore extends ChangeNotifier {
   /// How long a ping waits (Settings › Ping test).
   Duration pingTimeout = const Duration(seconds: 4);
 
+  /// A real test through the config (the sing-box engine, on Android):
+  /// milliseconds, or -1. Null where there is no engine: pings are TCP
+  /// connects then, and QUIC configs are not measured.
+  static Future<int> Function(PublicConfig c)? realTest;
+
   PublicConfig? get selected =>
       configs.where((c) => c.id == selectedId).firstOrNull;
 
@@ -681,12 +686,16 @@ class PublicConfigStore extends ChangeNotifier {
     await _save();
   }
 
-  /// Pings [c] (TCP; QUIC protocols are not measured).
+  /// Pings [c]: a real test through it with the engine ([realTest]),
+  /// else a TCP connect (QUIC protocols are not measured then).
   Future<void> ping(PublicConfig c) async {
-    if (c.protocol.udp || pinging.contains(c.id)) return;
+    final real = realTest;
+    if ((real == null && c.protocol.udp) || pinging.contains(c.id)) return;
     pinging.add(c.id);
     notifyListeners();
-    final ms = await tcpPing(c.host, c.port, timeout: pingTimeout);
+    final ms = real != null
+        ? await real(c)
+        : await tcpPing(c.host, c.port, timeout: pingTimeout);
     pinging.remove(c.id);
     configs = [
       for (final x in configs)
@@ -697,7 +706,9 @@ class PublicConfigStore extends ChangeNotifier {
 
   /// Pings every config, a few at a time.
   Future<void> pingAll() async {
-    final queue = [...configs.where((c) => !c.protocol.udp)];
+    final queue = [
+      ...configs.where((c) => realTest != null || !c.protocol.udp),
+    ];
     Future<void> worker() async {
       while (queue.isNotEmpty) {
         await ping(queue.removeLast());

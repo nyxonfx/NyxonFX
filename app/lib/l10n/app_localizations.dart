@@ -4035,19 +4035,19 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Your configs are saved and can be pinged, but the engine that connects through them (sing-box) isn\'t in this build yet. It\'s coming in a later version. For now, use Firefox 50GB to connect.'**
+  /// **'Connecting through public configs works in the Android app. On this device your configs are saved and can be pinged; use Firefox 50GB to connect.'**
   String get nyxEngineMissingText;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Coming soon'**
+  /// **'Android only'**
   String get nyxEngineMissingTitle;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Connecting through public configs is coming soon: this build saves, imports and pings them.'**
+  /// **'Public configs are run by unknown third parties: don\'t use them for anything private. On Android, a ping is a real test through the config (sing-box).'**
   String get nyxEngineNote;
 
   /// NyxonFX
@@ -5051,6 +5051,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by Ramin'**
   String get nyxSplashBy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get nyxPublicConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest server (auto)'**
+  String get nyxPublicAuto;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Picks a working public server and switches when it slows down.'**
+  String get nyxPublicAutoHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public servers'**
+  String get nyxPublicServers;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{count} tested servers in {countries} countries'**
+  String nyxPublicServersCount(int count, int countries);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Find servers'**
+  String get nyxPublicRefresh;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Finding and testing servers…'**
+  String get nyxPublicRefreshing;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No tested servers yet. Tap Find servers; it takes a minute or two.'**
+  String get nyxPublicNoPool;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public servers are run by unknown third parties, who can see where your traffic goes. Don\'t use them for banking or anything private.'**
+  String get nyxPublicNotice;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t connect: {error}'**
+  String nyxPublicStartFailed(String error);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Android didn\'t allow the VPN.'**
+  String get nyxPublicVpnDenied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs engine'**
+  String get nyxPublicEngine;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Switch when slow'**
+  String get nyxPublicAutoSwitch;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Checks the server every 30 seconds and moves to another one, from the same country first, when it\'s slow or fails.'**
+  String get nyxPublicAutoSwitchHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Slow above (ms)'**
+  String get nyxPublicMaxDelay;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Check every (seconds)'**
+  String get nyxPublicCheckEvery;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Find servers again every (minutes)'**
+  String get nyxPublicRefreshEvery;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred country'**
+  String get nyxPublicCountry;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest anywhere'**
+  String get nyxPublicCountryAny;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'A two-letter code, such as DE; empty for any country.'**
+  String get nyxPublicCountryHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test URL'**
+  String get nyxPublicTestUrl;
 }
 
 class _AppLocalizationsDelegate

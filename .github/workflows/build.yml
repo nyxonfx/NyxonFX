@@ -98,6 +98,9 @@ jobs:
           # The TUN stack's tests need sing-tun's gVisor stack.
           go vet -tags with_gvisor ./internal/tunstack/
           go test -tags with_gvisor ./internal/tunstack/
+          # NyxonFX's public configs engine as the Android build has it.
+          go vet -tags "with_quic with_utls" ./internal/publicbox/ ./mobile/
+          go test -tags "with_quic with_utls" ./internal/publicbox/ ./mobile/
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -244,6 +247,9 @@ jobs:
           local_dir=''
           if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
           flags="$flags$local_ldflags"
+          # NyxonFX: the public configs engine (core/internal/publicbox) with
+          # Hysteria2/TUIC (with_quic) and Reality/uTLS (with_utls).
+          mobile_tags='with_quic with_utls'
           if [ -n "$local_tags" ]; then
             # gomobile builds from a temporary module of its own, so the
             # workspace file cannot reach a local module the way a desktop
@@ -257,12 +263,12 @@ jobs:
               # gomobile runs go mod tidy, which must not look a replaced
               # local module up on the module proxy or the checksum database.
               export GOWORK=off GOPRIVATE="$local_module" GOFLAGS=-mod=mod
-              gomobile bind -target=android -androidapi 24 -trimpath -tags "$local_tags" \
+              gomobile bind -target=android -androidapi 24 -trimpath -tags "$mobile_tags $local_tags" \
                 -ldflags "$flags" \
                 -o ../app/android/app/libs/core.aar ./mobile
             )
           else
-            (cd core && gomobile bind -target=android -androidapi 24 -trimpath \
+            (cd core && gomobile bind -target=android -androidapi 24 -trimpath -tags "$mobile_tags" \
               -ldflags "$flags" \
               -o ../app/android/app/libs/core.aar ./mobile)
           fi

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
 import 'config_badges.dart';
+import 'nyx_platform.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
@@ -76,7 +77,8 @@ class ConfigTile extends StatelessWidget {
       c.protocol.label,
       if (c.detail.isNotEmpty) c.detail,
     ].join(' · ');
-    final ping = c.protocol.udp
+    final measured = !c.protocol.udp || PublicConfigStore.realTest != null;
+    final ping = !measured
         ? 'UDP'
         : c.pingMs == null
         ? '—'
@@ -158,13 +160,13 @@ class ConfigTile extends StatelessWidget {
                         Icon(
                           Icons.signal_cellular_alt_rounded,
                           size: 16,
-                          color: pingColor(c.protocol.udp ? null : c.pingMs),
+                          color: pingColor(measured ? c.pingMs : null),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           ltr(ping),
                           style: TextStyle(
-                            color: pingColor(c.protocol.udp ? null : c.pingMs),
+                            color: pingColor(measured ? c.pingMs : null),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -315,7 +317,8 @@ Future<void> showEngineMissing(BuildContext context) {
 }
 
 /// The Public Configs half of the home page: the power button for the
-/// chosen config, the fastest few configs, and the subscription buttons.
+/// chosen config (or the pool's fastest), the fastest few configs, the
+/// subscription buttons, and the engine's tested public servers by country.
 class PublicHome extends StatelessWidget {
   const PublicHome({
     super.key,
@@ -326,28 +329,39 @@ class PublicHome extends StatelessWidget {
   final PublicConfigStore store;
   final VoidCallback onOpenConfigs;
 
-  Future<void> _connect(BuildContext context) async {
-    final l = AppLocalizations.of(context);
+  Future<void> _tap(BuildContext context) async {
+    final engine = PublicEngine.instance;
+    if (engine.status.connected || engine.status.starting) {
+      await engine.disconnect();
+      return;
+    }
     final chosen = store.selected;
     if (chosen == null) {
-      await showAddConfigDialog(context, store);
+      if (engine.available) {
+        await runPublicConnect(context, engine.connectAuto);
+      } else {
+        await showAddConfigDialog(context, store);
+      }
       return;
     }
-    if (!await PublicTunnel.start(chosen)) {
-      if (context.mounted) await showEngineMissing(context);
-      return;
-    }
-    if (context.mounted) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(l.nyxConnecting)));
+    await runPublicConnect(context, () => engine.connect(chosen));
+  }
+
+  Future<void> _choose(BuildContext context, PublicConfig c) async {
+    await store.select(c);
+    final engine = PublicEngine.instance;
+    // Connected: the chosen config takes over at once (the VPN stays up).
+    if (engine.status.connected && context.mounted) {
+      await runPublicConnect(context, () => engine.connect(c));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final engine = PublicEngine.instance;
     return ListenableBuilder(
-      listenable: store,
+      listenable: Listenable.merge([store, engine]),
       builder: (context, _) {
         final configs = [...store.configs]
           ..sort((a, b) {
@@ -363,12 +377,28 @@ class PublicHome extends StatelessWidget {
               .where((c) => c.id != chosen?.id)
               .take(chosen == null ? 4 : 3),
         ];
+        final st = engine.status;
+        final connected = st.connected;
+        final busy = engine.busy || st.starting;
+        final line = connected
+            ? [
+                if (st.country.isNotEmpty) countryFlag(st.country),
+                st.name,
+                if (st.delayMs > 0) l.nyxMs(st.delayMs),
+              ].join('  ·  ')
+            : chosen?.name;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 8),
             Text(
-              chosen == null ? l.nyxNoConfigYet : l.nyxNotConnected,
+              connected
+                  ? l.nyxPublicConnected
+                  : busy
+                  ? l.nyxConnecting
+                  : chosen == null
+                  ? l.nyxNoConfigYet
+                  : l.nyxNotConnected,
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 22,
@@ -376,9 +406,9 @@ class PublicHome extends StatelessWidget {
                 color: NyxColors.text,
               ),
             ),
-            if (chosen != null)
+            if (line != null && line.isNotEmpty)
               Text(
-                ltr(chosen.name),
+                ltr(line),
                 textAlign: TextAlign.center,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -386,14 +416,38 @@ class PublicHome extends StatelessWidget {
               ),
             Center(
               child: NyxPowerButton(
-                on: false,
-                busy: false,
+                on: connected,
+                busy: busy,
                 size: 128,
-                semanticLabel: l.nyxConnect,
-                onTap: () => _connect(context),
+                semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
+                onTap: () => _tap(context),
               ),
             ),
+            if (!connected && !busy && st.error.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  st.error == 'vpn_denied'
+                      ? l.nyxPublicVpnDenied
+                      : l.nyxPublicStartFailed(st.error),
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: NyxColors.bad, fontSize: 12.5),
+                ),
+              ),
             const SizedBox(height: 8),
+            if (engine.available) ...[
+              NyxButton(
+                icon: Icons.auto_awesome_rounded,
+                label: l.nyxPublicAuto,
+                filled: connected && st.auto,
+                onPressed: busy
+                    ? null
+                    : () => runPublicConnect(context, engine.connectAuto),
+              ),
+              const SizedBox(height: 10),
+            ],
             if (shown.isEmpty)
               NyxGlass(
                 skew: -0.08,
@@ -422,7 +476,7 @@ class PublicHome extends StatelessWidget {
                 vip: c.id == vipId,
                 selected: c.id == store.selectedId,
                 pinging: store.pinging.contains(c.id),
-                onTap: () => store.select(c),
+                onTap: () => _choose(context, c),
                 onPing: () => store.ping(c),
               ),
             if (store.configs.length > shown.length)
@@ -463,6 +517,10 @@ class PublicHome extends StatelessWidget {
               label: l.nyxAddConfig,
               onPressed: () => showAddConfigDialog(context, store),
             ),
+            if (engine.available) ...[
+              const SizedBox(height: 16),
+              const PublicPoolSection(),
+            ],
           ],
         );
       },
@@ -482,6 +540,183 @@ class PublicHome extends StatelessWidget {
         SnackBar(content: Text(l.nyxSubscriptionFailed('$e'))),
       );
     }
+  }
+}
+
+/// Runs a connect: asks for the VPN permission when Android wants it
+/// (once), says what went wrong, and shows the engine-missing dialog where
+/// there is no engine.
+Future<void> runPublicConnect(
+  BuildContext context,
+  Future<bool> Function() connect,
+) async {
+  final l = AppLocalizations.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  Future<bool> attempt() async {
+    try {
+      return await connect();
+    } on PlatformException catch (e) {
+      if (e.code != 'vpn_denied') rethrow;
+      if (!await NyxPlatform.requestVpn()) {
+        messenger.showSnackBar(SnackBar(content: Text(l.nyxPublicVpnDenied)));
+        return true; // handled
+      }
+      return connect();
+    }
+  }
+
+  try {
+    if (!await attempt() && context.mounted) {
+      await showEngineMissing(context);
+    }
+  } on PlatformException catch (e) {
+    messenger.showSnackBar(
+      SnackBar(content: Text(l.nyxPublicStartFailed(e.message ?? e.code))),
+    );
+  }
+}
+
+/// The engine's pool: the tested public servers, grouped by exit country
+/// with their flags, and a warning about who runs them.
+class PublicPoolSection extends StatelessWidget {
+  const PublicPoolSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final engine = PublicEngine.instance;
+    final accent = NyxScope.of(context).accent;
+    final st = engine.status;
+    final pool = engine.pool;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        NyxGlass(
+          skew: -0.04,
+          tilt: false,
+          color: NyxColors.warn,
+          glow: 0.25,
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              const Icon(Icons.warning_amber_rounded, color: NyxColors.warn),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l.nyxPublicNotice,
+                  style: const TextStyle(color: NyxColors.text, fontSize: 13),
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                l.nyxPublicServers,
+                style: const TextStyle(
+                  color: NyxColors.text,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
+                ),
+              ),
+            ),
+            st.refreshing
+                ? const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  )
+                : TextButton.icon(
+                    onPressed: engine.refresh,
+                    icon: const Icon(Icons.travel_explore_rounded),
+                    label: Text(l.nyxPublicRefresh),
+                  ),
+          ],
+        ),
+        Text(
+          st.refreshing
+              ? l.nyxPublicRefreshing
+              : pool.count == 0
+              ? l.nyxPublicNoPool
+              : l.nyxPublicServersCount(pool.count, pool.countries.length),
+          style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+        ),
+        const SizedBox(height: 8),
+        for (final code in pool.order) ...[
+          Padding(
+            padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 6),
+            child: Text(
+              '${countryFlag(code)}  ${code == 'ZZ' ? '?' : code}',
+              style: TextStyle(
+                color: accent,
+                fontWeight: FontWeight.w700,
+                fontSize: 15,
+              ),
+            ),
+          ),
+          for (final e in pool.countries[code]!)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: NyxGlass(
+                skew: -0.06,
+                tilt: false,
+                glow: st.connected && st.uri == e.uri ? 1 : 0.25,
+                onTap: engine.busy
+                    ? null
+                    : () => runPublicConnect(
+                        context,
+                        () => engine.connectUri(e.uri),
+                      ),
+                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                child: Row(
+                  children: [
+                    Text(
+                      countryFlag(code),
+                      style: const TextStyle(fontSize: 20),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            ltr(e.name),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: NyxColors.text,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          Text(
+                            e.protocol,
+                            style: const TextStyle(
+                              color: NyxColors.muted,
+                              fontSize: 12.5,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      ltr(l.nyxMs(e.delayMs)),
+                      style: TextStyle(
+                        color: pingColor(e.delayMs),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ],
+    );
   }
 }
 
@@ -664,6 +899,166 @@ Future<void> exportConfigs(
   if (context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(l.nyxExported(store.configs.length))),
+    );
+  }
+}
+
+/// Settings › the public configs engine (core/internal/publicbox): the
+/// automatic switch, its thresholds, the pool's refresh, the preferred
+/// country and the test URL. Shown where the engine is (Android).
+class PublicEngineSettingsGroup extends StatefulWidget {
+  const PublicEngineSettingsGroup({super.key});
+
+  @override
+  State<PublicEngineSettingsGroup> createState() =>
+      _PublicEngineSettingsGroupState();
+}
+
+class _PublicEngineSettingsGroupState extends State<PublicEngineSettingsGroup> {
+  Map<String, Object?> _s = const {};
+  bool _available = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final available = await PublicTunnel.available();
+    final s = available
+        ? await PublicTunnel.settings()
+        : const <String, Object?>{};
+    if (mounted) {
+      setState(() {
+        _available = available;
+        _s = s;
+      });
+    }
+  }
+
+  Future<void> _set(Map<String, Object?> changes) async {
+    final s = await PublicTunnel.setSettings(changes);
+    if (mounted && s.isNotEmpty) setState(() => _s = s);
+  }
+
+  int _int(String key, int fallback) =>
+      _s[key] is num ? (_s[key]! as num).toInt() : fallback;
+
+  String _str(String key) => _s[key] is String ? _s[key]! as String : '';
+
+  Future<void> _edit(
+    String title,
+    String key,
+    String current, {
+    bool number = false,
+    String? hint,
+  }) async {
+    final text = TextEditingController(text: current);
+    final value = await showDialog<String>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: TextField(
+          controller: text,
+          autofocus: true,
+          textDirection: TextDirection.ltr,
+          keyboardType: number ? TextInputType.number : TextInputType.url,
+          inputFormatters: number
+              ? [FilteringTextInputFormatter.digitsOnly]
+              : null,
+          decoration: InputDecoration(helperText: hint, helperMaxLines: 3),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(),
+            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(text.text.trim()),
+            child: Text(MaterialLocalizations.of(dialog).okButtonLabel),
+          ),
+        ],
+      ),
+    );
+    text.dispose();
+    if (value == null) return;
+    if (number) {
+      final n = int.tryParse(value);
+      if (n != null) await _set({key: n});
+    } else {
+      await _set({key: key == 'country' ? value.toUpperCase() : value});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_available) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    final country = _str('country');
+    return NyxGroup(
+      title: l.nyxPublicEngine,
+      children: [
+        NyxRow(
+          icon: Icons.swap_horiz_rounded,
+          title: l.nyxPublicAutoSwitch,
+          subtitle: l.nyxPublicAutoSwitchHint,
+          toggle: _s['auto_switch'] != false,
+          onToggle: (v) => _set({'auto_switch': v}),
+        ),
+        NyxRow(
+          icon: Icons.timer_outlined,
+          title: l.nyxPublicMaxDelay,
+          value: ltr('${_int('max_delay_ms', 330)}'),
+          onTap: () => _edit(
+            l.nyxPublicMaxDelay,
+            'max_delay_ms',
+            '${_int('max_delay_ms', 330)}',
+            number: true,
+          ),
+        ),
+        NyxRow(
+          icon: Icons.update_rounded,
+          title: l.nyxPublicCheckEvery,
+          value: ltr('${_int('check_interval_sec', 30)}'),
+          onTap: () => _edit(
+            l.nyxPublicCheckEvery,
+            'check_interval_sec',
+            '${_int('check_interval_sec', 30)}',
+            number: true,
+          ),
+        ),
+        NyxRow(
+          icon: Icons.travel_explore_rounded,
+          title: l.nyxPublicRefreshEvery,
+          value: ltr('${_int('refresh_min', 45)}'),
+          onTap: () => _edit(
+            l.nyxPublicRefreshEvery,
+            'refresh_min',
+            '${_int('refresh_min', 45)}',
+            number: true,
+          ),
+        ),
+        NyxRow(
+          icon: Icons.flag_outlined,
+          title: l.nyxPublicCountry,
+          value: country.isEmpty
+              ? l.nyxPublicCountryAny
+              : '${countryFlag(country)} $country',
+          onTap: () => _edit(
+            l.nyxPublicCountry,
+            'country',
+            country,
+            hint: l.nyxPublicCountryHint,
+          ),
+        ),
+        NyxRow(
+          icon: Icons.link_rounded,
+          title: l.nyxPublicTestUrl,
+          subtitle: ltr(_str('test_url')),
+          onTap: () => _edit(l.nyxPublicTestUrl, 'test_url', _str('test_url')),
+        ),
+      ],
     );
   }
 }

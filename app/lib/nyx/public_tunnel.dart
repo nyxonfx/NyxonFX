@@ -1,57 +1,360 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'public_configs.dart';
 
-/// The engine for public configs: where a VLESS, VMess, Trojan,
-/// Shadowsocks, Hysteria2 or TUIC config would carry the phone's traffic.
+/// The engine for public configs: sing-box in the Go core
+/// (core/internal/publicbox, core/mobile/public.go), run by the Android
+/// app's PublicVpnService (channel nyx/tunnel). The VPN's tun2socks points
+/// at sing-box's local inbound; switching configs restarts sing-box only,
+/// so the VPN stays up.
 ///
-/// TODO(nyxonfx): not in this build. The Go core (core/, gomobile's
-/// mobile package) carries only the Firefox (Mozilla VPN) proxy today. The
-/// plan in docs/NYXONFX_PUBLIC_CONFIGS.md: build sing-box into the core
-/// with a local SOCKS inbound and the selected config as its outbound
-/// ([PublicConfig.toSingBoxOutbound]), and point the VPN's tun2socks at
-/// that SOCKS port instead of the Firefox proxy's. The calls below are the
-/// interface the UI already uses: channel nyx/tunnel, methods "available",
-/// "start" ({"outbound": JSON}) and "stop". Until the core answers them,
-/// [available] is false and the UI says so instead of pretending to
-/// connect.
+/// Every call is safe off Android and on a build without the channel:
+/// [available] is false there and the rest answer "nothing happened".
 abstract final class PublicTunnel {
   static const _channel = MethodChannel('nyx/tunnel');
 
-  static Future<bool> available() async {
-    if (!Platform.isAndroid) return false;
+  static Future<T?> _call<T>(
+    String method, [
+    Map<String, Object?>? args,
+  ]) async {
+    if (!Platform.isAndroid) return null;
     try {
-      return await _channel.invokeMethod<bool>('available') ?? false;
+      return await _channel.invokeMethod<T>(method, args);
     } on MissingPluginException {
-      return false;
+      return null;
     } on PlatformException {
-      return false;
+      return null;
     }
   }
 
-  /// Starts the tunnel through [config]; false when there is no engine.
+  static bool? _available;
+
+  /// Whether this build carries the engine (Android with the channel).
+  static Future<bool> available() async =>
+      _available ??= await _call<bool>('available') ?? false;
+
+  /// Starts the VPN through [config], or switches to it when the VPN runs
+  /// already. Throws a [PlatformException] when Android has not allowed
+  /// the VPN (code vpn_denied) or the service did not start; false when
+  /// there is no engine.
   static Future<bool> start(PublicConfig config) async {
     if (!await available()) return false;
+    return await _channel.invokeMethod<bool>('start', {
+          'uri': config.uri,
+          'outbound': jsonEncode(config.toSingBoxOutbound()),
+        }) ??
+        false;
+  }
+
+  /// Starts (or switches to) a pool config by its link.
+  static Future<bool> startUri(String uri) async {
+    if (!await available()) return false;
+    return await _channel.invokeMethod<bool>('start', {'uri': uri}) ?? false;
+  }
+
+  /// Starts with the pool's fastest config, in [country] first.
+  static Future<bool> startAuto({String country = ''}) async {
+    if (!await available()) return false;
+    return await _channel.invokeMethod<bool>('startAuto', {
+          'country': country,
+        }) ??
+        false;
+  }
+
+  static Future<void> stop() => _call<void>('stop');
+
+  static Future<PublicStatus> status() async {
+    final s = await _call<String>('status');
+    return s == null ? const PublicStatus() : PublicStatus.parse(s);
+  }
+
+  static Future<PublicPool> pool() async {
+    final s = await _call<String>('pool');
+    return s == null ? const PublicPool() : PublicPool.parse(s);
+  }
+
+  /// The engine's settings (publicbox.Settings) as a JSON object.
+  static Future<Map<String, Object?>> settings() async {
+    final s = await _call<String>('settings');
+    if (s == null) return const {};
+    final j = jsonDecode(s);
+    return j is Map<String, Object?> ? j : const {};
+  }
+
+  /// Merges [changes] into the engine's settings; answers them as saved.
+  static Future<Map<String, Object?>> setSettings(
+    Map<String, Object?> changes,
+  ) async {
+    final s = await _call<String>('setSettings', {'json': jsonEncode(changes)});
+    if (s == null) return const {};
+    final j = jsonDecode(s);
+    return j is Map<String, Object?> ? j : const {};
+  }
+
+  /// The running config's delay now, through it: ms, or -1.
+  static Future<int> delay() async => await _call<int>('delay') ?? -1;
+
+  /// A real test of [uri] through sing-box: ms, or -1.
+  static Future<int> test(String uri) async =>
+      await _call<int>('test', {'uri': uri}) ?? -1;
+
+  /// Real tests of [uris], a few at a time: ms or -1 each, in order; null
+  /// without the engine.
+  static Future<List<int>?> batchTest(List<String> uris) async {
+    final s = await _call<String>('batchTest', {'uris': jsonEncode(uris)});
+    if (s == null) return null;
+    final j = jsonDecode(s);
+    if (j is! List) return null;
+    return [
+      for (final r in j)
+        r is Map && r['delay_ms'] is num ? (r['delay_ms'] as num).toInt() : -1,
+    ];
+  }
+
+  /// Fetches the public sources and tests them again, in the background.
+  static Future<void> refresh() => _call<bool>('refresh');
+}
+
+/// What the engine runs now.
+@immutable
+class PublicStatus {
+  const PublicStatus({
+    this.vpn = false,
+    this.running = false,
+    this.starting = false,
+    this.auto = false,
+    this.name = '',
+    this.uri = '',
+    this.country = '',
+    this.delayMs = -1,
+    this.switches = 0,
+    this.error = '',
+    this.refreshing = false,
+    this.poolSize = 0,
+    this.refreshedAt,
+  });
+
+  /// The VPN service is on.
+  final bool vpn;
+
+  /// sing-box runs a config.
+  final bool running;
+  final bool starting;
+
+  /// Chosen from the pool (and switched automatically).
+  final bool auto;
+  final String name;
+  final String uri;
+  final String country;
+  final int delayMs;
+  final int switches;
+  final String error;
+  final bool refreshing;
+  final int poolSize;
+  final DateTime? refreshedAt;
+
+  bool get connected => vpn && running;
+
+  static PublicStatus parse(String s) {
     try {
-      return await _channel.invokeMethod<bool>('start', {
-            'outbound': jsonEncode(config.toSingBoxOutbound()),
-            'uri': config.uri,
-          }) ??
-          false;
-    } on PlatformException {
-      return false;
+      final j = jsonDecode(s);
+      if (j is! Map<String, Object?>) return const PublicStatus();
+      String str(String k) => j[k] is String ? j[k]! as String : '';
+      final serviceError = str('service_error');
+      return PublicStatus(
+        vpn: j['vpn'] == true,
+        running: j['running'] == true,
+        starting: j['starting'] == true,
+        auto: j['auto'] == true,
+        name: str('name'),
+        uri: str('uri'),
+        country: str('country'),
+        delayMs: j['delay_ms'] is num ? (j['delay_ms']! as num).toInt() : -1,
+        switches: j['switches'] is num ? (j['switches']! as num).toInt() : 0,
+        error: serviceError.isNotEmpty ? serviceError : str('error'),
+        refreshing: j['refreshing'] == true,
+        poolSize: j['pool_size'] is num ? (j['pool_size']! as num).toInt() : 0,
+        refreshedAt: DateTime.tryParse(str('refreshed_at')),
+      );
+    } on FormatException {
+      return const PublicStatus();
+    }
+  }
+}
+
+/// One tested config of the pool.
+@immutable
+class PoolEntry {
+  const PoolEntry({
+    required this.uri,
+    required this.name,
+    required this.protocol,
+    required this.country,
+    required this.delayMs,
+  });
+
+  final String uri;
+  final String name;
+  final String protocol;
+  final String country;
+  final int delayMs;
+}
+
+/// The engine's pool: the best few working public configs per exit
+/// country, fastest first.
+@immutable
+class PublicPool {
+  const PublicPool({this.countries = const {}, this.updatedAt});
+
+  final Map<String, List<PoolEntry>> countries;
+  final DateTime? updatedAt;
+
+  int get count => countries.values.fold(0, (n, l) => n + l.length);
+
+  /// Countries by their fastest config.
+  List<String> get order {
+    int best(String c) => countries[c]!
+        .map((e) => e.delayMs)
+        .fold(1 << 30, (a, b) => a < b ? a : b);
+    return countries.keys.toList()..sort((a, b) => best(a).compareTo(best(b)));
+  }
+
+  static PublicPool parse(String s) {
+    try {
+      final j = jsonDecode(s);
+      if (j is! Map<String, Object?>) return const PublicPool();
+      final c = j['countries'];
+      final out = <String, List<PoolEntry>>{};
+      if (c is Map<String, Object?>) {
+        c.forEach((code, list) {
+          if (list is! List) return;
+          final entries = [
+            for (final e in list)
+              if (e is Map<String, Object?> && e['uri'] is String)
+                PoolEntry(
+                  uri: e['uri']! as String,
+                  name: e['name'] is String ? e['name']! as String : '',
+                  protocol: e['protocol'] is String
+                      ? e['protocol']! as String
+                      : '',
+                  country: code,
+                  delayMs: e['delay_ms'] is num
+                      ? (e['delay_ms']! as num).toInt()
+                      : -1,
+                ),
+          ]..sort((a, b) => a.delayMs.compareTo(b.delayMs));
+          if (entries.isNotEmpty) out[code] = entries;
+        });
+      }
+      return PublicPool(
+        countries: out,
+        updatedAt: j['updated_at'] is String
+            ? DateTime.tryParse(j['updated_at']! as String)
+            : null,
+      );
+    } on FormatException {
+      return const PublicPool();
+    }
+  }
+}
+
+/// The emoji flag of a two-letter country code; a globe for "ZZ" (unknown).
+String countryFlag(String code) {
+  if (code.length != 2) return '🌐';
+  final c = code.toUpperCase();
+  final a = c.codeUnitAt(0), b = c.codeUnitAt(1);
+  if (a < 65 || a > 90 || b < 65 || b > 90 || c == 'ZZ') return '🌐';
+  return String.fromCharCodes([0x1F1E6 + a - 65, 0x1F1E6 + b - 65]);
+}
+
+/// The engine's state for the UI: polls the status while someone listens.
+class PublicEngine extends ChangeNotifier {
+  PublicEngine._();
+
+  static final instance = PublicEngine._();
+
+  PublicStatus status = const PublicStatus();
+  PublicPool pool = const PublicPool();
+  bool available = false;
+
+  /// A start or stop the user asked for and the engine has not shown yet.
+  bool busy = false;
+  Timer? _timer;
+  int _listeners = 0;
+  DateTime? _poolAt;
+
+  @override
+  void addListener(VoidCallback listener) {
+    super.addListener(listener);
+    if (_listeners++ == 0) _startPolling();
+  }
+
+  @override
+  void removeListener(VoidCallback listener) {
+    super.removeListener(listener);
+    if (--_listeners == 0) {
+      _timer?.cancel();
+      _timer = null;
     }
   }
 
-  static Future<void> stop() async {
-    if (!await available()) return;
-    try {
-      await _channel.invokeMethod<void>('stop');
-    } on PlatformException {
-      // Already stopped.
+  void _startPolling() {
+    unawaited(poll());
+    _timer = Timer.periodic(const Duration(seconds: 2), (_) => poll());
+  }
+
+  Future<void> poll() async {
+    available = await PublicTunnel.available();
+    if (!available) return;
+    // Pings become real tests through each config.
+    PublicConfigStore.realTest ??= (c) => PublicTunnel.test(c.uri);
+    final s = await PublicTunnel.status();
+    final poolDue =
+        _poolAt == null ||
+        DateTime.now().difference(_poolAt!) > const Duration(seconds: 20) ||
+        s.poolSize != pool.count ||
+        (status.refreshing && !s.refreshing);
+    status = s;
+    if (poolDue) {
+      pool = await PublicTunnel.pool();
+      _poolAt = DateTime.now();
     }
+    if (busy && !s.starting) busy = false;
+    notifyListeners();
+  }
+
+  Future<T> _busy<T>(Future<T> Function() f) async {
+    busy = true;
+    notifyListeners();
+    try {
+      return await f();
+    } on Object {
+      busy = false;
+      notifyListeners();
+      rethrow;
+    } finally {
+      unawaited(Future<void>.delayed(const Duration(milliseconds: 600), poll));
+    }
+  }
+
+  Future<bool> connect(PublicConfig c) => _busy(() => PublicTunnel.start(c));
+
+  Future<bool> connectUri(String uri) =>
+      _busy(() => PublicTunnel.startUri(uri));
+
+  Future<bool> connectAuto({String country = ''}) =>
+      _busy(() => PublicTunnel.startAuto(country: country));
+
+  Future<void> disconnect() => _busy(PublicTunnel.stop);
+
+  Future<void> refresh() async {
+    await PublicTunnel.refresh();
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await poll();
   }
 }

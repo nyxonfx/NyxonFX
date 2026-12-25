@@ -467,6 +467,8 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
               ),
             ],
           ),
+          // NyxonFX: the public configs engine (Android only).
+          if (android) const PublicEngineSettingsGroup(),
           NyxGroup(
             title: l.nyxTools,
             children: [

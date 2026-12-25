@@ -2277,14 +2277,14 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxEngineMissingText =>
-      'کانفیگ‌های شما ذخیره شده و قابل پینگ هستند، اما موتوری که از طریق آن‌ها وصل می‌شود (sing-box) هنوز در این نسخه نیست و در نسخه‌های بعدی می‌آید. فعلا برای اتصال از «فایرفاکس ۵۰ گیگ» استفاده کنید.';
+      'اتصال با کانفیگ‌های عمومی در برنامه‌ی اندروید کار می‌کند. در این دستگاه کانفیگ‌ها ذخیره و پینگ می‌شوند؛ برای اتصال از «فایرفاکس ۵۰ گیگ» استفاده کنید.';
 
   @override
-  String get nyxEngineMissingTitle => 'به‌زودی';
+  String get nyxEngineMissingTitle => 'فقط در اندروید';
 
   @override
   String get nyxEngineNote =>
-      'اتصال از طریق کانفیگ‌های عمومی به‌زودی می‌آید؛ این نسخه آن‌ها را ذخیره، وارد و پینگ می‌کند.';
+      'کانفیگ‌های عمومی را افراد ناشناس اداره می‌کنند؛ برای کارهای خصوصی از آن‌ها استفاده نکنید. در اندروید، پینگ یک تست واقعی از داخل کانفیگ (sing-box) است.';
 
   @override
   String get nyxExportConfigs => 'خروجی کانفیگ‌ها (کپی)';
@@ -2843,4 +2843,75 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxSplashBy => 'ساخته‌ی رامین';
+
+  @override
+  String get nyxPublicConnected => 'وصل است';
+
+  @override
+  String get nyxPublicAuto => 'سریع‌ترین سرور (خودکار)';
+
+  @override
+  String get nyxPublicAutoHint =>
+      'یک سرور عمومی سالم انتخاب می‌کند و وقتی کند شد، عوضش می‌کند.';
+
+  @override
+  String get nyxPublicServers => 'سرورهای عمومی';
+
+  @override
+  String nyxPublicServersCount(int count, int countries) {
+    return '$count سرور تست‌شده در $countries کشور';
+  }
+
+  @override
+  String get nyxPublicRefresh => 'پیدا کردن سرور';
+
+  @override
+  String get nyxPublicRefreshing => 'در حال پیدا کردن و تست سرورها…';
+
+  @override
+  String get nyxPublicNoPool =>
+      'هنوز سرور تست‌شده‌ای نیست. «پیدا کردن سرور» را بزنید؛ یکی دو دقیقه طول می‌کشد.';
+
+  @override
+  String get nyxPublicNotice =>
+      'سرورهای عمومی را افراد ناشناس اداره می‌کنند و می‌توانند ببینند ترافیک شما به کجا می‌رود. برای بانک یا کارهای خصوصی از آن‌ها استفاده نکنید.';
+
+  @override
+  String nyxPublicStartFailed(String error) {
+    return 'وصل نشد: $error';
+  }
+
+  @override
+  String get nyxPublicVpnDenied => 'اندروید اجازه‌ی VPN را نداد.';
+
+  @override
+  String get nyxPublicEngine => 'موتور کانفیگ‌های عمومی';
+
+  @override
+  String get nyxPublicAutoSwitch => 'عوض کردن سرور کند';
+
+  @override
+  String get nyxPublicAutoSwitchHint =>
+      'هر ۳۰ ثانیه سرور را بررسی می‌کند و اگر کند یا قطع شد، به سرور دیگری می‌رود؛ اول از همان کشور.';
+
+  @override
+  String get nyxPublicMaxDelay => 'کند از (میلی‌ثانیه)';
+
+  @override
+  String get nyxPublicCheckEvery => 'بررسی هر (ثانیه)';
+
+  @override
+  String get nyxPublicRefreshEvery => 'پیدا کردن دوباره‌ی سرورها هر (دقیقه)';
+
+  @override
+  String get nyxPublicCountry => 'کشور دلخواه';
+
+  @override
+  String get nyxPublicCountryAny => 'سریع‌ترین، هر جا';
+
+  @override
+  String get nyxPublicCountryHint => 'کد دو حرفی، مثل DE؛ خالی برای هر کشوری.';
+
+  @override
+  String get nyxPublicTestUrl => 'آدرس تست';
 }

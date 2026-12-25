@@ -2295,14 +2295,14 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get nyxEngineMissingText =>
-      'Your configs are saved and can be pinged, but the engine that connects through them (sing-box) isn\'t in this build yet. It\'s coming in a later version. For now, use Firefox 50GB to connect.';
+      'Connecting through public configs works in the Android app. On this device your configs are saved and can be pinged; use Firefox 50GB to connect.';
 
   @override
-  String get nyxEngineMissingTitle => 'Coming soon';
+  String get nyxEngineMissingTitle => 'Android only';
 
   @override
   String get nyxEngineNote =>
-      'Connecting through public configs is coming soon: this build saves, imports and pings them.';
+      'Public configs are run by unknown third parties: don\'t use them for anything private. On Android, a ping is a real test through the config (sing-box).';
 
   @override
   String get nyxExportConfigs => 'Export configs (copy)';
@@ -2859,4 +2859,76 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get nyxSplashBy => 'by Ramin';
+
+  @override
+  String get nyxPublicConnected => 'Connected';
+
+  @override
+  String get nyxPublicAuto => 'Fastest server (auto)';
+
+  @override
+  String get nyxPublicAutoHint =>
+      'Picks a working public server and switches when it slows down.';
+
+  @override
+  String get nyxPublicServers => 'Public servers';
+
+  @override
+  String nyxPublicServersCount(int count, int countries) {
+    return '$count tested servers in $countries countries';
+  }
+
+  @override
+  String get nyxPublicRefresh => 'Find servers';
+
+  @override
+  String get nyxPublicRefreshing => 'Finding and testing servers…';
+
+  @override
+  String get nyxPublicNoPool =>
+      'No tested servers yet. Tap Find servers; it takes a minute or two.';
+
+  @override
+  String get nyxPublicNotice =>
+      'Public servers are run by unknown third parties, who can see where your traffic goes. Don\'t use them for banking or anything private.';
+
+  @override
+  String nyxPublicStartFailed(String error) {
+    return 'Couldn\'t connect: $error';
+  }
+
+  @override
+  String get nyxPublicVpnDenied => 'Android didn\'t allow the VPN.';
+
+  @override
+  String get nyxPublicEngine => 'Public configs engine';
+
+  @override
+  String get nyxPublicAutoSwitch => 'Switch when slow';
+
+  @override
+  String get nyxPublicAutoSwitchHint =>
+      'Checks the server every 30 seconds and moves to another one, from the same country first, when it\'s slow or fails.';
+
+  @override
+  String get nyxPublicMaxDelay => 'Slow above (ms)';
+
+  @override
+  String get nyxPublicCheckEvery => 'Check every (seconds)';
+
+  @override
+  String get nyxPublicRefreshEvery => 'Find servers again every (minutes)';
+
+  @override
+  String get nyxPublicCountry => 'Preferred country';
+
+  @override
+  String get nyxPublicCountryAny => 'Fastest anywhere';
+
+  @override
+  String get nyxPublicCountryHint =>
+      'A two-letter code, such as DE; empty for any country.';
+
+  @override
+  String get nyxPublicTestUrl => 'Test URL';
 }

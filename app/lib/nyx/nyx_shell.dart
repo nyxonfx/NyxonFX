@@ -16,12 +16,14 @@ import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
 import 'firefox_home.dart';
 import 'nyx_settings_page.dart';
+import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'onboarding.dart';
 import 'public_configs.dart';
 import 'remote_config.dart';
 import 'public_configs_ui.dart';
+import 'public_tunnel.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
 import 'config_badges.dart';
@@ -95,6 +97,7 @@ class _NyxShellState extends State<NyxShell> {
     AndroidCore.homeRequests.addListener(_openHome);
     widget.core.addListener(_maybeAutoConnect);
     RemoteConfig.instance.addListener(_remoteNotice);
+    RemoteConfig.instance.addListener(_remotePublic);
     // The wallpaper's color for Themes › Dynamic color (Android 12+).
     NyxDynamic.load();
     _loadStore();
@@ -137,6 +140,10 @@ class _NyxShellState extends State<NyxShell> {
     });
   }
 
+  /// The remote config's public-engine values, as defaults for the
+  /// settings the user has not changed.
+  void _remotePublic() => unawaited(syncRemotePublicDefaults());
+
   /// Settings › Auto-connect: the Firefox engine connects once when the
   /// app starts, after the first-run screens.
   void _maybeAutoConnect() {
@@ -154,6 +161,7 @@ class _NyxShellState extends State<NyxShell> {
     AndroidCore.homeRequests.removeListener(_openHome);
     widget.core.removeListener(_maybeAutoConnect);
     RemoteConfig.instance.removeListener(_remoteNotice);
+    RemoteConfig.instance.removeListener(_remotePublic);
     _store?.dispose();
     _profiles?.dispose();
     _updates?.cancel();
@@ -314,44 +322,47 @@ class _NyxShellState extends State<NyxShell> {
     final l = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: widget.core,
-      builder: (context, _) => ListView(
-        padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
-        children: [
-          NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
-          const SizedBox(height: 16),
-          NyxSegmented(
-            index: _mode,
-            items: [
-              (Icons.hub_rounded, l.nyxPublicConfigs),
-              (Icons.local_fire_department_rounded, l.nyxFirefox50),
-            ],
-            onChanged: (i) => setState(() => _mode = i),
-          ),
-          const SizedBox(height: 10),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: _mode == 0
-                ? PublicHome(
-                    key: const ValueKey('public'),
-                    store: store,
-                    onOpenConfigs: () => setState(() => _tab = 1),
-                  )
-                : widget.noCore != null
-                ? SizedBox(
-                    key: const ValueKey('nocore'),
-                    height: 320,
-                    child: widget.noCore,
-                  )
-                : FirefoxHome(
-                    key: const ValueKey('firefox'),
-                    core: widget.core,
-                    settings: widget.settings,
-                    onOpenAccounts: _openAccounts,
-                    onOpenServers: _openServers,
-                    onOpenClassic: _openClassic,
-                  ),
-          ),
-        ],
+      builder: (context, _) => NyxModeTint(
+        firefox: _mode == 1,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
+          children: [
+            NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
+            const SizedBox(height: 16),
+            NyxSegmented(
+              index: _mode,
+              items: [
+                (Icons.hub_rounded, l.nyxPublicConfigs),
+                (Icons.local_fire_department_rounded, l.nyxFirefox50),
+              ],
+              onChanged: (i) => setState(() => _mode = i),
+            ),
+            const SizedBox(height: 10),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: _mode == 0
+                  ? PublicHome(
+                      key: const ValueKey('public'),
+                      store: store,
+                      onOpenConfigs: () => setState(() => _tab = 1),
+                    )
+                  : widget.noCore != null
+                  ? SizedBox(
+                      key: const ValueKey('nocore'),
+                      height: 320,
+                      child: widget.noCore,
+                    )
+                  : FirefoxHome(
+                      key: const ValueKey('firefox'),
+                      core: widget.core,
+                      settings: widget.settings,
+                      onOpenAccounts: _openAccounts,
+                      onOpenServers: _openServers,
+                      onOpenClassic: _openClassic,
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -48,6 +48,10 @@ class NyxPrefs extends ChangeNotifier {
   /// follow the theme.
   String appIcon = 'auto';
 
+  /// The public engine's settings the user changed in Settings; the remote
+  /// config's defaults leave these alone.
+  Set<String> publicKeys = {};
+
   Future<void> load(String dataDir) async {
     _file = File('$dataDir${Platform.pathSeparator}nyx-prefs.json');
     try {
@@ -61,6 +65,9 @@ class NyxPrefs extends ChangeNotifier {
         }
         accountNoticeOk = j['account_notice_ok'] == true;
         if (j['app_icon'] case final String i when i.isNotEmpty) appIcon = i;
+        if (j['public_keys'] case final List<Object?> k) {
+          publicKeys = k.whereType<String>().toSet();
+        }
       }
     } on FileSystemException {
       // Defaults.
@@ -76,6 +83,7 @@ class NyxPrefs extends ChangeNotifier {
     'auto_update_minutes': autoUpdateMinutes,
     if (accountNoticeOk) 'account_notice_ok': true,
     'app_icon': appIcon,
+    if (publicKeys.isNotEmpty) 'public_keys': publicKeys.toList()..sort(),
   };
 
   void fromJson(Map<String, Object?> j) {
@@ -85,6 +93,13 @@ class NyxPrefs extends ChangeNotifier {
         when updateChoices.contains(m)) {
       autoUpdateMinutes = m;
     }
+  }
+
+  /// Remembers that the user set the public engine's [keys] themselves.
+  Future<void> markPublicKeys(Iterable<String> keys) async {
+    if (publicKeys.containsAll(keys)) return;
+    publicKeys = {...publicKeys, ...keys};
+    await update();
   }
 
   Future<void> update({

@@ -703,6 +703,7 @@ class CoreService : VpnService() {
          * and later).
          */
         fun turnOn(context: Context) {
+            PublicVpnService.stopIfRunning(context) // NyxonFX: one VPN at a time
             val intent = Intent(context, CoreService::class.java)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 context.startForegroundService(intent)

@@ -335,3 +335,57 @@ class NyxLocationLine extends StatelessWidget {
     );
   }
 }
+
+/// The home's mode accent: Public Configs keeps the theme's accent; the
+/// Firefox 50GB mode glows orange into violet. Below it the accent is the
+/// mode's (rims, stage glow, pills), with a faint wash of its colors
+/// behind; a mode switch blends from one to the other.
+class NyxModeTint extends StatelessWidget {
+  const NyxModeTint({super.key, required this.firefox, required this.child});
+
+  final bool firefox;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final scope = NyxScope.of(context);
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: firefox ? 1 : 0),
+      duration: still ? Duration.zero : const Duration(milliseconds: 520),
+      curve: Curves.easeInOutCubic,
+      child: child,
+      builder: (context, t, child) {
+        final base = scope.look.accent;
+        final tint = Color.lerp(base, NyxModeColors.firefox, t)!;
+        return NyxScope(
+          look: scope.look,
+          tint: t == 0 ? null : tint,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(
+                    base.withValues(alpha: 0.03),
+                    NyxModeColors.firefox.withValues(alpha: 0.09),
+                    t,
+                  )!,
+                  Colors.transparent,
+                  Color.lerp(
+                    Colors.transparent,
+                    NyxModeColors.firefoxViolet.withValues(alpha: 0.08),
+                    t,
+                  )!,
+                ],
+                stops: const [0, 0.45, 1],
+              ),
+            ),
+            child: child,
+          ),
+        );
+      },
+    );
+  }
+}

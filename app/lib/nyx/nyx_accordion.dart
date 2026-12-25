@@ -14,7 +14,12 @@ class NyxAccordion extends StatefulWidget {
     required this.title,
     required this.children,
     this.initiallyExpanded = false,
+    this.color,
   });
+
+  /// The section's own color: its rim, icon badge and rows' icons. Null
+  /// follows the theme's accent.
+  final Color? color;
 
   final IconData icon;
   final String title;
@@ -71,8 +76,10 @@ class _NyxAccordionState extends State<NyxAccordion>
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final accent = NyxScope.of(context).accent;
+    final scope = NyxScope.of(context);
+    final accent = widget.color ?? scope.accent;
     final open = _expanded;
+    final rows = widget.children.where((w) => w is! NyxSubHeader).length;
     final header = Material(
       type: MaterialType.transparency,
       child: InkWell(
@@ -88,12 +95,19 @@ class _NyxAccordionState extends State<NyxAccordion>
                 height: 38,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
+                  // A raised badge: lit at the top-left, in the
+                  // section's color.
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      accent.withValues(alpha: open ? 0.42 : 0.24),
-                      accent.withValues(alpha: open ? 0.14 : 0.06),
+                      Color.lerp(
+                        accent,
+                        Colors.white,
+                        0.25,
+                      )!.withValues(alpha: open ? 0.5 : 0.3),
+                      accent.withValues(alpha: open ? 0.2 : 0.1),
+                      Colors.black.withValues(alpha: 0.35),
                     ],
                   ),
                   border: Border.all(
@@ -101,12 +115,27 @@ class _NyxAccordionState extends State<NyxAccordion>
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: accent.withValues(alpha: open ? 0.35 : 0.12),
-                      blurRadius: open ? 14 : 6,
+                      color: accent.withValues(alpha: open ? 0.45 : 0.22),
+                      blurRadius: open ? 16 : 9,
+                    ),
+                    const BoxShadow(
+                      color: Color(0x66000000),
+                      offset: Offset(0, 3),
+                      blurRadius: 4,
                     ),
                   ],
                 ),
-                child: Icon(widget.icon, color: accent, size: 21),
+                child: Icon(
+                  widget.icon,
+                  color: Color.lerp(accent, Colors.white, 0.12),
+                  size: 21,
+                  shadows: [
+                    Shadow(
+                      color: accent.withValues(alpha: 0.8),
+                      blurRadius: 10,
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -122,7 +151,7 @@ class _NyxAccordionState extends State<NyxAccordion>
                       ),
                     ),
                     Text(
-                      l.nyxSecCount(widget.children.length),
+                      l.nyxSecCount(rows),
                       style: const TextStyle(
                         fontSize: 12,
                         color: NyxColors.muted,
@@ -143,12 +172,14 @@ class _NyxAccordionState extends State<NyxAccordion>
         ),
       ),
     );
-    return Padding(
+    final section = Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: NyxGlass(
         skew: -0.03,
         tilt: open,
-        glow: open ? 1 : 0.45,
+        glow: open ? 1 : 0.55,
+        color: accent,
+        bevel: open ? 1 : 0.75,
         padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -191,6 +222,71 @@ class _NyxAccordionState extends State<NyxAccordion>
                         ),
                       ),
                     ),
+            ),
+          ],
+        ),
+      ),
+    );
+    // Below the section its color stands in for the accent, so the rows'
+    // icons and values match the rim.
+    return widget.color == null
+        ? section
+        : NyxScope(look: scope.look, tint: accent, child: section);
+  }
+}
+
+/// A small heading that groups related rows inside a [NyxAccordion], in
+/// the section's color.
+class NyxSubHeader extends StatelessWidget {
+  const NyxSubHeader(this.title, {super.key});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    return Semantics(
+      header: true,
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 2),
+        child: Row(
+          children: [
+            Container(
+              width: 3,
+              height: 12,
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(2),
+                boxShadow: [
+                  BoxShadow(
+                    color: accent.withValues(alpha: 0.7),
+                    blurRadius: 6,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              title,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: Color.lerp(accent, NyxColors.text, 0.35),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Container(
+                height: 1,
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      accent.withValues(alpha: 0.35),
+                      accent.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
             ),
           ],
         ),

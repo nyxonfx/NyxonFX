@@ -89,9 +89,14 @@ class NyxGlass extends StatelessWidget {
     this.selected = false,
     this.onTap,
     this.tilt = true,
+    this.bevel = 0,
   });
 
   final Widget child;
+
+  /// A raised, beveled neon rim (0 none, 1 full): a lit outer edge, a
+  /// shadowed inner one and a soft sheen at the top, in [color].
+  final double bevel;
 
   /// The parallelogram's lean (radians-like, Matrix4.skewX); 0 is upright.
   final double skew;
@@ -191,8 +196,10 @@ class NyxGlass extends StatelessWidget {
         child: look.blur > 0.5
             ? BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: look.blur, sigmaY: look.blur),
-                child: surface,
+                child: bevel > 0 ? _bevelled(surface, neon, shape) : surface,
               )
+            : bevel > 0
+            ? _bevelled(surface, neon, shape)
             : surface,
       ),
     );
@@ -209,6 +216,82 @@ class NyxGlass extends StatelessWidget {
     if (onTap == null) return card;
     return NyxPressDepth(strength: depth ? 1 : 0.6, child: card);
   }
+
+  Widget _bevelled(Widget surface, Color neon, BorderRadius shape) =>
+      CustomPaint(
+        foregroundPainter: _BevelPainter(neon, shape, bevel.clamp(0, 1)),
+        child: surface,
+      );
+}
+
+/// The beveled rim of [NyxGlass]: light from the top-left.
+class _BevelPainter extends CustomPainter {
+  const _BevelPainter(this.neon, this.shape, this.strength);
+
+  final Color neon;
+  final BorderRadius shape;
+  final double strength;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final k = strength;
+    // A soft sheen across the top.
+    canvas.drawRRect(
+      shape.toRRect(rect),
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const [0, 0.35],
+          colors: [
+            Colors.white.withValues(alpha: 0.07 * k),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(rect),
+    );
+    // The lit outer edge: bright at the top-left, the neon along the
+    // sides, shadowed at the bottom-right.
+    final outer = shape.toRRect(rect.deflate(1.2));
+    canvas.drawRRect(
+      outer,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.2
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          stops: const [0, 0.28, 0.7, 1],
+          colors: [
+            Color.lerp(neon, Colors.white, 0.65)!.withValues(alpha: 0.9 * k),
+            neon.withValues(alpha: 0.85 * k),
+            neon.withValues(alpha: 0.45 * k),
+            Colors.black.withValues(alpha: 0.55 * k),
+          ],
+        ).createShader(rect),
+    );
+    // The inner edge, lit the other way: the rim reads as raised.
+    final inner = shape.toRRect(rect.deflate(4));
+    canvas.drawRRect(
+      inner,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Colors.black.withValues(alpha: 0.45 * k),
+            neon.withValues(alpha: 0.18 * k),
+            Color.lerp(neon, Colors.white, 0.5)!.withValues(alpha: 0.35 * k),
+          ],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BevelPainter old) =>
+      old.neon != neon || old.shape != shape || old.strength != strength;
 }
 
 /// Press depth: while a finger is down the child sinks (scales down a
@@ -591,58 +674,60 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
                           size: s,
                         )
                       : Container(
-                    width: s,
-                    height: s,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: RadialGradient(
-                        center: depth
-                            ? const Alignment(-0.3, -0.4)
-                            : Alignment.center,
-                        colors: [
-                          Color.lerp(NyxColors.deep, glow, 0.35)!,
-                          NyxColors.navy,
-                          NyxColors.space,
-                        ],
-                        stops: const [0, 0.6, 1],
-                      ),
-                      border: Border.all(
-                        color: glow.withValues(alpha: 0.95),
-                        width: 3,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: glow.withValues(
-                            alpha: widget.on ? 0.75 : 0.45,
-                          ),
-                          blurRadius: widget.on ? 46 : 28,
-                          spreadRadius: widget.on ? 4 : 0,
-                        ),
-                        if (depth)
-                          const BoxShadow(
-                            color: Color(0xCC000000),
-                            offset: Offset(0, 18),
-                            blurRadius: 24,
-                          ),
-                      ],
-                    ),
-                    child: Center(
-                      child: widget.busy
-                          ? SizedBox.square(
-                              dimension: s * 0.36,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 4,
-                                color: glow,
-                              ),
-                            )
-                          : Icon(
-                              Icons.power_settings_new_rounded,
-                              size: s * 0.44,
-                              color: Colors.white,
-                              shadows: [Shadow(color: glow, blurRadius: 18)],
+                          width: s,
+                          height: s,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            gradient: RadialGradient(
+                              center: depth
+                                  ? const Alignment(-0.3, -0.4)
+                                  : Alignment.center,
+                              colors: [
+                                Color.lerp(NyxColors.deep, glow, 0.35)!,
+                                NyxColors.navy,
+                                NyxColors.space,
+                              ],
+                              stops: const [0, 0.6, 1],
                             ),
-                    ),
-                  ),
+                            border: Border.all(
+                              color: glow.withValues(alpha: 0.95),
+                              width: 3,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: glow.withValues(
+                                  alpha: widget.on ? 0.75 : 0.45,
+                                ),
+                                blurRadius: widget.on ? 46 : 28,
+                                spreadRadius: widget.on ? 4 : 0,
+                              ),
+                              if (depth)
+                                const BoxShadow(
+                                  color: Color(0xCC000000),
+                                  offset: Offset(0, 18),
+                                  blurRadius: 24,
+                                ),
+                            ],
+                          ),
+                          child: Center(
+                            child: widget.busy
+                                ? SizedBox.square(
+                                    dimension: s * 0.36,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 4,
+                                      color: glow,
+                                    ),
+                                  )
+                                : Icon(
+                                    Icons.power_settings_new_rounded,
+                                    size: s * 0.44,
+                                    color: Colors.white,
+                                    shadows: [
+                                      Shadow(color: glow, blurRadius: 18),
+                                    ],
+                                  ),
+                          ),
+                        ),
                 ),
               ),
             ),
@@ -1136,9 +1221,7 @@ class NyxPage extends StatelessWidget {
               return Opacity(
                 opacity: t.clamp(0, 1),
                 child: Transform(
-                  alignment: rtl
-                      ? Alignment.centerLeft
-                      : Alignment.centerRight,
+                  alignment: rtl ? Alignment.centerLeft : Alignment.centerRight,
                   transform: m,
                   child: child,
                 ),

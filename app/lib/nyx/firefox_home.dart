@@ -269,6 +269,7 @@ class _QuotaCard extends StatelessWidget {
     return NyxGlass(
       skew: -0.06,
       color: NyxColors.firefoxViolet,
+      bevel: 1,
       onTap: onTap,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
       child: Column(

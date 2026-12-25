@@ -22,6 +22,7 @@ import 'about_card.dart';
 import 'connection_doctor.dart';
 import 'edge_panel.dart';
 import 'nyx_accordion.dart';
+import 'nyx_app_icon.dart';
 import 'nyx_platform.dart';
 import 'nyx_safety.dart';
 import 'nyx_tools.dart';
@@ -404,14 +405,28 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.power_settings_new_rounded,
             title: l.nyxSecConnection,
+            color: NyxSectionColors.connection,
             initiallyExpanded: true,
             children: [
+              NyxSubHeader(l.nyxSubStartup),
               NyxRow(
                 icon: Icons.speed_rounded,
                 title: l.nyxAutoConnect,
                 toggle: settings.autoConnect,
                 onToggle: (v) => settings.update(autoConnect: v),
               ),
+              NyxRow(
+                icon: Icons.wifi_protected_setup_rounded,
+                title: l.nyxReconnect,
+                value: l.nyxAutomatic,
+              ),
+              if (android)
+                NyxRow(
+                  icon: Icons.battery_saver_outlined,
+                  title: l.nyxBattery,
+                  onTap: NyxPlatform.requestIgnoreBattery,
+                ),
+              NyxSubHeader(l.nyxSubMode),
               if (android)
                 NyxRow(
                   icon: Icons.device_hub_rounded,
@@ -427,29 +442,20 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                       _push(l.nyxSplitTunnel, () => const BypassAppsPage()),
                 ),
               NyxRow(
-                icon: Icons.wifi_protected_setup_rounded,
-                title: l.nyxReconnect,
-                value: l.nyxAutomatic,
-              ),
-              NyxRow(
                 icon: Icons.memory_rounded,
                 title: l.nyxCore,
                 value: l.nyxCoreValue,
                 onTap: () =>
                     _section(SettingsSection.connection, l.sectionConnection),
               ),
-              if (android)
-                NyxRow(
-                  icon: Icons.battery_saver_outlined,
-                  title: l.nyxBattery,
-                  onTap: NyxPlatform.requestIgnoreBattery,
-                ),
             ],
           ),
           NyxAccordion(
             icon: Icons.shield_outlined,
             title: l.nyxSecSecurity,
+            color: NyxSectionColors.security,
             children: [
+              if (android) NyxSubHeader(l.nyxSubProtection),
               if (android)
                 NyxRow(
                   icon: Icons.gpp_good_outlined,
@@ -457,6 +463,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                   subtitle: l.nyxKillSwitchHint,
                   onTap: NyxPlatform.openVpnSettings,
                 ),
+              NyxSubHeader(l.nyxSubTransparency),
               NyxRow(
                 icon: Icons.verified_outlined,
                 title: l.nyxTrust,
@@ -473,7 +480,9 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.dns_rounded,
             title: l.nyxSecNetwork,
+            color: NyxSectionColors.network,
             children: [
+              NyxSubHeader(l.nyxSubDnsIp),
               NyxRow(
                 icon: Icons.dns_rounded,
                 title: l.nyxCustomDns,
@@ -486,6 +495,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 onTap: () =>
                     _section(SettingsSection.connection, l.sectionConnection),
               ),
+              NyxSubHeader(l.nyxSubRoutingTun),
               NyxRow(
                 icon: Icons.straighten_rounded,
                 title: l.tunMtu,
@@ -503,7 +513,9 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.content_cut_rounded,
             title: l.nyxSecAntiFilter,
+            color: NyxSectionColors.antiFilter,
             children: [
+              NyxSubHeader(l.nyxSubBypass),
               NyxRow(
                 icon: Icons.flag_circle_outlined,
                 title: l.nyxBypassIran,
@@ -521,6 +533,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 title: l.warp,
                 onTap: () => _section(SettingsSection.warp, l.warp),
               ),
+              NyxSubHeader(l.nyxSubScanners),
               NyxRow(
                 icon: Icons.radar_rounded,
                 title: l.nyxCleanIp,
@@ -532,7 +545,9 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.public_rounded,
             title: l.nyxSecServers,
+            color: NyxSectionColors.servers,
             children: [
+              NyxSubHeader(l.nyxSubServers),
               NyxRow(
                 icon: Icons.public_rounded,
                 title: l.navServers,
@@ -546,6 +561,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                   ),
                 ),
               ),
+              NyxSubHeader(l.nyxSubConfigs),
               NyxRow(
                 icon: Icons.network_ping_rounded,
                 title: l.nyxPingTest,
@@ -570,12 +586,16 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                     ? null
                     : () => exportConfigs(context, widget.store),
               ),
+              // The public configs engine (sing-box; Android only).
+              if (android) const PublicEngineSettingsGroup(inline: true),
             ],
           ),
           NyxAccordion(
             icon: Icons.palette_outlined,
             title: l.nyxSecAppearance,
+            color: NyxSectionColors.appearance,
             children: [
+              NyxSubHeader(l.nyxSubLook),
               _language(l),
               NyxRow(
                 icon: Icons.palette_outlined,
@@ -586,6 +606,20 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 onTap: () =>
                     _push(l.nyxThemes, () => ThemesPage(settings: settings)),
               ),
+              if (android)
+                ListenableBuilder(
+                  listenable: NyxPrefs.instance,
+                  builder: (context, _) => NyxRow(
+                    icon: Icons.app_shortcut_rounded,
+                    title: l.nyxAppIcon,
+                    value: appIconLabel(l),
+                    onTap: () => _push(
+                      l.nyxAppIcon,
+                      () => AppIconPage(settings: settings),
+                    ),
+                  ),
+                ),
+              if (android) NyxSubHeader(l.nyxSubShortcuts),
               if (android)
                 NyxRow(
                   icon: Icons.view_sidebar_outlined,
@@ -623,7 +657,9 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.build_circle_outlined,
             title: l.nyxSecTools,
+            color: NyxSectionColors.tools,
             children: [
+              NyxSubHeader(l.nyxSubDiagnostics),
               NyxRow(
                 icon: Icons.health_and_safety_outlined,
                 title: l.nyxDoctor,
@@ -641,6 +677,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 subtitle: l.nyxErrorReportHint,
                 onTap: () => showErrorReport(context, core),
               ),
+              NyxSubHeader(l.nyxSubMaintenance),
               NyxRow(
                 icon: Icons.cleaning_services_outlined,
                 title: l.nyxClearCache,
@@ -675,7 +712,9 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.save_alt_rounded,
             title: l.nyxSecData,
+            color: NyxSectionColors.data,
             children: [
+              NyxSubHeader(l.nyxSubBackup),
               NyxRow(
                 icon: Icons.manage_accounts_outlined,
                 title: l.nyxAccountsBackup,
@@ -698,12 +737,14 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 title: l.nyxRestore,
                 onTap: _restore,
               ),
+              NyxSubHeader(l.nyxSubReset),
               ResetSettingsTile(core: core),
             ],
           ),
           NyxAccordion(
             icon: Icons.info_outline_rounded,
             title: l.nyxSecAbout,
+            color: NyxSectionColors.about,
             children: [
               NyxRow(
                 icon: Icons.support_agent_rounded,

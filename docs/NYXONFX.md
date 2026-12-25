@@ -15,38 +15,89 @@ NyxonFX is an unofficial fork of [Arman VPN](https://github.com/armanlife/arman-
 | `app/lib/nyx/nyx_theme.dart`, `nyx_look.dart`, `nyx_widgets.dart` | Neon presets, the saved look, glass cards, power button, rings |
 | `app/lib/nyx/firefox_home.dart` | Firefox 50GB: upstream's engine, quota ring, accounts, in-app sign-up / sign-in |
 | `app/lib/nyx/public_configs*.dart` | Subscription + vless/vmess/trojan/ss/hysteria2/tuic parsing, storage, TCP ping, sing-box outbound mapping |
-| `app/lib/nyx/public_tunnel.dart` | The interface a future engine answers (channel `nyx/tunnel`) |
+| `app/lib/nyx/public_tunnel.dart` | The public configs engine's Dart side (channel `nyx/tunnel`) |
 | `app/lib/nyx/providers.dart`, `tunnel_profiles.dart` | Free VPN sources: Proton VPN, WireGuard, OpenVPN, Lantern |
 | `app/lib/nyx/config_badges.dart` | VIP (fastest config, GitHub-star unlock) and Gemini badges |
 | `app/lib/nyx/onboarding.dart`, `edge_panel.dart` | Rules, permissions, Samsung Edge panel guide |
 | `app/tool/nyx/nyx_icons.py` | Makes every launcher icon from `mark_source.png` |
 
-## Public configs: what works and what is to come
+## Public configs: the sing-box engine
 
-Works now: importing subscription links and config links, storing them
-(`nyx-public-configs.json` in the app's data folder), TCP ping, choosing
-one, exporting, and turning each into a sing-box outbound
-(`PublicConfig.toSingBoxOutbound`). WireGuard and OpenVPN files import and
-are stored (`nyx-profiles.json`).
+Public configs (VLESS, VMess, Trojan, Shadowsocks, Hysteria2, TUIC) connect
+on Android through sing-box, built into the Go core.
 
-Not in this build: carrying traffic through them. The plan:
+| Path | What |
+| --- | --- |
+| `core/internal/publicbox/` | The engine: sing-box runner, share-link parser, tests, pool, auto switch, settings |
+| `core/mobile/public.go` | Its gomobile API (`Public*`) |
+| `app/android/.../PublicVpnService.kt` | The VPN for public configs; channel `nyx/tunnel` |
+| `app/lib/nyx/public_tunnel.dart` | The Dart side: `PublicTunnel` (calls), `PublicEngine` (status polling) |
+| `app/lib/nyx/public_configs_ui.dart` | Home: connect, fastest server, servers by country; Settings group |
 
-1. Add sing-box (`github.com/sagernet/sing-box`) to `core/` behind a build
-   tag, with a local SOCKS inbound on loopback and the chosen config as its
-   only outbound. The core already depends on `sagernet/sing`, `sing-tun`
-   and gVisor, so the extra size is sing-box's protocol packages
-   (roughly 10–15 MB per ABI before compression).
-2. Export `StartOutbound(json) / StopOutbound()` from `core/mobile` and
-   answer channel `nyx/tunnel` (`available`, `start`, `stop`) in Kotlin.
-3. Point the VPN's tun2socks at that SOCKS port instead of the Firefox
-   proxy's while a public config is chosen.
-4. WireGuard rides on sing-box's WireGuard endpoint. OpenVPN needs its
-   own native library (OpenVPN 3 core) and is the last step.
-5. Then the Gemini badge gets its real test: a request to
-   `https://gemini.google.com` through the config during its ping.
+**How it runs.** sing-box (`github.com/sagernet/sing-box` v1.14.11) runs a
+`mixed` inbound on `127.0.0.1:<random port>` with a random user and
+password, and the chosen config as its only outbound. `PublicVpnService`
+sets up the VPN (the app itself left out, so sing-box's own connections go
+straight out) and runs hev-socks5-tunnel on it, pointed at that inbound;
+DNS sent to the VPN is answered by hev with mapped addresses, so sing-box
+gets names and the server resolves them. Switching configs restarts only
+sing-box, on the same port, so the VPN and the tunnel never restart. The
+server names in configs are resolved with the phone's DNS (passed from
+Kotlin, followed on network changes) or else 1.1.1.1 / 8.8.8.8, whichever
+answers first. Only one VPN runs: starting public configs turns Firefox
+50GB off and the other way round (`CoreService.turnOn`); hev is shared, and
+`Tun2Socks` remembers which service started it so neither stops the
+other's tunnel.
 
-Until each step lands, the app says "coming soon" and does not pretend to
-connect.
+Only the protocols needed are registered (`registry*.go`), instead of
+sing-box's `include` package: the mixed inbound; direct, block, VLESS,
+VMess, Trojan and Shadowsocks outbounds; Hysteria2 and TUIC with the
+`with_quic` build tag; Reality and uTLS come with `with_utls`. The Android
+build (`.github/workflows/build.yml`) binds with `-tags "with_quic
+with_utls"`. Without the tags (desktop, `go build ./...`) the package still
+builds and simply lacks those protocols.
+
+**Tests.** A delay test is a HEAD request to the test URL (default
+`https://www.gstatic.com/generate_204`) through the config: through the
+running sing-box, or through a short-lived one of its own (standalone and
+batch tests, a few at a time). The exit country comes from
+`https://www.cloudflare.com/cdn-cgi/trace` (`loc=`) through the config, and
+from a flag in the config's name when that fails. On Android a config's
+ping in the lists is this real test (TCP connect elsewhere).
+
+**The pool** (`nyx-public-pool.json` in the app's data folder): the engine
+fetches public subscriptions (mahdibland/V2RayAggregator `sub/sub_merge.txt`
+and `Eternity.txt`; MatinGhanbari/v2ray-configs `all_sub.txt` and
+`super-sub.txt`; ALIILAPRO/v2rayNG-Config `sub.txt`; Pawdroid/Free-servers
+`sub`; roosterkid/openproxylist `V2RAY_BASE64.txt`; barry-far/V2ray-Config
+`Sub1.txt`), from raw.githubusercontent.com, then their jsDelivr mirror,
+then through the running config. It reads and dedupes the links (about
+11,000 unique in December 2026), checks a random sample for a TCP answer,
+tests the quickest `max_test` (200) fully with the country, and keeps the
+best 5 per country. It is fetched again every 45 minutes while connected;
+a refresh that finds nothing keeps the old pool.
+
+**Auto switch.** Every 30 s the running config is tested. Over 330 ms twice
+in a row, or 3 failures, and at least 90 s after the last switch, it moves
+to the pool's best config that answers a test, the same country first.
+
+**Settings** (`nyx-public-settings.json`, Settings › Public configs engine):
+`auto_switch`, `check_interval_sec`, `max_delay_ms`, `slow_checks`,
+`fail_checks`, `cooldown_sec`, `refresh_min`, `test_url`, `test_timeout_ms`,
+`concurrency`, `max_test`, `per_country`, `country` (preferred), `sources`
+(empty for the list above).
+
+The app says plainly that public servers are run by unknown third parties.
+
+Live check of the sources from a computer:
+
+```bash
+cd core
+go test -tags "publicbox_live with_quic with_utls" -run Live -v ./internal/publicbox/
+```
+
+Still to come: WireGuard (sing-box's endpoint) and OpenVPN for the free
+VPN sources, and the Gemini badge's real test through a config.
 
 ## Building the Android app
 
@@ -56,7 +107,7 @@ named in `app/android/app/build.gradle.kts`, a JDK 21, and gomobile.
 
 ```bash
 cd core
-gomobile bind -target=android -androidapi 24 -trimpath \
+gomobile bind -target=android -androidapi 24 -trimpath -tags "with_quic with_utls" \
   -ldflags "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=1.0.24" \
   -o ../app/android/app/libs/core.aar ./mobile
 cd ../app

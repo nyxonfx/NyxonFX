@@ -23,16 +23,25 @@ object Tun2Socks {
     private var device: ParcelFileDescriptor? = null
 
     /**
+     * Who started it: CoreService (the Firefox VPN, "core") or NyxonFX's
+     * PublicVpnService ("public"), so one never stops the other's tunnel.
+     */
+    @Volatile
+    var owner: String? = null
+        private set
+
+    /**
      * Runs the library on [tun], which this now owns, instead of a device it
      * ran on before. False, or a throw, when it could not start: [tun] is
      * closed then, which ends the VPN instead of holding the phone's traffic.
      */
     @Synchronized
-    fun start(configPath: String, tun: ParcelFileDescriptor): Boolean {
+    fun start(configPath: String, tun: ParcelFileDescriptor, by: String = "core"): Boolean {
         try {
             stop()
             System.loadLibrary("hev-socks5-tunnel")
             device = tun
+            owner = by
             if (TProxyStartService(configPath, tun.fd)) return true
         } catch (e: Throwable) {
             device = null
@@ -48,9 +57,20 @@ object Tun2Socks {
     fun stop() {
         val tun = device ?: return
         device = null
+        owner = null
         TProxyStopService()
         tun.close()
     }
+
+    /** Stops it only when [by] started it. */
+    @Synchronized
+    fun stopIf(by: String) {
+        if (owner == by) stop()
+    }
+
+    /** Whether [by]'s tunnel runs (started, and not stopped by anyone). */
+    @Synchronized
+    fun runs(by: String): Boolean = device != null && owner == by
 
     /**
      * It was started and ended without [stop], which it does only when it

@@ -106,6 +106,7 @@ class MainActivity : FlutterActivity() {
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         nyx = NyxBridge(this, flutterEngine.dartExecutor.binaryMessenger)
+        PublicVpnService.bind(this, flutterEngine.dartExecutor.binaryMessenger) // NyxonFX: channel nyx/tunnel
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app/android")
         androidChannel = channel
         channel.setMethodCallHandler { call, result ->

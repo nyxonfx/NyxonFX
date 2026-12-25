@@ -4521,19 +4521,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Import an .ovpn file or paste it'**
-  String get nyxProvOpenVpn;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Its own service; no configs to import yet'**
-  String get nyxProvLantern;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard (or OpenVPN) configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard or OpenVPN app.'**
+  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard app.'**
   String get nyxProtonSteps;
 
   /// NyxonFX
@@ -4551,13 +4539,13 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Import WireGuard / OpenVPN'**
+  /// **'Import WireGuard'**
   String get nyxImportProfile;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Choose a .conf or .ovpn file, or paste its text.'**
+  /// **'Choose a WireGuard .conf file, or paste its text.'**
   String get nyxImportProfileHint;
 
   /// NyxonFX
@@ -4569,7 +4557,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'That isn\'t a WireGuard or OpenVPN profile'**
+  /// **'That isn\'t a WireGuard profile'**
   String get nyxProfileInvalid;
 
   /// NyxonFX
@@ -4581,7 +4569,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'WireGuard & OpenVPN profiles'**
+  /// **'WireGuard profiles'**
   String get nyxProfiles;
 
   /// NyxonFX

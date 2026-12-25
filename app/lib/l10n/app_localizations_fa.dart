@@ -2552,15 +2552,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxProvWireGuard => 'واردکردن فایل ‎.conf یا چسباندن آن';
 
   @override
-  String get nyxProvOpenVpn => 'واردکردن فایل ‎.ovpn یا چسباندن آن';
-
-  @override
-  String get nyxProvLantern =>
-      'سرویس اختصاصی؛ هنوز کانفیگی برای واردکردن ندارد';
-
-  @override
   String get nyxProtonSteps =>
-      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard (یا OpenVPN) برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید. اتصال از طریق آن به‌زودی می‌آید؛ تا آن زمان می‌توانید در برنامه WireGuard یا OpenVPN از آن استفاده کنید.';
+      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید. اتصال از طریق آن به‌زودی می‌آید؛ تا آن زمان می‌توانید در برنامه WireGuard از آن استفاده کنید.';
 
   @override
   String get nyxProtonSignUp => 'ساخت حساب رایگان';
@@ -2569,17 +2562,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxProtonDownloads => 'باز کردن دانلودهای Proton';
 
   @override
-  String get nyxImportProfile => 'واردکردن WireGuard / OpenVPN';
+  String get nyxImportProfile => 'واردکردن WireGuard';
 
   @override
   String get nyxImportProfileHint =>
-      'یک فایل ‎.conf یا ‎.ovpn انتخاب کنید یا متن آن را بچسبانید.';
+      'یک فایل ‎.conf وایرگارد انتخاب کنید یا متن آن را بچسبانید.';
 
   @override
   String get nyxChooseFile => 'انتخاب فایل';
 
   @override
-  String get nyxProfileInvalid => 'این یک پروفایل WireGuard یا OpenVPN نیست';
+  String get nyxProfileInvalid => 'این یک پروفایل WireGuard نیست';
 
   @override
   String nyxProfileAdded(String name) {
@@ -2587,7 +2580,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get nyxProfiles => 'پروفایل‌های WireGuard و OpenVPN';
+  String get nyxProfiles => 'پروفایل‌های WireGuard';
 
   @override
   String get nyxTunnelSoon => 'تونل به‌زودی';

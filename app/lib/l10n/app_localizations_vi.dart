@@ -2567,14 +2567,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nyxProvWireGuard => 'Import a .conf file or paste it';
 
   @override
-  String get nyxProvOpenVpn => 'Import an .ovpn file or paste it';
-
-  @override
-  String get nyxProvLantern => 'Its own service; no configs to import yet';
-
-  @override
   String get nyxProtonSteps =>
-      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard (or OpenVPN) configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard or OpenVPN app.';
+      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard app.';
 
   @override
   String get nyxProtonSignUp => 'Create free account';
@@ -2583,17 +2577,17 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nyxProtonDownloads => 'Open Proton downloads';
 
   @override
-  String get nyxImportProfile => 'Import WireGuard / OpenVPN';
+  String get nyxImportProfile => 'Import WireGuard';
 
   @override
   String get nyxImportProfileHint =>
-      'Choose a .conf or .ovpn file, or paste its text.';
+      'Choose a WireGuard .conf file, or paste its text.';
 
   @override
   String get nyxChooseFile => 'Choose file';
 
   @override
-  String get nyxProfileInvalid => 'That isn\'t a WireGuard or OpenVPN profile';
+  String get nyxProfileInvalid => 'That isn\'t a WireGuard profile';
 
   @override
   String nyxProfileAdded(String name) {
@@ -2601,7 +2595,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get nyxProfiles => 'WireGuard & OpenVPN profiles';
+  String get nyxProfiles => 'WireGuard profiles';
 
   @override
   String get nyxTunnelSoon => 'tunnel soon';

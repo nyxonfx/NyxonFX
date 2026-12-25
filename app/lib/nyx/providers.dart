@@ -65,7 +65,6 @@ class ProviderContext {
 
 const protonSignUpUrl = 'https://account.protonvpn.com/signup';
 const protonDownloadsUrl = 'https://account.protonvpn.com/downloads';
-const lanternUrl = 'https://lantern.io/';
 
 final nyxProviders = <VpnProvider>[
   VpnProvider(
@@ -104,24 +103,6 @@ final nyxProviders = <VpnProvider>[
     description: (l) => l.nyxProvWireGuard,
     open: (context, p) => showImportProfile(context, p.profiles),
   ),
-  VpnProvider(
-    id: 'openvpn',
-    name: 'OpenVPN',
-    icon: Icons.lock_open_rounded,
-    color: const Color(0xFFFF8A00),
-    stage: ProviderStage.importOnly,
-    description: (l) => l.nyxProvOpenVpn,
-    open: (context, p) => showImportProfile(context, p.profiles),
-  ),
-  VpnProvider(
-    id: 'lantern',
-    name: 'Lantern',
-    icon: Icons.light_rounded,
-    color: const Color(0xFFFFC83D),
-    stage: ProviderStage.comingSoon,
-    description: (l) => l.nyxProvLantern,
-    open: (context, p) => openLink(context, lanternUrl),
-  ),
 ];
 
 String stageLabel(AppLocalizations l, ProviderStage s) => switch (s) {
@@ -131,7 +112,7 @@ String stageLabel(AppLocalizations l, ProviderStage s) => switch (s) {
 };
 
 /// Proton VPN's free plan: sign up in the in-app browser, then download a
-/// WireGuard or OpenVPN file from Proton's downloads page and import it.
+/// WireGuard file from Proton's downloads page and import it.
 Future<void> _openProton(BuildContext context, ProviderContext p) async {
   final l = AppLocalizations.of(context);
   await showModalBottomSheet<void>(
@@ -261,8 +242,8 @@ class _WebPageState extends State<_WebPage> {
   );
 }
 
-/// Imports a WireGuard (.conf) or OpenVPN (.ovpn) profile: from a file
-/// (Android's picker) or pasted.
+/// Imports a WireGuard (.conf) profile: from a file (Android's picker) or
+/// pasted. OpenVPN files are not offered: no engine here can carry them.
 Future<void> showImportProfile(
   BuildContext context,
   TunnelProfileStore store, {
@@ -293,7 +274,7 @@ Future<void> showImportProfile(
               textDirection: TextDirection.ltr,
               style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
               decoration: const InputDecoration(
-                hintText: '[Interface] … / client …',
+                hintText: '[Interface] …',
               ),
             ),
             if (Platform.isAndroid)
@@ -333,7 +314,11 @@ Future<void> showImportProfile(
   );
   text.dispose();
   if (input == null || input.trim().isEmpty) return;
-  // A config link pasted here goes to the public configs instead.
+  // OpenVPN is not offered: nothing in this app can connect through it.
+  if (parseProfile(input)?.kind != ProfileKind.wireguard) {
+    messenger.showSnackBar(SnackBar(content: Text(l.nyxProfileInvalid)));
+    return;
+  }
   final added = await store.add(input, source: source);
   messenger.showSnackBar(
     SnackBar(
@@ -344,7 +329,7 @@ Future<void> showImportProfile(
   );
 }
 
-/// The free VPN sources, and the WireGuard / OpenVPN profiles imported.
+/// The free VPN sources, and the WireGuard profiles imported.
 class ProvidersSection extends StatelessWidget {
   const ProvidersSection({super.key, required this.sources});
 
@@ -381,17 +366,15 @@ class ProvidersSection extends StatelessWidget {
               ),
             ),
           ),
-          if (sources.profiles.profiles.isNotEmpty) ...[
+          if (_wireguard(sources.profiles).isNotEmpty) ...[
             const SizedBox(height: 14),
             NyxGroup(
               title: l.nyxProfiles,
               children: [
-                for (final p in sources.profiles.profiles)
+                for (final p in _wireguard(sources.profiles))
                   ListTile(
                     leading: Icon(
-                      p.kind == ProfileKind.wireguard
-                          ? Icons.vpn_key_rounded
-                          : Icons.lock_open_rounded,
+                      Icons.vpn_key_rounded,
                       color: NyxScope.of(context).accent,
                     ),
                     title: Text(
@@ -424,6 +407,13 @@ class ProvidersSection extends StatelessWidget {
     );
   }
 }
+
+/// The saved profiles the app shows: WireGuard only (an OpenVPN file saved
+/// by an earlier version stays in the file but is not listed).
+List<TunnelProfile> _wireguard(TunnelProfileStore store) => [
+  for (final p in store.profiles)
+    if (p.kind == ProfileKind.wireguard) p,
+];
 
 class _ProviderCard extends StatelessWidget {
   const _ProviderCard({required this.provider, required this.onTap});

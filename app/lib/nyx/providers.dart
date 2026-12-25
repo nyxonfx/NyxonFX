@@ -273,9 +273,7 @@ Future<void> showImportProfile(
               maxLines: 10,
               textDirection: TextDirection.ltr,
               style: const TextStyle(fontFamily: 'monospace', fontSize: 12.5),
-              decoration: const InputDecoration(
-                hintText: '[Interface] …',
-              ),
+              decoration: const InputDecoration(hintText: '[Interface] …'),
             ),
             if (Platform.isAndroid)
               Align(

@@ -30,7 +30,7 @@ class AppSettings extends ChangeNotifier {
   bool firstRun = false;
 
   /// NyxonFX: the theme (preset or custom color, glass, 3D, background).
-  NyxLook look = const NyxLook();
+  NyxLook look = NyxLook.fresh;
 
   /// NyxonFX: the user accepted the rules and went through the
   /// permissions (and, on a Samsung phone, the Edge panel step).

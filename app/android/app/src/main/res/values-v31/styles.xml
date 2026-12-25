@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NyxonFX: black whatever the system theme, so nothing flashes white
+         before the animated splash. Shown while the process starts; removed
+         when Flutter draws its first frame. -->
+    <style name="LaunchTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+        <!-- Android 12+ draws its own splash (the app icon): on black. -->
+        <item name="android:windowSplashScreenBackground">@android:color/black</item>
+    </style>
+    <!-- Behind the Flutter UI while it starts and runs. -->
+    <style name="NormalTheme" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@android:color/black</item>
+    </style>
+</resources>

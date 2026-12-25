@@ -18,6 +18,7 @@ dependencies:
   material_ui: 1.11.0
   webview_flutter: ^4.14.1
   webview_windows: ^0.4.0
+  dynamic_color: ^2.1.0
 
 dev_dependencies:
   flutter_test:
@@ -41,6 +42,7 @@ flutter:
     # Cloudflare's cloud, which stands for WARP (its own logo).
     - assets/brand/cloudflare.svg
     - assets/fonts/Inter/OFL.txt
+    - assets/fonts/Orbitron/OFL.txt
 
   fonts:
     - family: Inter
@@ -52,6 +54,11 @@ flutter:
           weight: 600
         - asset: assets/fonts/Inter/Inter-Bold.ttf
           weight: 700
+    # Orbitron (SIL Open Font License 1.1, assets/fonts/Orbitron/OFL.txt),
+    # a variable font, for the splash's wordmark.
+    - family: Orbitron
+      fonts:
+        - asset: assets/fonts/Orbitron/Orbitron.ttf
     # Vazirmatn (SIL Open Font License 1.1, assets/fonts/OFL.txt) for Persian.
     - family: Vazirmatn
       fonts:

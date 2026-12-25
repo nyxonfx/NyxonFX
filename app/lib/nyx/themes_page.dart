@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_settings.dart';
 import '../l10n/app_localizations.dart';
+import 'nyx_backdrops.dart';
 import 'nyx_look.dart';
 import 'nyx_platform.dart';
 import 'nyx_theme.dart';
@@ -34,9 +35,31 @@ Color? parseHex(String s) {
   return Color(0xFF000000 | int.parse(t, radix: 16));
 }
 
-/// Themes & Colors: the presets, a custom color, the glass, 3D depth and
-/// the animated background. The launcher icon follows the preset (a
-/// custom color takes the nearest preset's icon).
+String styleName(AppLocalizations l, NyxStyle s) => switch (s) {
+  NyxStyle.midnightTeal => l.nyxStyleMidnightTeal,
+  NyxStyle.neon3d => l.nyxStyleNeon3d,
+  NyxStyle.aurora => l.nyxStyleAurora,
+  NyxStyle.obsidian => l.nyxStyleObsidian,
+  NyxStyle.eclipse => l.nyxStyleEclipse,
+};
+
+String paletteName(AppLocalizations l, NyxPalette p) => switch (p.id) {
+  'midnightTeal' => l.nyxPaletteMidnightTeal,
+  'auroraViolet' => l.nyxPaletteAuroraViolet,
+  'obsidianMagenta' => l.nyxPaletteObsidianMagenta,
+  'limeVolt' => l.nyxPaletteLimeVolt,
+  'eclipseGold' => l.nyxPaletteEclipseGold,
+  'sunsetCoral' => l.nyxPaletteSunsetCoral,
+  'crimsonPulse' => l.nyxPaletteCrimsonPulse,
+  'oceanBlue' => l.nyxPaletteOceanBlue,
+  'arcticFrost' => l.nyxPaletteArcticFrost,
+  _ => p.id,
+};
+
+/// Themes & Colors: a live preview, the styles (whole looks), the color
+/// palettes (the neon presets, curated palettes, a custom color), AMOLED
+/// black, Dynamic color, and the glass. The launcher icon follows the
+/// preset (any other color takes the nearest preset's icon).
 class ThemesPage extends StatelessWidget {
   const ThemesPage({super.key, required this.settings});
 
@@ -46,31 +69,40 @@ class ThemesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return ListenableBuilder(
-      listenable: settings,
+      listenable: Listenable.merge([settings, NyxDynamic.color]),
       builder: (context, _) {
         final look = settings.look;
         final accent = look.accent;
+        final fromWallpaper = look.wallpaper != null;
+        final style = look.styleValue;
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
           children: [
-            NyxGlass(
-              skew: -0.1,
-              padding: const EdgeInsets.symmetric(vertical: 22),
-              child: Column(
-                children: [
-                  const NyxLogo(size: 112),
-                  const SizedBox(height: 14),
-                  Text(
-                    look.customAccent == null
-                        ? l.nyxIconFollowsTheme
-                        : l.nyxIconNearest(presetName(l, look.iconPreset)),
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: NyxColors.muted),
-                  ),
-                ],
+            _PreviewCard(look: look),
+            const SizedBox(height: 20),
+            _SectionTitle(l.nyxStyles),
+            SizedBox(
+              height: 150,
+              child: ListView.separated(
+                scrollDirection: Axis.horizontal,
+                itemCount: NyxStyle.values.length,
+                separatorBuilder: (_, _) => const SizedBox(width: 12),
+                itemBuilder: (context, i) {
+                  final st = NyxStyle.values[i];
+                  return _StyleCard(
+                    look: look.withStyle(st).copyWith(
+                      dynamicColor: look.dynamicColor,
+                    ),
+                    name: styleName(l, st),
+                    selected: st == style,
+                    onTap: () => applyLook(settings, look.withStyle(st)),
+                  );
+                },
               ),
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 20),
+            _SectionTitle(l.nyxColorPalettes),
+            _SubTitle(l.nyxNeonPresets),
             GridView.count(
               crossAxisCount: 3,
               shrinkWrap: true,
@@ -84,10 +116,38 @@ class ThemesPage extends StatelessWidget {
                     preset: p,
                     name: presetName(l, p),
                     selected:
-                        look.customAccent == null && look.presetValue == p,
+                        !fromWallpaper &&
+                        look.customAccent == null &&
+                        look.presetValue == p,
                     onTap: () => applyLook(
                       settings,
-                      look.copyWith(preset: p.name, clearCustom: true),
+                      look.copyWith(
+                        preset: p.name,
+                        clearCustom: true,
+                        dynamicColor: false,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            _SubTitle(l.nyxCuratedPalettes),
+            GridView.count(
+              crossAxisCount: 3,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
+              childAspectRatio: 1.15,
+              children: [
+                for (final p in NyxPalette.values)
+                  _PaletteChip(
+                    palette: p,
+                    name: paletteName(l, p),
+                    selected: !fromWallpaper && look.palette == p.id,
+                    onTap: () => applyLook(
+                      settings,
+                      look.withPalette(p).copyWith(dynamicColor: false),
                     ),
                   ),
               ],
@@ -143,6 +203,29 @@ class ThemesPage extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             NyxGroup(
+              title: l.nyxDisplay,
+              children: [
+                NyxRow(
+                  icon: Icons.contrast_rounded,
+                  title: l.nyxAmoled,
+                  subtitle: l.nyxAmoledHint,
+                  toggle: look.amoled,
+                  onToggle: (v) =>
+                      settings.update(look: look.copyWith(amoled: v)),
+                ),
+                // Only where the phone has wallpaper colors (Android 12+).
+                if (NyxDynamic.color.value != null)
+                  NyxRow(
+                    icon: Icons.wallpaper_rounded,
+                    title: l.nyxDynamicColor,
+                    subtitle: l.nyxDynamicColorHint,
+                    toggle: look.dynamicColor,
+                    onToggle: (v) =>
+                        applyLook(settings, look.copyWith(dynamicColor: v)),
+                  ),
+              ],
+            ),
+            NyxGroup(
               title: l.nyxGlass,
               children: [
                 _SliderRow(
@@ -165,13 +248,15 @@ class ThemesPage extends StatelessWidget {
                   onChanged: (v) =>
                       settings.update(look: look.copyWith(blur: v)),
                 ),
-                NyxRow(
-                  icon: Icons.view_in_ar_rounded,
-                  title: l.nyx3dDepth,
-                  toggle: look.depth3d,
-                  onToggle: (v) =>
-                      settings.update(look: look.copyWith(depth3d: v)),
-                ),
+                // Leaning and tilting is 3D Neon's.
+                if (style.skewed)
+                  NyxRow(
+                    icon: Icons.view_in_ar_rounded,
+                    title: l.nyx3dDepth,
+                    toggle: look.depth3d,
+                    onToggle: (v) =>
+                        settings.update(look: look.copyWith(depth3d: v)),
+                  ),
                 NyxRow(
                   icon: Icons.auto_awesome_rounded,
                   title: l.nyxAnimatedBackground,
@@ -196,7 +281,363 @@ class ThemesPage extends StatelessWidget {
     if (picked == null) return;
     applyLook(
       settings,
-      settings.look.copyWith(customAccent: picked.toARGB32()),
+      settings.look.copyWith(
+        customAccent: picked.toARGB32(),
+        clearPalette: true,
+        dynamicColor: false,
+      ),
+    );
+  }
+}
+
+class _SectionTitle extends StatelessWidget {
+  const _SectionTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
+        letterSpacing: 0.4,
+        color: NyxColors.text,
+      ),
+    ),
+  );
+}
+
+class _SubTitle extends StatelessWidget {
+  const _SubTitle(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 13.5,
+        fontWeight: FontWeight.w600,
+        color: NyxColors.muted,
+      ),
+    ),
+  );
+}
+
+/// The chosen style and palette in small: its sky, a glass card with the
+/// power button, and the launcher icon that goes with the color.
+class _PreviewCard extends StatelessWidget {
+  const _PreviewCard({required this.look});
+
+  final NyxLook look;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final style = look.styleValue;
+    final accent = look.accent;
+    final radius = BorderRadius.circular(24 * style.radiusScale);
+    final iconNote = look.customAccent == null && look.wallpaper == null
+        ? l.nyxIconFollowsTheme
+        : l.nyxIconNearest(presetName(l, look.iconPreset));
+    return Semantics(
+      label: l.nyxPreview,
+      child: Container(
+        height: 236,
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          border: Border.all(color: accent.withValues(alpha: 0.55)),
+          boxShadow: [
+            BoxShadow(
+              color: accent.withValues(alpha: 0.25 * style.glow),
+              blurRadius: 24,
+              spreadRadius: -4,
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              CustomPaint(
+                painter: NyxSkyPainter(
+                  backdrop: style.backdrop,
+                  accent: accent,
+                  partner: style.partner,
+                  amoled: look.amoled,
+                  t: 0.3,
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(14),
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 11,
+                      child: IgnorePointer(
+                        child: NyxGlass(
+                          skew: -0.08,
+                          tilt: false,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 10,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const NyxWordmark(size: 15),
+                              const SizedBox(height: 4),
+                              NyxPowerButton(
+                                on: true,
+                                busy: false,
+                                onTap: null,
+                                size: 84,
+                              ),
+                              Text(
+                                l.nyxPreviewProtected,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: NyxColors.text,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      flex: 9,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const NyxLogo(size: 76),
+                          const SizedBox(height: 10),
+                          Text(
+                            styleName(l, style),
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            style: TextStyle(
+                              color: accent,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 14.5,
+                              shadows: [
+                                Shadow(
+                                  color: accent.withValues(alpha: 0.6),
+                                  blurRadius: 10,
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            iconNote,
+                            textAlign: TextAlign.center,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: NyxColors.muted,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A style to choose: its own sky and a glass sample, in its palette.
+class _StyleCard extends StatelessWidget {
+  const _StyleCard({
+    required this.look,
+    required this.name,
+    required this.selected,
+    required this.onTap,
+  });
+
+  /// The look with this style (and its palette).
+  final NyxLook look;
+  final String name;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = look.styleValue;
+    final accent = look.accent;
+    final radius = BorderRadius.circular(18);
+    return NyxScope(
+      look: look,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: name,
+        child: GestureDetector(
+          onTap: onTap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 112,
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              border: Border.all(
+                color: selected ? accent : Colors.white.withValues(alpha: 0.15),
+                width: selected ? 2 : 1,
+              ),
+              boxShadow: [
+                if (selected)
+                  BoxShadow(
+                    color: accent.withValues(alpha: 0.45),
+                    blurRadius: 18,
+                    spreadRadius: -2,
+                  ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CustomPaint(
+                    painter: NyxSkyPainter(
+                      backdrop: style.backdrop,
+                      accent: accent,
+                      partner: style.partner,
+                      amoled: look.amoled,
+                      t: 0.3,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+                    child: Column(
+                      children: [
+                        Expanded(
+                          child: NyxGlass(
+                            skew: -0.12,
+                            tilt: false,
+                            padding: EdgeInsets.zero,
+                            radius: 14,
+                            child: Center(
+                              child: Icon(
+                                Icons.power_settings_new_rounded,
+                                color: accent,
+                                size: 30,
+                                shadows: [
+                                  Shadow(color: accent, blurRadius: 14),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          name,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: NyxColors.text,
+                            fontWeight: FontWeight.w600,
+                            fontSize: 12.5,
+                            height: 1.15,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (selected)
+                    PositionedDirectional(
+                      top: 6,
+                      end: 6,
+                      child: Icon(
+                        Icons.check_circle_rounded,
+                        size: 18,
+                        color: accent,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A curated palette: its swatch, glowing, and its name.
+class _PaletteChip extends StatelessWidget {
+  const _PaletteChip({
+    required this.palette,
+    required this.name,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final NyxPalette palette;
+  final String name;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = palette.color;
+    return NyxGlass(
+      skew: -0.14,
+      tilt: false,
+      color: c,
+      glow: selected ? 1 : 0.7,
+      selected: selected,
+      onTap: onTap,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 32,
+            height: 32,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [c, palette.partner],
+              ),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.6)),
+              boxShadow: [
+                BoxShadow(color: c.withValues(alpha: 0.7), blurRadius: 10),
+              ],
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w600,
+              color: selected ? onAccent(c) : NyxColors.text,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

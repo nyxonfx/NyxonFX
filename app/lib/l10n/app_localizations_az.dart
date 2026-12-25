@@ -2779,4 +2779,84 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get nyxRestoreInvalid => 'That isn\'t a NyxonFX backup';
+
+  @override
+  String get nyxStyles => 'Styles';
+
+  @override
+  String get nyxStyleMidnightTeal => 'Midnight Teal Glass';
+
+  @override
+  String get nyxStyleNeon3d => '3D Neon';
+
+  @override
+  String get nyxStyleAurora => 'Aurora';
+
+  @override
+  String get nyxStyleObsidian => 'Obsidian Neon';
+
+  @override
+  String get nyxStyleEclipse => 'Eclipse';
+
+  @override
+  String get nyxColorPalettes => 'Color palettes';
+
+  @override
+  String get nyxNeonPresets => 'Neon presets';
+
+  @override
+  String get nyxCuratedPalettes => 'Curated palettes';
+
+  @override
+  String get nyxPaletteMidnightTeal => 'Midnight Teal';
+
+  @override
+  String get nyxPaletteAuroraViolet => 'Aurora Violet';
+
+  @override
+  String get nyxPaletteObsidianMagenta => 'Obsidian Pink';
+
+  @override
+  String get nyxPaletteLimeVolt => 'Lime Volt';
+
+  @override
+  String get nyxPaletteEclipseGold => 'Eclipse Gold';
+
+  @override
+  String get nyxPaletteSunsetCoral => 'Sunset Coral';
+
+  @override
+  String get nyxPaletteCrimsonPulse => 'Crimson Pulse';
+
+  @override
+  String get nyxPaletteOceanBlue => 'Ocean Blue';
+
+  @override
+  String get nyxPaletteArcticFrost => 'Arctic Frost';
+
+  @override
+  String get nyxDisplay => 'Display';
+
+  @override
+  String get nyxAmoled => 'AMOLED black';
+
+  @override
+  String get nyxAmoledHint =>
+      'Pure black backgrounds and darker glass; saves battery on OLED screens.';
+
+  @override
+  String get nyxDynamicColor => 'Dynamic color';
+
+  @override
+  String get nyxDynamicColorHint =>
+      'Takes the accent from your wallpaper (Material You).';
+
+  @override
+  String get nyxPreview => 'Live preview';
+
+  @override
+  String get nyxPreviewProtected => 'Protected';
+
+  @override
+  String get nyxSplashBy => 'by Ramin';
 }

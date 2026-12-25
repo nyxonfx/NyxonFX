@@ -96,7 +96,8 @@ class VpnApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: settings,
+    // The wallpaper's color arrives after the first frame (Dynamic).
+    listenable: Listenable.merge([settings, NyxDynamic.color]),
     builder: (context, _) => MaterialApp(
       navigatorKey: navigatorKey,
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
@@ -121,6 +122,7 @@ class VpnApp extends StatelessWidget {
             ? nyxThemeData(
                 settings.look.accent,
                 font: languageFont(locale.languageCode),
+                amoled: settings.look.amoled,
               )
             : _theme(dark ? Brightness.dark : Brightness.light, locale);
         return NyxScope(

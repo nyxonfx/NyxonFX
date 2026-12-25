@@ -1,5 +1,6 @@
-/// NyxonFX's look: the neon preset or a custom accent, and the glass
-/// settings of the Themes page. Kept in app-settings.json (AppSettings,
+/// NyxonFX's look: the style (the whole look: background, card shape,
+/// glow), the neon preset, a curated palette or a custom accent, and the
+/// glass settings of the Themes page. Kept in app-settings.json (AppSettings,
 /// key "nyx_look") beside the app's other preferences.
 class NyxLook {
   const NyxLook({
@@ -9,7 +10,24 @@ class NyxLook {
     this.blur = 24,
     this.depth3d = true,
     this.animatedBackground = true,
+    this.style = 'neon3d',
+    this.palette,
+    this.amoled = false,
+    this.dynamicColor = false,
   });
+
+  /// The style's name (NyxStyle.name).
+  final String style;
+
+  /// A curated palette's id (NyxPalette.id) when one was chosen; its color
+  /// is then [customAccent] too, so the accent and icon follow it.
+  final String? palette;
+
+  /// Pure black backgrounds and darker glass (OLED screens).
+  final bool amoled;
+
+  /// The accent from the phone's wallpaper (Android 12+, Material You).
+  final bool dynamicColor;
 
   /// The preset's name (NyxPreset.name); the launcher icon is always one
   /// of the presets, the nearest to [customAccent] when that is set.
@@ -30,6 +48,14 @@ class NyxLook {
   /// The drifting stars and aurora behind the pages.
   final bool animatedBackground;
 
+  /// A new install's look: Midnight Teal Glass in its teal. (A saved look
+  /// from before styles keeps 3D Neon, the look it had.)
+  static const fresh = NyxLook(
+    style: 'midnightTeal',
+    palette: 'midnightTeal',
+    customAccent: 0xFF1FE5D2,
+  );
+
   static const minOpacity = 0.1, maxOpacity = 0.95;
   static const maxBlur = 40.0;
 
@@ -41,6 +67,11 @@ class NyxLook {
     double? blur,
     bool? depth3d,
     bool? animatedBackground,
+    String? style,
+    String? palette,
+    bool clearPalette = false,
+    bool? amoled,
+    bool? dynamicColor,
   }) => NyxLook(
     preset: preset ?? this.preset,
     customAccent: clearCustom ? null : (customAccent ?? this.customAccent),
@@ -51,6 +82,11 @@ class NyxLook {
     blur: (blur ?? this.blur).clamp(0, maxBlur),
     depth3d: depth3d ?? this.depth3d,
     animatedBackground: animatedBackground ?? this.animatedBackground,
+    style: style ?? this.style,
+    // A preset or a picked color is not a palette any more.
+    palette: clearPalette || clearCustom ? palette : (palette ?? this.palette),
+    amoled: amoled ?? this.amoled,
+    dynamicColor: dynamicColor ?? this.dynamicColor,
   );
 
   Map<String, Object?> toJson() => {
@@ -60,10 +96,14 @@ class NyxLook {
     'blur': blur,
     'depth_3d': depth3d,
     'animated_background': animatedBackground,
+    'style': style,
+    'palette': palette,
+    'amoled': amoled,
+    'dynamic_color': dynamicColor,
   };
 
   static NyxLook fromJson(Object? j) {
-    if (j is! Map<String, Object?>) return const NyxLook();
+    if (j is! Map<String, Object?>) return fresh;
     double number(Object? v, double fallback) =>
         v is num ? v.toDouble() : fallback;
     return const NyxLook().copyWith(
@@ -75,6 +115,10 @@ class NyxLook {
       blur: number(j['blur'], 24),
       depth3d: j['depth_3d'] != false,
       animatedBackground: j['animated_background'] != false,
+      style: j['style'] is String ? j['style']! as String : null,
+      palette: j['palette'] is String ? j['palette']! as String : null,
+      amoled: j['amoled'] == true,
+      dynamicColor: j['dynamic_color'] == true,
     );
   }
 }

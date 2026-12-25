@@ -2763,4 +2763,84 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxRestoreInvalid => 'این یک پشتیبان NyxonFX نیست';
+
+  @override
+  String get nyxStyles => 'سبک‌ها';
+
+  @override
+  String get nyxStyleMidnightTeal => 'شیشه‌ی فیروزه‌ای نیمه‌شب';
+
+  @override
+  String get nyxStyleNeon3d => 'نئون سه‌بعدی';
+
+  @override
+  String get nyxStyleAurora => 'شفق';
+
+  @override
+  String get nyxStyleObsidian => 'نئون ابسیدین';
+
+  @override
+  String get nyxStyleEclipse => 'کسوف';
+
+  @override
+  String get nyxColorPalettes => 'پالت‌های رنگ';
+
+  @override
+  String get nyxNeonPresets => 'رنگ‌های نئون';
+
+  @override
+  String get nyxCuratedPalettes => 'پالت‌های منتخب';
+
+  @override
+  String get nyxPaletteMidnightTeal => 'فیروزه‌ای نیمه‌شب';
+
+  @override
+  String get nyxPaletteAuroraViolet => 'بنفش شفق';
+
+  @override
+  String get nyxPaletteObsidianMagenta => 'سرخابی ابسیدین';
+
+  @override
+  String get nyxPaletteLimeVolt => 'لیمویی برقی';
+
+  @override
+  String get nyxPaletteEclipseGold => 'طلایی کسوف';
+
+  @override
+  String get nyxPaletteSunsetCoral => 'مرجانی غروب';
+
+  @override
+  String get nyxPaletteCrimsonPulse => 'زرشکی';
+
+  @override
+  String get nyxPaletteOceanBlue => 'آبی اقیانوس';
+
+  @override
+  String get nyxPaletteArcticFrost => 'یخ قطبی';
+
+  @override
+  String get nyxDisplay => 'نمایش';
+
+  @override
+  String get nyxAmoled => 'سیاه AMOLED';
+
+  @override
+  String get nyxAmoledHint =>
+      'پس‌زمینه‌ی کاملا سیاه و شیشه‌ی تیره‌تر؛ در صفحه‌های OLED باتری کمتری مصرف می‌شود.';
+
+  @override
+  String get nyxDynamicColor => 'رنگ پویا';
+
+  @override
+  String get nyxDynamicColorHint =>
+      'رنگ اصلی را از کاغذدیواری گوشی می‌گیرد (Material You).';
+
+  @override
+  String get nyxPreview => 'پیش‌نمایش زنده';
+
+  @override
+  String get nyxPreviewProtected => 'محافظت‌شده';
+
+  @override
+  String get nyxSplashBy => 'ساخته‌ی رامین';
 }

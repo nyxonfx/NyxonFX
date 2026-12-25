@@ -4895,6 +4895,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'That isn\'t a NyxonFX backup'**
   String get nyxRestoreInvalid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Styles'**
+  String get nyxStyles;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Teal Glass'**
+  String get nyxStyleMidnightTeal;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'3D Neon'**
+  String get nyxStyleNeon3d;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora'**
+  String get nyxStyleAurora;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Obsidian Neon'**
+  String get nyxStyleObsidian;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipse'**
+  String get nyxStyleEclipse;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Color palettes'**
+  String get nyxColorPalettes;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Neon presets'**
+  String get nyxNeonPresets;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Curated palettes'**
+  String get nyxCuratedPalettes;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Teal'**
+  String get nyxPaletteMidnightTeal;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora Violet'**
+  String get nyxPaletteAuroraViolet;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Obsidian Pink'**
+  String get nyxPaletteObsidianMagenta;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Lime Volt'**
+  String get nyxPaletteLimeVolt;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Eclipse Gold'**
+  String get nyxPaletteEclipseGold;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset Coral'**
+  String get nyxPaletteSunsetCoral;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Crimson Pulse'**
+  String get nyxPaletteCrimsonPulse;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Blue'**
+  String get nyxPaletteOceanBlue;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Frost'**
+  String get nyxPaletteArcticFrost;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Display'**
+  String get nyxDisplay;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'AMOLED black'**
+  String get nyxAmoled;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Pure black backgrounds and darker glass; saves battery on OLED screens.'**
+  String get nyxAmoledHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic color'**
+  String get nyxDynamicColor;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the accent from your wallpaper (Material You).'**
+  String get nyxDynamicColorHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Live preview'**
+  String get nyxPreview;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Protected'**
+  String get nyxPreviewProtected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'by Ramin'**
+  String get nyxSplashBy;
 }
 
 class _AppLocalizationsDelegate

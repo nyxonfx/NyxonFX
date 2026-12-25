@@ -93,6 +93,8 @@ class _NyxShellState extends State<NyxShell> {
     super.initState();
     AndroidCore.homeRequests.addListener(_openHome);
     widget.core.addListener(_maybeAutoConnect);
+    // The wallpaper's color for Themes › Dynamic color (Android 12+).
+    NyxDynamic.load();
     _loadStore();
   }
 

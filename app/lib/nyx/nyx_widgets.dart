@@ -4,12 +4,12 @@ import 'dart:ui' show ImageFilter;
 import 'package:material_ui/material_ui.dart';
 
 import '../ui/widgets.dart' show OwnTopBar;
+import 'nyx_backdrops.dart';
 import 'nyx_look.dart';
 import 'nyx_theme.dart';
 
-/// The deep navy space behind the pages: a glow of the accent at the top,
-/// stars, and an aurora that drifts when the look's animated background is
-/// on.
+/// The style's sky behind the pages (NyxSkyPainter): it drifts when the
+/// look's animated background is on.
 class NyxBackground extends StatefulWidget {
   const NyxBackground({super.key, required this.child});
 
@@ -47,7 +47,10 @@ class _NyxBackgroundState extends State<NyxBackground>
 
   @override
   Widget build(BuildContext context) {
-    final accent = NyxScope.of(context).accent;
+    final scope = NyxScope.of(context);
+    final accent = scope.accent;
+    final style = scope.look.styleValue;
+    final amoled = scope.look.amoled;
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -55,7 +58,13 @@ class _NyxBackgroundState extends State<NyxBackground>
           child: AnimatedBuilder(
             animation: _drift,
             builder: (context, _) => CustomPaint(
-              painter: _SpacePainter(accent: accent, t: _drift.value),
+              painter: NyxSkyPainter(
+                backdrop: style.backdrop,
+                accent: accent,
+                partner: style.partner,
+                amoled: amoled,
+                t: _drift.value,
+              ),
             ),
           ),
         ),
@@ -65,77 +74,9 @@ class _NyxBackgroundState extends State<NyxBackground>
   }
 }
 
-class _SpacePainter extends CustomPainter {
-  _SpacePainter({required this.accent, required this.t});
-
-  final Color accent;
-  final double t;
-
-  static final _stars = List.generate(90, (i) {
-    final r = math.Random(i * 7919 + 13);
-    return (r.nextDouble(), r.nextDouble(), r.nextDouble());
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [NyxColors.deep, NyxColors.navy, NyxColors.space],
-          stops: [0, 0.45, 1],
-        ).createShader(rect),
-    );
-    // The aurora: two soft blobs of the accent drifting slowly.
-    final a = t * 2 * math.pi;
-    void blob(Offset c, double radius, double alpha) => canvas.drawCircle(
-      c,
-      radius,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            accent.withValues(alpha: alpha),
-            accent.withValues(alpha: 0),
-          ],
-        ).createShader(Rect.fromCircle(center: c, radius: radius)),
-    );
-    blob(
-      Offset(
-        size.width * (0.25 + 0.1 * math.sin(a)),
-        size.height * (0.12 + 0.04 * math.cos(a)),
-      ),
-      size.width * 0.75,
-      0.22,
-    );
-    blob(
-      Offset(
-        size.width * (0.85 + 0.08 * math.cos(a * 1.3)),
-        size.height * (0.62 + 0.05 * math.sin(a)),
-      ),
-      size.width * 0.6,
-      0.12,
-    );
-    final star = Paint();
-    for (final (x, y, z) in _stars) {
-      final twinkle = 0.35 + 0.65 * (0.5 + 0.5 * math.sin(a * 3 + z * 20));
-      star.color = Colors.white.withValues(alpha: 0.15 + 0.55 * z * twinkle);
-      canvas.drawCircle(
-        Offset(x * size.width, (y * size.height + t * 12 * z) % size.height),
-        0.5 + 1.1 * z,
-        star,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_SpacePainter old) => old.t != t || old.accent != accent;
-}
-
-/// A frosted glass card with a glowing neon border; with the look's 3D
-/// depth on, a tilted parallelogram in perspective (its content upright).
+/// A frosted glass card with a glowing neon border, shaped by the style:
+/// in 3D Neon with depth on, a tilted parallelogram in perspective (its
+/// content upright); in the other styles upright, rounder or sharper.
 class NyxGlass extends StatelessWidget {
   const NyxGlass({
     super.key,
@@ -175,9 +116,13 @@ class NyxGlass extends StatelessWidget {
     final scope = NyxScope.of(context);
     final look = scope.look;
     final neon = color ?? scope.accent;
-    final lean = look.depth3d ? skew : 0.0;
-    final shape = BorderRadius.circular(radius);
+    final style = look.styleValue;
+    final depth = look.is3d;
+    final lean = depth ? skew : 0.0;
+    final shape = BorderRadius.circular(radius * style.radiusScale);
     final opacity = look.glassOpacity;
+    final glow = this.glow * style.glow;
+    final amoled = look.amoled;
     Widget body = Padding(padding: padding, child: child);
     if (lean != 0) {
       // The card leans; its content does not.
@@ -204,6 +149,12 @@ class NyxGlass extends StatelessWidget {
                   neon.withValues(alpha: 0.55 + 0.35 * opacity),
                   neon.withValues(alpha: 0.25 + 0.3 * opacity),
                 ]
+              : amoled
+              // Darker glass on black: little light, most pixels off.
+              ? [
+                  Colors.white.withValues(alpha: 0.07 * opacity + 0.01),
+                  Colors.black.withValues(alpha: 0.5 * opacity),
+                ]
               : [
                   Colors.white.withValues(alpha: 0.16 * opacity + 0.02),
                   Colors.white.withValues(alpha: 0.03 * opacity),
@@ -211,7 +162,7 @@ class NyxGlass extends StatelessWidget {
         ),
         border: Border.all(
           color: neon.withValues(alpha: selected ? 0.95 : 0.25 + 0.5 * glow),
-          width: selected ? 1.8 : 1.3,
+          width: (selected ? 1.8 : 1.3) * style.border,
         ),
       ),
       child: body,
@@ -226,7 +177,7 @@ class NyxGlass extends StatelessWidget {
               blurRadius: selected ? 26 : 18,
               spreadRadius: -2,
             ),
-          if (look.depth3d)
+          if (depth)
             const BoxShadow(
               color: Color(0x99000000),
               offset: Offset(0, 14),
@@ -245,7 +196,7 @@ class NyxGlass extends StatelessWidget {
             : surface,
       ),
     );
-    if (!look.depth3d) return card;
+    if (!depth) return card;
     final m = Matrix4.identity();
     if (tilt) {
       m
@@ -516,7 +467,8 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
     final accent = scope.accent;
     final glow = widget.on ? NyxColors.good : accent;
     final s = widget.size;
-    final depth = scope.look.depth3d;
+    final depth = scope.look.is3d;
+    final power = scope.look.styleValue.power;
     return Semantics(
       button: true,
       toggled: widget.on,
@@ -535,14 +487,25 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
             child: AnimatedBuilder(
               animation: _spin,
               builder: (context, _) => CustomPaint(
-                painter: _OrbitPainter(
-                  color: glow,
-                  accent: accent,
-                  t: _spin.value,
-                  depth: depth,
-                ),
+                // Eclipse's corona is its ring.
+                painter: power == NyxPowerLook.corona
+                    ? null
+                    : _OrbitPainter(
+                        color: power == NyxPowerLook.solid ? accent : glow,
+                        accent: accent,
+                        t: _spin.value,
+                        depth: depth,
+                      ),
                 child: Center(
-                  child: Container(
+                  child: power != NyxPowerLook.orbit
+                      ? _StyledDisc(
+                          power: power,
+                          accent: accent,
+                          on: widget.on,
+                          busy: widget.busy,
+                          size: s,
+                        )
+                      : Container(
                     width: s,
                     height: s,
                     decoration: BoxDecoration(
@@ -603,6 +566,150 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
       ),
     );
   }
+}
+
+/// The power button's disc in the styles other than 3D Neon: Midnight's
+/// calm solid glow (filled when on), Obsidian's hexagon in a ring and
+/// Eclipse's dark disc in a corona.
+class _StyledDisc extends StatelessWidget {
+  const _StyledDisc({
+    required this.power,
+    required this.accent,
+    required this.on,
+    required this.busy,
+    required this.size,
+  });
+
+  final NyxPowerLook power;
+  final Color accent;
+  final bool on;
+  final bool busy;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = size;
+    final solidOn = power == NyxPowerLook.solid && on;
+    // Midnight shows "on" in its own color; the others in green.
+    final glow = power == NyxPowerLook.solid || !on ? accent : NyxColors.good;
+    final iconColor = solidOn ? const Color(0xFF06203A) : Colors.white;
+    final Widget icon = busy
+        ? SizedBox.square(
+            dimension: s * 0.36,
+            child: CircularProgressIndicator(
+              strokeWidth: 4,
+              color: solidOn ? iconColor : glow,
+            ),
+          )
+        : Icon(
+            Icons.power_settings_new_rounded,
+            size: s * 0.42,
+            color: power == NyxPowerLook.solid && !on ? glow : iconColor,
+            shadows: solidOn ? null : [Shadow(color: glow, blurRadius: 16)],
+          );
+    final BoxDecoration decoration;
+    switch (power) {
+      case NyxPowerLook.solid:
+        decoration = BoxDecoration(
+          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: on
+                ? [Color.lerp(accent, Colors.white, 0.35)!, accent]
+                : [
+                    Colors.white.withValues(alpha: 0.12),
+                    Colors.white.withValues(alpha: 0.04),
+                  ],
+          ),
+          border: Border.all(
+            color: accent.withValues(alpha: on ? 0.9 : 0.7),
+            width: 2,
+          ),
+          boxShadow: [
+            BoxShadow(
+              color: accent.withValues(alpha: on ? 0.6 : 0.3),
+              blurRadius: on ? 40 : 22,
+              spreadRadius: on ? 2 : 0,
+            ),
+          ],
+        );
+      case NyxPowerLook.corona:
+        decoration = BoxDecoration(
+          shape: BoxShape.circle,
+          color: Colors.black,
+          border: Border.all(color: glow.withValues(alpha: 0.7), width: 1.5),
+          boxShadow: [
+            BoxShadow(
+              color: glow.withValues(alpha: on ? 0.85 : 0.55),
+              blurRadius: on ? 60 : 38,
+              spreadRadius: on ? 8 : 3,
+            ),
+          ],
+        );
+      case NyxPowerLook.hex:
+      case NyxPowerLook.orbit:
+        decoration = BoxDecoration(
+          shape: BoxShape.circle,
+          color: const Color(0xFF0A0A0F),
+          border: Border.all(color: glow.withValues(alpha: 0.9), width: 2.5),
+          boxShadow: [
+            BoxShadow(
+              color: glow.withValues(alpha: on ? 0.7 : 0.4),
+              blurRadius: on ? 40 : 24,
+            ),
+          ],
+        );
+    }
+    return Container(
+      width: s,
+      height: s,
+      decoration: decoration,
+      child: power == NyxPowerLook.hex
+          ? CustomPaint(
+              painter: _HexPainter(color: glow),
+              child: Center(child: icon),
+            )
+          : Center(child: icon),
+    );
+  }
+}
+
+/// Obsidian's hexagon inside the power button's ring.
+class _HexPainter extends CustomPainter {
+  _HexPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide * 0.34;
+    final hex = Path();
+    for (var i = 0; i < 6; i++) {
+      final a = math.pi / 6 + i * math.pi / 3;
+      final p = c + Offset(math.cos(a), math.sin(a)) * r;
+      i == 0 ? hex.moveTo(p.dx, p.dy) : hex.lineTo(p.dx, p.dy);
+    }
+    hex.close();
+    canvas.drawPath(
+      hex,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [const Color(0xFF2A2A33), const Color(0xFF0E0E14)],
+        ).createShader(Rect.fromCircle(center: c, radius: r)),
+    );
+    canvas.drawPath(
+      hex,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.4
+        ..color = color.withValues(alpha: 0.5),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_HexPainter old) => old.color != color;
 }
 
 class _OrbitPainter extends CustomPainter {

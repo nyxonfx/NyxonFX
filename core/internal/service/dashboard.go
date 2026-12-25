@@ -39,8 +39,14 @@ const (
 	sessionCookieName = "fvpn_session"
 	// sessionLifetime is the longest a browser keeps a cookie (Chrome caps
 	// cookie lifetimes at 400 days).
-	sessionLifetime     = 400 * 24 * time.Hour
-	failedLoginDelay    = time.Second
+	sessionLifetime  = 400 * 24 * time.Hour
+	failedLoginDelay = time.Second
+	// After maxLoginFailures wrong logins from one address within
+	// loginFailureWindow, that address is refused (429) until the window
+	// since its first failure ends: a password cannot be guessed quickly
+	// even with many connections at once.
+	maxLoginFailures    = 5
+	loginFailureWindow  = 15 * time.Minute
 	maxRequestBodyBytes = 1 << 20
 	minPasswordLength   = 6
 	// A sign-in link from the app works once, within loginLinkLifetime; at
@@ -68,10 +74,18 @@ type dashboardServer struct {
 	signedOut map[string]time.Time
 	// links are the unused sign-in links, by code, with their expiry.
 	links map[string]time.Time
+	// failures are the wrong logins by remote address in their window.
+	failures map[string]loginFailures
+}
+
+// loginFailures counts one address's wrong logins since first.
+type loginFailures struct {
+	count int
+	first time.Time
 }
 
 func newDashboardServer(d *Daemon) *dashboardServer {
-	return &dashboardServer{d: d, signedOut: make(map[string]time.Time), links: make(map[string]time.Time)}
+	return &dashboardServer{d: d, signedOut: make(map[string]time.Time), links: make(map[string]time.Time), failures: make(map[string]loginFailures)}
 }
 
 // sessionToken signs a session for cfg's login that ends at expiry.
@@ -342,14 +356,22 @@ func (s *dashboardServer) handleLogin(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]bool{"authenticated": true})
 		return
 	}
+	remote := loginRemote(r)
+	if s.loginLocked(remote, time.Now()) {
+		logx.Warn("dashboard login refused remote=%s: too many wrong logins", r.RemoteAddr)
+		writeError(w, http.StatusTooManyRequests, "too many wrong logins; try again later")
+		return
+	}
 	userOK := subtle.ConstantTimeCompare([]byte(in.Username), []byte(cfg.Dashboard.Username)) == 1
 	passOK := bcrypt.CompareHashAndPassword([]byte(cfg.Dashboard.PasswordHash), []byte(in.Password)) == nil
 	if !userOK || !passOK {
+		s.loginFailed(remote, time.Now())
 		time.Sleep(failedLoginDelay)
 		logx.Warn("dashboard login failed remote=%s", r.RemoteAddr)
 		writeError(w, http.StatusUnauthorized, "wrong username or password")
 		return
 	}
+	s.loginSucceeded(remote)
 	s.setSession(w, cfg.Dashboard)
 	writeJSON(w, http.StatusOK, map[string]bool{"authenticated": true})
 }
@@ -670,4 +692,55 @@ func readJSON(w http.ResponseWriter, r *http.Request, v any) bool {
 		return false
 	}
 	return true
+}
+
+// loginRemote is the address a login came from, without its port.
+func loginRemote(r *http.Request) string {
+	if host, _, err := net.SplitHostPort(r.RemoteAddr); err == nil {
+		return host
+	}
+	return r.RemoteAddr
+}
+
+// loginLocked reports whether remote has had maxLoginFailures wrong
+// logins within loginFailureWindow; an ended window is forgotten.
+func (s *dashboardServer) loginLocked(remote string, now time.Time) bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	f, ok := s.failures[remote]
+	if !ok {
+		return false
+	}
+	if now.Sub(f.first) >= loginFailureWindow {
+		delete(s.failures, remote)
+		return false
+	}
+	return f.count >= maxLoginFailures
+}
+
+// loginFailed counts a wrong login from remote.
+func (s *dashboardServer) loginFailed(remote string, now time.Time) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	f, ok := s.failures[remote]
+	if !ok || now.Sub(f.first) >= loginFailureWindow {
+		f = loginFailures{first: now}
+	}
+	f.count++
+	s.failures[remote] = f
+	// Old windows of other addresses go, so the map stays small.
+	if len(s.failures) > 1024 {
+		for k, v := range s.failures {
+			if now.Sub(v.first) >= loginFailureWindow {
+				delete(s.failures, k)
+			}
+		}
+	}
+}
+
+// loginSucceeded forgets remote's wrong logins.
+func (s *dashboardServer) loginSucceeded(remote string) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	delete(s.failures, remote)
 }

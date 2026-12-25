@@ -20,6 +20,7 @@ import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'onboarding.dart';
 import 'public_configs.dart';
+import 'remote_config.dart';
 import 'public_configs_ui.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
@@ -93,6 +94,7 @@ class _NyxShellState extends State<NyxShell> {
     super.initState();
     AndroidCore.homeRequests.addListener(_openHome);
     widget.core.addListener(_maybeAutoConnect);
+    RemoteConfig.instance.addListener(_remoteNotice);
     // The wallpaper's color for Themes › Dynamic color (Android 12+).
     NyxDynamic.load();
     _loadStore();
@@ -107,6 +109,8 @@ class _NyxShellState extends State<NyxShell> {
     final profiles = await TunnelProfileStore.load(dir);
     await VipUnlock.instance.load(dir);
     await NyxPrefs.instance.load(dir);
+    // The remote config: values apply silently; a notice shows once.
+    unawaited(RemoteConfig.instance.start(dir));
     store.pingTimeout = Duration(milliseconds: NyxPrefs.instance.timeoutMs);
     NyxPrefs.instance.addListener(_scheduleUpdates);
     if (!mounted) return;
@@ -124,6 +128,15 @@ class _NyxShellState extends State<NyxShell> {
 
   void _openHome() => setState(() => _tab = 0);
 
+  /// A major update, an announcement or maintenance from the remote
+  /// config, once the app is past its first screens.
+  void _remoteNotice() {
+    if (!_splashDone || !widget.settings.nyxOnboarded) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(showRemoteNotice(context));
+    });
+  }
+
   /// Settings › Auto-connect: the Firefox engine connects once when the
   /// app starts, after the first-run screens.
   void _maybeAutoConnect() {
@@ -140,6 +153,7 @@ class _NyxShellState extends State<NyxShell> {
   void dispose() {
     AndroidCore.homeRequests.removeListener(_openHome);
     widget.core.removeListener(_maybeAutoConnect);
+    RemoteConfig.instance.removeListener(_remoteNotice);
     _store?.dispose();
     _profiles?.dispose();
     _updates?.cancel();
@@ -203,7 +217,12 @@ class _NyxShellState extends State<NyxShell> {
   Widget build(BuildContext context) {
     final settings = widget.settings;
     if (!_splashDone) {
-      return NyxSplash(onDone: () => setState(() => _splashDone = true));
+      return NyxSplash(
+        onDone: () {
+          setState(() => _splashDone = true);
+          _remoteNotice();
+        },
+      );
     }
     if (!settings.nyxOnboarded) return NyxRulesPage(settings: settings);
     if (settings.firstRun && widget.core.status != null) {

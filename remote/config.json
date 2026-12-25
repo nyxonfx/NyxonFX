@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "announcement": null,
+  "update": {
+    "latest": "1.0.24",
+    "min": "1.0.24",
+    "major": false,
+    "url": "https://github.com/nyxonfx/NyxonFX/releases/latest",
+    "notes_fa": "",
+    "notes_en": ""
+  },
+  "public": {
+    "sources": [
+      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt",
+      "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt",
+      "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt",
+      "https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt",
+      "https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt",
+      "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+      "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt",
+      "https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt"
+    ],
+    "switch_ms": 330,
+    "refresh_min": 45,
+    "per_country": 5
+  },
+  "maintenance": null
+}

@@ -19,7 +19,110 @@ NyxonFX is an unofficial fork of [Arman VPN](https://github.com/armanlife/arman-
 | `app/lib/nyx/providers.dart`, `tunnel_profiles.dart` | Free VPN sources: Proton VPN, WireGuard, OpenVPN, Lantern |
 | `app/lib/nyx/config_badges.dart` | VIP (fastest config, GitHub-star unlock) and Gemini badges |
 | `app/lib/nyx/onboarding.dart`, `edge_panel.dart` | Rules, permissions, Samsung Edge panel guide |
-| `app/tool/nyx/nyx_icons.py` | Makes every launcher icon from `mark_source.png` |
+| `app/lib/nyx/nyx_settings_page.dart`, `nyx_accordion.dart` | Settings: color-coded accordion sections with sub-headings |
+| `app/lib/nyx/nyx_app_icon.dart` | Settings › Appearance › App icon: Auto (follows the theme) and the eight 3D icons |
+| `app/lib/nyx/remote_config.dart` | `remote/config.json`: silent values and one-time notices |
+| `app/tool/nyx/nyx_icons_3d.py` | Makes the 3D launcher icons (adaptive + legacy mipmaps, `assets/nyx/icon_*.webp`) |
+| `app/tool/nyx/nyx_icons.py` | The older flat neon icons from `mark_source.png` (overwrites the 3D ones if run) |
+
+## Features
+
+- **Home, two modes.** Public Configs (sing-box, below) and Firefox 50GB
+  (upstream's engine: quota ring, accounts with auto-switch, in-app sign-up
+  and sign-in). Both share the 3D stage (power button, location line, stat
+  pills). Each mode has its own accent, blended smoothly on a switch
+  (`NyxModeTint` in `nyx_stage.dart`): Public Configs keeps the theme's
+  accent; Firefox 50GB glows orange `#FF7139` into violet `#9059FF` (rims,
+  stage glow, quota ring, a faint background wash).
+- **Configs tab.** Subscriptions and share links, real-delay pings, VIP and
+  Gemini badges, and the free sources: Firefox 50GB, Hiddify / V2Ray,
+  Proton VPN (in Proton's purple `#6D4AFF` / lavender `#B3A2FF`: sign up,
+  download a WireGuard file, import it) and WireGuard. WireGuard profiles
+  (Proton's included) are imported and kept, but not connected yet: the
+  sing-box engine has no WireGuard endpoint registered.
+- **Themes.** Styles (3D Neon first and default, Midnight Teal, Aurora,
+  Eclipse, Obsidian, ...), neon presets or a custom color, Dynamic color,
+  AMOLED black, glass opacity and blur, animated backgrounds.
+- **Settings.** Animated accordion sections, each with its own beveled
+  neon rim and icon color, and sub-headings that group related rows:
+
+  | Section | Color | Sub-headings |
+  | --- | --- | --- |
+  | Connection | cyan `#00E5FF` | Start & reconnect, How traffic goes |
+  | Security & privacy | violet `#9B5CFF` | Protection, Transparency |
+  | Network & DNS | ice `#8FD8FF` | DNS & IP, Routing & tunnel |
+  | Anti-filter | green `#39FF88` | Bypass, Scanners |
+  | Servers & configs | teal `#1FE5D2` | Servers, Configs & subscriptions, Public configs engine |
+  | Appearance | magenta `#FF2BD6` | Look (language, themes, app icon), Shortcuts & notifications |
+  | Tools & diagnostics | gold `#FFB547` | Diagnostics (Connection Doctor, logs, error report), Maintenance |
+  | Backup & data | coral `#FF7A59` | Backup, Reset |
+  | About & support | silver `#C9D3DD` | |
+
+  Also: Trust & privacy page, one-time account notice before the first
+  Firefox sign-in, sanitized error report.
+
+## App icons
+
+Eight 3D "NFX" tiles, made by `app/tool/nyx/nyx_icons_3d.py`: Cyber Cyan,
+Midnight Teal, Neon Violet, Toxic Green, Hot Magenta, Solar Gold, Ice Blue
+and Obsidian Black. Each is an Android adaptive icon
+(`mipmap-anydpi-v26/ic_launcher_<name>.xml`, foreground + background) with
+legacy `.webp` mipmaps, and an `activity-alias` in `AndroidManifest.xml`
+(`IconCyan` ... `IconObsidian`; `NyxBridge.ALIASES`). The picker
+(Settings › Appearance › App icon) shows `assets/nyx/icon_<name>.webp`.
+**Auto** follows the theme: Midnight Teal's palette gets the teal icon,
+otherwise the preset nearest to the accent; a chosen icon stays until
+changed (`app_icon` in `nyx-prefs.json`). Switching enables one alias and
+disables the others; some launchers take a few seconds, or move the icon.
+`res/raw/nyx_keep.xml` keeps every `ic_launcher*` from resource shrinking.
+
+## Remote config (`remote/config.json`)
+
+The app reads `remote/config.json` from this repository's `main` branch
+(raw.githubusercontent.com, then the jsDelivr mirror) at start and every 4
+hours; a build can point elsewhere with `--dart-define=REMOTE_CONFIG_URL=`
+and `REMOTE_CONFIG_MIRROR=`. The last good copy is kept
+(`nyx-remote-config.json`); any failure keeps it or the built-in defaults,
+silently. A file whose `schema` is not `1`, or whose sections are not
+objects, is ignored.
+
+```json
+{
+  "schema": 1,
+  "update": {
+    "latest": "1.0.24", "min": "1.0.24", "major": false,
+    "url": "https://github.com/nyxonfx/NyxonFX/releases/latest",
+    "notes_fa": "", "notes_en": ""
+  },
+  "public": {
+    "sources": ["https://..."],
+    "switch_ms": 330,
+    "refresh_min": 45,
+    "per_country": 5
+  },
+  "announcement": {
+    "id": "2026-12-news", "title_fa": "", "title_en": "",
+    "body_fa": "...", "body_en": "...", "url": ""
+  },
+  "maintenance": {
+    "id": "2026-12-maint", "title_fa": "", "title_en": "",
+    "message_fa": "...", "message_en": "...", "url": ""
+  }
+}
+```
+
+- `update`: with `major: true` and `latest` newer than the app, a one-time
+  notice (`notes_*`, `url`).
+- `announcement`, `maintenance`: shown once per `id` (remembered in
+  `nyx-remote-seen.json`); `null` for none. A notice needs a body in at
+  least one language.
+- `public`: the sing-box engine's defaults. `switch_ms` (50–5000) becomes
+  `max_delay_ms`, `refresh_min` (5–1440) and `per_country` (1–50) keep
+  their names, and `sources` (https only) replaces the built-in list (the
+  default list means the engine's own). Out-of-range values keep the
+  default. They are applied silently to every setting the user has **not**
+  changed in Settings › Servers & configs › Public configs engine; what the
+  user set there always wins (`public_keys` in `nyx-prefs.json`).
 
 ## Public configs: the sing-box engine
 
@@ -81,7 +184,8 @@ a refresh that finds nothing keeps the old pool.
 in a row, or 3 failures, and at least 90 s after the last switch, it moves
 to the pool's best config that answers a test, the same country first.
 
-**Settings** (`nyx-public-settings.json`, Settings › Public configs engine):
+**Settings** (`nyx-public-settings.json`, Settings › Servers & configs ›
+Public configs engine; defaults from `remote/config.json`, see above):
 `auto_switch`, `check_interval_sec`, `max_delay_ms`, `slow_checks`,
 `fail_checks`, `cooldown_sec`, `refresh_min`, `test_url`, `test_timeout_ms`,
 `concurrency`, `max_test`, `per_country`, `country` (preferred), `sources`

@@ -5,16 +5,22 @@ import 'package:material_ui/material_ui.dart';
 import '../app_settings.dart';
 import '../l10n/app_localizations.dart';
 import 'nyx_backdrops.dart';
+import 'nyx_app_icon.dart';
 import 'nyx_look.dart';
 import 'nyx_platform.dart';
 import 'nyx_theme.dart';
+import 'nyx_tools.dart';
 import 'nyx_widgets.dart';
 
-/// Applies [look] and, when its icon preset changed, the launcher icon.
+/// Applies [look] and, when the icon follows the theme and its icon
+/// changed, the launcher icon.
 void applyLook(AppSettings settings, NyxLook look) {
-  final before = settings.look.iconPreset;
+  final before = NyxAppIcon.forLook(settings.look);
   settings.update(look: look);
-  if (look.iconPreset != before) NyxPlatform.setIcon(look.iconPreset);
+  final after = NyxAppIcon.forLook(look);
+  if (NyxPrefs.instance.appIcon == 'auto' && after != before) {
+    NyxPlatform.setIconAlias(after.alias);
+  }
 }
 
 String presetName(AppLocalizations l, NyxPreset p) => switch (p) {

@@ -1,5 +1,8 @@
 """NyxonFX launcher icons: the "NFX" neon monogram, one set per preset.
 
+NOTE: the launcher icons are now the 3D tiles made by nyx_icons_3d.py;
+running this script overwrites them with the flat neon marks.
+
 From mark_source.png (the NFX mark on a transparent background, straight
 on) this script:
 

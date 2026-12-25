@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NyxonFX's launcher icon, ice preset (tool/nyx/nyx_icons.py). -->
+<!-- NyxonFX's 3D launcher icon, ice (tool/nyx/nyx_icons_3d.py). -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@drawable/nyx_icon_background" />
     <foreground android:drawable="@mipmap/ic_launcher_ice_foreground" />

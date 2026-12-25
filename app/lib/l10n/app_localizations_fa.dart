@@ -3064,4 +3064,62 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxRemoteOpen => 'باز کردن';
+
+  @override
+  String get nyxAppIcon => 'آیکون برنامه';
+
+  @override
+  String get nyxAppIconAuto => 'خودکار (همرنگ پوسته)';
+
+  @override
+  String get nyxAppIconHint =>
+      'بعضی لانچرها چند ثانیه طول می‌کشد تا آیکون تازه را نشان دهند و ممکن است جای آن را در صفحه اصلی تغییر دهند.';
+
+  @override
+  String get nyxIconTeal => 'سبزآبی نیمه‌شب';
+
+  @override
+  String get nyxIconObsidian => 'مشکی ابسیدین';
+
+  @override
+  String get nyxSubStartup => 'شروع و اتصال دوباره';
+
+  @override
+  String get nyxSubMode => 'مسیر ترافیک';
+
+  @override
+  String get nyxSubProtection => 'محافظت';
+
+  @override
+  String get nyxSubTransparency => 'شفافیت';
+
+  @override
+  String get nyxSubDnsIp => 'DNS و IP';
+
+  @override
+  String get nyxSubRoutingTun => 'مسیریابی و تونل';
+
+  @override
+  String get nyxSubBypass => 'عبور از فیلتر';
+
+  @override
+  String get nyxSubScanners => 'اسکنرها';
+
+  @override
+  String get nyxSubLook => 'ظاهر برنامه';
+
+  @override
+  String get nyxSubShortcuts => 'میانبرها و اعلان‌ها';
+
+  @override
+  String get nyxSubDiagnostics => 'عیب‌یابی';
+
+  @override
+  String get nyxSubMaintenance => 'نگهداری';
+
+  @override
+  String get nyxSubBackup => 'پشتیبان';
+
+  @override
+  String get nyxSubReset => 'بازنشانی';
 }

@@ -44,6 +44,10 @@ class NyxPrefs extends ChangeNotifier {
   /// the first Firefox sign-in).
   bool accountNoticeOk = false;
 
+  /// The launcher icon the user chose (NyxAppIcon's name), or 'auto' to
+  /// follow the theme.
+  String appIcon = 'auto';
+
   Future<void> load(String dataDir) async {
     _file = File('$dataDir${Platform.pathSeparator}nyx-prefs.json');
     try {
@@ -56,6 +60,7 @@ class NyxPrefs extends ChangeNotifier {
           autoUpdateMinutes = m;
         }
         accountNoticeOk = j['account_notice_ok'] == true;
+        if (j['app_icon'] case final String i when i.isNotEmpty) appIcon = i;
       }
     } on FileSystemException {
       // Defaults.
@@ -70,6 +75,7 @@ class NyxPrefs extends ChangeNotifier {
     'timeout_ms': timeoutMs,
     'auto_update_minutes': autoUpdateMinutes,
     if (accountNoticeOk) 'account_notice_ok': true,
+    'app_icon': appIcon,
   };
 
   void fromJson(Map<String, Object?> j) {
@@ -86,11 +92,13 @@ class NyxPrefs extends ChangeNotifier {
     int? timeoutMs,
     int? autoUpdateMinutes,
     bool? accountNoticeOk,
+    String? appIcon,
   }) async {
     this.testUrl = testUrl ?? this.testUrl;
     this.timeoutMs = (timeoutMs ?? this.timeoutMs).clamp(500, 20000);
     this.autoUpdateMinutes = autoUpdateMinutes ?? this.autoUpdateMinutes;
     this.accountNoticeOk = accountNoticeOk ?? this.accountNoticeOk;
+    this.appIcon = appIcon ?? this.appIcon;
     notifyListeners();
     final f = _file;
     if (f == null) return;

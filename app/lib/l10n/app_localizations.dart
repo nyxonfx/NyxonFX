@@ -5447,6 +5447,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open'**
   String get nyxRemoteOpen;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'App icon'**
+  String get nyxAppIcon;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Auto (follows the theme)'**
+  String get nyxAppIconAuto;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Some launchers take a few seconds to show the new icon, and may move it on the home screen.'**
+  String get nyxAppIconHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Teal'**
+  String get nyxIconTeal;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Obsidian Black'**
+  String get nyxIconObsidian;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Start & reconnect'**
+  String get nyxSubStartup;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'How traffic goes'**
+  String get nyxSubMode;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Protection'**
+  String get nyxSubProtection;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Transparency'**
+  String get nyxSubTransparency;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'DNS & IP'**
+  String get nyxSubDnsIp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Routing & tunnel'**
+  String get nyxSubRoutingTun;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Bypass'**
+  String get nyxSubBypass;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Scanners'**
+  String get nyxSubScanners;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Look'**
+  String get nyxSubLook;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts & notifications'**
+  String get nyxSubShortcuts;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get nyxSubDiagnostics;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance'**
+  String get nyxSubMaintenance;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get nyxSubBackup;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get nyxSubReset;
 }
 
 class _AppLocalizationsDelegate

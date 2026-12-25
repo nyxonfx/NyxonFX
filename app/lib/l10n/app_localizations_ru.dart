@@ -3095,4 +3095,62 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get nyxRemoteOpen => 'Open';
+
+  @override
+  String get nyxAppIcon => 'App icon';
+
+  @override
+  String get nyxAppIconAuto => 'Auto (follows the theme)';
+
+  @override
+  String get nyxAppIconHint =>
+      'Some launchers take a few seconds to show the new icon, and may move it on the home screen.';
+
+  @override
+  String get nyxIconTeal => 'Midnight Teal';
+
+  @override
+  String get nyxIconObsidian => 'Obsidian Black';
+
+  @override
+  String get nyxSubStartup => 'Start & reconnect';
+
+  @override
+  String get nyxSubMode => 'How traffic goes';
+
+  @override
+  String get nyxSubProtection => 'Protection';
+
+  @override
+  String get nyxSubTransparency => 'Transparency';
+
+  @override
+  String get nyxSubDnsIp => 'DNS & IP';
+
+  @override
+  String get nyxSubRoutingTun => 'Routing & tunnel';
+
+  @override
+  String get nyxSubBypass => 'Bypass';
+
+  @override
+  String get nyxSubScanners => 'Scanners';
+
+  @override
+  String get nyxSubLook => 'Look';
+
+  @override
+  String get nyxSubShortcuts => 'Shortcuts & notifications';
+
+  @override
+  String get nyxSubDiagnostics => 'Diagnostics';
+
+  @override
+  String get nyxSubMaintenance => 'Maintenance';
+
+  @override
+  String get nyxSubBackup => 'Backup';
+
+  @override
+  String get nyxSubReset => 'Reset';
 }

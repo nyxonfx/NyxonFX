@@ -27,7 +27,12 @@ abstract final class NyxPlatform {
   /// Shows [preset]'s launcher icon (its activity-alias) and hides the
   /// others. Android may take a few seconds to update the launcher.
   static Future<void> setIcon(NyxPreset preset) =>
-      _call<String>('setIcon', {'alias': preset.alias});
+      setIconAlias(preset.alias);
+
+  /// Shows the launcher icon of activity-alias [alias] (IconCyan …
+  /// IconObsidian) with the same safe switch as [setIcon].
+  static Future<void> setIconAlias(String alias) =>
+      _call<String>('setIcon', {'alias': alias});
 
   static bool? _samsung;
 

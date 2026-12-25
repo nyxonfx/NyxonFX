@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
 import 'config_badges.dart';
+import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
@@ -366,34 +367,41 @@ class PublicHome extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 8),
-            Text(
-              chosen == null ? l.nyxNoConfigYet : l.nyxNotConnected,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
-                color: NyxColors.text,
+            const SizedBox(height: 6),
+            NyxStage(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    chosen == null ? l.nyxNoConfigYet : l.nyxNotConnected,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w700,
+                      color: NyxColors.text,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Center(
+                    child: NyxPowerButton(
+                      on: false,
+                      busy: false,
+                      size: 136,
+                      semanticLabel: l.nyxConnect,
+                      onTap: () => _connect(context),
+                    ),
+                  ),
+                  if (chosen != null) ...[
+                    const SizedBox(height: 8),
+                    NyxLocationLine(
+                      text: ltr(chosen.name),
+                      color: NyxColors.muted,
+                    ),
+                  ],
+                ],
               ),
             ),
-            if (chosen != null)
-              Text(
-                ltr(chosen.name),
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: NyxColors.muted),
-              ),
-            Center(
-              child: NyxPowerButton(
-                on: false,
-                busy: false,
-                size: 128,
-                semanticLabel: l.nyxConnect,
-                onTap: () => _connect(context),
-              ),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 16),
             if (shown.isEmpty)
               NyxGlass(
                 skew: -0.08,

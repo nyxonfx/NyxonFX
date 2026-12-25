@@ -196,16 +196,81 @@ class NyxGlass extends StatelessWidget {
             : surface,
       ),
     );
-    if (!depth) return card;
-    final m = Matrix4.identity();
-    if (tilt) {
-      m
-        ..setEntry(3, 2, 0.0011)
-        ..rotateX(0.05);
+    if (depth) {
+      final m = Matrix4.identity();
+      if (tilt) {
+        m
+          ..setEntry(3, 2, 0.0011)
+          ..rotateX(0.05);
+      }
+      m.multiply(Matrix4.skewX(lean));
+      card = Transform(alignment: Alignment.center, transform: m, child: card);
     }
-    m.multiply(Matrix4.skewX(lean));
-    return Transform(alignment: Alignment.center, transform: m, child: card);
+    if (onTap == null) return card;
+    return NyxPressDepth(strength: depth ? 1 : 0.6, child: card);
   }
+}
+
+/// Press depth: while a finger is down the child sinks (scales down a
+/// little and tilts back in perspective, as if pushed into the screen),
+/// and springs back on release. Pointer events pass through untouched, so
+/// the child's own taps work as before. Off when the system asks for less
+/// motion.
+class NyxPressDepth extends StatefulWidget {
+  const NyxPressDepth({super.key, required this.child, this.strength = 1});
+
+  final Widget child;
+  final double strength;
+
+  @override
+  State<NyxPressDepth> createState() => _NyxPressDepthState();
+}
+
+class _NyxPressDepthState extends State<NyxPressDepth>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _press = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 110),
+    reverseDuration: const Duration(milliseconds: 260),
+  );
+
+  @override
+  void dispose() {
+    _press.dispose();
+    super.dispose();
+  }
+
+  void _down(PointerDownEvent _) {
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return;
+    _press.forward();
+  }
+
+  void _up(PointerEvent _) => _press.reverse();
+
+  @override
+  Widget build(BuildContext context) => Listener(
+    onPointerDown: _down,
+    onPointerUp: _up,
+    onPointerCancel: _up,
+    child: AnimatedBuilder(
+      animation: _press,
+      child: widget.child,
+      builder: (context, child) {
+        final t = Curves.easeOut.transform(_press.value) * widget.strength;
+        if (t == 0) return child!;
+        final s = 1 - 0.035 * t;
+        return Transform(
+          alignment: Alignment.center,
+          transform: Matrix4.identity()
+            ..setEntry(3, 2, 0.0015)
+            ..rotateX(0.07 * t)
+            ..translateByDouble(0, 2.5 * t, 0, 1)
+            ..scaleByDouble(s, s, 1, 1),
+          child: child,
+        );
+      },
+    ),
+  );
 }
 
 /// The NyxonFX shield in the preset's color (the launcher icon's art).
@@ -364,34 +429,54 @@ class NyxSegmented extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final accent = NyxScope.of(context).accent;
+    final scope = NyxScope.of(context);
+    final accent = scope.accent;
+    // 3D Neon: tall leaning tiles, the icon over the name; the flat styles:
+    // a compact pill each.
+    final tall = scope.look.is3d;
     return Row(
       children: [
         for (var i = 0; i < items.length; i++) ...[
           if (i > 0) const SizedBox(width: 10),
           Expanded(
             child: NyxGlass(
-              skew: -0.14,
+              skew: tall ? -0.14 : -0.12,
               selected: i == index,
+              glow: i == index ? 1 : 0.45,
               onTap: () => onChanged(i),
-              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 10),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
+              padding: EdgeInsets.symmetric(
+                vertical: tall ? 16 : 13,
+                horizontal: 10,
+              ),
+              child: Flex(
+                direction: tall ? Axis.vertical : Axis.horizontal,
+                mainAxisSize: tall ? MainAxisSize.min : MainAxisSize.max,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Icon(
                     items[i].$1,
-                    size: 30,
+                    size: tall ? 32 : 22,
                     color: i == index ? onAccent(accent) : accent,
+                    shadows: [
+                      Shadow(
+                        color: (i == index ? Colors.white : accent).withValues(
+                          alpha: 0.5,
+                        ),
+                        blurRadius: 12,
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    items[i].$2,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                      color: i == index ? onAccent(accent) : NyxColors.text,
+                  SizedBox(width: tall ? 0 : 8, height: tall ? 8 : 0),
+                  Flexible(
+                    child: Text(
+                      items[i].$2,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: tall ? 15.5 : 15,
+                        color: i == index ? onAccent(accent) : NyxColors.text,
+                      ),
                     ),
                   ),
                 ],
@@ -1023,9 +1108,44 @@ class NyxPage extends StatelessWidget {
   final String title;
   final Widget child;
 
+  /// The page slides in from the reading side and turns toward the
+  /// viewer in light perspective; the page under it drifts back. Plain
+  /// fades when the system asks for less motion.
   static Route<void> route(String title, Widget Function() page) =>
-      MaterialPageRoute<void>(
-        builder: (_) => NyxPage(title: title, child: page()),
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 340),
+        reverseTransitionDuration: const Duration(milliseconds: 280),
+        pageBuilder: (_, _, _) => NyxPage(title: title, child: page()),
+        transitionsBuilder: (context, a, back, child) {
+          if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) {
+            return FadeTransition(opacity: a, child: child);
+          }
+          final rtl = Directionality.of(context) == TextDirection.rtl;
+          final side = rtl ? -1.0 : 1.0;
+          return AnimatedBuilder(
+            animation: Listenable.merge([a, back]),
+            child: child,
+            builder: (context, child) {
+              final t = Curves.easeOutCubic.transform(a.value);
+              final b = Curves.easeOutCubic.transform(back.value);
+              final m = Matrix4.identity()
+                ..setEntry(3, 2, 0.0009)
+                ..translateByDouble(side * 60 * (1 - t), 0, 0, 1)
+                ..rotateY(side * -0.18 * (1 - t))
+                ..scaleByDouble(1 - 0.04 * b, 1 - 0.04 * b, 1, 1);
+              return Opacity(
+                opacity: t.clamp(0, 1),
+                child: Transform(
+                  alignment: rtl
+                      ? Alignment.centerLeft
+                      : Alignment.centerRight,
+                  transform: m,
+                  child: child,
+                ),
+              );
+            },
+          );
+        },
       );
 
   @override

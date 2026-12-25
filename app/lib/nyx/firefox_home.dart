@@ -7,6 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/browser_signin.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart';
+import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 
@@ -52,68 +53,137 @@ class FirefoxHome extends StatelessWidget {
         core.accounts?.thresholdPercent ?? status.thresholdPercent;
     final connected = on && status.state.phase == Phase.running;
     final color = connected ? NyxColors.good : look.color;
+    final since = status.state.since;
+    final exit = status.exit;
+    final traffic = status.traffic;
+    final test = core.lastTest;
+    final ping = connected && test != null && test.ok && test.responseMs > 0
+        ? l.nyxMs(test.responseMs)
+        : '—';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
+        NyxStage(
+          glow: connected ? null : color,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    connected
+                        ? Icons.verified_user_rounded
+                        : Icons.shield_outlined,
+                    color: color,
+                    size: 24,
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      look.label,
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w700,
+                        color: NyxColors.text,
+                        shadows: [
+                          Shadow(
+                            color: color.withValues(alpha: 0.8),
+                            blurRadius: 16,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (look.hint.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    look.hint,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: NyxColors.muted),
+                  ),
+                ),
+              const SizedBox(height: 10),
+              Center(
+                child: NyxPowerButton(
+                  on: on,
+                  busy: busy,
+                  size: 136,
+                  semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
+                  onTap: busy
+                      ? null
+                      : () => runShowingErrors(context, () => core.setOn(!on)),
+                ),
+              ),
+              if (connected && since != null) ...[
+                const SizedBox(height: 4),
+                Text(
+                  ltr(_clock(DateTime.now().difference(since))),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    fontSize: 30,
+                    fontWeight: FontWeight.w600,
+                    color: NyxColors.text,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 6),
+              NyxLocationLine(
+                text: status.selectionName.isEmpty
+                    ? l.navServers
+                    : status.selectionName,
+                color: connected ? NyxColors.good : NyxColors.muted,
+                onTap: onOpenServers,
+              ),
+              if (connected && exit != null && exit.ipv4.isNotEmpty)
+                Text(
+                  l.nyxStageIp(ltr(exit.ipv4)),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 14),
         Row(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              connected ? Icons.verified_user_rounded : Icons.shield_outlined,
-              color: color,
-              size: 26,
+            Expanded(
+              child: NyxStatPill(
+                icon: Icons.south_rounded,
+                label: l.nyxStatDown,
+                value: connected && traffic != null
+                    ? ltr(formatRate(traffic.downRate))
+                    : '—',
+              ),
             ),
             const SizedBox(width: 8),
-            Flexible(
-              child: Text(
-                look.label,
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.w700,
-                  color: color,
-                  shadows: [Shadow(color: color, blurRadius: 14)],
-                ),
+            Expanded(
+              child: NyxStatPill(
+                icon: Icons.north_rounded,
+                label: l.nyxStatUp,
+                value: connected && traffic != null
+                    ? ltr(formatRate(traffic.upRate))
+                    : '—',
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: NyxStatPill(
+                icon: Icons.network_ping_rounded,
+                label: l.nyxStatPing,
+                value: ping,
               ),
             ),
           ],
         ),
-        if (look.hint.isNotEmpty)
-          Padding(
-            padding: const EdgeInsets.only(top: 4),
-            child: Text(
-              look.hint,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: NyxColors.muted),
-            ),
-          ),
-        const SizedBox(height: 6),
-        Center(
-          child: NyxPowerButton(
-            on: on,
-            busy: busy,
-            size: 128,
-            semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
-            onTap: busy
-                ? null
-                : () => runShowingErrors(context, () => core.setOn(!on)),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Center(
-          child: TextButton.icon(
-            onPressed: onOpenServers,
-            icon: const Icon(Icons.public_rounded, size: 18),
-            label: Text(
-              status.selectionName.isEmpty
-                  ? l.navServers
-                  : status.selectionName,
-            ),
-          ),
-        ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 18),
         _QuotaCard(account: active, onTap: onOpenAccounts),
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Row(
           children: [
             Expanded(
@@ -138,14 +208,15 @@ class FirefoxHome extends StatelessWidget {
             ),
           ],
         ),
-        Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Text(
-            browserSignInSupported ? l.nyxOpensInAppBrowser : '',
-            textAlign: TextAlign.center,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+        if (browserSignInSupported)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              l.nyxOpensInAppBrowser,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+            ),
           ),
-        ),
         const SizedBox(height: 12),
         _AccountsCard(
           core: core,
@@ -164,6 +235,13 @@ class FirefoxHome extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A connected time as h:mm:ss (two-digit hours past nine).
+String _clock(Duration d) {
+  if (d.isNegative) d = Duration.zero;
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${two(d.inHours)}:${two(d.inMinutes % 60)}:${two(d.inSeconds % 60)}';
 }
 
 /// The active account's 50 GB as a ring: used, of the limit, what is left,
@@ -189,21 +267,34 @@ class _QuotaCard extends StatelessWidget {
         : reset.difference(DateTime.now()).inHours / 24;
     final fraction = usage == null || usage.unlimited ? 0.0 : used / limit;
     return NyxGlass(
-      skew: -0.1,
+      skew: -0.06,
       color: NyxColors.firefoxViolet,
       onTap: onTap,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
       child: Column(
         children: [
-          Text(
-            l.nyxFreePlan(formatBytes(limit).replaceAll('.0 ', ' ')),
-            style: const TextStyle(
-              fontSize: 19,
-              fontWeight: FontWeight.w700,
-              color: NyxColors.text,
-            ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(
+                Icons.local_fire_department_rounded,
+                color: NyxColors.firefox,
+                size: 22,
+              ),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  l.nyxFreePlan(formatBytes(limit).replaceAll('.0 ', ' ')),
+                  style: const TextStyle(
+                    fontSize: 19,
+                    fontWeight: FontWeight.w700,
+                    color: NyxColors.text,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 12),
           NyxRing(
             fraction: fraction,
             size: 190,
@@ -320,9 +411,9 @@ class _AccountsCard extends StatelessWidget {
     final accent = NyxScope.of(context).accent;
     final auto = threshold > 0 && threshold < 100;
     return NyxGlass(
-      skew: -0.05,
+      skew: -0.04,
       tilt: false,
-      padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+      padding: const EdgeInsets.fromLTRB(14, 8, 8, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -374,34 +465,121 @@ class _AccountsCard extends StatelessWidget {
               Switch(value: auto, onChanged: (v) => _setAuto(context, v)),
             ],
           ),
+          if (accounts.isNotEmpty)
+            Divider(height: 10, color: accent.withValues(alpha: 0.16)),
           for (final a in accounts.take(4))
-            ListTile(
-              dense: true,
-              contentPadding: const EdgeInsetsDirectional.only(end: 8),
-              onTap: onOpen,
-              leading: Icon(
-                a.active
-                    ? Icons.radio_button_checked_rounded
-                    : Icons.radio_button_off_rounded,
-                color: a.active ? accent : NyxColors.muted,
-                size: 20,
-              ),
-              title: Text(
-                ltr(maskEmail(a.email.isEmpty ? a.name : a.email)),
-                style: const TextStyle(color: NyxColors.text),
-              ),
-              trailing: Text(
-                a.usage == null || a.usage!.unlimited
-                    ? '—'
-                    : ltr('${a.usedPercent.round()}%'),
-                style: TextStyle(
-                  color: a.needsSignIn ? NyxColors.warn : NyxColors.muted,
-                ),
-              ),
-            ),
+            _AccountRow(account: a, onTap: onOpen),
           if (accounts.length > 4)
             TextButton(onPressed: onOpen, child: Text(l.nyxSeeAll)),
         ],
+      ),
+    );
+  }
+}
+
+/// One account in the accounts card: an initial in a glowing disc, the
+/// masked address, and how much of its quota is used as a thin bar.
+class _AccountRow extends StatelessWidget {
+  const _AccountRow({required this.account, required this.onTap});
+
+  final Account account;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = NyxScope.of(context).accent;
+    final a = account;
+    final label = a.email.isEmpty ? a.name : a.email;
+    final initial = label.isEmpty ? '?' : label.characters.first.toUpperCase();
+    final metered = a.usage != null && !a.usage!.unlimited;
+    final fraction = metered ? (a.usedPercent / 100).clamp(0.0, 1.0) : 0.0;
+    final barColor = a.needsSignIn
+        ? NyxColors.warn
+        : fraction > 0.9
+        ? NyxColors.bad
+        : accent;
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(0, 7, 8, 7),
+        child: Row(
+          children: [
+            Container(
+              width: 34,
+              height: 34,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: a.active
+                      ? [accent, accent.withValues(alpha: 0.45)]
+                      : [
+                          Colors.white.withValues(alpha: 0.14),
+                          Colors.white.withValues(alpha: 0.04),
+                        ],
+                ),
+                border: Border.all(
+                  color: a.active
+                      ? accent
+                      : Colors.white.withValues(alpha: 0.18),
+                ),
+                boxShadow: a.active
+                    ? [
+                        BoxShadow(
+                          color: accent.withValues(alpha: 0.5),
+                          blurRadius: 12,
+                        ),
+                      ]
+                    : null,
+              ),
+              child: Text(
+                initial,
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  color: a.active ? onAccent(accent) : NyxColors.text,
+                ),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    ltr(maskEmail(label)),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: NyxColors.text,
+                      fontWeight: a.active ? FontWeight.w700 : FontWeight.w500,
+                    ),
+                  ),
+                  const SizedBox(height: 5),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(3),
+                    child: LinearProgressIndicator(
+                      value: fraction,
+                      minHeight: 4,
+                      color: barColor,
+                      backgroundColor: Colors.white.withValues(alpha: 0.08),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            Text(
+              metered ? ltr('${a.usedPercent.round()}%') : '—',
+              style: TextStyle(
+                color: a.needsSignIn ? NyxColors.warn : NyxColors.muted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

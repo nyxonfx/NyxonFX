@@ -75,16 +75,6 @@ enum NyxPowerLook { orbit, solid, hex, corona }
 /// it comes with. Every page draws through NyxGlass, NyxBackground and
 /// NyxPowerButton, which read the chosen style, so no page has its own.
 enum NyxStyle {
-  midnightTeal(
-    backdrop: NyxBackdrop.midnight,
-    skewed: false,
-    radiusScale: 1.2,
-    border: 1.0,
-    glow: 0.5,
-    power: NyxPowerLook.solid,
-    palette: 'midnightTeal',
-    partner: Color(0xFF3FA9FF),
-  ),
   neon3d(
     backdrop: NyxBackdrop.space,
     skewed: true,
@@ -94,6 +84,16 @@ enum NyxStyle {
     power: NyxPowerLook.orbit,
     palette: null,
     partner: Color(0xFF8B3DFF),
+  ),
+  midnightTeal(
+    backdrop: NyxBackdrop.midnight,
+    skewed: false,
+    radiusScale: 1.2,
+    border: 1.0,
+    glow: 0.5,
+    power: NyxPowerLook.solid,
+    palette: 'midnightTeal',
+    partner: Color(0xFF3FA9FF),
   ),
   aurora(
     backdrop: NyxBackdrop.aurora,

@@ -40,6 +40,10 @@ class NyxPrefs extends ChangeNotifier {
   /// Minutes between subscription updates while the app is open; 0 off.
   int autoUpdateMinutes = 0;
 
+  /// The user has read and accepted the account notice (shown once before
+  /// the first Firefox sign-in).
+  bool accountNoticeOk = false;
+
   Future<void> load(String dataDir) async {
     _file = File('$dataDir${Platform.pathSeparator}nyx-prefs.json');
     try {
@@ -51,6 +55,7 @@ class NyxPrefs extends ChangeNotifier {
             when updateChoices.contains(m)) {
           autoUpdateMinutes = m;
         }
+        accountNoticeOk = j['account_notice_ok'] == true;
       }
     } on FileSystemException {
       // Defaults.
@@ -64,6 +69,7 @@ class NyxPrefs extends ChangeNotifier {
     'test_url': testUrl,
     'timeout_ms': timeoutMs,
     'auto_update_minutes': autoUpdateMinutes,
+    if (accountNoticeOk) 'account_notice_ok': true,
   };
 
   void fromJson(Map<String, Object?> j) {
@@ -79,10 +85,12 @@ class NyxPrefs extends ChangeNotifier {
     String? testUrl,
     int? timeoutMs,
     int? autoUpdateMinutes,
+    bool? accountNoticeOk,
   }) async {
     this.testUrl = testUrl ?? this.testUrl;
     this.timeoutMs = (timeoutMs ?? this.timeoutMs).clamp(500, 20000);
     this.autoUpdateMinutes = autoUpdateMinutes ?? this.autoUpdateMinutes;
+    this.accountNoticeOk = accountNoticeOk ?? this.accountNoticeOk;
     notifyListeners();
     final f = _file;
     if (f == null) return;

@@ -2836,4 +2836,232 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxSplashBy => 'ساخته‌ی رامین';
+
+  @override
+  String get nyxSecConnection => 'اتصال';
+
+  @override
+  String get nyxSecSecurity => 'امنیت و حریم خصوصی';
+
+  @override
+  String get nyxSecNetwork => 'شبکه و DNS';
+
+  @override
+  String get nyxSecAntiFilter => 'ضدفیلتر';
+
+  @override
+  String get nyxSecServers => 'سرورها و کانفیگ‌ها';
+
+  @override
+  String get nyxSecAppearance => 'ظاهر';
+
+  @override
+  String get nyxSecTools => 'ابزارها و عیب‌یابی';
+
+  @override
+  String get nyxSecData => 'پشتیبان‌گیری و داده‌ها';
+
+  @override
+  String get nyxSecAbout => 'درباره و پشتیبانی';
+
+  @override
+  String nyxSecCount(int count) {
+    return '$count مورد';
+  }
+
+  @override
+  String get nyxAccountNoticeTitle => 'پیش از ورود';
+
+  @override
+  String get nyxAccountNoticeBody =>
+      'NyxonFX یک برنامه غیررسمی است و ساخته یا تاییدشده Mozilla نیست. استفاده از حساب Firefox از طریق آن ممکن است با قوانین Mozilla مغایر باشد و Mozilla ممکن است حساب را محدود یا مسدود کند. از حسابی استفاده کنید که از دست دادنش برایتان مهم نیست. رمز عبور شما فقط برای ورود به Mozilla به کار می‌رود و توکن‌های حساب فقط روی همین دستگاه می‌مانند.';
+
+  @override
+  String get nyxAccountNoticeAgree => 'متوجه شدم، ادامه';
+
+  @override
+  String get nyxAccountNotice => 'هشدار درباره حساب';
+
+  @override
+  String get nyxDoctor => 'عیب‌یاب اتصال';
+
+  @override
+  String get nyxDoctorHint =>
+      'با یک لمس DNS، TCP، TLS، UDP، رله و تونل را آزمایش می‌کند و علت مشکل را توضیح می‌دهد';
+
+  @override
+  String get nyxDoctorRun => 'شروع آزمایش';
+
+  @override
+  String get nyxDoctorRunning => 'در حال آزمایش…';
+
+  @override
+  String get nyxDoctorDns => 'DNS (پیدا کردن نشانی‌ها)';
+
+  @override
+  String get nyxDoctorTcp => 'اتصال TCP به Mozilla';
+
+  @override
+  String get nyxDoctorTls => 'دست‌دهی TLS';
+
+  @override
+  String get nyxDoctorUdp => 'UDP (برای HTTP/3)';
+
+  @override
+  String get nyxDoctorRelay => 'رله شما';
+
+  @override
+  String get nyxDoctorTunnel => 'از داخل تونل';
+
+  @override
+  String get nyxDoctorNoRelay => 'رله‌ای تنظیم نشده';
+
+  @override
+  String get nyxDoctorNotConnected => 'وصل نیست';
+
+  @override
+  String get nyxDoctorVerdict => 'نتیجه';
+
+  @override
+  String get nyxCauseOffline =>
+      'اینترنت شما به هیچ جا نمی‌رسد. وای‌فای یا داده همراه و حالت هواپیما را بررسی کنید یا شبکه دیگری را امتحان کنید.';
+
+  @override
+  String get nyxCauseDns =>
+      'نشانی سایت‌ها پیدا نمی‌شود: DNS در این شبکه مسدود یا خراب است. یک سرور DNS over HTTPS تنظیم کنید.';
+
+  @override
+  String get nyxCauseTcp =>
+      'سرورهای Mozilla در دسترس نیستند؛ احتمالا این شبکه آن‌ها را فیلتر کرده است. WARP یا رله را امتحان کنید.';
+
+  @override
+  String get nyxCauseTls =>
+      'اتصال برقرار می‌شود اما دست‌دهی امن قطع می‌شود: بازرسی عمیق بسته‌ها (DPI). تکه‌تکه کردن TLS (ضد DPI) را روشن کنید.';
+
+  @override
+  String get nyxCauseUdp =>
+      'UDP در این شبکه بسته است، پس HTTP/3 کار نمی‌کند. برنامه خودش به HTTP/2 برمی‌گردد و کاری لازم نیست.';
+
+  @override
+  String get nyxCauseRelay =>
+      'رله شما پاسخ نمی‌دهد. نشانی آن را بررسی کنید یا خاموشش کنید.';
+
+  @override
+  String get nyxCauseTunnel =>
+      'شبکه سالم است اما آزمایش تونل ناموفق بود: ممکن است حجم حساب تمام شده باشد یا از حساب خارج شده باشید. حساب‌ها را بررسی کنید یا سرور دیگری انتخاب کنید.';
+
+  @override
+  String get nyxCauseOk =>
+      'همه آزمایش‌ها موفق بود. اگر سایتی هنوز باز نمی‌شود، ممکن است خود سایت از دسترس خارج باشد یا VPN را مسدود کند.';
+
+  @override
+  String get nyxDoctorFix => 'رفع مشکل';
+
+  @override
+  String nyxDoctorExit(String ip) {
+    return 'نشانی خروجی: $ip';
+  }
+
+  @override
+  String get nyxDoctorIpv6Note =>
+      'IPv6 هم وارد تونل می‌شود، پس از کنار آن نشت نمی‌کند. خود برنامه بیرون از تونل است، پس این آزمایش‌ها شبکه خود شما را می‌سنجند.';
+
+  @override
+  String get nyxErrorReport => 'گزارش خطا';
+
+  @override
+  String get nyxErrorReportHint =>
+      'لاگ پاک‌سازی‌شده برای پشتیبانی: ایمیل‌ها، نشانی‌ها و کلیدها حذف می‌شوند';
+
+  @override
+  String get nyxErrorReportConsent =>
+      'متن زیر را ببینید. تا خودتان آن را کپی، ذخیره یا ایمیل نکنید، چیزی از گوشی خارج نمی‌شود.';
+
+  @override
+  String get nyxReportCopy => 'کپی';
+
+  @override
+  String get nyxReportSave => 'ذخیره';
+
+  @override
+  String get nyxReportEmail => 'ایمیل به پشتیبانی';
+
+  @override
+  String get nyxReportCopied => 'گزارش کپی شد';
+
+  @override
+  String get nyxReportEmailHint => 'گزارش کپی شد: آن را در ایمیل بچسبانید.';
+
+  @override
+  String get nyxTrust => 'اعتماد و حریم خصوصی';
+
+  @override
+  String get nyxTrustHint =>
+      'حریم خصوصی، مسیر داده‌ها، هش فایل‌ها و گزارش آسیب‌پذیری';
+
+  @override
+  String get nyxTrustPrivacyTitle => 'حریم خصوصی';
+
+  @override
+  String get nyxTrustPrivacy =>
+      'NyxonFX هیچ سرور اختصاصی، آمارگیر یا تبلیغی ندارد. حساب‌ها، تنظیمات و لاگ‌ها روی همین دستگاه می‌مانند و چیزی برای سازنده فرستاده نمی‌شود.';
+
+  @override
+  String get nyxTrustPathTitle => 'مسیر داده‌ها';
+
+  @override
+  String get nyxTrustPath =>
+      'Firefox 50GB: برنامه‌های شما ← VPN همین گوشی ← سرورهای VPN موزیلا ← اینترنت. ورود به حساب با accounts.firefox.com انجام می‌شود. با روشن بودن WARP بعضی اتصال‌ها از Cloudflare می‌گذرند. رله، اگر تنظیم کنید، فقط درخواست‌های ورود و API را می‌برد و هرگز ترافیک شما را نمی‌برد. به‌روزرسانی‌ها و فهرست‌های مسیریابی از GitHub می‌آیند.';
+
+  @override
+  String get nyxTrustHashesTitle => 'بررسی فایل‌ها';
+
+  @override
+  String get nyxTrustHashes =>
+      'هر نسخه، هش SHA-256 همه فایل‌ها را در SHA256SUMS.txt دارد. پیش از نصب آن را با APK مقایسه کنید. کد برنامه باز است (GPL-3.0) و APKها از روی همین کد با GitHub Actions ساخته می‌شوند.';
+
+  @override
+  String get nyxTrustVulnTitle => 'گزارش آسیب‌پذیری';
+
+  @override
+  String get nyxTrustVuln =>
+      'مشکل امنیتی پیدا کرده‌اید؟ به‌جای ثبت issue عمومی، به nyxonfx@gmail.com با موضوع «Security» ایمیل بزنید تا پیش از انتشار رفع شود.';
+
+  @override
+  String get nyxTrustReleases => 'نسخه‌ها';
+
+  @override
+  String get nyxTrustSource => 'کد منبع';
+
+  @override
+  String get nyxStatDown => 'دانلود';
+
+  @override
+  String get nyxStatUp => 'آپلود';
+
+  @override
+  String get nyxStatPing => 'پینگ';
+
+  @override
+  String nyxStageIp(String ip) {
+    return 'آی‌پی $ip';
+  }
+
+  @override
+  String get nyxRemoteUpdate => 'نسخه تازه آماده است';
+
+  @override
+  String get nyxRemoteMaintenance => 'اطلاعیه تعمیر و نگهداری';
+
+  @override
+  String get nyxRemoteNews => 'اطلاعیه';
+
+  @override
+  String get nyxRemoteLater => 'بعدا';
+
+  @override
+  String get nyxRemoteDownload => 'دانلود';
+
+  @override
+  String get nyxRemoteOpen => 'باز کردن';
 }

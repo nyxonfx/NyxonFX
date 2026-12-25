@@ -5039,6 +5039,414 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'by Ramin'**
   String get nyxSplashBy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get nyxSecConnection;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Security & privacy'**
+  String get nyxSecSecurity;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Network & DNS'**
+  String get nyxSecNetwork;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-filter'**
+  String get nyxSecAntiFilter;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Servers & configs'**
+  String get nyxSecServers;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get nyxSecAppearance;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Tools & diagnostics'**
+  String get nyxSecTools;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & data'**
+  String get nyxSecData;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'About & support'**
+  String get nyxSecAbout;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String nyxSecCount(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Before you sign in'**
+  String get nyxAccountNoticeTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NyxonFX is an unofficial client: it is not made or endorsed by Mozilla. Using a Firefox account through it may go against Mozilla\'s terms, and Mozilla could limit or ban the account. Use an account you can afford to lose. Your password is used only to sign in with Mozilla, and the account\'s tokens stay on this device.'**
+  String get nyxAccountNoticeBody;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'I understand, continue'**
+  String get nyxAccountNoticeAgree;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Account notice'**
+  String get nyxAccountNotice;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Doctor'**
+  String get nyxDoctor;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'One tap tests DNS, TCP, TLS, UDP, your relay and the tunnel, then explains what is wrong'**
+  String get nyxDoctorHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Run the test'**
+  String get nyxDoctorRun;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get nyxDoctorRunning;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'DNS (finding addresses)'**
+  String get nyxDoctorDns;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'TCP to Mozilla'**
+  String get nyxDoctorTcp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'TLS handshake'**
+  String get nyxDoctorTls;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'UDP (used by HTTP/3)'**
+  String get nyxDoctorUdp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your relay'**
+  String get nyxDoctorRelay;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Through the tunnel'**
+  String get nyxDoctorTunnel;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No relay set'**
+  String get nyxDoctorNoRelay;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get nyxDoctorNotConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'What it means'**
+  String get nyxDoctorVerdict;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your internet isn\'t reaching anything. Check Wi-Fi or mobile data and airplane mode, or try another network.'**
+  String get nyxCauseOffline;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Addresses can\'t be found: DNS is blocked or broken on this network. Set a DNS over HTTPS server.'**
+  String get nyxCauseDns;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Mozilla\'s servers can\'t be reached; this network is probably filtering them. Try WARP or a relay.'**
+  String get nyxCauseTcp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The connection opens but the secure handshake is cut: deep packet inspection (DPI). Turn on TLS fragmentation (Anti-DPI).'**
+  String get nyxCauseTls;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'UDP is blocked on this network, so HTTP/3 can\'t work. The app falls back to HTTP/2 by itself; nothing to do.'**
+  String get nyxCauseUdp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your relay isn\'t answering. Check its address or turn it off.'**
+  String get nyxCauseRelay;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The network is fine but the tunnel test failed: the account may be out of data or signed out. Check Accounts or choose another server.'**
+  String get nyxCauseTunnel;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Everything passed. If a site still doesn\'t open, the site itself may be down or blocking VPNs.'**
+  String get nyxCauseOk;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it'**
+  String get nyxDoctorFix;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Exit address: {ip}'**
+  String nyxDoctorExit(String ip);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'IPv6 is routed into the tunnel as well, so it can\'t leak around it. The app itself stays outside the tunnel, so these tests see your own network.'**
+  String get nyxDoctorIpv6Note;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Error report'**
+  String get nyxErrorReport;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'A cleaned log for support: emails, addresses and keys removed'**
+  String get nyxErrorReportHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Review it below. Nothing leaves your phone unless you copy, save or email it yourself.'**
+  String get nyxErrorReportConsent;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get nyxReportCopy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get nyxReportSave;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Email support'**
+  String get nyxReportEmail;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Report copied'**
+  String get nyxReportCopied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The report is copied: paste it into the email.'**
+  String get nyxReportEmailHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Trust & privacy'**
+  String get nyxTrust;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy, where your data goes, file hashes, reporting a vulnerability'**
+  String get nyxTrustHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get nyxTrustPrivacyTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NyxonFX has no servers of its own, no analytics and no ads. Accounts, settings and logs stay on this device; nothing is sent to the developer.'**
+  String get nyxTrustPrivacy;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Where your data goes'**
+  String get nyxTrustPathTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB: your apps → this phone\'s VPN → Mozilla\'s VPN servers → the internet. Signing in talks to accounts.firefox.com. With WARP on, some connections go through Cloudflare instead. A relay, if you set one, carries only sign-in and API requests, never your traffic. Updates and routing lists come from GitHub.'**
+  String get nyxTrustPath;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Check the files'**
+  String get nyxTrustHashesTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Each release lists the SHA-256 of every file in SHA256SUMS.txt. Compare it with the APK before installing. The code is open (GPL-3.0) and the APKs are built from it by GitHub Actions.'**
+  String get nyxTrustHashes;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Report a vulnerability'**
+  String get nyxTrustVulnTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Found a security problem? Email nyxonfx@gmail.com with the subject \"Security\" instead of opening a public issue, so it can be fixed before it is shared.'**
+  String get nyxTrustVuln;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Releases'**
+  String get nyxTrustReleases;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get nyxTrustSource;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get nyxStatDown;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Up'**
+  String get nyxStatUp;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Ping'**
+  String get nyxStatPing;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'IP {ip}'**
+  String nyxStageIp(String ip);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready'**
+  String get nyxRemoteUpdate;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Maintenance notice'**
+  String get nyxRemoteMaintenance;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'News'**
+  String get nyxRemoteNews;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get nyxRemoteLater;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get nyxRemoteDownload;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get nyxRemoteOpen;
 }
 
 class _AppLocalizationsDelegate

@@ -431,41 +431,45 @@ class ProvidersSection extends StatelessWidget {
           ),
           if (_wireguard(sources.profiles).isNotEmpty) ...[
             const SizedBox(height: 14),
-            NyxGroup(
-              title: l.nyxProfiles,
-              children: [
-                for (final p in _wireguard(sources.profiles))
-                  ListTile(
-                    leading: Icon(
-                      p.source == 'proton'
-                          ? Icons.shield_moon_rounded
-                          : Icons.vpn_key_rounded,
-                      color: p.source == 'proton'
-                          ? NyxModeColors.protonLavender
-                          : NyxScope.of(context).accent,
-                    ),
-                    title: Text(
-                      p.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: NyxColors.text),
-                    ),
-                    subtitle: Text(
-                      '${p.kind.label} · ${ltr('${p.host}:${p.port}')} · ${l.nyxTunnelSoon}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: NyxColors.muted,
-                        fontSize: 12.5,
+            _protonTint(
+              context,
+              _wireguard(sources.profiles).every((p) => p.source == 'proton'),
+              NyxGroup(
+                title: l.nyxProfiles,
+                children: [
+                  for (final p in _wireguard(sources.profiles))
+                    ListTile(
+                      leading: Icon(
+                        p.source == 'proton'
+                            ? Icons.shield_moon_rounded
+                            : Icons.vpn_key_rounded,
+                        color: p.source == 'proton'
+                            ? NyxModeColors.protonLavender
+                            : NyxScope.of(context).accent,
+                      ),
+                      title: Text(
+                        p.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: NyxColors.text),
+                      ),
+                      subtitle: Text(
+                        '${p.kind.label} · ${ltr('${p.host}:${p.port}')} · ${l.nyxTunnelSoon}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: NyxColors.muted,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                      trailing: IconButton(
+                        tooltip: l.nyxDelete,
+                        icon: const Icon(Icons.delete_outline_rounded),
+                        onPressed: () => sources.profiles.remove(p),
                       ),
                     ),
-                    trailing: IconButton(
-                      tooltip: l.nyxDelete,
-                      icon: const Icon(Icons.delete_outline_rounded),
-                      onPressed: () => sources.profiles.remove(p),
-                    ),
-                  ),
-              ],
+                ],
+              ),
             ),
           ],
           const SizedBox(height: 16),
@@ -474,6 +478,15 @@ class ProvidersSection extends StatelessWidget {
     );
   }
 }
+
+/// Proton's own purple below [child] when [on].
+Widget _protonTint(BuildContext context, bool on, Widget child) => on
+    ? NyxScope(
+        look: NyxScope.of(context).look,
+        tint: NyxModeColors.proton,
+        child: child,
+      )
+    : child;
 
 /// The saved profiles the app shows: WireGuard only (an OpenVPN file saved
 /// by an earlier version stays in the file but is not listed).

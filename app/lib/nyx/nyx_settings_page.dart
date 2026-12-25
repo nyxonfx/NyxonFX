@@ -50,6 +50,10 @@ class NyxSettingsPage extends StatefulWidget {
   final AppSettings settings;
   final PublicConfigStore store;
 
+  /// Shows the Android-only rows elsewhere (previews and tests).
+  @visibleForTesting
+  static bool debugAndroid = false;
+
   @override
   State<NyxSettingsPage> createState() => _NyxSettingsPageState();
 }
@@ -396,7 +400,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
     final l = AppLocalizations.of(context);
     final core = widget.core;
     final settings = widget.settings;
-    final android = Platform.isAndroid;
+    final android = Platform.isAndroid || NyxSettingsPage.debugAndroid;
     return ListenableBuilder(
       listenable: settings,
       builder: (context, _) => ListView(

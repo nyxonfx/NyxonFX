@@ -268,11 +268,16 @@ and `nyxonfx-saver` folded in).
   bar (`nyx_marks.dart`), Hiddify-style and Firefox-style logos on the hub
   tiles, leaning server rows, one glass bottom bar (the Firefox home keeps
   tilted tiles). Firefox home: the tilted Free 50 GB Plan card, Signed in,
-  Create account / Sign in, Accounts with auto-switch, then the cube.
+  Create account / Sign in, Accounts with auto-switch, then the portal.
   Settings: rails and grouped cards (Connection, App, Data, About) on top,
   every setting still in the sections below (`nyx_settings_overview.dart`).
-- **NX Holo Cube** (`nyx_holo_cube.dart`): the connect button of every mode
-  but the main one (Firefox, WireGuard) (CustomPainter, no new dependencies). Ticks only while
+- **Warp Portal** (`nyx_warp_portal.dart`): the connect button of the
+  Firefox and WireGuard homes (CustomPainter + Matrix4, no new
+  dependencies): a tilted titanium ring with engraved ticks and an NX
+  monogram, an iris of 9 brushed-metal blades. Off: iris shut, matte, faint
+  accent edge. Connecting: blades turn and open halfway over a vortex in the
+  mode's colors, sparks on the rim. Connected: iris open on a glowing
+  wormhole with star streaks, NYXONFX lit along the rim. Ticks only while
   connecting or changing state; still frames with reduced motion.
 - **Liquid Metal Orb** (`nyx_liquid_orb.dart`): the Public-configs home's
   connect button (silver liquid off, vortex + teal orbit ring connecting,

@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
-import 'nyx_holo_cube.dart';
+import 'nyx_warp_portal.dart';
 import 'nyx_saver.dart';
 import 'nyx_signup_guide.dart';
 import 'nyx_stage.dart';
@@ -142,12 +142,12 @@ class _WireGuardHomeState extends State<WireGuardHome> {
                   ),
                   const SizedBox(height: 10),
                   Center(
-                    child: NyxHoloCube(
+                    child: NyxWarpPortal(
                       on: connected,
                       busy: busy,
-                      size: 124,
-                      edge: purple,
-                      halo: NyxModeColors.protonLavender,
+                      size: 200,
+                      accent: purple,
+                      glow: NyxModeColors.protonLavender,
                       semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
                       onTap: () => _tap(context),
                     ),

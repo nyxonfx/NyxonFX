@@ -7,7 +7,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/browser_signin.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart';
-import 'nyx_holo_cube.dart';
+import 'nyx_warp_portal.dart';
 import 'nyx_signup_guide.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
@@ -182,13 +182,13 @@ class FirefoxHome extends StatelessWidget {
                 ),
               const SizedBox(height: 10),
               Center(
-                // NX Holo Cube: violet edges in Firefox's orange glow.
-                child: NyxHoloCube(
+                // Warp Portal: a violet vortex in Firefox's orange glow.
+                child: NyxWarpPortal(
                   on: connected,
                   busy: busy || (on && !connected),
-                  size: 124,
-                  edge: NyxModeColors.firefoxViolet,
-                  halo: NyxModeColors.firefox,
+                  size: 200,
+                  accent: NyxModeColors.firefoxViolet,
+                  glow: NyxModeColors.firefox,
                   semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
                   onTap: busy
                       ? null

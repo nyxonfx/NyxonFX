@@ -1,8 +1,8 @@
 package mobile
 
-// NyxonFX: the sign-up pages' proxy. Proton's and Windscribe's sign-up
-// pages are filtered in Iran, and the app's own process is outside its
-// VPN, so the in-app browser reaches them through a public config: the
+// NyxonFX: the sign-up pages' proxy. Mozilla's account pages (and other
+// sign-up pages) are filtered in Iran, and the app's own process is outside
+// its VPN, so the in-app browser reaches them through a public config: the
 // one the VPN runs, else the Firefox front hop's, else the pool's best
 // started for the page. A plain HTTP CONNECT proxy on loopback, armed only
 // while the page is open (SignupProxyOpen ... SignupProxyClose), and only
@@ -77,12 +77,23 @@ func signupStartOwn() bool {
 		return false
 	}
 	r := publicbox.NewHopRunner(port, publicbox.RandomToken(8), publicbox.RandomToken(16), m.DNS)
-	for i, e := range m.Pool().Best("") {
-		if i >= hopTries {
+	// NyxonFX: the pool's fastest configs, each tested first (a pool entry
+	// can have died since its last test), up to signupTries of them.
+	s := m.Settings()
+	tried := 0
+	for _, e := range m.Pool().Best("") {
+		if tried >= signupTries {
 			break
 		}
 		l, err := publicbox.ParseLink(e.URI)
 		if err != nil {
+			continue
+		}
+		tried++
+		ctx, cancel := context.WithTimeout(context.Background(), signupTestTimeout)
+		t := publicbox.Test(ctx, l, s.TestURL, signupTestTimeout, m.DNS(), false)
+		cancel()
+		if t.DelayMS <= 0 {
 			continue
 		}
 		if r.Start(l) == nil {
@@ -92,6 +103,13 @@ func signupStartOwn() bool {
 	}
 	return false
 }
+
+// signupTries bounds the pool's configs tested for the sign-up page;
+// signupTestTimeout bounds one test.
+const (
+	signupTries       = 8
+	signupTestTimeout = 6 * time.Second
+)
 
 // SignupProxyOpen arms the proxy (starting it on the first call) and
 // answers its address ("127.0.0.1:port"), or "" when no public config can

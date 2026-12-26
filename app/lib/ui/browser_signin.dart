@@ -14,7 +14,9 @@ import '../core/core_controller.dart';
 import '../desktop/desktop_bridge.dart';
 import '../l10n/app_localizations.dart';
 import '../nyx/nyx_safety.dart';
+import '../nyx/nyx_saver.dart';
 import '../nyx/nyx_signup_guide.dart';
+import '../nyx/public_tunnel.dart';
 import 'signin_dialog.dart';
 import 'widgets.dart';
 
@@ -55,16 +57,25 @@ Future<void> startAddAccount(
 /// fills Mozilla's own form; once it signs in, the core takes the session
 /// as for any browser sign-in. Where there is no in-app browser, the form
 /// (sign in) or Mozilla's page in the browser (sign up).
+///
+/// With [viaPublic] (Android) the page goes through a free public config
+/// started inside the app for it, so it opens where Mozilla's pages are
+/// filtered without another VPN; when none answers, it opens as before.
 Future<void> openFirefoxAccountBrowser(
   BuildContext context,
   CoreController core, {
   bool signUp = false,
+  bool viaPublic = false,
 }) async {
   if (!await confirmAccountNotice(context) || !context.mounted) return;
   if (browserSignInSupported) {
     await Navigator.of(context, rootNavigator: true).push<void>(
       MaterialPageRoute(
-        builder: (_) => BrowserSignInPage(core: core, signUp: signUp),
+        builder: (_) => BrowserSignInPage(
+          core: core,
+          signUp: signUp,
+          viaPublic: viaPublic && Platform.isAndroid,
+        ),
       ),
     );
   } else if (signUp) {
@@ -77,10 +88,12 @@ Future<void> openFirefoxAccountBrowser(
 Future<void> _openBrowserSignIn(
   NavigatorState navigator,
   CoreController core,
-  String email,
-) => navigator.push<void>(
+  String email, {
+  bool viaPublic = false,
+}) => navigator.push<void>(
   MaterialPageRoute(
-    builder: (_) => BrowserSignInPage(core: core, email: email),
+    builder: (_) =>
+        BrowserSignInPage(core: core, email: email, viaPublic: viaPublic),
   ),
 );
 
@@ -231,10 +244,16 @@ class BrowserSignInPage extends StatefulWidget {
     required this.core,
     this.email = '',
     this.signUp = false,
+    this.viaPublic = false,
   });
 
   final CoreController core;
   final String email;
+
+  /// NyxonFX (Android): the page goes through a public config the core
+  /// starts for it (core/mobile/signup_proxy.go), not the core's own
+  /// sign-in proxy, so Mozilla's pages open without another VPN.
+  final bool viaPublic;
 
   /// NyxonFX: opened to create a new account. Mozilla's page is the same
   /// (a new email address leads to its sign-up form); the title and a
@@ -267,6 +286,14 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
   bool _proxyOpen = false;
   bool _viewProxySet = false;
 
+  // NyxonFX: the public-config path ([BrowserSignInPage.viaPublic]):
+  // whether it was opened (and is closed with the page), what it is doing
+  // while it starts, and whether it found no config (the page then opens
+  // the usual way, with a note).
+  bool _publicOpen = false;
+  String? _publicStep;
+  bool? _publicPath;
+
   @override
   void initState() {
     super.initState();
@@ -281,6 +308,7 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
     _windows?.dispose();
     if (_viewProxySet) _setViewProxy(null).ignore();
     if (_proxyOpen) widget.core.api?.closeSignInProxy().ignore();
+    if (_publicOpen) NyxSaverApi.signupProxyClose().ignore();
     super.dispose();
   }
 
@@ -305,6 +333,15 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
   /// some networks do not let through. Null when the core cannot open it:
   /// the view then connects by itself.
   Future<String?> _openProxy() async {
+    if (widget.viaPublic) {
+      final address = await _openPublicPath();
+      if (!mounted) return null;
+      setState(() {
+        _publicStep = null;
+        _publicPath = address != null;
+      });
+      if (address != null) return address;
+    }
     final api = widget.core.api;
     if (api == null) return null;
     try {
@@ -319,6 +356,43 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
     } on Exception {
       return null;
     }
+  }
+
+  /// The public-config path: the core's sign-up proxy over the pool's
+  /// fastest config that answers. With an empty pool the public sources
+  /// are fetched and tested first (up to two minutes). Null when no config
+  /// answered.
+  Future<String?> _openPublicPath() async {
+    // Called from initState: the localizations wait for it to finish.
+    await Future<void>.value();
+    if (!mounted) return null;
+    final l = AppLocalizations.of(context);
+    setState(() => _publicStep = l.nyxPublicPathStarting);
+    var address = await NyxSaverApi.signupProxyOpen();
+    if (address != null) {
+      _publicOpen = true;
+      return address;
+    }
+    final engine = PublicEngine.instance;
+    if (!mounted) return null;
+    setState(() => _publicStep = l.nyxPublicPathFinding);
+    try {
+      if (!(await PublicTunnel.status()).refreshing) await engine.refresh();
+      final until = DateTime.now().add(const Duration(minutes: 2));
+      while (mounted && DateTime.now().isBefore(until)) {
+        await Future<void>.delayed(const Duration(seconds: 3));
+        final pool = await PublicTunnel.pool();
+        final status = await PublicTunnel.status();
+        if (pool.count > 0 || !status.refreshing) break;
+      }
+    } on Object {
+      // No engine: the page opens the usual way.
+    }
+    if (!mounted) return null;
+    setState(() => _publicStep = l.nyxPublicPathStarting);
+    address = await NyxSaverApi.signupProxyOpen();
+    if (address != null) _publicOpen = true;
+    return address;
   }
 
   Future<void> _initWindows(String? proxy) async {
@@ -456,7 +530,12 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
           // Let the previous page release its WebView and proxy first.
           await page?.completed;
           if (navigator.mounted) {
-            await _openBrowserSignIn(navigator, core, state.email);
+            await _openBrowserSignIn(
+              navigator,
+              core,
+              state.email,
+              viaPublic: widget.viaPublic,
+            );
           }
         },
       );
@@ -513,6 +592,20 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
                   Positioned.fill(
                     child: Column(
                       children: [
+                        if (_publicPath != null)
+                          MaterialBanner(
+                            content: Text(
+                              _publicPath!
+                                  ? l.nyxPublicPathOn
+                                  : l.nyxPublicPathFailed,
+                            ),
+                            leading: Icon(
+                              _publicPath!
+                                  ? Icons.vpn_lock_rounded
+                                  : Icons.info_outline_rounded,
+                            ),
+                            actions: const [SizedBox.shrink()],
+                          ),
                         if (widget.signUp)
                           MaterialBanner(
                             content: Text(l.nyxSignUpHint),
@@ -529,6 +622,20 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
                     left: 0,
                     right: 0,
                     child: LinearProgressIndicator(),
+                  ),
+                if (view == null && _publicStep != null)
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.vpn_lock_rounded, size: 40),
+                          const SizedBox(height: 12),
+                          Text(_publicStep!, textAlign: TextAlign.center),
+                        ],
+                      ),
+                    ),
                   ),
               ],
             ),

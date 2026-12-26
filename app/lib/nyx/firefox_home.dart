@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app_settings.dart';
@@ -88,6 +90,31 @@ class FirefoxHome extends StatelessWidget {
             ),
           ),
         // Signing up or in is for before connecting: hidden while on.
+        if (!on && Platform.isAndroid && browserSignInSupported) ...[
+          const SizedBox(height: 10),
+          // Mozilla's page through a public config started in the app:
+          // no other VPN needed where it is filtered.
+          NyxButton(
+            filled: true,
+            color: NyxColors.firefox,
+            icon: Icons.vpn_lock_rounded,
+            label: l.nyxNoVpnSignup,
+            onPressed: () => openFirefoxAccountBrowser(
+              context,
+              core,
+              signUp: true,
+              viaPublic: true,
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              l.nyxNoVpnSignupHint,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+            ),
+          ),
+        ],
         if (!on) ...[
           const SizedBox(height: 10),
           Row(

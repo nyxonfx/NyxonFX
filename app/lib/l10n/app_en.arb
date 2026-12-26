@@ -1964,5 +1964,17 @@
   "nyxEffectsOnlyFull": "Blur and the moving background apply with Full effects on.",
   "@nyxEffectsOnlyFull": {"description": "NyxonFX"},
   "nyxSecAdvanced": "Advanced",
-  "@nyxSecAdvanced": {"description": "NyxonFX"}
+  "@nyxSecAdvanced": {"description": "NyxonFX"},
+  "nyxNoVpnSignup": "Sign up / sign in to Firefox, no other VPN needed",
+  "@nyxNoVpnSignup": {"description": "NyxonFX"},
+  "nyxNoVpnSignupHint": "Mozilla's page opens through a free public config inside the app. You type everything yourself.",
+  "@nyxNoVpnSignupHint": {"description": "NyxonFX"},
+  "nyxPublicPathStarting": "Opening a path to Mozilla through a public config…",
+  "@nyxPublicPathStarting": {"description": "NyxonFX"},
+  "nyxPublicPathFinding": "Finding a working public config (up to two minutes)…",
+  "@nyxPublicPathFinding": {"description": "NyxonFX"},
+  "nyxPublicPathOn": "Through a public config: no other VPN needed.",
+  "@nyxPublicPathOn": {"description": "NyxonFX"},
+  "nyxPublicPathFailed": "No public config answered, so Mozilla's page opens directly (with TLS fragmentation).",
+  "@nyxPublicPathFailed": {"description": "NyxonFX"}
 }

@@ -6107,6 +6107,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advanced'**
   String get nyxSecAdvanced;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up / sign in to Firefox, no other VPN needed'**
+  String get nyxNoVpnSignup;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Mozilla\'s page opens through a free public config inside the app. You type everything yourself.'**
+  String get nyxNoVpnSignupHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Opening a path to Mozilla through a public config…'**
+  String get nyxPublicPathStarting;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a working public config (up to two minutes)…'**
+  String get nyxPublicPathFinding;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Through a public config: no other VPN needed.'**
+  String get nyxPublicPathOn;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No public config answered, so Mozilla\'s page opens directly (with TLS fragmentation).'**
+  String get nyxPublicPathFailed;
 }
 
 class _AppLocalizationsDelegate

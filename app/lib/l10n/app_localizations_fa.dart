@@ -3426,4 +3426,26 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxSecAdvanced => 'پیشرفته';
+
+  @override
+  String get nyxNoVpnSignup => 'ثبت‌نام یا ورود فایرفاکس، بدون VPN دیگر';
+
+  @override
+  String get nyxNoVpnSignupHint =>
+      'صفحه موزیلا از راه یک کانفیگ عمومی رایگان داخل برنامه باز می‌شود. همه چیز را خودتان وارد می‌کنید.';
+
+  @override
+  String get nyxPublicPathStarting =>
+      'در حال باز کردن مسیر به موزیلا از راه کانفیگ عمومی…';
+
+  @override
+  String get nyxPublicPathFinding =>
+      'در حال پیدا کردن کانفیگ عمومی سالم (تا دو دقیقه)…';
+
+  @override
+  String get nyxPublicPathOn => 'از راه کانفیگ عمومی: نیازی به VPN دیگر نیست.';
+
+  @override
+  String get nyxPublicPathFailed =>
+      'هیچ کانفیگ عمومی جواب نداد، پس صفحه موزیلا مستقیم (با فرگمنت TLS) باز می‌شود.';
 }

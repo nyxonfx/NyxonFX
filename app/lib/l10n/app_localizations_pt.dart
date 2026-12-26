@@ -3454,4 +3454,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get nyxSecAdvanced => 'Advanced';
+
+  @override
+  String get nyxNoVpnSignup =>
+      'Sign up / sign in to Firefox, no other VPN needed';
+
+  @override
+  String get nyxNoVpnSignupHint =>
+      'Mozilla\'s page opens through a free public config inside the app. You type everything yourself.';
+
+  @override
+  String get nyxPublicPathStarting =>
+      'Opening a path to Mozilla through a public config…';
+
+  @override
+  String get nyxPublicPathFinding =>
+      'Finding a working public config (up to two minutes)…';
+
+  @override
+  String get nyxPublicPathOn => 'Through a public config: no other VPN needed.';
+
+  @override
+  String get nyxPublicPathFailed =>
+      'No public config answered, so Mozilla\'s page opens directly (with TLS fragmentation).';
 }

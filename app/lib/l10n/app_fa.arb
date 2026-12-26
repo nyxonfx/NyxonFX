@@ -978,5 +978,15 @@
   "nyxWgNotInBuild": "این نسخه هنوز نمی‌تواند WireGuard را اجرا کند؛ فایل برای بعد نگه داشته می‌شود.",
   "nyxWgOpensInApp": "صفحه‌های ثبت‌نام در مرورگر داخل برنامه و از طریق یک کانفیگ سالم باز می‌شوند.",
   "nyxWgSignUp": "ثبت‌نام",
-  "nyxWgGetConfig": "کانفیگ"
+  "nyxWgGetConfig": "کانفیگ",
+  "nyxAllSettings": "همه تنظیمات",
+  "nyxRailDoctor": "عیب‌یابی",
+  "nyxRailShare": "اشتراک",
+  "nyxRailAuto": "انتخاب خودکار",
+  "nyxRailProtocol": "پروتکل",
+  "nyxRailTheme": "تم",
+  "nyxGroupConnection": "اتصال",
+  "nyxGroupApp": "برنامه",
+  "nyxGroupData": "داده‌ها",
+  "nyxAutoSwitchFull": "تعویض خودکار وقتی پر شد"
 }

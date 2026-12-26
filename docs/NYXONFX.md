@@ -264,10 +264,20 @@ and `nyxonfx-saver` folded in).
 - **Mode hub** (`app/lib/nyx/nyx_mode_hub.dart`): one 3D card on the home
   with Public configs, Firefox 50GB and WireGuard / Proton tiles; each opens
   its own home (`_mode` 0/1/2 in `nyx_shell.dart`).
-- **NX Holo Cube** (`nyx_holo_cube.dart`): the connect button of the Firefox
-  and WireGuard homes (CustomPainter, no new dependencies). Ticks only while
-  connecting or changing state; still frames with reduced motion. The
-  Public-configs home keeps `NyxPowerButton` until its design is chosen.
+- **Main home** (Public configs) follows the v3 mockup: "N" mark in the top
+  bar (`nyx_marks.dart`), Hiddify-style and Firefox-style logos on the hub
+  tiles, leaning server rows, one glass bottom bar (the Firefox home keeps
+  tilted tiles). Firefox home: the tilted Free 50 GB Plan card, Signed in,
+  Create account / Sign in, Accounts with auto-switch, then the cube.
+  Settings: rails and grouped cards (Connection, App, Data, About) on top,
+  every setting still in the sections below (`nyx_settings_overview.dart`).
+- **NX Holo Cube** (`nyx_holo_cube.dart`): the connect button of every mode
+  but the main one (Firefox, WireGuard) (CustomPainter, no new dependencies). Ticks only while
+  connecting or changing state; still frames with reduced motion.
+- **Liquid Metal Orb** (`nyx_liquid_orb.dart`): the Public-configs home's
+  connect button (silver liquid off, vortex + teal orbit ring connecting,
+  teal plasma + NYXONFX connected; waves run 8 s after connecting, then
+  hold still).
 - **WireGuard** (`core/internal/publicbox/wireguard.go`): a standard `.conf`
   (Proton free, Windscribe's config generator, WARP) becomes a `wg://` link
   and runs on sing-box's WireGuard endpoint (userspace stack: the

@@ -1937,5 +1937,15 @@
   "nyxWgNotInBuild": "This build cannot run WireGuard yet; the file is kept for when it can.",
   "nyxWgOpensInApp": "Sign-up pages open in the in-app browser, through a working config.",
   "nyxWgSignUp": "Sign up",
-  "nyxWgGetConfig": "Config"
+  "nyxWgGetConfig": "Config",
+  "nyxAllSettings": "All settings",
+  "nyxRailDoctor": "Doctor",
+  "nyxRailShare": "Share",
+  "nyxRailAuto": "Auto select",
+  "nyxRailProtocol": "Protocol",
+  "nyxRailTheme": "Theme",
+  "nyxGroupConnection": "Connection",
+  "nyxGroupApp": "App",
+  "nyxGroupData": "Data",
+  "nyxAutoSwitchFull": "Auto-switch when full"
 }

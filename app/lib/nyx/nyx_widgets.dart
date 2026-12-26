@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../ui/widgets.dart' show OwnTopBar;
 import 'nyx_backdrops.dart';
 import 'nyx_look.dart';
+import 'nyx_marks.dart';
 import 'nyx_theme.dart';
 
 /// The style's sky behind the pages (NyxSkyPainter): it drifts when the
@@ -467,7 +468,7 @@ class NyxHeader extends StatelessWidget {
         children: [
           ?leading,
           if (title == null) ...[
-            const NyxLogo(size: 34),
+            const NyxNMark(size: 34),
             const SizedBox(width: 10),
             const NyxWordmark(),
           ] else

@@ -16,6 +16,7 @@ import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
 import 'firefox_home.dart';
 import 'nyx_settings_page.dart';
+import 'nyx_marks.dart';
 import 'nyx_mode_hub.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
@@ -322,6 +323,7 @@ class _NyxShellState extends State<NyxShell> {
               : NyxModeColors.firefox,
           wash: false,
           child: NyxNavBar(
+            tiles: _tab == 0 && _mode == 1,
             index: _tab,
             items: pages,
             onTap: (i) => setState(() => _tab = i),
@@ -355,11 +357,18 @@ class _NyxShellState extends State<NyxShell> {
                   Icons.hub_rounded,
                   l.nyxPublicConfigs,
                   NyxScope.of(context).look.accent,
+                  art: (size, selected) => NyxHexHMark(
+                    size: size,
+                    color: selected
+                        ? const Color(0xFF0B2A3A)
+                        : NyxScope.of(context).look.accent,
+                  ),
                 ),
                 NyxHubMode(
                   Icons.local_fire_department_rounded,
                   l.nyxFirefox50,
                   NyxModeColors.firefox,
+                  art: (size, _) => NyxFoxGlobeMark(size: size * 1.1),
                 ),
                 const NyxHubMode(
                   Icons.shield_moon_rounded,
@@ -413,15 +422,21 @@ class NyxNavBar extends StatelessWidget {
     required this.index,
     required this.items,
     required this.onTap,
+    this.tiles = false,
   });
 
   final int index;
   final List<(IconData, String)> items;
   final ValueChanged<int> onTap;
 
+  /// One tilted tile per tab (the Firefox home); otherwise one glass bar
+  /// with the tabs between thin dividers, the chosen one lit and underlined.
+  final bool tiles;
+
   @override
   Widget build(BuildContext context) {
     final accent = NyxScope.of(context).accent;
+    if (!tiles) return _bar(context, accent);
     return SafeArea(
       top: false,
       child: Padding(
@@ -459,6 +474,86 @@ class NyxNavBar extends StatelessWidget {
       ),
     );
   }
+}
+
+extension on NyxNavBar {
+  Widget _bar(BuildContext context, Color accent) => SafeArea(
+    top: false,
+    child: Padding(
+      padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
+      child: NyxGlass(
+        skew: 0,
+        glow: 0.6,
+        bevel: 0.7,
+        radius: 24,
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+        child: Row(
+          children: [
+            for (var i = 0; i < items.length; i++) ...[
+              if (i > 0)
+                Container(
+                  width: 1,
+                  height: 30,
+                  color: accent.withValues(alpha: 0.18),
+                ),
+              Expanded(
+                child: Semantics(
+                  selected: i == index,
+                  button: true,
+                  label: items[i].$2,
+                  excludeSemantics: true,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => onTap(i),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 4),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            items[i].$1,
+                            size: 25,
+                            color: i == index ? accent : NyxColors.text,
+                            shadows: [
+                              if (i == index)
+                                Shadow(color: accent, blurRadius: 12),
+                            ],
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            items[i].$2,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: i == index ? accent : NyxColors.text,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 220),
+                            height: 3,
+                            width: i == index ? 34 : 0,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(2),
+                              color: accent,
+                              boxShadow: [
+                                BoxShadow(color: accent, blurRadius: 8),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
 }
 
 class _NavTile extends StatelessWidget {

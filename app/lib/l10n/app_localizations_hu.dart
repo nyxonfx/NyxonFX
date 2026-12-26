@@ -3392,4 +3392,34 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get nyxWgGetConfig => 'Config';
+
+  @override
+  String get nyxAllSettings => 'All settings';
+
+  @override
+  String get nyxRailDoctor => 'Doctor';
+
+  @override
+  String get nyxRailShare => 'Share';
+
+  @override
+  String get nyxRailAuto => 'Auto select';
+
+  @override
+  String get nyxRailProtocol => 'Protocol';
+
+  @override
+  String get nyxRailTheme => 'Theme';
+
+  @override
+  String get nyxGroupConnection => 'Connection';
+
+  @override
+  String get nyxGroupApp => 'App';
+
+  @override
+  String get nyxGroupData => 'Data';
+
+  @override
+  String get nyxAutoSwitchFull => 'Auto-switch when full';
 }

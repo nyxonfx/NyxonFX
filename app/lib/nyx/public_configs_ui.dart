@@ -7,6 +7,7 @@ import '../ui/format.dart';
 import '../ui/widgets.dart' show CountryFlag, countryName;
 import 'config_badges.dart';
 import 'nyx_accordion.dart';
+import 'nyx_liquid_orb.dart';
 import 'nyx_platform.dart';
 import 'nyx_saver.dart';
 import 'nyx_stage.dart';
@@ -131,7 +132,7 @@ class ConfigTile extends StatelessWidget {
         ? l.nyxPingFailed
         : l.nyxMs(c.pingMs!);
     final card = NyxGlass(
-      skew: -0.1,
+      skew: -0.2,
       tilt: false,
       color: vip || gemini ? accent : null,
       glow: selected || vip || gemini ? 1 : 0.35,
@@ -479,7 +480,8 @@ class PublicHome extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Center(
-                    child: NyxPowerButton(
+                    // Liquid Metal Orb (nyx_liquid_orb.dart).
+                    child: NyxLiquidOrb(
                       on: connected,
                       busy: busy,
                       size: 136,

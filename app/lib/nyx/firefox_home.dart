@@ -67,6 +67,78 @@ class FirefoxHome extends StatelessWidget {
       children: [
         const SizedBox(height: 6),
         _QuotaCard(account: active, onTap: onOpenAccounts),
+        const SizedBox(height: 12),
+        if (active != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 6, top: 14),
+            child: Row(
+              children: [
+                Text(
+                  l.nyxSignedIn,
+                  style: const TextStyle(color: NyxColors.text),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 9,
+                  height: 9,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: NyxColors.good,
+                    boxShadow: [
+                      BoxShadow(color: NyxColors.good, blurRadius: 8),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              flex: 3,
+              child: NyxButton(
+                filled: true,
+                color: NyxColors.firefoxViolet,
+                icon: Icons.person_add_alt_1_rounded,
+                label: l.nyxCreateFirefoxAccount,
+                onPressed: () =>
+                    openFirefoxAccountBrowser(context, core, signUp: true),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              flex: 2,
+              child: NyxButton(
+                icon: Icons.login_rounded,
+                label: l.nyxSignIn,
+                onPressed: () => openFirefoxAccountBrowser(context, core),
+              ),
+            ),
+          ],
+        ),
+        const Center(
+          child: SignupGuideButton(
+            guide: SignupGuide.mozilla,
+            compact: false,
+          ),
+        ),
+        if (browserSignInSupported)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Text(
+              l.nyxOpensInAppBrowser,
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+            ),
+          ),
+        const SizedBox(height: 12),
+        _AccountsCard(
+          core: core,
+          accounts: accounts,
+          threshold: threshold,
+          onOpen: onOpenAccounts,
+        ),
         const SizedBox(height: 16),
         NyxStage(
           glow: connected ? null : color,
@@ -188,77 +260,6 @@ class FirefoxHome extends StatelessWidget {
             ),
           ],
         ),
-        if (active != null)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 6, top: 14),
-            child: Row(
-              children: [
-                Text(
-                  l.nyxSignedIn,
-                  style: const TextStyle(color: NyxColors.text),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  width: 9,
-                  height: 9,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: NyxColors.good,
-                    boxShadow: [
-                      BoxShadow(color: NyxColors.good, blurRadius: 8),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              flex: 3,
-              child: NyxButton(
-                filled: true,
-                color: NyxColors.firefoxViolet,
-                icon: Icons.person_add_alt_1_rounded,
-                label: l.nyxCreateFirefoxAccount,
-                onPressed: () =>
-                    openFirefoxAccountBrowser(context, core, signUp: true),
-              ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              flex: 2,
-              child: NyxButton(
-                icon: Icons.login_rounded,
-                label: l.nyxSignIn,
-                onPressed: () => openFirefoxAccountBrowser(context, core),
-              ),
-            ),
-          ],
-        ),
-        const Center(
-          child: SignupGuideButton(
-            guide: SignupGuide.mozilla,
-            compact: false,
-          ),
-        ),
-        if (browserSignInSupported)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              l.nyxOpensInAppBrowser,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
-            ),
-          ),
-        const SizedBox(height: 12),
-        _AccountsCard(
-          core: core,
-          accounts: accounts,
-          threshold: threshold,
-          onOpen: onOpenAccounts,
-        ),
         const SizedBox(height: 10),
         Center(
           child: TextButton.icon(
@@ -302,7 +303,7 @@ class _QuotaCard extends StatelessWidget {
         : reset.difference(DateTime.now()).inHours / 24;
     final fraction = usage == null || usage.unlimited ? 0.0 : used / limit;
     return NyxGlass(
-      skew: -0.06,
+      skew: -0.12,
       color: NyxColors.firefoxViolet,
       bevel: 1,
       onTap: onTap,

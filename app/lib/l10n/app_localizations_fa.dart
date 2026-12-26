@@ -3362,4 +3362,34 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxWgGetConfig => 'کانفیگ';
+
+  @override
+  String get nyxAllSettings => 'همه تنظیمات';
+
+  @override
+  String get nyxRailDoctor => 'عیب‌یابی';
+
+  @override
+  String get nyxRailShare => 'اشتراک';
+
+  @override
+  String get nyxRailAuto => 'انتخاب خودکار';
+
+  @override
+  String get nyxRailProtocol => 'پروتکل';
+
+  @override
+  String get nyxRailTheme => 'تم';
+
+  @override
+  String get nyxGroupConnection => 'اتصال';
+
+  @override
+  String get nyxGroupApp => 'برنامه';
+
+  @override
+  String get nyxGroupData => 'داده‌ها';
+
+  @override
+  String get nyxAutoSwitchFull => 'تعویض خودکار وقتی پر شد';
 }

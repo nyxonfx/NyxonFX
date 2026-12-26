@@ -25,6 +25,8 @@ import 'nyx_accordion.dart';
 import 'nyx_app_icon.dart';
 import 'nyx_platform.dart';
 import 'nyx_safety.dart';
+import 'nyx_settings_overview.dart';
+import 'public_tunnel.dart';
 import 'nyx_tools.dart';
 import 'nyx_saver.dart';
 import 'nyx_theme.dart';
@@ -90,6 +92,202 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
       // The core is not there yet; the row shows the default.
     }
   }
+
+  /// Settings at a glance: shortcut rails on both sides and the grouped
+  /// cards Connection, App, Data and About.
+  Widget _overview(AppLocalizations l, bool android) {
+    final core = widget.core;
+    final settings = widget.settings;
+    final fa = Localizations.localeOf(context).languageCode == 'fa';
+    final left = <NyxRailItem>[
+      NyxRailItem(
+        Icons.dns_rounded,
+        l.navServers,
+        () => _push(
+          l.navServers,
+          () => ListenableBuilder(
+            listenable: core,
+            builder: (context, _) =>
+                ServersPage(core: core, settings: settings),
+          ),
+        ),
+      ),
+      NyxRailItem(
+        Icons.monitor_heart_outlined,
+        l.nyxRailDoctor,
+        () => _openDoctor(l),
+      ),
+      NyxRailItem(
+        Icons.receipt_long_rounded,
+        l.navLogs,
+        () => _push(l.navLogs, () => LogsPage(core: core)),
+      ),
+      NyxRailItem(
+        Icons.share_rounded,
+        l.nyxRailShare,
+        widget.store.configs.isEmpty
+            ? null
+            : () => exportConfigs(context, widget.store),
+      ),
+    ];
+    final right = <NyxRailItem>[
+      NyxRailItem(
+        Icons.bolt_rounded,
+        l.nyxRailAuto,
+        () => runPublicConnect(context, PublicEngine.instance.connectAuto),
+      ),
+      if (android)
+        NyxRailItem(
+          Icons.language_rounded,
+          l.nyxRailProtocol,
+          _pickConnectionType,
+          value: _typeShort(l),
+        ),
+      NyxRailItem(
+        Icons.palette_rounded,
+        l.nyxRailTheme,
+        () => _push(l.nyxThemes, () => ThemesPage(settings: settings)),
+        value: presetName(l, settings.look.presetValue),
+      ),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          NyxRail(items: left),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              children: [
+                NyxGroupCard(
+                  title: l.nyxGroupConnection,
+                  children: [
+                    NyxCardRow(
+                      icon: Icons.speed_rounded,
+                      title: l.nyxAutoConnect,
+                      toggle: settings.autoConnect,
+                      onToggle: (v) => settings.update(autoConnect: v),
+                    ),
+                    if (android)
+                      NyxCardRow(
+                        icon: Icons.gpp_good_outlined,
+                        title: l.nyxKillSwitch,
+                        onTap: NyxPlatform.openVpnSettings,
+                      ),
+                    if (android)
+                      NyxCardRow(
+                        icon: Icons.apps_rounded,
+                        title: l.nyxSplitTunnel,
+                        onTap: () => _push(
+                          l.nyxSplitTunnel,
+                          () => const BypassAppsPage(),
+                        ),
+                      ),
+                    NyxCardRow(
+                      icon: Icons.memory_rounded,
+                      title: l.nyxCore,
+                      value: 'sing-box / Firefox',
+                      onTap: () => _section(
+                        SettingsSection.connection,
+                        l.sectionConnection,
+                      ),
+                    ),
+                    NyxCardRow(
+                      icon: Icons.dns_outlined,
+                      title: l.nyxCustomDns,
+                      onTap: () => _section(SettingsSection.dns, l.sectionDns),
+                    ),
+                    NyxCardRow(
+                      icon: Icons.straighten_rounded,
+                      title: l.tunMtu,
+                      onTap: _editMtu,
+                    ),
+                  ],
+                ),
+                NyxGroupCard(
+                  title: l.nyxGroupApp,
+                  children: [
+                    NyxCardRow(
+                      icon: Icons.translate_rounded,
+                      title: l.language,
+                      value: fa ? 'فارسی' : 'English',
+                      onTap: () => settings.update(language: fa ? 'en' : 'fa'),
+                    ),
+                    NyxCardRow(
+                      icon: Icons.palette_outlined,
+                      title: l.nyxThemes,
+                      onTap: () => _push(
+                        l.nyxThemes,
+                        () => ThemesPage(settings: settings),
+                      ),
+                    ),
+                    if (android)
+                      NyxCardRow(
+                        icon: Icons.view_sidebar_outlined,
+                        title: l.nyxEdgePanelShortcut,
+                        onTap: () => _push(
+                          l.nyxEdgePanelShortcut,
+                          () => EdgePanelGuide(settings: settings),
+                        ),
+                      ),
+                    if (android)
+                      NyxCardRow(
+                        icon: Icons.widgets_outlined,
+                        title: l.nyxQuickTile,
+                        onTap: _addTile,
+                      ),
+                    if (android)
+                      NyxCardRow(
+                        icon: Icons.notifications_outlined,
+                        title: l.nyxNotifications,
+                        onTap: NyxPlatform.openNotificationSettings,
+                      ),
+                  ],
+                ),
+                NyxGroupCard(
+                  title: l.nyxGroupData,
+                  children: [
+                    NyxCardRow(
+                      icon: Icons.import_export_rounded,
+                      title: l.nyxImportConfigs,
+                      onTap: () => showAddConfigDialog(context, widget.store),
+                    ),
+                    NyxCardRow(
+                      icon: Icons.receipt_long_outlined,
+                      title: l.navLogs,
+                      onTap: () => _push(l.navLogs, () => LogsPage(core: core)),
+                    ),
+                    NyxCardRow(
+                      icon: Icons.cleaning_services_outlined,
+                      title: l.nyxClearCache,
+                      onTap: _clearCache,
+                    ),
+                  ],
+                ),
+                NyxGroupCard(
+                  title: l.nyxSecAbout,
+                  children: [
+                    NyxCardRow(
+                      icon: Icons.support_agent_rounded,
+                      title: l.nyxSupport,
+                      value: ltr(appVersion),
+                      onTap: () =>
+                          _push(l.nyxSupport, () => const SupportPage()),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          NyxRail(items: right),
+        ],
+      ),
+    );
+  }
+
+  String _typeShort(AppLocalizations l) => _typeLabel(l).split(' ').first;
 
   void _push(String title, Widget Function() page) =>
       Navigator.of(context).push(NyxPage.route(title, page));
@@ -407,6 +605,10 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
       builder: (context, _) => ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
         children: [
+          // The overview: rails and grouped cards (the v3 mockup); every
+          // setting stays in the sections below it.
+          _overview(l, android),
+          NyxSubHeader(l.nyxAllSettings),
           NyxAccordion(
             icon: Icons.power_settings_new_rounded,
             title: l.nyxSecConnection,

@@ -5993,6 +5993,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Config'**
   String get nyxWgGetConfig;
+
+  /// No description provided for @nyxAllSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'All settings'**
+  String get nyxAllSettings;
+
+  /// No description provided for @nyxRailDoctor.
+  ///
+  /// In en, this message translates to:
+  /// **'Doctor'**
+  String get nyxRailDoctor;
+
+  /// No description provided for @nyxRailShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get nyxRailShare;
+
+  /// No description provided for @nyxRailAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto select'**
+  String get nyxRailAuto;
+
+  /// No description provided for @nyxRailProtocol.
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol'**
+  String get nyxRailProtocol;
+
+  /// No description provided for @nyxRailTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get nyxRailTheme;
+
+  /// No description provided for @nyxGroupConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection'**
+  String get nyxGroupConnection;
+
+  /// No description provided for @nyxGroupApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get nyxGroupApp;
+
+  /// No description provided for @nyxGroupData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get nyxGroupData;
+
+  /// No description provided for @nyxAutoSwitchFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-switch when full'**
+  String get nyxAutoSwitchFull;
 }
 
 class _AppLocalizationsDelegate

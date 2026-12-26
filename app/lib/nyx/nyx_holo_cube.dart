@@ -185,12 +185,37 @@ class _NyxHoloCubeState extends State<NyxHoloCube>
 /// bottom to top, both 0 to 1).
 const _monogram = <List<Offset>>[
   // N: stems and diagonal.
-  [Offset(0.13, 0.24), Offset(0.24, 0.24), Offset(0.24, 0.76), Offset(0.13, 0.76)],
-  [Offset(0.13, 0.76), Offset(0.25, 0.76), Offset(0.50, 0.24), Offset(0.38, 0.24)],
-  [Offset(0.39, 0.24), Offset(0.50, 0.24), Offset(0.50, 0.76), Offset(0.39, 0.76)],
+  [
+    Offset(0.13, 0.24),
+    Offset(0.24, 0.24),
+    Offset(0.24, 0.76),
+    Offset(0.13, 0.76),
+  ],
+  [
+    Offset(0.13, 0.76),
+    Offset(0.25, 0.76),
+    Offset(0.50, 0.24),
+    Offset(0.38, 0.24),
+  ],
+  [
+    Offset(0.39, 0.24),
+    Offset(0.50, 0.24),
+    Offset(0.50, 0.76),
+    Offset(0.39, 0.76),
+  ],
   // X.
-  [Offset(0.52, 0.76), Offset(0.64, 0.76), Offset(0.88, 0.24), Offset(0.76, 0.24)],
-  [Offset(0.76, 0.76), Offset(0.88, 0.76), Offset(0.64, 0.24), Offset(0.52, 0.24)],
+  [
+    Offset(0.52, 0.76),
+    Offset(0.64, 0.76),
+    Offset(0.88, 0.24),
+    Offset(0.76, 0.24),
+  ],
+  [
+    Offset(0.76, 0.76),
+    Offset(0.88, 0.76),
+    Offset(0.64, 0.24),
+    Offset(0.52, 0.24),
+  ],
 ];
 
 class _CubePainter extends CustomPainter {
@@ -256,7 +281,11 @@ class _CubePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size box) {
     _center = Offset(box.width / 2, box.height * 0.62);
-    final glowEdge = Color.lerp(Colors.white.withValues(alpha: 0.13), edge, lock)!;
+    final glowEdge = Color.lerp(
+      Colors.white.withValues(alpha: 0.13),
+      edge,
+      lock,
+    )!;
 
     _floor(canvas);
     if (lock > 0) _cone(canvas);
@@ -300,7 +329,11 @@ class _CubePainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color.lerp(const Color(0x22FFFFFF), halo.withValues(alpha: 0.28), lock)!,
+            Color.lerp(
+              const Color(0x22FFFFFF),
+              halo.withValues(alpha: 0.28),
+              lock,
+            )!,
             const Color(0x00000000),
           ],
         ).createShader(r)
@@ -339,8 +372,14 @@ class _CubePainter extends CustomPainter {
     final y1 = -0.5 + (i + 1) / 3 - (i == 2 ? 0 : g);
     _V v(double x, double y, double z) => _place(_V(x, y, z), twist, lift);
     final c = [
-      v(-0.5, y0, -0.5), v(0.5, y0, -0.5), v(0.5, y0, 0.5), v(-0.5, y0, 0.5),
-      v(-0.5, y1, -0.5), v(0.5, y1, -0.5), v(0.5, y1, 0.5), v(-0.5, y1, 0.5),
+      v(-0.5, y0, -0.5),
+      v(0.5, y0, -0.5),
+      v(0.5, y0, 0.5),
+      v(-0.5, y0, 0.5),
+      v(-0.5, y1, -0.5),
+      v(0.5, y1, -0.5),
+      v(0.5, y1, 0.5),
+      v(-0.5, y1, 0.5),
     ];
     // Faces with their outward normal and a shade each: top lightest.
     final faces = <(List<int>, _V, double, bool)>[
@@ -409,7 +448,13 @@ class _CubePainter extends CustomPainter {
   }
 
   /// The NX cut through the front face, the part of it in this layer.
-  void _letters(Canvas canvas, double twist, double lift, double y0, double y1) {
+  void _letters(
+    Canvas canvas,
+    double twist,
+    double lift,
+    double y0,
+    double y1,
+  ) {
     final v0 = y0 + 0.5, v1 = y1 + 0.5;
     final path = Path();
     for (final poly in _monogram) {
@@ -444,8 +489,11 @@ class _CubePainter extends CustomPainter {
 
   /// [poly] clipped to lo <= v <= hi (Sutherland–Hodgman, two edges).
   static List<Offset> _clipBand(List<Offset> poly, double lo, double hi) {
-    List<Offset> clip(List<Offset> pts, bool Function(Offset) inside,
-        Offset Function(Offset, Offset) cross) {
+    List<Offset> clip(
+      List<Offset> pts,
+      bool Function(Offset) inside,
+      Offset Function(Offset, Offset) cross,
+    ) {
       final out = <Offset>[];
       for (var k = 0; k < pts.length; k++) {
         final a = pts[k], b = pts[(k + 1) % pts.length];
@@ -495,7 +543,9 @@ class _CubePainter extends CustomPainter {
     }
     final dot = Paint();
     for (var k = 0; k < 26; k++) {
-      final h1 = _hash(k * 3 + 1), h2 = _hash(k * 7 + 2), h3 = _hash(k * 11 + 3);
+      final h1 = _hash(k * 3 + 1),
+          h2 = _hash(k * 7 + 2),
+          h3 = _hash(k * 11 + 3);
       final f = (t * (0.6 + h3) + h1) % 1;
       final x = _center.dx + (h2 - 0.5) * size * 1.5;
       final y = _center.dy + size * 0.55 - f * size * 1.35;

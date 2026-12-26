@@ -130,13 +130,15 @@ void main() {
     // No wallpaper color here: the palette's color stays the accent.
     expect(back.accent, const Color(0xFFFF2BD6));
     // A look saved before styles keeps 3D Neon; a new install starts on
-    // Midnight Teal Glass, whose icon is the cyan one.
+    // 3D Neon too (listed first), whose icon is the cyan one.
     expect(NyxLook.fromJson({'preset': 'iceBlue'}).styleValue, NyxStyle.neon3d);
-    expect(NyxLook.fromJson(null).styleValue, NyxStyle.midnightTeal);
+    expect(NyxLook.fromJson(null).styleValue, NyxStyle.neon3d);
+    expect(NyxStyle.values.first, NyxStyle.neon3d);
+    expect(NyxStyle.values[1], NyxStyle.midnightTeal);
     expect(NyxLook.fresh.iconPreset, NyxPreset.cyberCyan);
     // Only 3D Neon leans.
-    expect(NyxLook.fresh.is3d, isFalse);
-    expect(NyxLook.fresh.withStyle(NyxStyle.neon3d).is3d, isTrue);
+    expect(NyxLook.fresh.is3d, isTrue);
+    expect(NyxLook.fresh.withStyle(NyxStyle.midnightTeal).is3d, isFalse);
     // A preset is not a palette any more.
     final preset = look.copyWith(preset: 'solarGold', clearCustom: true);
     expect(preset.palette, isNull);

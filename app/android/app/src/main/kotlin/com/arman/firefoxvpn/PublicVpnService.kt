@@ -135,6 +135,10 @@ class PublicVpnService : VpnService() {
                 .addAddress("fdfe:dcba:9876::1", 126)
                 .addRoute("::", 0)
                 .addDisallowedApplication(packageName)
+            // NyxonFX Data Saver: Iranian apps go around the VPN (off by default).
+            for (pkg in NyxSaver.excludedApps(this)) {
+                runCatching { builder.addDisallowedApplication(pkg) }
+            }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setMetered(false)
             val tun = builder.establish() ?: return false
             if (!Tun2Socks.start(config, tun, OWNER)) {

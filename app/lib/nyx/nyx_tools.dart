@@ -40,6 +40,18 @@ class NyxPrefs extends ChangeNotifier {
   /// Minutes between subscription updates while the app is open; 0 off.
   int autoUpdateMinutes = 0;
 
+  /// The user has read and accepted the account notice (shown once before
+  /// the first Firefox sign-in).
+  bool accountNoticeOk = false;
+
+  /// The launcher icon the user chose (NyxAppIcon's name), or 'auto' to
+  /// follow the theme.
+  String appIcon = 'auto';
+
+  /// The public engine's settings the user changed in Settings; the remote
+  /// config's defaults leave these alone.
+  Set<String> publicKeys = {};
+
   Future<void> load(String dataDir) async {
     _file = File('$dataDir${Platform.pathSeparator}nyx-prefs.json');
     try {
@@ -50,6 +62,11 @@ class NyxPrefs extends ChangeNotifier {
         if (j['auto_update_minutes'] case final int m
             when updateChoices.contains(m)) {
           autoUpdateMinutes = m;
+        }
+        accountNoticeOk = j['account_notice_ok'] == true;
+        if (j['app_icon'] case final String i when i.isNotEmpty) appIcon = i;
+        if (j['public_keys'] case final List<Object?> k) {
+          publicKeys = k.whereType<String>().toSet();
         }
       }
     } on FileSystemException {
@@ -64,6 +81,9 @@ class NyxPrefs extends ChangeNotifier {
     'test_url': testUrl,
     'timeout_ms': timeoutMs,
     'auto_update_minutes': autoUpdateMinutes,
+    if (accountNoticeOk) 'account_notice_ok': true,
+    'app_icon': appIcon,
+    if (publicKeys.isNotEmpty) 'public_keys': publicKeys.toList()..sort(),
   };
 
   void fromJson(Map<String, Object?> j) {
@@ -75,14 +95,25 @@ class NyxPrefs extends ChangeNotifier {
     }
   }
 
+  /// Remembers that the user set the public engine's [keys] themselves.
+  Future<void> markPublicKeys(Iterable<String> keys) async {
+    if (publicKeys.containsAll(keys)) return;
+    publicKeys = {...publicKeys, ...keys};
+    await update();
+  }
+
   Future<void> update({
     String? testUrl,
     int? timeoutMs,
     int? autoUpdateMinutes,
+    bool? accountNoticeOk,
+    String? appIcon,
   }) async {
     this.testUrl = testUrl ?? this.testUrl;
     this.timeoutMs = (timeoutMs ?? this.timeoutMs).clamp(500, 20000);
     this.autoUpdateMinutes = autoUpdateMinutes ?? this.autoUpdateMinutes;
+    this.accountNoticeOk = accountNoticeOk ?? this.accountNoticeOk;
+    this.appIcon = appIcon ?? this.appIcon;
     notifyListeners();
     final f = _file;
     if (f == null) return;

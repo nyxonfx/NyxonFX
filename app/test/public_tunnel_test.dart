@@ -1,4 +1,5 @@
 import 'package:arman_vpn/nyx/public_tunnel.dart';
+import 'package:arman_vpn/nyx/remote_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -35,5 +36,35 @@ void main() {
     expect(countryFlag('de'), '🇩🇪');
     expect(countryFlag('ZZ'), '🌐');
     expect(countryFlag(''), '🌐');
+  });
+
+  test('remote defaults leave what the user set alone', () {
+    const remote = RemotePublic(switchMs: 500, refreshMin: 60);
+    final current = <String, Object?>{
+      'max_delay_ms': 330,
+      'refresh_min': 45,
+      'per_country': 5,
+    };
+    expect(remotePublicChanges(remote, current, {}), {
+      'max_delay_ms': 500,
+      'refresh_min': 60,
+    });
+    expect(remotePublicChanges(remote, current, {'max_delay_ms'}), {
+      'refresh_min': 60,
+    });
+    // Defaults everywhere: nothing to send.
+    expect(remotePublicChanges(const RemotePublic(), current, {}), isEmpty);
+    // A remote list of its own replaces the built-in one.
+    const own = RemotePublic(sources: ['https://example.com/sub']);
+    expect(remotePublicChanges(own, current, {})['sources'], [
+      'https://example.com/sub',
+    ]);
+    expect(
+      remotePublicChanges(own, {
+        ...current,
+        'sources': ['https://example.com/sub'],
+      }, {}),
+      isEmpty,
+    );
   });
 }

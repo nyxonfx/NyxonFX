@@ -2584,14 +2584,8 @@ class AppLocalizationsHu extends AppLocalizations {
   String get nyxProvWireGuard => 'Import a .conf file or paste it';
 
   @override
-  String get nyxProvOpenVpn => 'Import an .ovpn file or paste it';
-
-  @override
-  String get nyxProvLantern => 'Its own service; no configs to import yet';
-
-  @override
   String get nyxProtonSteps =>
-      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard (or OpenVPN) configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard or OpenVPN app.';
+      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the WireGuard / Proton home.';
 
   @override
   String get nyxProtonSignUp => 'Create free account';
@@ -2600,17 +2594,17 @@ class AppLocalizationsHu extends AppLocalizations {
   String get nyxProtonDownloads => 'Open Proton downloads';
 
   @override
-  String get nyxImportProfile => 'Import WireGuard / OpenVPN';
+  String get nyxImportProfile => 'Import WireGuard';
 
   @override
   String get nyxImportProfileHint =>
-      'Choose a .conf or .ovpn file, or paste its text.';
+      'Choose a WireGuard .conf file, or paste its text.';
 
   @override
   String get nyxChooseFile => 'Choose file';
 
   @override
-  String get nyxProfileInvalid => 'That isn\'t a WireGuard or OpenVPN profile';
+  String get nyxProfileInvalid => 'That isn\'t a WireGuard profile';
 
   @override
   String nyxProfileAdded(String name) {
@@ -2618,7 +2612,7 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
-  String get nyxProfiles => 'WireGuard & OpenVPN profiles';
+  String get nyxProfiles => 'WireGuard profiles';
 
   @override
   String get nyxTunnelSoon => 'tunnel soon';
@@ -2874,6 +2868,293 @@ class AppLocalizationsHu extends AppLocalizations {
   String get nyxSplashBy => 'by Ramin';
 
   @override
+  String get nyxSecConnection => 'Connection';
+
+  @override
+  String get nyxSecSecurity => 'Security & privacy';
+
+  @override
+  String get nyxSecNetwork => 'Network & DNS';
+
+  @override
+  String get nyxSecAntiFilter => 'Anti-filter';
+
+  @override
+  String get nyxSecServers => 'Servers & configs';
+
+  @override
+  String get nyxSecAppearance => 'Appearance';
+
+  @override
+  String get nyxSecTools => 'Tools & diagnostics';
+
+  @override
+  String get nyxSecData => 'Backup & data';
+
+  @override
+  String get nyxSecAbout => 'About & support';
+
+  @override
+  String nyxSecCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String get nyxAccountNoticeTitle => 'Before you sign in';
+
+  @override
+  String get nyxAccountNoticeBody =>
+      'NyxonFX is an unofficial client: it is not made or endorsed by Mozilla. Using a Firefox account through it may go against Mozilla\'s terms, and Mozilla could limit or ban the account. Use an account you can afford to lose. Your password is used only to sign in with Mozilla, and the account\'s tokens stay on this device.';
+
+  @override
+  String get nyxAccountNoticeAgree => 'I understand, continue';
+
+  @override
+  String get nyxAccountNotice => 'Account notice';
+
+  @override
+  String get nyxDoctor => 'Connection Doctor';
+
+  @override
+  String get nyxDoctorHint =>
+      'One tap tests DNS, TCP, TLS, UDP, your relay and the tunnel, then explains what is wrong';
+
+  @override
+  String get nyxDoctorRun => 'Run the test';
+
+  @override
+  String get nyxDoctorRunning => 'Testing…';
+
+  @override
+  String get nyxDoctorDns => 'DNS (finding addresses)';
+
+  @override
+  String get nyxDoctorTcp => 'TCP to Mozilla';
+
+  @override
+  String get nyxDoctorTls => 'TLS handshake';
+
+  @override
+  String get nyxDoctorUdp => 'UDP (used by HTTP/3)';
+
+  @override
+  String get nyxDoctorRelay => 'Your relay';
+
+  @override
+  String get nyxDoctorTunnel => 'Through the tunnel';
+
+  @override
+  String get nyxDoctorNoRelay => 'No relay set';
+
+  @override
+  String get nyxDoctorNotConnected => 'Not connected';
+
+  @override
+  String get nyxDoctorVerdict => 'What it means';
+
+  @override
+  String get nyxCauseOffline =>
+      'Your internet isn\'t reaching anything. Check Wi-Fi or mobile data and airplane mode, or try another network.';
+
+  @override
+  String get nyxCauseDns =>
+      'Addresses can\'t be found: DNS is blocked or broken on this network. Set a DNS over HTTPS server.';
+
+  @override
+  String get nyxCauseTcp =>
+      'Mozilla\'s servers can\'t be reached; this network is probably filtering them. Try WARP or a relay.';
+
+  @override
+  String get nyxCauseTls =>
+      'The connection opens but the secure handshake is cut: deep packet inspection (DPI). Turn on TLS fragmentation (Anti-DPI).';
+
+  @override
+  String get nyxCauseUdp =>
+      'UDP is blocked on this network, so HTTP/3 can\'t work. The app falls back to HTTP/2 by itself; nothing to do.';
+
+  @override
+  String get nyxCauseRelay =>
+      'Your relay isn\'t answering. Check its address or turn it off.';
+
+  @override
+  String get nyxCauseTunnel =>
+      'The network is fine but the tunnel test failed: the account may be out of data or signed out. Check Accounts or choose another server.';
+
+  @override
+  String get nyxCauseOk =>
+      'Everything passed. If a site still doesn\'t open, the site itself may be down or blocking VPNs.';
+
+  @override
+  String get nyxDoctorFix => 'Fix it';
+
+  @override
+  String nyxDoctorExit(String ip) {
+    return 'Exit address: $ip';
+  }
+
+  @override
+  String get nyxDoctorIpv6Note =>
+      'IPv6 is routed into the tunnel as well, so it can\'t leak around it. The app itself stays outside the tunnel, so these tests see your own network.';
+
+  @override
+  String get nyxErrorReport => 'Error report';
+
+  @override
+  String get nyxErrorReportHint =>
+      'A cleaned log for support: emails, addresses and keys removed';
+
+  @override
+  String get nyxErrorReportConsent =>
+      'Review it below. Nothing leaves your phone unless you copy, save or email it yourself.';
+
+  @override
+  String get nyxReportCopy => 'Copy';
+
+  @override
+  String get nyxReportSave => 'Save';
+
+  @override
+  String get nyxReportEmail => 'Email support';
+
+  @override
+  String get nyxReportCopied => 'Report copied';
+
+  @override
+  String get nyxReportEmailHint =>
+      'The report is copied: paste it into the email.';
+
+  @override
+  String get nyxTrust => 'Trust & privacy';
+
+  @override
+  String get nyxTrustHint =>
+      'Privacy, where your data goes, file hashes, reporting a vulnerability';
+
+  @override
+  String get nyxTrustPrivacyTitle => 'Privacy';
+
+  @override
+  String get nyxTrustPrivacy =>
+      'NyxonFX has no servers of its own, no analytics and no ads. Accounts, settings and logs stay on this device; nothing is sent to the developer.';
+
+  @override
+  String get nyxTrustPathTitle => 'Where your data goes';
+
+  @override
+  String get nyxTrustPath =>
+      'Firefox 50GB: your apps → this phone\'s VPN → Mozilla\'s VPN servers → the internet. Signing in talks to accounts.firefox.com. With WARP on, some connections go through Cloudflare instead. A relay, if you set one, carries only sign-in and API requests, never your traffic. Updates and routing lists come from GitHub.';
+
+  @override
+  String get nyxTrustHashesTitle => 'Check the files';
+
+  @override
+  String get nyxTrustHashes =>
+      'Each release lists the SHA-256 of every file in SHA256SUMS.txt. Compare it with the APK before installing. The code is open (GPL-3.0) and the APKs are built from it by GitHub Actions.';
+
+  @override
+  String get nyxTrustVulnTitle => 'Report a vulnerability';
+
+  @override
+  String get nyxTrustVuln =>
+      'Found a security problem? Email nyxonfx@gmail.com with the subject \"Security\" instead of opening a public issue, so it can be fixed before it is shared.';
+
+  @override
+  String get nyxTrustReleases => 'Releases';
+
+  @override
+  String get nyxTrustSource => 'Source code';
+
+  @override
+  String get nyxStatDown => 'Down';
+
+  @override
+  String get nyxStatUp => 'Up';
+
+  @override
+  String get nyxStatPing => 'Ping';
+
+  @override
+  String nyxStageIp(String ip) {
+    return 'IP $ip';
+  }
+
+  @override
+  String get nyxRemoteUpdate => 'A new version is ready';
+
+  @override
+  String get nyxRemoteMaintenance => 'Maintenance notice';
+
+  @override
+  String get nyxRemoteNews => 'News';
+
+  @override
+  String get nyxRemoteLater => 'Later';
+
+  @override
+  String get nyxRemoteDownload => 'Download';
+
+  @override
+  String get nyxRemoteOpen => 'Open';
+
+  @override
+  String get nyxAppIcon => 'App icon';
+
+  @override
+  String get nyxAppIconAuto => 'Auto (follows the theme)';
+
+  @override
+  String get nyxAppIconHint =>
+      'Some launchers take a few seconds to show the new icon, and may move it on the home screen.';
+
+  @override
+  String get nyxIconTeal => 'Midnight Teal';
+
+  @override
+  String get nyxIconObsidian => 'Obsidian Black';
+
+  @override
+  String get nyxSubStartup => 'Start & reconnect';
+
+  @override
+  String get nyxSubMode => 'How traffic goes';
+
+  @override
+  String get nyxSubProtection => 'Protection';
+
+  @override
+  String get nyxSubTransparency => 'Transparency';
+
+  @override
+  String get nyxSubDnsIp => 'DNS & IP';
+
+  @override
+  String get nyxSubRoutingTun => 'Routing & tunnel';
+
+  @override
+  String get nyxSubBypass => 'Bypass';
+
+  @override
+  String get nyxSubScanners => 'Scanners';
+
+  @override
+  String get nyxSubLook => 'Look';
+
+  @override
+  String get nyxSubShortcuts => 'Shortcuts & notifications';
+
+  @override
+  String get nyxSubDiagnostics => 'Diagnostics';
+
+  @override
+  String get nyxSubMaintenance => 'Maintenance';
+
+  @override
+  String get nyxSubBackup => 'Backup';
+
+  @override
+  String get nyxSubReset => 'Reset';
+
+  @override
   String get nyxPublicConnected => 'Connected';
 
   @override
@@ -2944,4 +3225,171 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get nyxPublicTestUrl => 'Test URL';
+
+  @override
+  String get nyxSubServers => 'Servers';
+
+  @override
+  String get nyxSubConfigs => 'Configs & subscriptions';
+
+  @override
+  String get nyxSignedIn => 'Signed in';
+
+  @override
+  String get nyxDataSaver => 'Data Saver';
+
+  @override
+  String get nyxDataSaverHint =>
+      'Iranian sites and apps skip the VPN (public configs and WireGuard), so they use domestic data. Off by default.';
+
+  @override
+  String get nyxDataSaverHeavy => 'Also bypass heavy background apps';
+
+  @override
+  String get nyxDataSaverHeavyHint =>
+      'Play Store updates and photo backup go around the VPN. Applies the next time you connect.';
+
+  @override
+  String get nyxDataSaverOn => 'Data Saver on';
+
+  @override
+  String get nyxDataSaverOff => 'Data Saver off';
+
+  @override
+  String get nyxDataSaverReset => 'Reset usage counters';
+
+  @override
+  String get nyxDataSaverResetDone => 'Usage counters reset';
+
+  @override
+  String get nyxFrontHop => 'Firefox: how to reach Mozilla';
+
+  @override
+  String get nyxFrontHopHint =>
+      'The path Firefox 50GB mode uses to reach Mozilla. Applies the next time Firefox mode starts.';
+
+  @override
+  String get nyxFrontHopRestart =>
+      'Saved. Turn Firefox mode off and on to apply it.';
+
+  @override
+  String get nyxFrontHopSaved =>
+      'Saved. It applies the next time Firefox mode starts.';
+
+  @override
+  String get nyxHopAuto => 'Auto';
+
+  @override
+  String get nyxHopRelay => 'Relay (default)';
+
+  @override
+  String get nyxHopWarp => 'WARP';
+
+  @override
+  String get nyxHopPublic => 'Public config';
+
+  @override
+  String get nyxHopAutoHint =>
+      'For now the same as Relay: direct first, then the engine\'s own WARP fallback.';
+
+  @override
+  String get nyxHopRelayHint => 'The engine as it is. Nothing changes.';
+
+  @override
+  String get nyxHopWarpHint =>
+      'Through Cloudflare WARP from the start. WARP may still look Iranian to Mozilla.';
+
+  @override
+  String get nyxHopPublicHint =>
+      'Through the best public config in the pool. The reliable path; refresh the pool first.';
+
+  @override
+  String get nyxUsageMonth => 'This month\'s data';
+
+  @override
+  String get nyxUsageDomestic => 'Domestic';
+
+  @override
+  String get nyxUsageInternational => 'International';
+
+  @override
+  String get nyxUsageSaved => 'Saved ≈';
+
+  @override
+  String get nyxUsageCaveat =>
+      'An estimate: your operator decides what it bills as domestic. Irancell bills everything as international while a VPN is on.';
+
+  @override
+  String get nyxSignupGuide => 'Sign-up guide';
+
+  @override
+  String get nyxSignupDirect =>
+      'No public config is ready, so this page opens directly and may be filtered. Connect first, or refresh the public pool.';
+
+  @override
+  String get nyxGuideNoAutofill =>
+      'You fill every form yourself. NyxonFX never fills or creates accounts for you.';
+
+  @override
+  String get nyxGuideMozilla1 => 'Turn NyxonFX on first.';
+
+  @override
+  String get nyxGuideMozilla2 => 'Open the sign-up page here.';
+
+  @override
+  String get nyxGuideMozilla3 => 'Use a real email you can open (Gmail).';
+
+  @override
+  String get nyxGuideMozilla4 => 'Enter the code Mozilla emails you.';
+
+  @override
+  String get nyxGuideMozilla5 => 'Add the account in Accounts.';
+
+  @override
+  String get nyxGuideProton1 => 'Connect first (any mode).';
+
+  @override
+  String get nyxGuideProton2 => 'Open account.proton.me/signup.';
+
+  @override
+  String get nyxGuideProton3 => 'Pick the Free plan.';
+
+  @override
+  String get nyxGuideProton4 => 'Verify with the code sent to your email.';
+
+  @override
+  String get nyxGuideProton5 => 'Downloads › WireGuard: download a config.';
+
+  @override
+  String get nyxGuideProton6 => 'Import the .conf file here.';
+
+  @override
+  String get nyxGuideWindscribe2 => 'Open windscribe.com/signup.';
+
+  @override
+  String get nyxGuideWindscribe3 => 'Confirm your email (10 GB a month free).';
+
+  @override
+  String get nyxGuideWindscribe4 =>
+      'Config generator › WireGuard: download one.';
+
+  @override
+  String get nyxWgImport => 'Import a WireGuard file (.conf)';
+
+  @override
+  String get nyxWgNoFile => 'No WireGuard file yet';
+
+  @override
+  String get nyxWgNotInBuild =>
+      'This build cannot run WireGuard yet; the file is kept for when it can.';
+
+  @override
+  String get nyxWgOpensInApp =>
+      'Sign-up pages open in the in-app browser, through a working config.';
+
+  @override
+  String get nyxWgSignUp => 'Sign up';
+
+  @override
+  String get nyxWgGetConfig => 'Config';
 }

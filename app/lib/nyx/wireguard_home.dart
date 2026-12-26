@@ -1,0 +1,350 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/app_localizations.dart';
+import '../ui/format.dart';
+import 'nyx_holo_cube.dart';
+import 'nyx_saver.dart';
+import 'nyx_signup_guide.dart';
+import 'nyx_stage.dart';
+import 'nyx_theme.dart';
+import 'nyx_widgets.dart';
+import 'providers.dart';
+import 'public_configs_ui.dart';
+import 'public_tunnel.dart';
+import 'tunnel_profiles.dart';
+
+/// The WireGuard / Proton half of the home page: WireGuard files (Proton
+/// VPN free, Windscribe's config generator, WARP) run by the public
+/// configs engine's sing-box WireGuard endpoint (core/internal/publicbox/
+/// wireguard.go), in Proton's purple, laid out like the Firefox home.
+class WireGuardHome extends StatefulWidget {
+  const WireGuardHome({super.key, required this.profiles});
+
+  final TunnelProfileStore profiles;
+
+  @override
+  State<WireGuardHome> createState() => _WireGuardHomeState();
+}
+
+class _WireGuardHomeState extends State<WireGuardHome> {
+  /// The chosen file, by id (the first one when unset).
+  static String? _chosenId;
+  bool? _supported;
+
+  @override
+  void initState() {
+    super.initState();
+    if (Platform.isAndroid) {
+      NyxSaverApi.wireGuardSupported().then((v) {
+        if (mounted) setState(() => _supported = v);
+      });
+    } else {
+      _supported = false;
+    }
+  }
+
+  List<TunnelProfile> get _files => [
+    for (final p in widget.profiles.profiles)
+      if (p.kind == ProfileKind.wireguard) p,
+  ];
+
+  TunnelProfile? get _chosen {
+    final files = _files;
+    if (files.isEmpty) return null;
+    return files.where((p) => p.id == _chosenId).firstOrNull ?? files.first;
+  }
+
+  Future<void> _tap(BuildContext context) async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final engine = PublicEngine.instance;
+    final st = engine.status;
+    if (st.uri.startsWith('wg://') && (st.connected || st.starting)) {
+      await engine.disconnect();
+      return;
+    }
+    final chosen = _chosen;
+    if (chosen == null) {
+      await showImportProfile(context, widget.profiles, source: 'wireguard');
+      return;
+    }
+    if (_supported != true) {
+      messenger.showSnackBar(SnackBar(content: Text(l.nyxWgNotInBuild)));
+      return;
+    }
+    final String? link;
+    try {
+      link = await NyxSaverApi.wireGuardLink(chosen.text, chosen.name);
+    } on PlatformException catch (e) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l.nyxPublicStartFailed(e.message ?? e.code))),
+      );
+      return;
+    }
+    if (link == null || !context.mounted) return;
+    await runPublicConnect(context, () => engine.connectUri(link!));
+  }
+
+  Future<void> _choose(BuildContext context, TunnelProfile p) async {
+    setState(() => _chosenId = p.id);
+    final st = PublicEngine.instance.status;
+    if (st.connected && st.uri.startsWith('wg://')) await _tap(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final engine = PublicEngine.instance;
+    return ListenableBuilder(
+      listenable: Listenable.merge([widget.profiles, engine]),
+      builder: (context, _) {
+        final st = engine.status;
+        final mine = st.uri.startsWith('wg://');
+        final connected = mine && st.connected;
+        final busy = mine && (engine.busy || st.starting);
+        final chosen = _chosen;
+        final files = _files;
+        const purple = NyxModeColors.proton;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 6),
+            NyxStage(
+              glow: connected ? null : purple,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    connected
+                        ? l.nyxPublicConnected
+                        : busy
+                        ? l.nyxConnecting
+                        : chosen == null
+                        ? l.nyxWgNoFile
+                        : l.nyxNotConnected,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 25,
+                      fontWeight: FontWeight.w700,
+                      color: NyxColors.text,
+                      shadows: [
+                        Shadow(
+                          color: (connected ? NyxColors.good : purple)
+                              .withValues(alpha: 0.8),
+                          blurRadius: 16,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Center(
+                    child: NyxHoloCube(
+                      on: connected,
+                      busy: busy,
+                      size: 124,
+                      edge: purple,
+                      halo: NyxModeColors.protonLavender,
+                      semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
+                      onTap: () => _tap(context),
+                    ),
+                  ),
+                  if (chosen != null) ...[
+                    const SizedBox(height: 6),
+                    NyxLocationLine(
+                      text: ltr(
+                        [
+                          chosen.name,
+                          if (connected && st.delayMs > 0) l.nyxMs(st.delayMs),
+                        ].join('  ·  '),
+                      ),
+                      color: connected ? NyxColors.good : NyxColors.muted,
+                    ),
+                  ],
+                  if (mine && !connected && !busy && st.error.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        l.nyxPublicStartFailed(st.error),
+                        textAlign: TextAlign.center,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: NyxColors.bad),
+                      ),
+                    ),
+                  if (_supported == false)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text(
+                        l.nyxWgNotInBuild,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(
+                          color: NyxColors.muted,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+            for (final p in files)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: NyxGlass(
+                  skew: -0.04,
+                  selected: false,
+                  color: p.id == chosen?.id
+                      ? purple
+                      : NyxModeColors.protonLavender,
+                  glow: p.id == chosen?.id ? 0.9 : 0.3,
+                  bevel: p.id == chosen?.id ? 0.8 : 0,
+                  padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                  onTap: () => _choose(context, p),
+                  child: Row(
+                    children: [
+                      Icon(
+                        p.source == 'proton'
+                            ? Icons.shield_moon_rounded
+                            : Icons.vpn_key_rounded,
+                        color: NyxModeColors.protonLavender,
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              p.name,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: NyxColors.text,
+                              ),
+                            ),
+                            Text(
+                              ltr('WireGuard · ${p.host}:${p.port}'),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: NyxColors.muted,
+                                fontSize: 12.5,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: MaterialLocalizations.of(
+                          context,
+                        ).deleteButtonTooltip,
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          color: NyxColors.muted,
+                        ),
+                        onPressed: () => widget.profiles.remove(p),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            NyxButton(
+              filled: true,
+              color: purple,
+              icon: Icons.file_open_outlined,
+              label: l.nyxWgImport,
+              onPressed: () => showImportProfile(
+                context,
+                widget.profiles,
+                source: 'wireguard',
+              ),
+            ),
+            const SizedBox(height: 10),
+            _SignupRow(
+              name: 'Proton VPN',
+              icon: Icons.shield_moon_rounded,
+              guide: SignupGuide.proton,
+              signup: protonSignupUrl,
+              config: protonDownloadsUrl,
+            ),
+            const SizedBox(height: 8),
+            _SignupRow(
+              name: 'Windscribe',
+              icon: Icons.air_rounded,
+              guide: SignupGuide.windscribe,
+              signup: windscribeSignupUrl,
+              config: windscribeConfigUrl,
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                l.nyxWgOpensInApp,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// A service's sign-up and config pages, in the in-app browser, and its
+/// guide.
+class _SignupRow extends StatelessWidget {
+  const _SignupRow({
+    required this.name,
+    required this.icon,
+    required this.guide,
+    required this.signup,
+    required this.config,
+  });
+
+  final String name;
+  final IconData icon;
+  final SignupGuide guide;
+  final String signup;
+  final String config;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return NyxGlass(
+      skew: -0.04,
+      color: NyxModeColors.protonLavender,
+      glow: 0.35,
+      padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
+      child: Row(
+        children: [
+          Icon(icon, color: NyxModeColors.protonLavender),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              name,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: NyxColors.text,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () =>
+                openInAppBrowser(context, name, signup, guide: guide),
+            child: Text(l.nyxWgSignUp),
+          ),
+          TextButton(
+            onPressed: () =>
+                openInAppBrowser(context, name, config, guide: guide),
+            child: Text(l.nyxWgGetConfig),
+          ),
+          SignupGuideButton(guide: guide),
+        ],
+      ),
+    );
+  }
+}

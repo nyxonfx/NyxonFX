@@ -117,6 +117,7 @@ func Start(dataDir string, on bool) error {
 		return err
 	}
 	checkPidfd()
+	frontHopPrepare(paths.Dir, paths.Config) // NyxonFX front hop (fronthop.go)
 	crashes := catchCrashes(paths.Dir)
 	previous := startDiagnostics(paths.Dir, paths.LogDir)
 	d, err := service.NewDaemon(paths, false)
@@ -159,6 +160,7 @@ func Start(dataDir string, on bool) error {
 // Stop shuts the daemon down and waits for it (bounded by the daemon).
 func Stop() {
 	StopTun()
+	defer stopHop() // NyxonFX front hop (fronthop.go)
 	mu.Lock()
 	d, finished := running, done
 	running, done = nil, nil

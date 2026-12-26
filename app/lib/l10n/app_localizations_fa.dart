@@ -2552,15 +2552,8 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxProvWireGuard => 'واردکردن فایل ‎.conf یا چسباندن آن';
 
   @override
-  String get nyxProvOpenVpn => 'واردکردن فایل ‎.ovpn یا چسباندن آن';
-
-  @override
-  String get nyxProvLantern =>
-      'سرویس اختصاصی؛ هنوز کانفیگی برای واردکردن ندارد';
-
-  @override
   String get nyxProtonSteps =>
-      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard (یا OpenVPN) برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید. اتصال از طریق آن به‌زودی می‌آید؛ تا آن زمان می‌توانید در برنامه WireGuard یا OpenVPN از آن استفاده کنید.';
+      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید و از خانه WireGuard / Proton وصل شوید.';
 
   @override
   String get nyxProtonSignUp => 'ساخت حساب رایگان';
@@ -2569,17 +2562,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxProtonDownloads => 'باز کردن دانلودهای Proton';
 
   @override
-  String get nyxImportProfile => 'واردکردن WireGuard / OpenVPN';
+  String get nyxImportProfile => 'واردکردن WireGuard';
 
   @override
   String get nyxImportProfileHint =>
-      'یک فایل ‎.conf یا ‎.ovpn انتخاب کنید یا متن آن را بچسبانید.';
+      'یک فایل ‎.conf وایرگارد انتخاب کنید یا متن آن را بچسبانید.';
 
   @override
   String get nyxChooseFile => 'انتخاب فایل';
 
   @override
-  String get nyxProfileInvalid => 'این یک پروفایل WireGuard یا OpenVPN نیست';
+  String get nyxProfileInvalid => 'این یک پروفایل WireGuard نیست';
 
   @override
   String nyxProfileAdded(String name) {
@@ -2587,7 +2580,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get nyxProfiles => 'پروفایل‌های WireGuard و OpenVPN';
+  String get nyxProfiles => 'پروفایل‌های WireGuard';
 
   @override
   String get nyxTunnelSoon => 'تونل به‌زودی';
@@ -2845,6 +2838,292 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxSplashBy => 'ساخته‌ی رامین';
 
   @override
+  String get nyxSecConnection => 'اتصال';
+
+  @override
+  String get nyxSecSecurity => 'امنیت و حریم خصوصی';
+
+  @override
+  String get nyxSecNetwork => 'شبکه و DNS';
+
+  @override
+  String get nyxSecAntiFilter => 'ضدفیلتر';
+
+  @override
+  String get nyxSecServers => 'سرورها و کانفیگ‌ها';
+
+  @override
+  String get nyxSecAppearance => 'ظاهر';
+
+  @override
+  String get nyxSecTools => 'ابزارها و عیب‌یابی';
+
+  @override
+  String get nyxSecData => 'پشتیبان‌گیری و داده‌ها';
+
+  @override
+  String get nyxSecAbout => 'درباره و پشتیبانی';
+
+  @override
+  String nyxSecCount(int count) {
+    return '$count مورد';
+  }
+
+  @override
+  String get nyxAccountNoticeTitle => 'پیش از ورود';
+
+  @override
+  String get nyxAccountNoticeBody =>
+      'NyxonFX یک برنامه غیررسمی است و ساخته یا تاییدشده Mozilla نیست. استفاده از حساب Firefox از طریق آن ممکن است با قوانین Mozilla مغایر باشد و Mozilla ممکن است حساب را محدود یا مسدود کند. از حسابی استفاده کنید که از دست دادنش برایتان مهم نیست. رمز عبور شما فقط برای ورود به Mozilla به کار می‌رود و توکن‌های حساب فقط روی همین دستگاه می‌مانند.';
+
+  @override
+  String get nyxAccountNoticeAgree => 'متوجه شدم، ادامه';
+
+  @override
+  String get nyxAccountNotice => 'هشدار درباره حساب';
+
+  @override
+  String get nyxDoctor => 'عیب‌یاب اتصال';
+
+  @override
+  String get nyxDoctorHint =>
+      'با یک لمس DNS، TCP، TLS، UDP، رله و تونل را آزمایش می‌کند و علت مشکل را توضیح می‌دهد';
+
+  @override
+  String get nyxDoctorRun => 'شروع آزمایش';
+
+  @override
+  String get nyxDoctorRunning => 'در حال آزمایش…';
+
+  @override
+  String get nyxDoctorDns => 'DNS (پیدا کردن نشانی‌ها)';
+
+  @override
+  String get nyxDoctorTcp => 'اتصال TCP به Mozilla';
+
+  @override
+  String get nyxDoctorTls => 'دست‌دهی TLS';
+
+  @override
+  String get nyxDoctorUdp => 'UDP (برای HTTP/3)';
+
+  @override
+  String get nyxDoctorRelay => 'رله شما';
+
+  @override
+  String get nyxDoctorTunnel => 'از داخل تونل';
+
+  @override
+  String get nyxDoctorNoRelay => 'رله‌ای تنظیم نشده';
+
+  @override
+  String get nyxDoctorNotConnected => 'وصل نیست';
+
+  @override
+  String get nyxDoctorVerdict => 'نتیجه';
+
+  @override
+  String get nyxCauseOffline =>
+      'اینترنت شما به هیچ جا نمی‌رسد. وای‌فای یا داده همراه و حالت هواپیما را بررسی کنید یا شبکه دیگری را امتحان کنید.';
+
+  @override
+  String get nyxCauseDns =>
+      'نشانی سایت‌ها پیدا نمی‌شود: DNS در این شبکه مسدود یا خراب است. یک سرور DNS over HTTPS تنظیم کنید.';
+
+  @override
+  String get nyxCauseTcp =>
+      'سرورهای Mozilla در دسترس نیستند؛ احتمالا این شبکه آن‌ها را فیلتر کرده است. WARP یا رله را امتحان کنید.';
+
+  @override
+  String get nyxCauseTls =>
+      'اتصال برقرار می‌شود اما دست‌دهی امن قطع می‌شود: بازرسی عمیق بسته‌ها (DPI). تکه‌تکه کردن TLS (ضد DPI) را روشن کنید.';
+
+  @override
+  String get nyxCauseUdp =>
+      'UDP در این شبکه بسته است، پس HTTP/3 کار نمی‌کند. برنامه خودش به HTTP/2 برمی‌گردد و کاری لازم نیست.';
+
+  @override
+  String get nyxCauseRelay =>
+      'رله شما پاسخ نمی‌دهد. نشانی آن را بررسی کنید یا خاموشش کنید.';
+
+  @override
+  String get nyxCauseTunnel =>
+      'شبکه سالم است اما آزمایش تونل ناموفق بود: ممکن است حجم حساب تمام شده باشد یا از حساب خارج شده باشید. حساب‌ها را بررسی کنید یا سرور دیگری انتخاب کنید.';
+
+  @override
+  String get nyxCauseOk =>
+      'همه آزمایش‌ها موفق بود. اگر سایتی هنوز باز نمی‌شود، ممکن است خود سایت از دسترس خارج باشد یا VPN را مسدود کند.';
+
+  @override
+  String get nyxDoctorFix => 'رفع مشکل';
+
+  @override
+  String nyxDoctorExit(String ip) {
+    return 'نشانی خروجی: $ip';
+  }
+
+  @override
+  String get nyxDoctorIpv6Note =>
+      'IPv6 هم وارد تونل می‌شود، پس از کنار آن نشت نمی‌کند. خود برنامه بیرون از تونل است، پس این آزمایش‌ها شبکه خود شما را می‌سنجند.';
+
+  @override
+  String get nyxErrorReport => 'گزارش خطا';
+
+  @override
+  String get nyxErrorReportHint =>
+      'لاگ پاک‌سازی‌شده برای پشتیبانی: ایمیل‌ها، نشانی‌ها و کلیدها حذف می‌شوند';
+
+  @override
+  String get nyxErrorReportConsent =>
+      'متن زیر را ببینید. تا خودتان آن را کپی، ذخیره یا ایمیل نکنید، چیزی از گوشی خارج نمی‌شود.';
+
+  @override
+  String get nyxReportCopy => 'کپی';
+
+  @override
+  String get nyxReportSave => 'ذخیره';
+
+  @override
+  String get nyxReportEmail => 'ایمیل به پشتیبانی';
+
+  @override
+  String get nyxReportCopied => 'گزارش کپی شد';
+
+  @override
+  String get nyxReportEmailHint => 'گزارش کپی شد: آن را در ایمیل بچسبانید.';
+
+  @override
+  String get nyxTrust => 'اعتماد و حریم خصوصی';
+
+  @override
+  String get nyxTrustHint =>
+      'حریم خصوصی، مسیر داده‌ها، هش فایل‌ها و گزارش آسیب‌پذیری';
+
+  @override
+  String get nyxTrustPrivacyTitle => 'حریم خصوصی';
+
+  @override
+  String get nyxTrustPrivacy =>
+      'NyxonFX هیچ سرور اختصاصی، آمارگیر یا تبلیغی ندارد. حساب‌ها، تنظیمات و لاگ‌ها روی همین دستگاه می‌مانند و چیزی برای سازنده فرستاده نمی‌شود.';
+
+  @override
+  String get nyxTrustPathTitle => 'مسیر داده‌ها';
+
+  @override
+  String get nyxTrustPath =>
+      'Firefox 50GB: برنامه‌های شما ← VPN همین گوشی ← سرورهای VPN موزیلا ← اینترنت. ورود به حساب با accounts.firefox.com انجام می‌شود. با روشن بودن WARP بعضی اتصال‌ها از Cloudflare می‌گذرند. رله، اگر تنظیم کنید، فقط درخواست‌های ورود و API را می‌برد و هرگز ترافیک شما را نمی‌برد. به‌روزرسانی‌ها و فهرست‌های مسیریابی از GitHub می‌آیند.';
+
+  @override
+  String get nyxTrustHashesTitle => 'بررسی فایل‌ها';
+
+  @override
+  String get nyxTrustHashes =>
+      'هر نسخه، هش SHA-256 همه فایل‌ها را در SHA256SUMS.txt دارد. پیش از نصب آن را با APK مقایسه کنید. کد برنامه باز است (GPL-3.0) و APKها از روی همین کد با GitHub Actions ساخته می‌شوند.';
+
+  @override
+  String get nyxTrustVulnTitle => 'گزارش آسیب‌پذیری';
+
+  @override
+  String get nyxTrustVuln =>
+      'مشکل امنیتی پیدا کرده‌اید؟ به‌جای ثبت issue عمومی، به nyxonfx@gmail.com با موضوع «Security» ایمیل بزنید تا پیش از انتشار رفع شود.';
+
+  @override
+  String get nyxTrustReleases => 'نسخه‌ها';
+
+  @override
+  String get nyxTrustSource => 'کد منبع';
+
+  @override
+  String get nyxStatDown => 'دانلود';
+
+  @override
+  String get nyxStatUp => 'آپلود';
+
+  @override
+  String get nyxStatPing => 'پینگ';
+
+  @override
+  String nyxStageIp(String ip) {
+    return 'آی‌پی $ip';
+  }
+
+  @override
+  String get nyxRemoteUpdate => 'نسخه تازه آماده است';
+
+  @override
+  String get nyxRemoteMaintenance => 'اطلاعیه تعمیر و نگهداری';
+
+  @override
+  String get nyxRemoteNews => 'اطلاعیه';
+
+  @override
+  String get nyxRemoteLater => 'بعدا';
+
+  @override
+  String get nyxRemoteDownload => 'دانلود';
+
+  @override
+  String get nyxRemoteOpen => 'باز کردن';
+
+  @override
+  String get nyxAppIcon => 'آیکون برنامه';
+
+  @override
+  String get nyxAppIconAuto => 'خودکار (همرنگ پوسته)';
+
+  @override
+  String get nyxAppIconHint =>
+      'بعضی لانچرها چند ثانیه طول می‌کشد تا آیکون تازه را نشان دهند و ممکن است جای آن را در صفحه اصلی تغییر دهند.';
+
+  @override
+  String get nyxIconTeal => 'سبزآبی نیمه‌شب';
+
+  @override
+  String get nyxIconObsidian => 'مشکی ابسیدین';
+
+  @override
+  String get nyxSubStartup => 'شروع و اتصال دوباره';
+
+  @override
+  String get nyxSubMode => 'مسیر ترافیک';
+
+  @override
+  String get nyxSubProtection => 'محافظت';
+
+  @override
+  String get nyxSubTransparency => 'شفافیت';
+
+  @override
+  String get nyxSubDnsIp => 'DNS و IP';
+
+  @override
+  String get nyxSubRoutingTun => 'مسیریابی و تونل';
+
+  @override
+  String get nyxSubBypass => 'عبور از فیلتر';
+
+  @override
+  String get nyxSubScanners => 'اسکنرها';
+
+  @override
+  String get nyxSubLook => 'ظاهر برنامه';
+
+  @override
+  String get nyxSubShortcuts => 'میانبرها و اعلان‌ها';
+
+  @override
+  String get nyxSubDiagnostics => 'عیب‌یابی';
+
+  @override
+  String get nyxSubMaintenance => 'نگهداری';
+
+  @override
+  String get nyxSubBackup => 'پشتیبان';
+
+  @override
+  String get nyxSubReset => 'بازنشانی';
+
+  @override
   String get nyxPublicConnected => 'وصل است';
 
   @override
@@ -2914,4 +3193,173 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxPublicTestUrl => 'آدرس تست';
+
+  @override
+  String get nyxSubServers => 'سرورها';
+
+  @override
+  String get nyxSubConfigs => 'کانفیگ‌ها و اشتراک‌ها';
+
+  @override
+  String get nyxSignedIn => 'وارد شده';
+
+  @override
+  String get nyxDataSaver => 'صرفه‌جویی حجم';
+
+  @override
+  String get nyxDataSaverHint =>
+      'سایت‌ها و برنامه‌های ایرانی از VPN عبور نمی‌کنند (کانفیگ‌های عمومی و WireGuard) و حجم داخلی مصرف می‌کنند. به طور پیش‌فرض خاموش است.';
+
+  @override
+  String get nyxDataSaverHeavy => 'برنامه‌های پرمصرف پس‌زمینه هم عبور نکنند';
+
+  @override
+  String get nyxDataSaverHeavyHint =>
+      'به‌روزرسانی‌های پلی‌استور و پشتیبان‌گیری عکس‌ها بیرون از VPN می‌روند. از اتصال بعدی اعمال می‌شود.';
+
+  @override
+  String get nyxDataSaverOn => 'صرفه‌جویی روشن';
+
+  @override
+  String get nyxDataSaverOff => 'صرفه‌جویی خاموش';
+
+  @override
+  String get nyxDataSaverReset => 'صفر کردن شمارنده مصرف';
+
+  @override
+  String get nyxDataSaverResetDone => 'شمارنده مصرف صفر شد';
+
+  @override
+  String get nyxFrontHop => 'فایرفاکس: مسیر رسیدن به موزیلا';
+
+  @override
+  String get nyxFrontHopHint =>
+      'مسیری که حالت فایرفاکس ۵۰ گیگ برای رسیدن به موزیلا استفاده می‌کند. از شروع بعدی حالت فایرفاکس اعمال می‌شود.';
+
+  @override
+  String get nyxFrontHopRestart =>
+      'ذخیره شد. برای اعمال، حالت فایرفاکس را یک بار خاموش و روشن کنید.';
+
+  @override
+  String get nyxFrontHopSaved =>
+      'ذخیره شد. از شروع بعدی حالت فایرفاکس اعمال می‌شود.';
+
+  @override
+  String get nyxHopAuto => 'خودکار';
+
+  @override
+  String get nyxHopRelay => 'رله (پیش‌فرض)';
+
+  @override
+  String get nyxHopWarp => 'WARP';
+
+  @override
+  String get nyxHopPublic => 'کانفیگ عمومی';
+
+  @override
+  String get nyxHopAutoHint =>
+      'فعلا مانند رله: اول مستقیم، بعد WARP داخلی موتور در صورت نیاز.';
+
+  @override
+  String get nyxHopRelayHint => 'موتور همان‌طور که هست. چیزی تغییر نمی‌کند.';
+
+  @override
+  String get nyxHopWarpHint =>
+      'از ابتدا از طریق Cloudflare WARP. ممکن است موزیلا WARP را هنوز ایرانی ببیند.';
+
+  @override
+  String get nyxHopPublicHint =>
+      'از طریق بهترین کانفیگ عمومی مخزن. مسیر مطمئن؛ اول مخزن را به‌روز کنید.';
+
+  @override
+  String get nyxUsageMonth => 'مصرف این ماه';
+
+  @override
+  String get nyxUsageDomestic => 'داخلی';
+
+  @override
+  String get nyxUsageInternational => 'بین‌المللی';
+
+  @override
+  String get nyxUsageSaved => 'صرفه‌جویی ≈';
+
+  @override
+  String get nyxUsageCaveat =>
+      'این یک تخمین است: اپراتور تعیین می‌کند چه چیزی داخلی حساب شود. ایرانسل وقتی VPN روشن است همه را بین‌المللی حساب می‌کند.';
+
+  @override
+  String get nyxSignupGuide => 'راهنمای ثبت‌نام';
+
+  @override
+  String get nyxSignupDirect =>
+      'هیچ کانفیگ عمومی آماده نیست، پس این صفحه مستقیم باز می‌شود و شاید فیلتر باشد. اول وصل شوید یا مخزن عمومی را به‌روز کنید.';
+
+  @override
+  String get nyxGuideNoAutofill =>
+      'همه فرم‌ها را خودتان پر می‌کنید. NyxonFX هیچ‌وقت حسابی را برای شما پر یا ایجاد نمی‌کند.';
+
+  @override
+  String get nyxGuideMozilla1 => 'اول NyxonFX را روشن کنید.';
+
+  @override
+  String get nyxGuideMozilla2 => 'صفحه ثبت‌نام را همین‌جا باز کنید.';
+
+  @override
+  String get nyxGuideMozilla3 =>
+      'از یک ایمیل واقعی که به آن دسترسی دارید استفاده کنید (جیمیل).';
+
+  @override
+  String get nyxGuideMozilla4 => 'کدی را که موزیلا ایمیل می‌کند وارد کنید.';
+
+  @override
+  String get nyxGuideMozilla5 => 'حساب را در بخش حساب‌ها اضافه کنید.';
+
+  @override
+  String get nyxGuideProton1 => 'اول وصل شوید (هر حالتی).';
+
+  @override
+  String get nyxGuideProton2 => 'صفحه account.proton.me/signup را باز کنید.';
+
+  @override
+  String get nyxGuideProton3 => 'طرح رایگان (Free) را انتخاب کنید.';
+
+  @override
+  String get nyxGuideProton4 => 'با کدی که به ایمیل‌تان می‌آید تایید کنید.';
+
+  @override
+  String get nyxGuideProton5 => 'دانلودها › WireGuard: یک کانفیگ دانلود کنید.';
+
+  @override
+  String get nyxGuideProton6 => 'فایل ‎.conf را اینجا وارد کنید.';
+
+  @override
+  String get nyxGuideWindscribe2 => 'صفحه windscribe.com/signup را باز کنید.';
+
+  @override
+  String get nyxGuideWindscribe3 =>
+      'ایمیل خود را تایید کنید (ماهی ۱۰ گیگ رایگان).';
+
+  @override
+  String get nyxGuideWindscribe4 =>
+      'سازنده کانفیگ › WireGuard: یکی دانلود کنید.';
+
+  @override
+  String get nyxWgImport => 'واردکردن فایل WireGuard (‎.conf)';
+
+  @override
+  String get nyxWgNoFile => 'هنوز فایل WireGuard ندارید';
+
+  @override
+  String get nyxWgNotInBuild =>
+      'این نسخه هنوز نمی‌تواند WireGuard را اجرا کند؛ فایل برای بعد نگه داشته می‌شود.';
+
+  @override
+  String get nyxWgOpensInApp =>
+      'صفحه‌های ثبت‌نام در مرورگر داخل برنامه و از طریق یک کانفیگ سالم باز می‌شوند.';
+
+  @override
+  String get nyxWgSignUp => 'ثبت‌نام';
+
+  @override
+  String get nyxWgGetConfig => 'کانفیگ';
 }

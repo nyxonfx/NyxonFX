@@ -5,7 +5,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'nyx_tools.dart';
 import 'public_configs.dart';
+import 'remote_config.dart';
 
 /// The engine for public configs: sing-box in the Go core
 /// (core/internal/publicbox, core/mobile/public.go), run by the Android
@@ -356,5 +358,53 @@ class PublicEngine extends ChangeNotifier {
     await PublicTunnel.refresh();
     await Future<void>.delayed(const Duration(milliseconds: 300));
     await poll();
+  }
+}
+
+/// The engine settings that take the remote config's values (remote
+/// config.json `public`): each one the user has not set in Settings
+/// ([userKeys]) and that differs from [current]. When the remote file
+/// keeps the default sources the engine uses its own built-in list.
+Map<String, Object?> remotePublicChanges(
+  RemotePublic remote,
+  Map<String, Object?> current,
+  Set<String> userKeys,
+) {
+  final want = <String, Object?>{
+    'max_delay_ms': remote.switchMs,
+    'refresh_min': remote.refreshMin,
+    'per_country': remote.perCountry,
+    // The default list is the engine's built-in one (empty here).
+    'sources': listEquals(remote.sources, RemotePublic.defaultSources)
+        ? const <String>[]
+        : remote.sources,
+  };
+  final changes = <String, Object?>{};
+  for (final MapEntry(:key, :value) in want.entries) {
+    if (userKeys.contains(key)) continue;
+    final now = current[key] ?? (value is List ? const <Object?>[] : null);
+    final same = value is List
+        ? now is List && listEquals(now.cast<Object?>(), value)
+        : now == value;
+    if (!same) changes[key] = value;
+  }
+  return changes;
+}
+
+/// Applies the remote config's public-engine values as defaults, silently.
+/// Off Android, before the engine answers, or on any failure: nothing.
+Future<void> syncRemotePublicDefaults() async {
+  try {
+    if (!await PublicTunnel.available()) return;
+    final current = await PublicTunnel.settings();
+    if (current.isEmpty) return;
+    final changes = remotePublicChanges(
+      RemoteConfig.instance.public,
+      current,
+      NyxPrefs.instance.publicKeys,
+    );
+    if (changes.isNotEmpty) await PublicTunnel.setSettings(changes);
+  } on Object {
+    // The engine's own settings stay.
   }
 }

@@ -16,13 +16,18 @@ import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
 import 'firefox_home.dart';
 import 'nyx_settings_page.dart';
+import 'nyx_mode_hub.dart';
+import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'onboarding.dart';
 import 'public_configs.dart';
+import 'remote_config.dart';
 import 'public_configs_ui.dart';
+import 'public_tunnel.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
+import 'wireguard_home.dart';
 import 'config_badges.dart';
 import 'nyx_tools.dart';
 import 'themes_page.dart';
@@ -61,7 +66,8 @@ class _NyxShellState extends State<NyxShell> {
 
   int _tab = 0;
 
-  /// The home page's half: 0 Public Configs, 1 Firefox 50GB.
+  /// The home page's mode: 0 Public Configs, 1 Firefox 50GB, 2 WireGuard /
+  /// Proton (the mode hub).
   int _mode = 1;
   PublicConfigStore? _store;
   TunnelProfileStore? _profiles;
@@ -93,6 +99,8 @@ class _NyxShellState extends State<NyxShell> {
     super.initState();
     AndroidCore.homeRequests.addListener(_openHome);
     widget.core.addListener(_maybeAutoConnect);
+    RemoteConfig.instance.addListener(_remoteNotice);
+    RemoteConfig.instance.addListener(_remotePublic);
     // The wallpaper's color for Themes › Dynamic color (Android 12+).
     NyxDynamic.load();
     _loadStore();
@@ -107,6 +115,8 @@ class _NyxShellState extends State<NyxShell> {
     final profiles = await TunnelProfileStore.load(dir);
     await VipUnlock.instance.load(dir);
     await NyxPrefs.instance.load(dir);
+    // The remote config: values apply silently; a notice shows once.
+    unawaited(RemoteConfig.instance.start(dir));
     store.pingTimeout = Duration(milliseconds: NyxPrefs.instance.timeoutMs);
     NyxPrefs.instance.addListener(_scheduleUpdates);
     if (!mounted) return;
@@ -124,6 +134,19 @@ class _NyxShellState extends State<NyxShell> {
 
   void _openHome() => setState(() => _tab = 0);
 
+  /// A major update, an announcement or maintenance from the remote
+  /// config, once the app is past its first screens.
+  void _remoteNotice() {
+    if (!_splashDone || !widget.settings.nyxOnboarded) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(showRemoteNotice(context));
+    });
+  }
+
+  /// The remote config's public-engine values, as defaults for the
+  /// settings the user has not changed.
+  void _remotePublic() => unawaited(syncRemotePublicDefaults());
+
   /// Settings › Auto-connect: the Firefox engine connects once when the
   /// app starts, after the first-run screens.
   void _maybeAutoConnect() {
@@ -140,6 +163,8 @@ class _NyxShellState extends State<NyxShell> {
   void dispose() {
     AndroidCore.homeRequests.removeListener(_openHome);
     widget.core.removeListener(_maybeAutoConnect);
+    RemoteConfig.instance.removeListener(_remoteNotice);
+    RemoteConfig.instance.removeListener(_remotePublic);
     _store?.dispose();
     _profiles?.dispose();
     _updates?.cancel();
@@ -203,7 +228,12 @@ class _NyxShellState extends State<NyxShell> {
   Widget build(BuildContext context) {
     final settings = widget.settings;
     if (!_splashDone) {
-      return NyxSplash(onDone: () => setState(() => _splashDone = true));
+      return NyxSplash(
+        onDone: () {
+          setState(() => _splashDone = true);
+          _remoteNotice();
+        },
+      );
     }
     if (!settings.nyxOnboarded) return NyxRulesPage(settings: settings);
     if (settings.firstRun && widget.core.status != null) {
@@ -282,10 +312,20 @@ class _NyxShellState extends State<NyxShell> {
             ),
           ),
         ),
-        bottomNavigationBar: _NyxNavBar(
-          index: _tab,
-          items: pages,
-          onTap: (i) => setState(() => _tab = i),
+        bottomNavigationBar: NyxModeTint(
+          firefox: _tab == 0 && _mode != 0,
+          tintColor: _mode == 2
+              ? NyxModeColors.proton
+              : NyxModeColors.firefoxViolet,
+          washColor: _mode == 2
+              ? NyxModeColors.protonLavender
+              : NyxModeColors.firefox,
+          wash: false,
+          child: NyxNavBar(
+            index: _tab,
+            items: pages,
+            onTap: (i) => setState(() => _tab = i),
+          ),
         ),
       ),
     );
@@ -295,52 +335,81 @@ class _NyxShellState extends State<NyxShell> {
     final l = AppLocalizations.of(context);
     return ListenableBuilder(
       listenable: widget.core,
-      builder: (context, _) => ListView(
-        padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
-        children: [
-          NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
-          const SizedBox(height: 16),
-          NyxSegmented(
-            index: _mode,
-            items: [
-              (Icons.hub_rounded, l.nyxPublicConfigs),
-              (Icons.local_fire_department_rounded, l.nyxFirefox50),
-            ],
-            onChanged: (i) => setState(() => _mode = i),
-          ),
-          const SizedBox(height: 10),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 250),
-            child: _mode == 0
-                ? PublicHome(
-                    key: const ValueKey('public'),
-                    store: store,
-                    onOpenConfigs: () => setState(() => _tab = 1),
-                  )
-                : widget.noCore != null
-                ? SizedBox(
-                    key: const ValueKey('nocore'),
-                    height: 320,
-                    child: widget.noCore,
-                  )
-                : FirefoxHome(
-                    key: const ValueKey('firefox'),
-                    core: widget.core,
-                    settings: widget.settings,
-                    onOpenAccounts: _openAccounts,
-                    onOpenServers: _openServers,
-                    onOpenClassic: _openClassic,
-                  ),
-          ),
-        ],
+      builder: (context, _) => NyxModeTint(
+        firefox: _mode != 0,
+        tintColor: _mode == 2
+            ? NyxModeColors.proton
+            : NyxModeColors.firefoxViolet,
+        washColor: _mode == 2
+            ? NyxModeColors.protonLavender
+            : NyxModeColors.firefox,
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
+          children: [
+            NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
+            const SizedBox(height: 16),
+            NyxModeHub(
+              index: _mode,
+              modes: [
+                NyxHubMode(
+                  Icons.hub_rounded,
+                  l.nyxPublicConfigs,
+                  NyxScope.of(context).look.accent,
+                ),
+                NyxHubMode(
+                  Icons.local_fire_department_rounded,
+                  l.nyxFirefox50,
+                  NyxModeColors.firefox,
+                ),
+                const NyxHubMode(
+                  Icons.shield_moon_rounded,
+                  'WireGuard / Proton',
+                  NyxModeColors.proton,
+                ),
+              ],
+              onChanged: (i) => setState(() => _mode = i),
+            ),
+            const SizedBox(height: 10),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: _mode == 0
+                  ? PublicHome(
+                      key: const ValueKey('public'),
+                      store: store,
+                      onOpenConfigs: () => setState(() => _tab = 1),
+                    )
+                  : _mode == 2 && _profiles != null
+                  ? WireGuardHome(
+                      key: const ValueKey('wireguard'),
+                      profiles: _profiles!,
+                    )
+                  : widget.noCore != null
+                  ? SizedBox(
+                      key: const ValueKey('nocore'),
+                      height: 320,
+                      child: widget.noCore,
+                    )
+                  : FirefoxHome(
+                      key: const ValueKey('firefox'),
+                      core: widget.core,
+                      settings: widget.settings,
+                      onOpenAccounts: _openAccounts,
+                      onOpenServers: _openServers,
+                      onOpenClassic: _openClassic,
+                    ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-/// The glass bar of tilted tabs at the bottom.
-class _NyxNavBar extends StatelessWidget {
-  const _NyxNavBar({
+/// The 3D bar at the bottom: one tilted glass tile per tab on a glass
+/// base, the chosen one lit in the accent.
+class NyxNavBar extends StatelessWidget {
+  const NyxNavBar({
+    super.key,
     required this.index,
     required this.items,
     required this.onTap,
@@ -356,64 +425,134 @@ class _NyxNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
         child: NyxGlass(
-          skew: -0.04,
+          skew: -0.02,
           tilt: false,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          glow: 0.45,
+          radius: 20,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
           child: Row(
             children: [
               for (var i = 0; i < items.length; i++)
                 Expanded(
-                  child: Semantics(
-                    selected: i == index,
-                    button: true,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(14),
-                      onTap: () => onTap(i),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              items[i].$1,
-                              color: i == index ? accent : NyxColors.muted,
-                              shadows: i == index
-                                  ? [Shadow(color: accent, blurRadius: 12)]
-                                  : null,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              items[i].$2,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: i == index ? accent : NyxColors.muted,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              height: 3,
-                              width: i == index ? 26 : 0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(2),
-                                color: accent,
-                                boxShadow: [
-                                  BoxShadow(color: accent, blurRadius: 6),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Semantics(
+                      selected: i == index,
+                      button: true,
+                      label: items[i].$2,
+                      excludeSemantics: true,
+                      child: _NavTile(
+                        icon: items[i].$1,
+                        label: items[i].$2,
+                        on: i == index,
+                        accent: accent,
+                        onTap: () => onTap(i),
                       ),
                     ),
                   ),
                 ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavTile extends StatelessWidget {
+  const _NavTile({
+    required this.icon,
+    required this.label,
+    required this.on,
+    required this.accent,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool on;
+  final Color accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = on ? Colors.white : NyxColors.muted;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      transform: Matrix4.skewX(-0.12),
+      transformAlignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: on
+              ? [accent.withValues(alpha: 0.55), accent.withValues(alpha: 0.22)]
+              : [
+                  Colors.white.withValues(alpha: 0.07),
+                  Colors.white.withValues(alpha: 0.02),
+                ],
+        ),
+        border: Border.all(
+          color: on
+              ? Color.lerp(accent, Colors.white, 0.3)!
+              : Colors.white.withValues(alpha: 0.12),
+          width: on ? 1.4 : 1,
+        ),
+        boxShadow: [
+          if (on)
+            BoxShadow(
+              color: accent.withValues(alpha: 0.55),
+              blurRadius: 14,
+              spreadRadius: -2,
+            ),
+          const BoxShadow(
+            color: Color(0x66000000),
+            offset: Offset(0, 4),
+            blurRadius: 6,
+            spreadRadius: -2,
+          ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.skewX(0.12),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 7),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    color: color,
+                    shadows: on
+                        ? [Shadow(color: accent, blurRadius: 12)]
+                        : null,
+                  ),
+                  const SizedBox(height: 2),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

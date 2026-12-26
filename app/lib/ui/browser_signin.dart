@@ -13,6 +13,8 @@ import '../core/core_api.dart';
 import '../core/core_controller.dart';
 import '../desktop/desktop_bridge.dart';
 import '../l10n/app_localizations.dart';
+import '../nyx/nyx_safety.dart';
+import '../nyx/nyx_signup_guide.dart';
 import 'signin_dialog.dart';
 import 'widgets.dart';
 
@@ -36,6 +38,7 @@ Future<void> startAddAccount(
   AppSettings settings, {
   String email = '',
 }) async {
+  if (!await confirmAccountNotice(context) || !context.mounted) return;
   if (settings.signInMethod == SignInMethod.browser && browserSignInSupported) {
     await _openBrowserSignIn(
       Navigator.of(context, rootNavigator: true),
@@ -57,6 +60,7 @@ Future<void> openFirefoxAccountBrowser(
   CoreController core, {
   bool signUp = false,
 }) async {
+  if (!await confirmAccountNotice(context) || !context.mounted) return;
   if (browserSignInSupported) {
     await Navigator.of(context, rootNavigator: true).push<void>(
       MaterialPageRoute(
@@ -496,6 +500,10 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
         title: Text(
           widget.signUp ? l.nyxCreateFirefoxAccount : l.signInMethodBrowser,
         ),
+        actions: [
+          if (widget.signUp)
+            const SignupGuideButton(guide: SignupGuide.mozilla),
+        ],
       ),
       body: _error != null
           ? _Problem(message: _error!, onUseForm: _useForm)

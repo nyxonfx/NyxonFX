@@ -75,16 +75,6 @@ enum NyxPowerLook { orbit, solid, hex, corona }
 /// it comes with. Every page draws through NyxGlass, NyxBackground and
 /// NyxPowerButton, which read the chosen style, so no page has its own.
 enum NyxStyle {
-  midnightTeal(
-    backdrop: NyxBackdrop.midnight,
-    skewed: false,
-    radiusScale: 1.2,
-    border: 1.0,
-    glow: 0.5,
-    power: NyxPowerLook.solid,
-    palette: 'midnightTeal',
-    partner: Color(0xFF3FA9FF),
-  ),
   neon3d(
     backdrop: NyxBackdrop.space,
     skewed: true,
@@ -94,6 +84,16 @@ enum NyxStyle {
     power: NyxPowerLook.orbit,
     palette: null,
     partner: Color(0xFF8B3DFF),
+  ),
+  midnightTeal(
+    backdrop: NyxBackdrop.midnight,
+    skewed: false,
+    radiusScale: 1.2,
+    border: 1.0,
+    glow: 0.5,
+    power: NyxPowerLook.solid,
+    palette: 'midnightTeal',
+    partner: Color(0xFF3FA9FF),
   ),
   aurora(
     backdrop: NyxBackdrop.aurora,
@@ -229,6 +229,29 @@ abstract final class NyxColors {
   static const firefoxViolet = Color(0xFF9059FF);
 }
 
+/// Each Settings section's own color: its beveled rim, icon badge and
+/// rows' icons.
+abstract final class NyxSectionColors {
+  static const connection = Color(0xFF00E5FF);
+  static const security = Color(0xFF9B5CFF);
+  static const network = Color(0xFF8FD8FF);
+  static const antiFilter = Color(0xFF39FF88);
+  static const servers = Color(0xFF1FE5D2);
+  static const appearance = Color(0xFFFF2BD6);
+  static const tools = Color(0xFFFFB547);
+  static const data = Color(0xFFFF7A59);
+  static const about = Color(0xFFC9D3DD);
+}
+
+/// The home's mode accents: Firefox 50GB (orange to violet) and Proton
+/// (purple, lavender).
+abstract final class NyxModeColors {
+  static const firefox = Color(0xFFFF7139);
+  static const firefoxViolet = Color(0xFF9059FF);
+  static const proton = Color(0xFF6D4AFF);
+  static const protonLavender = Color(0xFFB3A2FF);
+}
+
 extension NyxLookColors on NyxLook {
   NyxPreset get presetValue => NyxPreset.byName(preset);
 
@@ -274,11 +297,20 @@ extension NyxLookColors on NyxLook {
 
 /// The look and its accent for the widgets below it.
 class NyxScope extends InheritedWidget {
-  const NyxScope({super.key, required this.look, required super.child});
+  const NyxScope({
+    super.key,
+    required this.look,
+    this.tint,
+    required super.child,
+  });
 
   final NyxLook look;
 
-  Color get accent => look.accent;
+  /// A color that stands in for the accent below this scope (a settings
+  /// section's own color, a home mode's accent); null follows [look].
+  final Color? tint;
+
+  Color get accent => tint ?? look.accent;
 
   static NyxScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<NyxScope>() ??
@@ -346,7 +378,9 @@ ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
       foregroundColor: NyxColors.text,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: amoled ? const Color(0xFF07080B) : const Color(0xFF0B1330),
+      backgroundColor: amoled
+          ? const Color(0xFF07080B)
+          : const Color(0xFF0B1330),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: accent.withValues(alpha: 0.5)),
@@ -367,7 +401,9 @@ ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
       overlayColor: accent.withValues(alpha: 0.2),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: amoled ? const Color(0xFF0C0E12) : const Color(0xFF111B3A),
+      backgroundColor: amoled
+          ? const Color(0xFF0C0E12)
+          : const Color(0xFF111B3A),
       contentTextStyle: const TextStyle(color: NyxColors.text),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(

@@ -48,13 +48,9 @@ class NyxLook {
   /// The drifting stars and aurora behind the pages.
   final bool animatedBackground;
 
-  /// A new install's look: Midnight Teal Glass in its teal. (A saved look
-  /// from before styles keeps 3D Neon, the look it had.)
-  static const fresh = NyxLook(
-    style: 'midnightTeal',
-    palette: 'midnightTeal',
-    customAccent: 0xFF1FE5D2,
-  );
+  /// A new install's look: 3D Neon in Cyber Cyan, the first style on the
+  /// Themes page. (A saved look keeps its own style.)
+  static const fresh = NyxLook();
 
   static const minOpacity = 0.1, maxOpacity = 0.95;
   static const maxBlur = 40.0;

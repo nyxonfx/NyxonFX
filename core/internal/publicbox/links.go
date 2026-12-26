@@ -88,6 +88,8 @@ func ParseLink(raw string) (l *Link, err error) {
 		return parseShadowsocks(s)
 	case "vless", "trojan", "hysteria2", "hy2", "tuic":
 		return parseUserAtHost(s, strings.ToLower(s[:i]))
+	case WireGuardScheme:
+		return parseWireGuardLink(s)
 	}
 	return nil, errUnsupported
 }

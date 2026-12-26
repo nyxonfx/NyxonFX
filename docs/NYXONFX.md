@@ -252,3 +252,77 @@ anyone who gets the app may ask for, read, change and share its full source,
 and this repository is that source. Obfuscation only makes the *compiled
 APK* harder to read back; it does not and cannot make the project
 closed or proprietary, and the license and credits stay.
+
+## State and how to resume (2026-12-26)
+
+Everything below is on `nyxonfx-redesign` (PR #4 merged, `nyxonfx-features`
+and `nyxonfx-saver` folded in).
+
+### Done
+
+- **v3 redesign**: beveled 3D cards, accordion settings, refreshed homes.
+- **Mode hub** (`app/lib/nyx/nyx_mode_hub.dart`): one 3D card on the home
+  with Public configs, Firefox 50GB and WireGuard / Proton tiles; each opens
+  its own home (`_mode` 0/1/2 in `nyx_shell.dart`).
+- **NX Holo Cube** (`nyx_holo_cube.dart`): the connect button of the Firefox
+  and WireGuard homes (CustomPainter, no new dependencies). Ticks only while
+  connecting or changing state; still frames with reduced motion. The
+  Public-configs home keeps `NyxPowerButton` until its design is chosen.
+- **WireGuard** (`core/internal/publicbox/wireguard.go`): a standard `.conf`
+  (Proton free, Windscribe's config generator, WARP) becomes a `wg://` link
+  and runs on sing-box's WireGuard endpoint (userspace stack: the
+  `with_gvisor` tag, added to the Android bind and CI). Tests convert a
+  sample `.conf` into options sing-box accepts and start the endpoint.
+  Home: `wireguard_home.dart` (import, choose, connect, sign-up rows).
+- **Data Saver** (`core/internal/saver`, `core/mobile/saver.go`): off by
+  default. On: Iranian domains (lists + routing folder's `geosite:ir`,
+  `geoip:ir`) leave sing-box through a direct outbound and known Iranian
+  apps are left out of the public VPN (next connect). The usage meter
+  (domestic vs international, "saved ≈" with the operator caveat) runs
+  always and is shown on the Public-configs home. Settings › Servers.
+- **Firefox front hop** (`core/mobile/fronthop.go`): Relay (default, changes
+  nothing), WARP, Public config (a sing-box hop as the engine's upstream
+  SOCKS5), Auto (= Relay for now). Applied when the Firefox engine starts.
+- **Sign-up help**: Proton/Windscribe pages open in the in-app browser
+  through the core's sign-up proxy (`core/mobile/signup_proxy.go`, loopback
+  CONNECT to :443 only, armed while the page is open, via the running public
+  config / front hop / the pool's best). Mozilla sign-up already uses the
+  core's sign-in proxy. "Sign-up guide" panels (`nyx_signup_guide.dart`).
+  Nothing is auto-filled or automated.
+- **Block page fast fail**: configs whose server name resolves to
+  10.10.34.x fail their test at once.
+- **CI**: the android job checks the release keystore opens (alias
+  `release`, store password = key password) before building and prints its
+  SHA-256; it falls back to the debug key only without the secrets.
+- Native channel `nyx/saver` (`NyxSaver.kt`).
+
+### Skipped
+
+- Lantern (closed protocol).
+- OpenVPN files (no engine).
+- Auto front hop that tries WARP then a public config by itself; Auto is
+  Relay plus the engine's own WARP fallback.
+- Data Saver's "leak" alert UI (the core still counts known Iranian sites
+  that went through the tunnel; `Summary.leaks`).
+
+### Untested on a phone
+
+- WireGuard handshake and traffic through Proton / Windscribe / WARP files
+  (only config conversion and endpoint start are tested).
+- Data Saver direct routing and app exclusion on a real VPN; the meter's
+  numbers against an operator's bill.
+- Front hop WARP / Public on the Firefox engine (WARP may still look Iranian
+  to Mozilla; Public is the reliable path).
+- The sign-up proxy with Android's WebView `ProxyController` on Proton and
+  Windscribe (captcha and email steps).
+- The holo cube's frame cost on low-end phones.
+
+### Resume
+
+- Toolchains: Go per `core/go.mod`, Flutter `FLUTTER_VERSION` in
+  `.github/workflows/build.yml`. Core checks: `go test -tags "with_quic
+  with_utls with_gvisor" ./internal/publicbox/ ./internal/saver/ ./mobile/`.
+- App: `flutter analyze` and `flutter test`; `update_manifest_test` fails
+  only on arm64 hosts (it expects the x64 archive).
+- Next: the Public-configs connect button redesign; on-device tests of the
+  list above.

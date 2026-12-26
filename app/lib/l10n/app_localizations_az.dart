@@ -3113,6 +3113,9 @@ class AppLocalizationsAz extends AppLocalizations {
   String get nyxIconObsidian => 'Obsidian Black';
 
   @override
+  String get nyxIconNX => 'NX (main)';
+
+  @override
   String get nyxSubStartup => 'Start & reconnect';
 
   @override

@@ -5499,6 +5499,12 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'NX (main)'**
+  String get nyxIconNX;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Start & reconnect'**
   String get nyxSubStartup;
 

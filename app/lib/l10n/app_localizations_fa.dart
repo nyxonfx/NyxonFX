@@ -3095,6 +3095,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconObsidian => 'مشکی ابسیدین';
 
   @override
+  String get nyxIconNX => 'NX (اصلی)';
+
+  @override
   String get nyxSubStartup => 'شروع و اتصال دوباره';
 
   @override

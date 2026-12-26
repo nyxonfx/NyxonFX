@@ -993,5 +993,8 @@
   "nyxGroupData": "داده‌ها",
   "nyxAutoSwitchFull": "تعویض خودکار وقتی پر شد",
   "nyxTrademarks": "نام، لوگو و طرح‌های NyxonFX علامت تجاری هستند و زیر GPL نیستند (TRADEMARKS.md)",
-  "nyxIconNX": "NX (اصلی)"
+  "nyxIconNX": "NX (اصلی)",
+  "nyxFullEffects": "جلوه‌های کامل",
+  "nyxFullEffectsHint": "تاری زنده شیشه و پس‌زمینه متحرک. برای گوشی سنگین‌تر است؛ خاموش یعنی ظاهر سبک و سریع.",
+  "nyxEffectsOnlyFull": "تاری و پس‌زمینه متحرک فقط با روشن بودن جلوه‌های کامل اعمال می‌شوند."
 }

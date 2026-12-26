@@ -203,6 +203,7 @@ class _GlitchMark extends StatelessWidget {
       'assets/nyx/mark_cyan.webp',
       width: size,
       height: size,
+      cacheWidth: nyxCacheSize(context, size),
       fit: BoxFit.contain,
       errorBuilder: (_, _, _) => NyxMark(size: size),
     );

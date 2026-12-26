@@ -157,9 +157,12 @@ class NyxStage extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: radius,
-        child: look.blur > 0.5
+        child: look.liveBlur > 0.5
             ? BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: look.blur, sigmaY: look.blur),
+                filter: ImageFilter.blur(
+                  sigmaX: look.liveBlur,
+                  sigmaY: look.liveBlur,
+                ),
                 child: surface,
               )
             : surface,

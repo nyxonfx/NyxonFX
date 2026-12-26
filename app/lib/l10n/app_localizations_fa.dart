@@ -3095,9 +3095,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconObsidian => 'مشکی ابسیدین';
 
   @override
-  String get nyxIconNX => 'NX (اصلی)';
-
-  @override
   String get nyxSubStartup => 'شروع و اتصال دوباره';
 
   @override
@@ -3412,4 +3409,18 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nyxTrademarks =>
       'نام، لوگو و طرح‌های NyxonFX علامت تجاری هستند و زیر GPL نیستند (TRADEMARKS.md)';
+
+  @override
+  String get nyxIconNX => 'NX (اصلی)';
+
+  @override
+  String get nyxFullEffects => 'جلوه‌های کامل';
+
+  @override
+  String get nyxFullEffectsHint =>
+      'تاری زنده شیشه و پس‌زمینه متحرک. برای گوشی سنگین‌تر است؛ خاموش یعنی ظاهر سبک و سریع.';
+
+  @override
+  String get nyxEffectsOnlyFull =>
+      'تاری و پس‌زمینه متحرک فقط با روشن بودن جلوه‌های کامل اعمال می‌شوند.';
 }

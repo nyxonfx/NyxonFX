@@ -112,12 +112,21 @@ class _NyxShellState extends State<NyxShell> {
         widget.settings.file?.parent.path ??
         widget.core.status?.dataDir ??
         Directory.systemTemp.path;
-    final store = await PublicConfigStore.load(dir);
-    final profiles = await TunnelProfileStore.load(dir);
-    await VipUnlock.instance.load(dir);
-    await NyxPrefs.instance.load(dir);
-    // The remote config: values apply silently; a notice shows once.
-    unawaited(RemoteConfig.instance.start(dir));
+    // The saved files are read side by side, not one after another.
+    final (store, profiles, _, _) = await (
+      PublicConfigStore.load(dir),
+      TunnelProfileStore.load(dir),
+      VipUnlock.instance.load(dir),
+      NyxPrefs.instance.load(dir),
+    ).wait;
+    // The remote config: values apply silently; a notice shows once. It
+    // waits a moment so the first screen draws before the network work.
+    unawaited(
+      Future<void>.delayed(
+        const Duration(seconds: 2),
+        () => RemoteConfig.instance.start(dir),
+      ),
+    );
     store.pingTimeout = Duration(milliseconds: NyxPrefs.instance.timeoutMs);
     NyxPrefs.instance.addListener(_scheduleUpdates);
     if (!mounted) return;
@@ -239,7 +248,11 @@ class _NyxShellState extends State<NyxShell> {
     if (!settings.nyxOnboarded) return NyxRulesPage(settings: settings);
     if (settings.firstRun && widget.core.status != null) {
       // Arman VPN's own first run: the country whose sites go directly.
-      return WelcomePage(core: widget.core, settings: settings);
+      return ListenableBuilder(
+        listenable: widget.core,
+        builder: (context, _) =>
+            WelcomePage(core: widget.core, settings: settings),
+      );
     }
     final l = AppLocalizations.of(context);
     final store = _store;
@@ -284,7 +297,14 @@ class _NyxShellState extends State<NyxShell> {
         2 => titled(l.nyxThemes, ThemesPage(settings: settings)),
         3 => titled(
           l.navSettings,
-          NyxSettingsPage(core: widget.core, settings: settings, store: store),
+          ListenableBuilder(
+            listenable: widget.core,
+            builder: (context, _) => NyxSettingsPage(
+              core: widget.core,
+              settings: settings,
+              store: store,
+            ),
+          ),
         ),
         _ => _home(context, store),
       };
@@ -335,9 +355,10 @@ class _NyxShellState extends State<NyxShell> {
 
   Widget _home(BuildContext context, PublicConfigStore store) {
     final l = AppLocalizations.of(context);
-    return ListenableBuilder(
-      listenable: widget.core,
-      builder: (context, _) => NyxModeTint(
+    // Only the Firefox half follows the core's polls (every 2 s): the
+    // header, the mode switch and the public half are not rebuilt by them.
+    return RepaintBoundary(
+      child: NyxModeTint(
         firefox: _mode != 0,
         tintColor: _mode == 2
             ? NyxModeColors.proton
@@ -398,13 +419,16 @@ class _NyxShellState extends State<NyxShell> {
                       height: 320,
                       child: widget.noCore,
                     )
-                  : FirefoxHome(
+                  : ListenableBuilder(
                       key: const ValueKey('firefox'),
-                      core: widget.core,
-                      settings: widget.settings,
-                      onOpenAccounts: _openAccounts,
-                      onOpenServers: _openServers,
-                      onOpenClassic: _openClassic,
+                      listenable: widget.core,
+                      builder: (context, _) => FirefoxHome(
+                        core: widget.core,
+                        settings: widget.settings,
+                        onOpenAccounts: _openAccounts,
+                        onOpenServers: _openServers,
+                        onOpenClassic: _openClassic,
+                      ),
                     ),
             ),
           ],

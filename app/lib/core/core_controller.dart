@@ -69,8 +69,22 @@ class CoreController extends ChangeNotifier {
   bool testing = false;
 
   /// The app is on the screen (main.dart): what it does for the user to see
-  /// waits while it is not.
-  bool onScreen = true;
+  /// waits while it is not. Polls while it is hidden do not rebuild the
+  /// pages; they catch up when it shows again.
+  bool get onScreen => _onScreen;
+  set onScreen(bool value) {
+    if (_onScreen == value) return;
+    _onScreen = value;
+    if (value && _hiddenChange && !_disposed) {
+      _hiddenChange = false;
+      notifyListeners();
+    }
+  }
+
+  bool _onScreen = true;
+
+  /// A poll changed something while the app was hidden.
+  bool _hiddenChange = false;
 
   /// The latest connection test, ours or the core's automatic one.
   ConnectionTest? get lastTest => _test ?? status?.lastTest;
@@ -158,7 +172,11 @@ class CoreController extends ChangeNotifier {
     } finally {
       _polling = false;
       if (!_disposed) {
-        notifyListeners();
+        if (_onScreen) {
+          notifyListeners();
+        } else {
+          _hiddenChange = true;
+        }
         if ((unavailable?.problem == CoreProblem.starting || _failures > 0) &&
             _timer != null) {
           _quick?.cancel();

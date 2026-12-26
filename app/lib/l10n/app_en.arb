@@ -1956,5 +1956,11 @@
   "nyxAutoSwitchFull": "Auto-switch when full",
   "nyxTrademarks": "The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)",
   "nyxIconNX": "NX (main)",
-  "@nyxIconNX": {"description": "NyxonFX"}
+  "@nyxIconNX": {"description": "NyxonFX"},
+  "nyxFullEffects": "Full effects",
+  "@nyxFullEffects": {"description": "NyxonFX"},
+  "nyxFullEffectsHint": "Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.",
+  "@nyxFullEffectsHint": {"description": "NyxonFX"},
+  "nyxEffectsOnlyFull": "Blur and the moving background apply with Full effects on.",
+  "@nyxEffectsOnlyFull": {"description": "NyxonFX"}
 }

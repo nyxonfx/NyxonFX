@@ -201,7 +201,17 @@ class _ShellState extends State<Shell> {
   }
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
+  Widget build(BuildContext context) {
+    // NyxonFX's phone layout: its own splash, first run, and tabs. It is
+    // rebuilt only when the core appears, goes or comes back, not on every
+    // poll; the parts that show the core's status follow it themselves.
+    if (Platform.isAndroid && !AndroidCore.isTv) {
+      return _NyxRoot(core: widget.core, settings: widget.settings);
+    }
+    return _build(context);
+  }
+
+  Widget _build(BuildContext context) => ListenableBuilder(
     listenable: widget.core,
     builder: (context, _) {
       final l = AppLocalizations.of(context);
@@ -210,17 +220,6 @@ class _ShellState extends State<Shell> {
       final needsAttention = (core.accounts?.accounts ?? const [])
           .where((a) => a.enabled && a.needsSignIn)
           .length;
-      // NyxonFX's phone layout: its own splash, first run, and tabs.
-      if (Platform.isAndroid && !AndroidCore.isTv) {
-        return NyxShell(
-          core: core,
-          settings: widget.settings,
-          banner: core.unavailable != null && status != null
-              ? const _LostBanner()
-              : null,
-          noCore: status == null ? _NoCore(core: core) : null,
-        );
-      }
       if (widget.settings.firstRun && status != null) {
         return WelcomePage(core: core, settings: widget.settings);
       }
@@ -770,6 +769,61 @@ class _NoCore extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// The phone shell, rebuilt only when what it takes from the core changes
+/// (whether the core answers, and whether it was lost after answering).
+class _NyxRoot extends StatefulWidget {
+  const _NyxRoot({required this.core, required this.settings});
+
+  final CoreController core;
+  final AppSettings settings;
+
+  @override
+  State<_NyxRoot> createState() => _NyxRootState();
+}
+
+class _NyxRootState extends State<_NyxRoot> {
+  late bool _hasStatus = widget.core.status != null;
+  late bool _lost = widget.core.unavailable != null;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.core.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    widget.core.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    final hasStatus = widget.core.status != null;
+    final lost = widget.core.unavailable != null;
+    if (hasStatus == _hasStatus && lost == _lost) return;
+    setState(() {
+      _hasStatus = hasStatus;
+      _lost = lost;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final core = widget.core;
+    return NyxShell(
+      core: core,
+      settings: widget.settings,
+      banner: _lost && _hasStatus ? const _LostBanner() : null,
+      noCore: _hasStatus
+          ? null
+          : ListenableBuilder(
+              listenable: core,
+              builder: (context, _) => _NoCore(core: core),
+            ),
     );
   }
 }

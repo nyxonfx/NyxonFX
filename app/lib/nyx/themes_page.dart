@@ -212,6 +212,14 @@ class ThemesPage extends StatelessWidget {
               title: l.nyxDisplay,
               children: [
                 NyxRow(
+                  icon: Icons.speed_rounded,
+                  title: l.nyxFullEffects,
+                  subtitle: l.nyxFullEffectsHint,
+                  toggle: look.fullEffects,
+                  onToggle: (v) =>
+                      settings.update(look: look.copyWith(fullEffects: v)),
+                ),
+                NyxRow(
                   icon: Icons.contrast_rounded,
                   title: l.nyxAmoled,
                   subtitle: l.nyxAmoledHint,
@@ -262,6 +270,17 @@ class ThemesPage extends StatelessWidget {
                     toggle: look.depth3d,
                     onToggle: (v) =>
                         settings.update(look: look.copyWith(depth3d: v)),
+                  ),
+                if (!look.fullEffects)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+                    child: Text(
+                      l.nyxEffectsOnlyFull,
+                      style: const TextStyle(
+                        color: NyxColors.muted,
+                        fontSize: 12.5,
+                      ),
+                    ),
                   ),
                 NyxRow(
                   icon: Icons.auto_awesome_rounded,
@@ -353,7 +372,9 @@ class _PreviewCard extends StatelessWidget {
         : l.nyxIconNearest(presetName(l, look.iconPreset));
     return Semantics(
       label: l.nyxPreview,
-      child: Container(
+      // Painted once and kept: nothing in it moves.
+      child: RepaintBoundary(
+        child: Container(
         height: 236,
         decoration: BoxDecoration(
           borderRadius: radius,
@@ -399,11 +420,30 @@ class _PreviewCard extends StatelessWidget {
                             children: [
                               const NyxWordmark(size: 15),
                               const SizedBox(height: 4),
-                              NyxPowerButton(
-                                on: true,
-                                busy: false,
-                                onTap: null,
-                                size: 84,
+                              // A still icon: the preview never animates.
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 10,
+                                ),
+                                child: Container(
+                                  width: 64,
+                                  height: 64,
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    border: Border.all(
+                                      color: NyxColors.good,
+                                      width: 2,
+                                    ),
+                                    color: NyxColors.good.withValues(
+                                      alpha: 0.12,
+                                    ),
+                                  ),
+                                  child: const Icon(
+                                    Icons.power_settings_new_rounded,
+                                    color: NyxColors.good,
+                                    size: 34,
+                                  ),
+                                ),
                               ),
                               Text(
                                 l.nyxPreviewProtected,
@@ -465,11 +505,39 @@ class _PreviewCard extends StatelessWidget {
           ),
         ),
       ),
+      ),
     );
   }
 }
 
-/// A style to choose: its own sky and a glass sample, in its palette.
+/// The base colors of each style's sky, top to bottom: the style cards
+/// show them as a still gradient (a thumbnail), not the live sky.
+List<Color> skyColors(NyxBackdrop b) => switch (b) {
+  NyxBackdrop.space => const [NyxColors.deep, NyxColors.navy, NyxColors.space],
+  NyxBackdrop.midnight => const [
+    Color(0xFF0C2B4D),
+    Color(0xFF071B36),
+    Color(0xFF030B1A),
+  ],
+  NyxBackdrop.aurora => const [
+    Color(0xFF170B3B),
+    Color(0xFF0C0726),
+    Color(0xFF05040F),
+  ],
+  NyxBackdrop.obsidian => const [
+    Color(0xFF0C0C12),
+    Color(0xFF07070B),
+    Color(0xFF030305),
+  ],
+  NyxBackdrop.eclipse => const [
+    Color(0xFF0D0906),
+    Color(0xFF060403),
+    Color(0xFF000000),
+  ],
+};
+
+/// A style to choose: a still thumbnail of its sky and a glass sample, in
+/// its palette. Cheap to draw: plain gradients, no painter, no blur.
 class _StyleCard extends StatelessWidget {
   const _StyleCard({
     required this.look,
@@ -489,96 +557,114 @@ class _StyleCard extends StatelessWidget {
     final style = look.styleValue;
     final accent = look.accent;
     final radius = BorderRadius.circular(18);
-    return NyxScope(
-      look: look,
-      child: Semantics(
-        button: true,
-        selected: selected,
-        label: name,
-        child: GestureDetector(
-          onTap: onTap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: 112,
-            decoration: BoxDecoration(
-              borderRadius: radius,
-              border: Border.all(
-                color: selected ? accent : Colors.white.withValues(alpha: 0.15),
-                width: selected ? 2 : 1,
-              ),
-              boxShadow: [
-                if (selected)
-                  BoxShadow(
-                    color: accent.withValues(alpha: 0.45),
-                    blurRadius: 18,
-                    spreadRadius: -2,
-                  ),
-              ],
+    final sky = look.amoled
+        ? const [Color(0xFF050505), Colors.black, Colors.black]
+        : skyColors(style.backdrop);
+    final sample = BorderRadius.circular(14 * style.radiusScale);
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: name,
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          width: 112,
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(
+              color: selected ? accent : Colors.white.withValues(alpha: 0.15),
+              width: selected ? 2 : 1,
             ),
-            child: ClipRRect(
-              borderRadius: radius,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  CustomPaint(
-                    painter: NyxSkyPainter(
-                      backdrop: style.backdrop,
-                      accent: accent,
-                      partner: style.partner,
-                      amoled: look.amoled,
-                      t: 0.3,
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: sky,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: radius,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                // The style's two glows, as still radial washes.
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const Alignment(-0.7, -0.6),
+                      radius: 0.9,
+                      colors: [
+                        accent.withValues(alpha: 0.28),
+                        accent.withValues(alpha: 0),
+                      ],
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          child: NyxGlass(
-                            skew: -0.12,
-                            tilt: false,
-                            padding: EdgeInsets.zero,
-                            radius: 14,
+                ),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      center: const Alignment(0.8, 0.7),
+                      radius: 0.9,
+                      colors: [
+                        style.partner.withValues(alpha: 0.22),
+                        style.partner.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 14, 12, 10),
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Transform(
+                          alignment: Alignment.center,
+                          transform: Matrix4.skewX(style.skewed ? -0.12 : 0),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              borderRadius: sample,
+                              color: Colors.white.withValues(alpha: 0.08),
+                              border: Border.all(
+                                color: accent.withValues(alpha: 0.7),
+                                width: 1.2 * style.border,
+                              ),
+                            ),
                             child: Center(
                               child: Icon(
                                 Icons.power_settings_new_rounded,
                                 color: accent,
                                 size: 30,
-                                shadows: [
-                                  Shadow(color: accent, blurRadius: 14),
-                                ],
                               ),
                             ),
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          name,
-                          textAlign: TextAlign.center,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: NyxColors.text,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 12.5,
-                            height: 1.15,
-                          ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        name,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: NyxColors.text,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 12.5,
+                          height: 1.15,
                         ),
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+                if (selected)
+                  PositionedDirectional(
+                    top: 6,
+                    end: 6,
+                    child: Icon(
+                      Icons.check_circle_rounded,
+                      size: 18,
+                      color: accent,
                     ),
                   ),
-                  if (selected)
-                    PositionedDirectional(
-                      top: 6,
-                      end: 6,
-                      child: Icon(
-                        Icons.check_circle_rounded,
-                        size: 18,
-                        color: accent,
-                      ),
-                    ),
-                ],
-              ),
+              ],
             ),
           ),
         ),

@@ -30,7 +30,7 @@ class _NyxBackgroundState extends State<NyxBackground>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final animated = NyxScope.of(context).look.animatedBackground;
+    final animated = NyxScope.of(context).look.liveBackground;
     // Tests and reduced motion get a still sky.
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     if (animated && !still) {
@@ -194,9 +194,12 @@ class NyxGlass extends StatelessWidget {
       ),
       child: ClipRRect(
         borderRadius: shape,
-        child: look.blur > 0.5
+        child: look.liveBlur > 0.5
             ? BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: look.blur, sigmaY: look.blur),
+                filter: ImageFilter.blur(
+                  sigmaX: look.liveBlur,
+                  sigmaY: look.liveBlur,
+                ),
                 child: bevel > 0 ? _bevelled(surface, neon, shape) : surface,
               )
             : bevel > 0
@@ -357,6 +360,11 @@ class _NyxPressDepthState extends State<NyxPressDepth>
   );
 }
 
+/// The pixel width to decode an image drawn [size] wide at: the screen's
+/// density, so a small logo is not decoded at the file's full size.
+int nyxCacheSize(BuildContext context, double size) =>
+    (size * MediaQuery.devicePixelRatioOf(context)).ceil().clamp(16, 1024);
+
 /// The NyxonFX shield in the preset's color (the launcher icon's art).
 class NyxLogo extends StatelessWidget {
   const NyxLogo({super.key, this.size = 40, this.glow = true});
@@ -373,6 +381,8 @@ class NyxLogo extends StatelessWidget {
         scope.look.iconPreset.asset,
         width: size,
         height: size,
+        // Decoded at the size it is drawn, not the file's full size.
+        cacheWidth: nyxCacheSize(context, size),
         fit: BoxFit.cover,
         // No asset in a test bundle: a plain shield.
         errorBuilder: (_, _, _) =>
@@ -408,6 +418,7 @@ class NyxMark extends StatelessWidget {
       'assets/nyx/mark_${scope.look.iconPreset.file}.webp',
       width: size,
       height: size,
+      cacheWidth: nyxCacheSize(context, size),
       fit: BoxFit.contain,
       errorBuilder: (_, _, _) => NyxLogo(size: size * 0.8, glow: false),
     );
@@ -622,7 +633,10 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
 
   void _sync() {
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final moving = !still && (widget.on || widget.busy);
+    // The orbit turns while connecting; once on it holds still unless
+    // full effects are on, so nothing ticks while the phone is idle.
+    final full = NyxScope.of(context).look.fullEffects;
+    final moving = !still && (widget.busy || (widget.on && full));
     if (moving && !_spin.isAnimating) {
       _spin.repeat();
     } else if (!moving) {

@@ -14,7 +14,13 @@ class NyxLook {
     this.palette,
     this.amoled = false,
     this.dynamicColor = false,
+    this.fullEffects = false,
   });
+
+  /// Full effects: live glass blur and the drifting background. Off (the
+  /// Lite look, the default) the glass is a cheap gradient and the sky
+  /// is painted once: the same look, far less work for the phone.
+  final bool fullEffects;
 
   /// The style's name (NyxStyle.name).
   final String style;
@@ -48,6 +54,12 @@ class NyxLook {
   /// The drifting stars and aurora behind the pages.
   final bool animatedBackground;
 
+  /// The blur the glass really gets: none in the Lite look.
+  double get liveBlur => fullEffects ? blur : 0;
+
+  /// Whether the background really drifts: only with full effects.
+  bool get liveBackground => fullEffects && animatedBackground;
+
   /// A new install's look: 3D Neon in Cyber Cyan, the first style on the
   /// Themes page. (A saved look keeps its own style.)
   static const fresh = NyxLook();
@@ -68,6 +80,7 @@ class NyxLook {
     bool clearPalette = false,
     bool? amoled,
     bool? dynamicColor,
+    bool? fullEffects,
   }) => NyxLook(
     preset: preset ?? this.preset,
     customAccent: clearCustom ? null : (customAccent ?? this.customAccent),
@@ -83,6 +96,7 @@ class NyxLook {
     palette: clearPalette || clearCustom ? palette : (palette ?? this.palette),
     amoled: amoled ?? this.amoled,
     dynamicColor: dynamicColor ?? this.dynamicColor,
+    fullEffects: fullEffects ?? this.fullEffects,
   );
 
   Map<String, Object?> toJson() => {
@@ -96,6 +110,7 @@ class NyxLook {
     'palette': palette,
     'amoled': amoled,
     'dynamic_color': dynamicColor,
+    'full_effects': fullEffects,
   };
 
   static NyxLook fromJson(Object? j) {
@@ -115,6 +130,7 @@ class NyxLook {
       palette: j['palette'] is String ? j['palette']! as String : null,
       amoled: j['amoled'] == true,
       dynamicColor: j['dynamic_color'] == true,
+      fullEffects: j['full_effects'] == true,
     );
   }
 }

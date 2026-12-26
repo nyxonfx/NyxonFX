@@ -5499,12 +5499,6 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'NX (main)'**
-  String get nyxIconNX;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
   /// **'Start & reconnect'**
   String get nyxSubStartup;
 
@@ -6083,6 +6077,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)'**
   String get nyxTrademarks;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX (main)'**
+  String get nyxIconNX;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Full effects'**
+  String get nyxFullEffects;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.'**
+  String get nyxFullEffectsHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Blur and the moving background apply with Full effects on.'**
+  String get nyxEffectsOnlyFull;
 }
 
 class _AppLocalizationsDelegate

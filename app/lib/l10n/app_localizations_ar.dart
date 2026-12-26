@@ -3118,9 +3118,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nyxIconObsidian => 'Obsidian Black';
 
   @override
-  String get nyxIconNX => 'NX (main)';
-
-  @override
   String get nyxSubStartup => 'Start & reconnect';
 
   @override
@@ -3434,4 +3431,18 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get nyxTrademarks =>
       'The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)';
+
+  @override
+  String get nyxIconNX => 'NX (main)';
+
+  @override
+  String get nyxFullEffects => 'Full effects';
+
+  @override
+  String get nyxFullEffectsHint =>
+      'Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.';
+
+  @override
+  String get nyxEffectsOnlyFull =>
+      'Blur and the moving background apply with Full effects on.';
 }

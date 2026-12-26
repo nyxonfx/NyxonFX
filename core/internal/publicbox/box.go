@@ -77,11 +77,16 @@ func buildOptions(outbound map[string]any, listen *inboundSpec, dnsServer string
 		"dns": map[string]any{
 			"servers": []any{map[string]any{"type": "udp", "tag": "dns", "server": dnsServer}},
 		},
-		"outbounds": []any{ob},
+		"outbounds": []any{},
 		"route": map[string]any{
 			"final":                   proxyTag,
 			"default_domain_resolver": map[string]any{"server": "dns", "strategy": "prefer_ipv4"},
 		},
+	}
+	if isEndpoint(ob) { // NyxonFX: WireGuard (wireguard.go)
+		o["endpoints"] = []any{ob}
+	} else {
+		o["outbounds"] = []any{ob}
 	}
 	if listen != nil {
 		o["inbounds"] = []any{map[string]any{

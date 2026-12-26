@@ -99,8 +99,8 @@ jobs:
           go vet -tags with_gvisor ./internal/tunstack/
           go test -tags with_gvisor ./internal/tunstack/
           # NyxonFX's public configs engine as the Android build has it.
-          go vet -tags "with_quic with_utls" ./internal/publicbox/ ./mobile/
-          go test -tags "with_quic with_utls" ./internal/publicbox/ ./mobile/
+          go vet -tags "with_quic with_utls with_gvisor" ./internal/publicbox/ ./mobile/
+          go test -tags "with_quic with_utls with_gvisor" ./internal/publicbox/ ./mobile/
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -248,8 +248,8 @@ jobs:
           if [ -f scripts/build-local.sh ]; then . scripts/build-local.sh; fi
           flags="$flags$local_ldflags"
           # NyxonFX: the public configs engine (core/internal/publicbox) with
-          # Hysteria2/TUIC (with_quic) and Reality/uTLS (with_utls).
-          mobile_tags='with_quic with_utls'
+          # Hysteria2/TUIC (with_quic), Reality/uTLS (with_utls), WireGuard (with_gvisor).
+          mobile_tags='with_quic with_utls with_gvisor'
           if [ -n "$local_tags" ]; then
             # gomobile builds from a temporary module of its own, so the
             # workspace file cannot reach a local module the way a desktop

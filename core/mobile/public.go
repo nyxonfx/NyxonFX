@@ -295,3 +295,18 @@ func PublicRefresh() error {
 	}()
 	return nil
 }
+
+// PublicWireGuardLink reads a WireGuard .conf (Proton VPN, Windscribe,
+// WARP) and answers its link (wg://...), which PublicStart, PublicTest and
+// the app's list take like any other config. name is shown for it (the
+// file's name; empty: its server).
+func PublicWireGuardLink(conf, name string) (string, error) {
+	l, err := publicbox.WireGuardLink(conf, name)
+	if err != nil {
+		return "", err
+	}
+	return l.URI, nil
+}
+
+// PublicWireGuardSupported reports whether this build runs WireGuard.
+func PublicWireGuardSupported() bool { return publicbox.WireGuardSupported }

@@ -3236,4 +3236,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nyxSubConfigs => 'Configs & subscriptions';
+
+  @override
+  String get nyxSignedIn => 'Signed in';
 }

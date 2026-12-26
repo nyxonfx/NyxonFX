@@ -177,9 +177,11 @@ class _NyxAccordionState extends State<NyxAccordion>
       child: NyxGlass(
         skew: -0.03,
         tilt: open,
-        glow: open ? 1 : 0.55,
+        // The section's color stays subtle: a quiet rim closed, a fuller
+        // one open.
+        glow: open ? 0.85 : 0.4,
         color: accent,
-        bevel: open ? 1 : 0.75,
+        bevel: open ? 0.8 : 0.45,
         padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

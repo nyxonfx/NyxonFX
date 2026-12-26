@@ -6,7 +6,6 @@ import 'package:webview_flutter/webview_flutter.dart' as wf;
 
 import '../core/android_core.dart';
 import '../l10n/app_localizations.dart';
-import '../ui/format.dart';
 import '../ui/widgets.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
@@ -431,46 +430,29 @@ class ProvidersSection extends StatelessWidget {
           ),
           if (_wireguard(sources.profiles).isNotEmpty) ...[
             const SizedBox(height: 14),
-            _protonTint(
-              context,
-              _wireguard(sources.profiles).every((p) => p.source == 'proton'),
-              NyxGroup(
-                title: l.nyxProfiles,
-                children: [
-                  for (final p in _wireguard(sources.profiles))
-                    ListTile(
-                      leading: Icon(
-                        p.source == 'proton'
-                            ? Icons.shield_moon_rounded
-                            : Icons.vpn_key_rounded,
-                        color: p.source == 'proton'
-                            ? NyxModeColors.protonLavender
-                            : NyxScope.of(context).accent,
-                      ),
-                      title: Text(
-                        p.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: NyxColors.text),
-                      ),
-                      subtitle: Text(
-                        '${p.kind.label} · ${ltr('${p.host}:${p.port}')} · ${l.nyxTunnelSoon}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: NyxColors.muted,
-                          fontSize: 12.5,
-                        ),
-                      ),
-                      trailing: IconButton(
-                        tooltip: l.nyxDelete,
-                        icon: const Icon(Icons.delete_outline_rounded),
-                        onPressed: () => sources.profiles.remove(p),
-                      ),
-                    ),
-                ],
+            Padding(
+              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+              child: Text(
+                l.nyxProfiles,
+                style: const TextStyle(
+                  color: NyxColors.text,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 17,
+                ),
               ),
             ),
+            for (final p in _wireguard(sources.profiles))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _protonTint(
+                  context,
+                  p.source == 'proton',
+                  _ProfileTile(
+                    profile: p,
+                    onDelete: () => sources.profiles.remove(p),
+                  ),
+                ),
+              ),
           ],
           const SizedBox(height: 16),
         ],
@@ -487,6 +469,87 @@ Widget _protonTint(BuildContext context, bool on, Widget child) => on
         child: child,
       )
     : child;
+
+/// A saved WireGuard profile as a server row, like the home's: its
+/// country's flag, the name, the kind and country, and "coming soon".
+class _ProfileTile extends StatelessWidget {
+  const _ProfileTile({required this.profile, required this.onDelete});
+
+  final TunnelProfile profile;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final accent = NyxScope.of(context).accent;
+    final p = profile;
+    final country = configCountry(p.name, p.host);
+    final proton = p.source == 'proton';
+    return NyxGlass(
+      skew: -0.1,
+      tilt: false,
+      glow: proton ? 0.7 : 0.35,
+      bevel: proton ? 0.6 : 0,
+      padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 40,
+            height: 40,
+            child: Center(
+              child: country == null
+                  ? Icon(
+                      proton
+                          ? Icons.shield_moon_rounded
+                          : Icons.vpn_key_rounded,
+                      color: proton ? NyxModeColors.protonLavender : accent,
+                    )
+                  : CountryFlag(code: country, width: 36),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  p.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: NyxColors.text,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                Text(
+                  [
+                    if (country != null) countryName(l, country),
+                    p.kind.label,
+                    l.nyxTunnelSoon,
+                  ].join(' · '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: NyxColors.muted,
+                    fontSize: 12.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          IconButton(
+            tooltip: l.nyxDelete,
+            icon: const Icon(
+              Icons.delete_outline_rounded,
+              color: NyxColors.muted,
+            ),
+            onPressed: onDelete,
+          ),
+        ],
+      ),
+    );
+  }
+}
 
 /// The saved profiles the app shows: WireGuard only (an OpenVPN file saved
 /// by an earlier version stays in the file but is not listed).

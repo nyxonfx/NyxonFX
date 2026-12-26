@@ -64,6 +64,8 @@ class FirefoxHome extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 6),
+        _QuotaCard(account: active, onTap: onOpenAccounts),
+        const SizedBox(height: 16),
         NyxStage(
           glow: connected ? null : color,
           child: Column(
@@ -181,9 +183,31 @@ class FirefoxHome extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 18),
-        _QuotaCard(account: active, onTap: onOpenAccounts),
-        const SizedBox(height: 16),
+        if (active != null)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 6, top: 14),
+            child: Row(
+              children: [
+                Text(
+                  l.nyxSignedIn,
+                  style: const TextStyle(color: NyxColors.text),
+                ),
+                const SizedBox(width: 8),
+                Container(
+                  width: 9,
+                  height: 9,
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: NyxColors.good,
+                    boxShadow: [
+                      BoxShadow(color: NyxColors.good, blurRadius: 8),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        const SizedBox(height: 10),
         Row(
           children: [
             Expanded(
@@ -287,7 +311,7 @@ class _QuotaCard extends StatelessWidget {
                 child: Text(
                   l.nyxFreePlan(formatBytes(limit).replaceAll('.0 ', ' ')),
                   style: const TextStyle(
-                    fontSize: 19,
+                    fontSize: 21,
                     fontWeight: FontWeight.w700,
                     color: NyxColors.text,
                   ),
@@ -298,7 +322,7 @@ class _QuotaCard extends StatelessWidget {
           const SizedBox(height: 12),
           NyxRing(
             fraction: fraction,
-            size: 190,
+            size: 220,
             colors: const [NyxColors.firefoxViolet, NyxColors.firefox],
             child: account == null
                 ? Padding(

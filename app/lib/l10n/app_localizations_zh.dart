@@ -3128,6 +3128,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nyxSubConfigs => 'Configs & subscriptions';
+
+  @override
+  String get nyxSignedIn => 'Signed in';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

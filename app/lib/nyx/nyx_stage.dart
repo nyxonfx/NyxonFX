@@ -341,9 +341,17 @@ class NyxLocationLine extends StatelessWidget {
 /// mode's (rims, stage glow, pills), with a faint wash of its colors
 /// behind; a mode switch blends from one to the other.
 class NyxModeTint extends StatelessWidget {
-  const NyxModeTint({super.key, required this.firefox, required this.child});
+  const NyxModeTint({
+    super.key,
+    required this.firefox,
+    required this.child,
+    this.wash = true,
+  });
 
   final bool firefox;
+
+  /// The faint background wash of the mode's colors.
+  final bool wash;
   final Widget child;
 
   @override
@@ -357,33 +365,37 @@ class NyxModeTint extends StatelessWidget {
       child: child,
       builder: (context, t, child) {
         final base = scope.look.accent;
-        final tint = Color.lerp(base, NyxModeColors.firefox, t)!;
+        // The tiles, rims and bar take the violet end; the orange lives
+        // in the glow, the quota ring and the wash.
+        final tint = Color.lerp(base, NyxModeColors.firefoxViolet, t)!;
         return NyxScope(
           look: scope.look,
           tint: t == 0 ? null : tint,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color.lerp(
-                    base.withValues(alpha: 0.03),
-                    NyxModeColors.firefox.withValues(alpha: 0.09),
-                    t,
-                  )!,
-                  Colors.transparent,
-                  Color.lerp(
-                    Colors.transparent,
-                    NyxModeColors.firefoxViolet.withValues(alpha: 0.08),
-                    t,
-                  )!,
-                ],
-                stops: const [0, 0.45, 1],
-              ),
-            ),
-            child: child,
-          ),
+          child: !wash
+              ? child!
+              : DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color.lerp(
+                          base.withValues(alpha: 0.03),
+                          NyxModeColors.firefox.withValues(alpha: 0.09),
+                          t,
+                        )!,
+                        Colors.transparent,
+                        Color.lerp(
+                          Colors.transparent,
+                          NyxModeColors.firefoxViolet.withValues(alpha: 0.08),
+                          t,
+                        )!,
+                      ],
+                      stops: const [0, 0.45, 1],
+                    ),
+                  ),
+                  child: child,
+                ),
         );
       },
     );

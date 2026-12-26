@@ -3199,4 +3199,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxSubConfigs => 'کانفیگ‌ها و اشتراک‌ها';
+
+  @override
+  String get nyxSignedIn => 'وارد شده';
 }

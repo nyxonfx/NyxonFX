@@ -929,5 +929,6 @@
   "nyxPublicCountryHint": "کد دو حرفی، مثل DE؛ خالی برای هر کشوری.",
   "nyxPublicTestUrl": "آدرس تست",
   "nyxSubServers": "سرورها",
-  "nyxSubConfigs": "کانفیگ‌ها و اشتراک‌ها"
+  "nyxSubConfigs": "کانفیگ‌ها و اشتراک‌ها",
+  "nyxSignedIn": "وارد شده"
 }

@@ -473,12 +473,17 @@ class NyxHeader extends StatelessWidget {
           ] else
             Expanded(
               child: Text(
-                title!,
+                // Page titles in capitals, as the 3D design has them
+                // (Persian has no case).
+                title!.toUpperCase(),
                 textAlign: leading == null ? TextAlign.center : TextAlign.start,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
-                  letterSpacing: 1.2,
+                  // Spacing would break Persian letters apart.
+                  letterSpacing: Directionality.of(context) == TextDirection.rtl
+                      ? 0
+                      : 1.6,
                   color: NyxScope.of(context).accent,
                   shadows: [
                     Shadow(
@@ -525,10 +530,11 @@ class NyxSegmented extends StatelessWidget {
             child: NyxGlass(
               skew: tall ? -0.14 : -0.12,
               selected: i == index,
+              bevel: tall ? (i == index ? 1 : 0.5) : 0,
               glow: i == index ? 1 : 0.45,
               onTap: () => onChanged(i),
               padding: EdgeInsets.symmetric(
-                vertical: tall ? 16 : 13,
+                vertical: tall ? 22 : 13,
                 horizontal: 10,
               ),
               child: Flex(
@@ -538,7 +544,7 @@ class NyxSegmented extends StatelessWidget {
                 children: [
                   Icon(
                     items[i].$1,
-                    size: tall ? 32 : 22,
+                    size: tall ? 40 : 22,
                     color: i == index ? onAccent(accent) : accent,
                     shadows: [
                       Shadow(
@@ -557,7 +563,7 @@ class NyxSegmented extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,
-                        fontSize: tall ? 15.5 : 15,
+                        fontSize: tall ? 16 : 15,
                         color: i == index ? onAccent(accent) : NyxColors.text,
                       ),
                     ),

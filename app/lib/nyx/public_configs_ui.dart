@@ -2,7 +2,9 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
+import '../ui/country_names.dart';
 import '../ui/format.dart';
+import '../ui/widgets.dart' show CountryFlag, countryName;
 import 'config_badges.dart';
 import 'nyx_accordion.dart';
 import 'nyx_platform.dart';
@@ -35,6 +37,43 @@ IconData protocolIcon(ConfigProtocol p) => switch (p) {
 
 /// One config in a list: a tilted glass row, its protocol, name, server,
 /// and ping; chosen, it glows.
+/// The country a config's name or host points to, when there is a flag
+/// for it: a flag emoji in the name, a country's English name, a
+/// two-letter word (NL-FREE#12, "DE 1"), or the host's first label
+/// (de.example.com) or country domain. Null when nothing says.
+String? configCountry(String name, String host) {
+  bool known(String c) => countryNames.containsKey(c);
+  final runes = name.runes.toList();
+  for (var i = 0; i + 1 < runes.length; i++) {
+    final a = runes[i], b = runes[i + 1];
+    if (a >= 0x1F1E6 && a <= 0x1F1FF && b >= 0x1F1E6 && b <= 0x1F1FF) {
+      final code = String.fromCharCodes([a - 0x1F1E6 + 65, b - 0x1F1E6 + 65]);
+      if (known(code)) return code;
+    }
+  }
+  final lower = name.toLowerCase();
+  for (final MapEntry(:key, :value) in countryNames.entries) {
+    if (value.length > 3 && lower.contains(value.toLowerCase())) return key;
+  }
+  for (final w in name.split(RegExp(r'[^A-Za-z]+'))) {
+    if (w.length == 2 && w == w.toUpperCase() && known(w)) return w;
+  }
+  final labels = host.toLowerCase().split('.');
+  if (labels.length > 2) {
+    final first = labels.first.toUpperCase();
+    if (first.length == 2 && known(first)) return first;
+  }
+  if (labels.length > 1) {
+    final tld = labels.last.toUpperCase();
+    if (tld.length == 2 &&
+        known(tld) &&
+        !const {'IO', 'CO', 'ME', 'TV', 'CC', 'WS', 'AI'}.contains(tld)) {
+      return tld;
+    }
+  }
+  return null;
+}
+
 class ConfigTile extends StatelessWidget {
   const ConfigTile({
     super.key,
@@ -76,9 +115,11 @@ class ConfigTile extends StatelessWidget {
         ? ConfigBadges.gold
         : NyxScope.of(context).accent;
     final c = config;
+    final country = configCountry(c.name, c.host);
     final detail = [
+      if (country != null) countryName(l, country),
       c.protocol.label,
-      if (c.detail.isNotEmpty) c.detail,
+      if (country == null && c.detail.isNotEmpty) c.detail,
     ].join(' · ');
     final measured = !c.protocol.udp || PublicConfigStore.realTest != null;
     final ping = !measured
@@ -97,18 +138,39 @@ class ConfigTile extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
       child: Row(
         children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: accent.withValues(alpha: selected ? 0.3 : 0.12),
+          if (country != null && !locked)
+            SizedBox(
+              width: 40,
+              height: 40,
+              child: Center(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(5),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.5),
+                        offset: const Offset(0, 3),
+                        blurRadius: 5,
+                      ),
+                    ],
+                  ),
+                  child: CountryFlag(code: country, width: 36),
+                ),
+              ),
+            )
+          else
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                color: accent.withValues(alpha: selected ? 0.3 : 0.12),
+              ),
+              child: Icon(
+                locked ? Icons.lock_rounded : protocolIcon(c.protocol),
+                color: accent,
+              ),
             ),
-            child: Icon(
-              locked ? Icons.lock_rounded : protocolIcon(c.protocol),
-              color: accent,
-            ),
-          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -398,20 +460,21 @@ class PublicHome extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(
-                    connected
+                  _StatusLine(
+                    connected: connected,
+                    text: connected
                         ? l.nyxPublicConnected
                         : busy
                         ? l.nyxConnecting
                         : chosen == null
                         ? l.nyxNoConfigYet
                         : l.nyxNotConnected,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: NyxColors.text,
-                    ),
+                    ping: connected && st.delayMs > 0
+                        ? l.nyxMs(st.delayMs)
+                        : !connected && (chosen?.pingMs ?? -1) > 0
+                        ? l.nyxMs(chosen!.pingMs!)
+                        : null,
+                    pingMs: connected ? st.delayMs : chosen?.pingMs,
                   ),
                   const SizedBox(height: 10),
                   Center(
@@ -1081,6 +1144,80 @@ class _PublicEngineSettingsGroupState extends State<PublicEngineSettingsGroup> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [NyxSubHeader(l.nyxPublicEngine), ...rows],
+    );
+  }
+}
+
+/// The home's status: a shield and the state (green when connected), and
+/// the delay under it with a signal mark.
+class _StatusLine extends StatelessWidget {
+  const _StatusLine({
+    required this.connected,
+    required this.text,
+    required this.ping,
+    required this.pingMs,
+  });
+
+  final bool connected;
+  final String text;
+  final String? ping;
+  final int? pingMs;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = connected ? NyxColors.good : NyxColors.text;
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              connected ? Icons.verified_user_outlined : Icons.shield_outlined,
+              color: connected ? NyxColors.good : NyxColors.muted,
+              size: 26,
+            ),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                text,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                  shadows: connected
+                      ? [
+                          Shadow(
+                            color: NyxColors.good.withValues(alpha: 0.7),
+                            blurRadius: 14,
+                          ),
+                        ]
+                      : null,
+                ),
+              ),
+            ),
+          ],
+        ),
+        if (ping != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.signal_cellular_alt_rounded,
+                  size: 15,
+                  color: pingColor(pingMs),
+                ),
+                const SizedBox(width: 4),
+                Text(
+                  ltr(ping!),
+                  style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

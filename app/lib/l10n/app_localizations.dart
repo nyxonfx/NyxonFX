@@ -5699,6 +5699,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Configs & subscriptions'**
   String get nyxSubConfigs;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get nyxSignedIn;
 }
 
 class _AppLocalizationsDelegate

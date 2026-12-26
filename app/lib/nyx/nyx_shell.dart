@@ -309,10 +309,14 @@ class _NyxShellState extends State<NyxShell> {
             ),
           ),
         ),
-        bottomNavigationBar: _NyxNavBar(
-          index: _tab,
-          items: pages,
-          onTap: (i) => setState(() => _tab = i),
+        bottomNavigationBar: NyxModeTint(
+          firefox: _tab == 0 && _mode == 1,
+          wash: false,
+          child: NyxNavBar(
+            index: _tab,
+            items: pages,
+            onTap: (i) => setState(() => _tab = i),
+          ),
         ),
       ),
     );
@@ -368,9 +372,11 @@ class _NyxShellState extends State<NyxShell> {
   }
 }
 
-/// The glass bar of tilted tabs at the bottom.
-class _NyxNavBar extends StatelessWidget {
-  const _NyxNavBar({
+/// The 3D bar at the bottom: one tilted glass tile per tab on a glass
+/// base, the chosen one lit in the accent.
+class NyxNavBar extends StatelessWidget {
+  const NyxNavBar({
+    super.key,
     required this.index,
     required this.items,
     required this.onTap,
@@ -386,64 +392,134 @@ class _NyxNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        padding: const EdgeInsets.fromLTRB(10, 0, 10, 8),
         child: NyxGlass(
-          skew: -0.04,
+          skew: -0.02,
           tilt: false,
-          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+          glow: 0.45,
+          radius: 20,
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 5),
           child: Row(
             children: [
               for (var i = 0; i < items.length; i++)
                 Expanded(
-                  child: Semantics(
-                    selected: i == index,
-                    button: true,
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(14),
-                      onTap: () => onTap(i),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              items[i].$1,
-                              color: i == index ? accent : NyxColors.muted,
-                              shadows: i == index
-                                  ? [Shadow(color: accent, blurRadius: 12)]
-                                  : null,
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              items[i].$2,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                color: i == index ? accent : NyxColors.muted,
-                              ),
-                            ),
-                            const SizedBox(height: 3),
-                            AnimatedContainer(
-                              duration: const Duration(milliseconds: 200),
-                              height: 3,
-                              width: i == index ? 26 : 0,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(2),
-                                color: accent,
-                                boxShadow: [
-                                  BoxShadow(color: accent, blurRadius: 6),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    child: Semantics(
+                      selected: i == index,
+                      button: true,
+                      label: items[i].$2,
+                      excludeSemantics: true,
+                      child: _NavTile(
+                        icon: items[i].$1,
+                        label: items[i].$2,
+                        on: i == index,
+                        accent: accent,
+                        onTap: () => onTap(i),
                       ),
                     ),
                   ),
                 ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavTile extends StatelessWidget {
+  const _NavTile({
+    required this.icon,
+    required this.label,
+    required this.on,
+    required this.accent,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool on;
+  final Color accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = on ? Colors.white : NyxColors.muted;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 260),
+      curve: Curves.easeOutCubic,
+      transform: Matrix4.skewX(-0.12),
+      transformAlignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: on
+              ? [accent.withValues(alpha: 0.55), accent.withValues(alpha: 0.22)]
+              : [
+                  Colors.white.withValues(alpha: 0.07),
+                  Colors.white.withValues(alpha: 0.02),
+                ],
+        ),
+        border: Border.all(
+          color: on
+              ? Color.lerp(accent, Colors.white, 0.3)!
+              : Colors.white.withValues(alpha: 0.12),
+          width: on ? 1.4 : 1,
+        ),
+        boxShadow: [
+          if (on)
+            BoxShadow(
+              color: accent.withValues(alpha: 0.55),
+              blurRadius: 14,
+              spreadRadius: -2,
+            ),
+          const BoxShadow(
+            color: Color(0x66000000),
+            offset: Offset(0, 4),
+            blurRadius: 6,
+            spreadRadius: -2,
+          ),
+        ],
+      ),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: onTap,
+          child: Transform(
+            alignment: Alignment.center,
+            transform: Matrix4.skewX(0.12),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 7),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    icon,
+                    color: color,
+                    shadows: on
+                        ? [Shadow(color: accent, blurRadius: 12)]
+                        : null,
+                  ),
+                  const SizedBox(height: 2),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ),
         ),
       ),

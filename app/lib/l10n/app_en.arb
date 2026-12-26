@@ -1887,5 +1887,7 @@
   "nyxSubServers": "Servers",
   "@nyxSubServers": {"description": "NyxonFX"},
   "nyxSubConfigs": "Configs & subscriptions",
-  "@nyxSubConfigs": {"description": "NyxonFX"}
+  "@nyxSubConfigs": {"description": "NyxonFX"},
+  "nyxSignedIn": "Signed in",
+  "@nyxSignedIn": {"description": "NyxonFX"}
 }

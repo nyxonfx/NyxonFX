@@ -91,6 +91,9 @@ func buildOptions(outbound map[string]any, listen *inboundSpec, dnsServer string
 			"listen_port": listen.port,
 			"users":       []any{map[string]any{"username": listen.user, "password": listen.password}},
 		}}
+		if listen.saver {
+			applySaver(o) // NyxonFX Data Saver (saver.go)
+		}
 	}
 	return o
 }
@@ -98,6 +101,9 @@ func buildOptions(outbound map[string]any, listen *inboundSpec, dnsServer string
 type inboundSpec struct {
 	port           int
 	user, password string
+	// saver: the engine's own runner, which takes Data Saver's rules and
+	// counters (saver.go); tests and the front hop do not.
+	saver bool
 }
 
 // startInstance runs sing-box with outbound (and the inbound, when listen
@@ -122,6 +128,9 @@ func startInstance(outbound map[string]any, listen *inboundSpec, dnsServer strin
 	if err != nil {
 		cancel()
 		return nil, fmt.Errorf("config: %w", err)
+	}
+	if listen != nil && listen.saver {
+		trackSaver(b.Router())
 	}
 	if err := safely(b.Start); err != nil {
 		_ = b.Close()
@@ -224,6 +233,10 @@ type TestResult struct {
 // Test runs link on its own (no inbound) and times a request through it;
 // with country, it also asks where the traffic leaves from.
 func Test(ctx context.Context, link *Link, testURL string, timeout time.Duration, dnsServer string, country bool) TestResult {
+	// NyxonFX: a server name on Iran's block page fails at once (blockpage.go).
+	if blockedName(ctx, link, dnsServer, timeout) {
+		return TestResult{DelayMS: -1, Error: errBlockPage.Error()}
+	}
 	inst, err := startInstance(link.Outbound, nil, dnsServer)
 	if err != nil {
 		return TestResult{DelayMS: -1, Error: err.Error()}
@@ -303,7 +316,7 @@ func NewRunner(dns func() string) (*Runner, error) {
 		dns = func() string { return "1.1.1.1" }
 	}
 	return &Runner{
-		spec:     inboundSpec{port: port, user: randomToken(8), password: randomToken(16)},
+		spec:     inboundSpec{port: port, user: randomToken(8), password: randomToken(16), saver: true},
 		resolver: dns,
 	}, nil
 }

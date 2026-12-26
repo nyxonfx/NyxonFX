@@ -12,7 +12,6 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -210,9 +209,9 @@ func (f *fetcher) fetch(ctx context.Context, s Source) (string, error) {
 
 // tcpReach times a TCP connection to the link's server: -1 when it fails.
 func tcpReach(ctx context.Context, l *Link, timeout time.Duration, dns string) int {
-	d := net.Dialer{Timeout: timeout, Resolver: Resolver(dns)}
 	start := time.Now()
-	c, err := d.DialContext(ctx, "tcp", net.JoinHostPort(l.Host, strconv.Itoa(l.Port)))
+	// NyxonFX: a name on Iran's block page fails at once (blockpage.go).
+	c, err := dialChecked(ctx, l.Host, l.Port, dns, timeout)
 	if err != nil {
 		return -1
 	}

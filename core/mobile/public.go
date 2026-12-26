@@ -30,11 +30,14 @@ var (
 	publicTunFile string
 )
 
+// errNoPublicInit is the error before PublicInit.
+var errNoPublicInit = errors.New("public configs: PublicInit was not called")
+
 func publicEngine() (*publicbox.Manager, error) {
 	publicMu.Lock()
 	defer publicMu.Unlock()
 	if publicManager == nil {
-		return nil, errors.New("public configs: PublicInit was not called")
+		return nil, errNoPublicInit
 	}
 	return publicManager, nil
 }
@@ -55,6 +58,7 @@ func PublicInit(dataDir, dnsServers string) error {
 		publicDir = dataDir
 		publicTunFile = filepath.Join(dataDir, "public-tun2socks.yml")
 		publicManager = publicbox.NewManager(dataDir)
+		saverSetup(dataDir) // NyxonFX Data Saver (saver.go)
 	}
 	var list []string
 	for _, s := range strings.Split(dnsServers, ",") {

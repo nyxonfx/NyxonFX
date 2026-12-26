@@ -2553,7 +2553,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxProtonSteps =>
-      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید. اتصال از طریق آن به‌زودی می‌آید؛ تا آن زمان می‌توانید در برنامه WireGuard از آن استفاده کنید.';
+      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید و از خانه WireGuard / Proton وصل شوید.';
 
   @override
   String get nyxProtonSignUp => 'ساخت حساب رایگان';
@@ -3202,4 +3202,164 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxSignedIn => 'وارد شده';
+
+  @override
+  String get nyxDataSaver => 'صرفه‌جویی حجم';
+
+  @override
+  String get nyxDataSaverHint =>
+      'سایت‌ها و برنامه‌های ایرانی از VPN عبور نمی‌کنند (کانفیگ‌های عمومی و WireGuard) و حجم داخلی مصرف می‌کنند. به طور پیش‌فرض خاموش است.';
+
+  @override
+  String get nyxDataSaverHeavy => 'برنامه‌های پرمصرف پس‌زمینه هم عبور نکنند';
+
+  @override
+  String get nyxDataSaverHeavyHint =>
+      'به‌روزرسانی‌های پلی‌استور و پشتیبان‌گیری عکس‌ها بیرون از VPN می‌روند. از اتصال بعدی اعمال می‌شود.';
+
+  @override
+  String get nyxDataSaverOn => 'صرفه‌جویی روشن';
+
+  @override
+  String get nyxDataSaverOff => 'صرفه‌جویی خاموش';
+
+  @override
+  String get nyxDataSaverReset => 'صفر کردن شمارنده مصرف';
+
+  @override
+  String get nyxDataSaverResetDone => 'شمارنده مصرف صفر شد';
+
+  @override
+  String get nyxFrontHop => 'فایرفاکس: مسیر رسیدن به موزیلا';
+
+  @override
+  String get nyxFrontHopHint =>
+      'مسیری که حالت فایرفاکس ۵۰ گیگ برای رسیدن به موزیلا استفاده می‌کند. از شروع بعدی حالت فایرفاکس اعمال می‌شود.';
+
+  @override
+  String get nyxFrontHopRestart =>
+      'ذخیره شد. برای اعمال، حالت فایرفاکس را یک بار خاموش و روشن کنید.';
+
+  @override
+  String get nyxFrontHopSaved =>
+      'ذخیره شد. از شروع بعدی حالت فایرفاکس اعمال می‌شود.';
+
+  @override
+  String get nyxHopAuto => 'خودکار';
+
+  @override
+  String get nyxHopRelay => 'رله (پیش‌فرض)';
+
+  @override
+  String get nyxHopWarp => 'WARP';
+
+  @override
+  String get nyxHopPublic => 'کانفیگ عمومی';
+
+  @override
+  String get nyxHopAutoHint =>
+      'فعلا مانند رله: اول مستقیم، بعد WARP داخلی موتور در صورت نیاز.';
+
+  @override
+  String get nyxHopRelayHint => 'موتور همان‌طور که هست. چیزی تغییر نمی‌کند.';
+
+  @override
+  String get nyxHopWarpHint =>
+      'از ابتدا از طریق Cloudflare WARP. ممکن است موزیلا WARP را هنوز ایرانی ببیند.';
+
+  @override
+  String get nyxHopPublicHint =>
+      'از طریق بهترین کانفیگ عمومی مخزن. مسیر مطمئن؛ اول مخزن را به‌روز کنید.';
+
+  @override
+  String get nyxUsageMonth => 'مصرف این ماه';
+
+  @override
+  String get nyxUsageDomestic => 'داخلی';
+
+  @override
+  String get nyxUsageInternational => 'بین‌المللی';
+
+  @override
+  String get nyxUsageSaved => 'صرفه‌جویی ≈';
+
+  @override
+  String get nyxUsageCaveat =>
+      'این یک تخمین است: اپراتور تعیین می‌کند چه چیزی داخلی حساب شود. ایرانسل وقتی VPN روشن است همه را بین‌المللی حساب می‌کند.';
+
+  @override
+  String get nyxSignupGuide => 'راهنمای ثبت‌نام';
+
+  @override
+  String get nyxSignupDirect =>
+      'هیچ کانفیگ عمومی آماده نیست، پس این صفحه مستقیم باز می‌شود و شاید فیلتر باشد. اول وصل شوید یا مخزن عمومی را به‌روز کنید.';
+
+  @override
+  String get nyxGuideNoAutofill =>
+      'همه فرم‌ها را خودتان پر می‌کنید. NyxonFX هیچ‌وقت حسابی را برای شما پر یا ایجاد نمی‌کند.';
+
+  @override
+  String get nyxGuideMozilla1 => 'اول NyxonFX را روشن کنید.';
+
+  @override
+  String get nyxGuideMozilla2 => 'صفحه ثبت‌نام را همین‌جا باز کنید.';
+
+  @override
+  String get nyxGuideMozilla3 =>
+      'از یک ایمیل واقعی که به آن دسترسی دارید استفاده کنید (جیمیل).';
+
+  @override
+  String get nyxGuideMozilla4 => 'کدی را که موزیلا ایمیل می‌کند وارد کنید.';
+
+  @override
+  String get nyxGuideMozilla5 => 'حساب را در بخش حساب‌ها اضافه کنید.';
+
+  @override
+  String get nyxGuideProton1 => 'اول وصل شوید (هر حالتی).';
+
+  @override
+  String get nyxGuideProton2 => 'صفحه account.proton.me/signup را باز کنید.';
+
+  @override
+  String get nyxGuideProton3 => 'طرح رایگان (Free) را انتخاب کنید.';
+
+  @override
+  String get nyxGuideProton4 => 'با کدی که به ایمیل‌تان می‌آید تایید کنید.';
+
+  @override
+  String get nyxGuideProton5 => 'دانلودها › WireGuard: یک کانفیگ دانلود کنید.';
+
+  @override
+  String get nyxGuideProton6 => 'فایل ‎.conf را اینجا وارد کنید.';
+
+  @override
+  String get nyxGuideWindscribe2 => 'صفحه windscribe.com/signup را باز کنید.';
+
+  @override
+  String get nyxGuideWindscribe3 =>
+      'ایمیل خود را تایید کنید (ماهی ۱۰ گیگ رایگان).';
+
+  @override
+  String get nyxGuideWindscribe4 =>
+      'سازنده کانفیگ › WireGuard: یکی دانلود کنید.';
+
+  @override
+  String get nyxWgImport => 'واردکردن فایل WireGuard (‎.conf)';
+
+  @override
+  String get nyxWgNoFile => 'هنوز فایل WireGuard ندارید';
+
+  @override
+  String get nyxWgNotInBuild =>
+      'این نسخه هنوز نمی‌تواند WireGuard را اجرا کند؛ فایل برای بعد نگه داشته می‌شود.';
+
+  @override
+  String get nyxWgOpensInApp =>
+      'صفحه‌های ثبت‌نام در مرورگر داخل برنامه و از طریق یک کانفیگ سالم باز می‌شوند.';
+
+  @override
+  String get nyxWgSignUp => 'ثبت‌نام';
+
+  @override
+  String get nyxWgGetConfig => 'کانفیگ';
 }

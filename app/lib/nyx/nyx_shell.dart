@@ -16,6 +16,7 @@ import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
 import 'firefox_home.dart';
 import 'nyx_settings_page.dart';
+import 'nyx_mode_hub.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
@@ -26,6 +27,7 @@ import 'public_configs_ui.dart';
 import 'public_tunnel.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
+import 'wireguard_home.dart';
 import 'config_badges.dart';
 import 'nyx_tools.dart';
 import 'themes_page.dart';
@@ -64,7 +66,8 @@ class _NyxShellState extends State<NyxShell> {
 
   int _tab = 0;
 
-  /// The home page's half: 0 Public Configs, 1 Firefox 50GB.
+  /// The home page's mode: 0 Public Configs, 1 Firefox 50GB, 2 WireGuard /
+  /// Proton (the mode hub).
   int _mode = 1;
   PublicConfigStore? _store;
   TunnelProfileStore? _profiles;
@@ -310,7 +313,13 @@ class _NyxShellState extends State<NyxShell> {
           ),
         ),
         bottomNavigationBar: NyxModeTint(
-          firefox: _tab == 0 && _mode == 1,
+          firefox: _tab == 0 && _mode != 0,
+          tintColor: _mode == 2
+              ? NyxModeColors.proton
+              : NyxModeColors.firefoxViolet,
+          washColor: _mode == 2
+              ? NyxModeColors.protonLavender
+              : NyxModeColors.firefox,
           wash: false,
           child: NyxNavBar(
             index: _tab,
@@ -327,17 +336,36 @@ class _NyxShellState extends State<NyxShell> {
     return ListenableBuilder(
       listenable: widget.core,
       builder: (context, _) => NyxModeTint(
-        firefox: _mode == 1,
+        firefox: _mode != 0,
+        tintColor: _mode == 2
+            ? NyxModeColors.proton
+            : NyxModeColors.firefoxViolet,
+        washColor: _mode == 2
+            ? NyxModeColors.protonLavender
+            : NyxModeColors.firefox,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
           children: [
             NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
             const SizedBox(height: 16),
-            NyxSegmented(
+            NyxModeHub(
               index: _mode,
-              items: [
-                (Icons.hub_rounded, l.nyxPublicConfigs),
-                (Icons.local_fire_department_rounded, l.nyxFirefox50),
+              modes: [
+                NyxHubMode(
+                  Icons.hub_rounded,
+                  l.nyxPublicConfigs,
+                  NyxScope.of(context).look.accent,
+                ),
+                NyxHubMode(
+                  Icons.local_fire_department_rounded,
+                  l.nyxFirefox50,
+                  NyxModeColors.firefox,
+                ),
+                const NyxHubMode(
+                  Icons.shield_moon_rounded,
+                  'WireGuard / Proton',
+                  NyxModeColors.proton,
+                ),
               ],
               onChanged: (i) => setState(() => _mode = i),
             ),
@@ -349,6 +377,11 @@ class _NyxShellState extends State<NyxShell> {
                       key: const ValueKey('public'),
                       store: store,
                       onOpenConfigs: () => setState(() => _tab = 1),
+                    )
+                  : _mode == 2 && _profiles != null
+                  ? WireGuardHome(
+                      key: const ValueKey('wireguard'),
+                      profiles: _profiles!,
                     )
                   : widget.noCore != null
                   ? SizedBox(

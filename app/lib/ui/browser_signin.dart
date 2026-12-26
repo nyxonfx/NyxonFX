@@ -14,6 +14,7 @@ import '../core/core_controller.dart';
 import '../desktop/desktop_bridge.dart';
 import '../l10n/app_localizations.dart';
 import '../nyx/nyx_safety.dart';
+import '../nyx/nyx_signup_guide.dart';
 import 'signin_dialog.dart';
 import 'widgets.dart';
 
@@ -499,6 +500,10 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
         title: Text(
           widget.signUp ? l.nyxCreateFirefoxAccount : l.signInMethodBrowser,
         ),
+        actions: [
+          if (widget.signUp)
+            const SignupGuideButton(guide: SignupGuide.mozilla),
+        ],
       ),
       body: _error != null
           ? _Problem(message: _error!, onUseForm: _useForm)

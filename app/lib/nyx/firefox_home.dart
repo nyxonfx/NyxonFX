@@ -7,6 +7,8 @@ import '../l10n/app_localizations.dart';
 import '../ui/browser_signin.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart';
+import 'nyx_holo_cube.dart';
+import 'nyx_signup_guide.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
@@ -111,10 +113,13 @@ class FirefoxHome extends StatelessWidget {
                 ),
               const SizedBox(height: 10),
               Center(
-                child: NyxPowerButton(
-                  on: on,
-                  busy: busy,
-                  size: 136,
+                // NX Holo Cube: violet edges in Firefox's orange glow.
+                child: NyxHoloCube(
+                  on: connected,
+                  busy: busy || (on && !connected),
+                  size: 124,
+                  edge: NyxModeColors.firefoxViolet,
+                  halo: NyxModeColors.firefox,
                   semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
                   onTap: busy
                       ? null
@@ -231,6 +236,12 @@ class FirefoxHome extends StatelessWidget {
               ),
             ),
           ],
+        ),
+        const Center(
+          child: SignupGuideButton(
+            guide: SignupGuide.mozilla,
+            compact: false,
+          ),
         ),
         if (browserSignInSupported)
           Padding(

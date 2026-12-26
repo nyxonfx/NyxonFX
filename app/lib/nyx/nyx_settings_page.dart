@@ -26,6 +26,7 @@ import 'nyx_app_icon.dart';
 import 'nyx_platform.dart';
 import 'nyx_safety.dart';
 import 'nyx_tools.dart';
+import 'nyx_saver.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
@@ -592,6 +593,8 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
               ),
               // The public configs engine (sing-box; Android only).
               if (android) const PublicEngineSettingsGroup(inline: true),
+              // NyxonFX Data Saver and the Firefox front hop (Android).
+              if (android) const DataSaverSettingsGroup(),
             ],
           ),
           NyxAccordion(

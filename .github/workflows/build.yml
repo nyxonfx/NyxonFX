@@ -212,7 +212,17 @@ jobs:
             echo "::warning::no release key: the APKs are signed with a debug key"
             exit 0
           fi
-          printf '%s' "$KEYSTORE" | base64 -d > app/android/release.jks
+          if ! printf '%s' "$KEYSTORE" | tr -d ' \r\n' | base64 -d > app/android/release.jks 2> /tmp/b64.err; then
+            echo "::error::ANDROID_KEYSTORE_BASE64 did not decode: $(cat /tmp/b64.err)"
+            exit 1
+          fi
+          # The key must open with the password, under the alias "release"
+          # (PKCS12: the store's password is also the key's).
+          if ! keytool -list -keystore app/android/release.jks -storepass "$PASSWORD" -alias release > /tmp/kt.out 2>&1; then
+            echo "::error::the release keystore did not open (wrong ANDROID_KEYSTORE_PASSWORD, not a keystore, or no alias release): $(tr '\n' ' ' < /tmp/kt.out)"
+            exit 1
+          fi
+          echo "release key: $(keytool -list -v -keystore app/android/release.jks -storepass "$PASSWORD" -alias release | grep -E 'SHA256:|Keystore type' | tr '\n' ' ')"
           printf 'storeFile=../release.jks\nstorePassword=%s\nkeyAlias=release\nkeyPassword=%s\n' "$PASSWORD" "$PASSWORD" > app/android/key.properties
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.

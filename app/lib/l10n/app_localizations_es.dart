@@ -2586,7 +2586,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nyxProtonSteps =>
-      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard app.';
+      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the WireGuard / Proton home.';
 
   @override
   String get nyxProtonSignUp => 'Create free account';
@@ -3235,4 +3235,162 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nyxSignedIn => 'Signed in';
+
+  @override
+  String get nyxDataSaver => 'Data Saver';
+
+  @override
+  String get nyxDataSaverHint =>
+      'Iranian sites and apps skip the VPN (public configs and WireGuard), so they use domestic data. Off by default.';
+
+  @override
+  String get nyxDataSaverHeavy => 'Also bypass heavy background apps';
+
+  @override
+  String get nyxDataSaverHeavyHint =>
+      'Play Store updates and photo backup go around the VPN. Applies the next time you connect.';
+
+  @override
+  String get nyxDataSaverOn => 'Data Saver on';
+
+  @override
+  String get nyxDataSaverOff => 'Data Saver off';
+
+  @override
+  String get nyxDataSaverReset => 'Reset usage counters';
+
+  @override
+  String get nyxDataSaverResetDone => 'Usage counters reset';
+
+  @override
+  String get nyxFrontHop => 'Firefox: how to reach Mozilla';
+
+  @override
+  String get nyxFrontHopHint =>
+      'The path Firefox 50GB mode uses to reach Mozilla. Applies the next time Firefox mode starts.';
+
+  @override
+  String get nyxFrontHopRestart =>
+      'Saved. Turn Firefox mode off and on to apply it.';
+
+  @override
+  String get nyxFrontHopSaved =>
+      'Saved. It applies the next time Firefox mode starts.';
+
+  @override
+  String get nyxHopAuto => 'Auto';
+
+  @override
+  String get nyxHopRelay => 'Relay (default)';
+
+  @override
+  String get nyxHopWarp => 'WARP';
+
+  @override
+  String get nyxHopPublic => 'Public config';
+
+  @override
+  String get nyxHopAutoHint =>
+      'For now the same as Relay: direct first, then the engine\'s own WARP fallback.';
+
+  @override
+  String get nyxHopRelayHint => 'The engine as it is. Nothing changes.';
+
+  @override
+  String get nyxHopWarpHint =>
+      'Through Cloudflare WARP from the start. WARP may still look Iranian to Mozilla.';
+
+  @override
+  String get nyxHopPublicHint =>
+      'Through the best public config in the pool. The reliable path; refresh the pool first.';
+
+  @override
+  String get nyxUsageMonth => 'This month\'s data';
+
+  @override
+  String get nyxUsageDomestic => 'Domestic';
+
+  @override
+  String get nyxUsageInternational => 'International';
+
+  @override
+  String get nyxUsageSaved => 'Saved ≈';
+
+  @override
+  String get nyxUsageCaveat =>
+      'An estimate: your operator decides what it bills as domestic. Irancell bills everything as international while a VPN is on.';
+
+  @override
+  String get nyxSignupGuide => 'Sign-up guide';
+
+  @override
+  String get nyxSignupDirect =>
+      'No public config is ready, so this page opens directly and may be filtered. Connect first, or refresh the public pool.';
+
+  @override
+  String get nyxGuideNoAutofill =>
+      'You fill every form yourself. NyxonFX never fills or creates accounts for you.';
+
+  @override
+  String get nyxGuideMozilla1 => 'Turn NyxonFX on first.';
+
+  @override
+  String get nyxGuideMozilla2 => 'Open the sign-up page here.';
+
+  @override
+  String get nyxGuideMozilla3 => 'Use a real email you can open (Gmail).';
+
+  @override
+  String get nyxGuideMozilla4 => 'Enter the code Mozilla emails you.';
+
+  @override
+  String get nyxGuideMozilla5 => 'Add the account in Accounts.';
+
+  @override
+  String get nyxGuideProton1 => 'Connect first (any mode).';
+
+  @override
+  String get nyxGuideProton2 => 'Open account.proton.me/signup.';
+
+  @override
+  String get nyxGuideProton3 => 'Pick the Free plan.';
+
+  @override
+  String get nyxGuideProton4 => 'Verify with the code sent to your email.';
+
+  @override
+  String get nyxGuideProton5 => 'Downloads › WireGuard: download a config.';
+
+  @override
+  String get nyxGuideProton6 => 'Import the .conf file here.';
+
+  @override
+  String get nyxGuideWindscribe2 => 'Open windscribe.com/signup.';
+
+  @override
+  String get nyxGuideWindscribe3 => 'Confirm your email (10 GB a month free).';
+
+  @override
+  String get nyxGuideWindscribe4 =>
+      'Config generator › WireGuard: download one.';
+
+  @override
+  String get nyxWgImport => 'Import a WireGuard file (.conf)';
+
+  @override
+  String get nyxWgNoFile => 'No WireGuard file yet';
+
+  @override
+  String get nyxWgNotInBuild =>
+      'This build cannot run WireGuard yet; the file is kept for when it can.';
+
+  @override
+  String get nyxWgOpensInApp =>
+      'Sign-up pages open in the in-app browser, through a working config.';
+
+  @override
+  String get nyxWgSignUp => 'Sign up';
+
+  @override
+  String get nyxWgGetConfig => 'Config';
 }

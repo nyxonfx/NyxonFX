@@ -346,9 +346,17 @@ class NyxModeTint extends StatelessWidget {
     required this.firefox,
     required this.child,
     this.wash = true,
+    this.tintColor = NyxModeColors.firefoxViolet,
+    this.washColor = NyxModeColors.firefox,
   });
 
+  /// A mode with its own colors is shown (Firefox, WireGuard / Proton).
   final bool firefox;
+
+  /// The mode's colors: the tiles' and rims' tint, and the wash's warm end
+  /// (Firefox: violet and orange; WireGuard: Proton's purples).
+  final Color tintColor;
+  final Color washColor;
 
   /// The faint background wash of the mode's colors.
   final bool wash;
@@ -367,7 +375,7 @@ class NyxModeTint extends StatelessWidget {
         final base = scope.look.accent;
         // The tiles, rims and bar take the violet end; the orange lives
         // in the glow, the quota ring and the wash.
-        final tint = Color.lerp(base, NyxModeColors.firefoxViolet, t)!;
+        final tint = Color.lerp(base, tintColor, t)!;
         return NyxScope(
           look: scope.look,
           tint: t == 0 ? null : tint,
@@ -381,13 +389,13 @@ class NyxModeTint extends StatelessWidget {
                       colors: [
                         Color.lerp(
                           base.withValues(alpha: 0.03),
-                          NyxModeColors.firefox.withValues(alpha: 0.09),
+                          washColor.withValues(alpha: 0.09),
                           t,
                         )!,
                         Colors.transparent,
                         Color.lerp(
                           Colors.transparent,
-                          NyxModeColors.firefoxViolet.withValues(alpha: 0.08),
+                          tintColor.withValues(alpha: 0.08),
                           t,
                         )!,
                       ],

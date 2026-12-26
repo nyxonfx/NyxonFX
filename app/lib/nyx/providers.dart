@@ -8,6 +8,8 @@ import '../core/android_core.dart';
 import '../l10n/app_localizations.dart';
 import '../ui/widgets.dart';
 import 'nyx_theme.dart';
+import 'nyx_saver.dart';
+import 'nyx_signup_guide.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
 import 'public_configs_ui.dart';
@@ -62,8 +64,6 @@ class ProviderContext {
   final VoidCallback openFirefox;
 }
 
-const protonSignUpUrl = 'https://account.protonvpn.com/signup';
-const protonDownloadsUrl = 'https://account.protonvpn.com/downloads';
 
 final nyxProviders = <VpnProvider>[
   VpnProvider(
@@ -89,7 +89,7 @@ final nyxProviders = <VpnProvider>[
     name: 'Proton VPN',
     icon: Icons.shield_moon_rounded,
     color: NyxModeColors.proton,
-    stage: ProviderStage.importOnly,
+    stage: ProviderStage.works,
     description: (l) => l.nyxProvProton,
     open: (context, p) => _openProton(context, p),
   ),
@@ -98,7 +98,7 @@ final nyxProviders = <VpnProvider>[
     name: 'WireGuard',
     icon: Icons.vpn_key_rounded,
     color: const Color(0xFFFF4D4D),
-    stage: ProviderStage.importOnly,
+    stage: ProviderStage.works,
     description: (l) => l.nyxProvWireGuard,
     open: (context, p) => showImportProfile(context, p.profiles),
   ),
@@ -208,15 +208,24 @@ class ProtonPanel extends StatelessWidget {
             color: NyxModeColors.proton,
             icon: Icons.person_add_alt_1_rounded,
             label: l.nyxProtonSignUp,
-            onPressed: () =>
-                openInAppBrowser(context, 'Proton VPN', protonSignUpUrl),
+            onPressed: () => openInAppBrowser(
+              context,
+              'Proton VPN',
+              protonSignupUrl,
+              guide: SignupGuide.proton,
+            ),
           ),
           const SizedBox(height: 10),
           NyxButton(
             color: NyxModeColors.protonLavender,
             icon: Icons.download_rounded,
             label: l.nyxProtonDownloads,
-            onPressed: () => openLink(context, protonDownloadsUrl),
+            onPressed: () => openInAppBrowser(
+              context,
+              'Proton VPN',
+              protonDownloadsUrl,
+              guide: SignupGuide.proton,
+            ),
           ),
           const SizedBox(height: 10),
           NyxButton(
@@ -237,73 +246,123 @@ class ProtonPanel extends StatelessWidget {
 Future<void> openInAppBrowser(
   BuildContext context,
   String title,
-  String url,
-) async {
+  String url, {
+  SignupGuide? guide,
+}) async {
   if (!(Platform.isAndroid || Platform.isMacOS)) {
     await openLink(context, url);
     return;
   }
   await Navigator.of(context, rootNavigator: true).push<void>(
     MaterialPageRoute(
-      builder: (_) => _WebPage(title: title, url: url),
+      builder: (_) => _WebPage(title: title, url: url, guide: guide),
     ),
   );
 }
 
 class _WebPage extends StatefulWidget {
-  const _WebPage({required this.title, required this.url});
+  const _WebPage({required this.title, required this.url, this.guide});
 
   final String title;
   final String url;
+
+  /// The sign-up guide its app bar offers.
+  final SignupGuide? guide;
 
   @override
   State<_WebPage> createState() => _WebPageState();
 }
 
 class _WebPageState extends State<_WebPage> {
-  late final wf.WebViewController _view;
+  wf.WebViewController? _view;
   bool _loading = true;
+
+  // NyxonFX: on Android the page goes through a public config (the
+  // sign-up pages are filtered in Iran, and the app is outside its own
+  // VPN): the core's sign-up proxy, set as the web view's proxy while the
+  // page is open. Without a config to carry it the page opens directly.
+  bool _proxied = false;
+  bool _direct = false;
 
   @override
   void initState() {
     super.initState();
-    _view = wf.WebViewController()
-      ..setJavaScriptMode(wf.JavaScriptMode.unrestricted)
-      ..setNavigationDelegate(
-        wf.NavigationDelegate(
-          onPageFinished: (_) {
-            if (mounted) setState(() => _loading = false);
-          },
-        ),
-      )
-      ..loadRequest(Uri.parse(widget.url));
+    _open();
+  }
+
+  Future<void> _open() async {
+    if (Platform.isAndroid) {
+      final address = await NyxSaverApi.signupProxyOpen();
+      if (address != null && await AndroidCore.setWebViewProxy(address)) {
+        _proxied = true;
+      } else {
+        _direct = true;
+      }
+    }
+    if (!mounted) return;
+    setState(() {
+      _view = wf.WebViewController()
+        ..setJavaScriptMode(wf.JavaScriptMode.unrestricted)
+        ..setNavigationDelegate(
+          wf.NavigationDelegate(
+            onPageFinished: (_) {
+              if (mounted) setState(() => _loading = false);
+            },
+          ),
+        )
+        ..loadRequest(Uri.parse(widget.url));
+    });
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(widget.title),
-      actions: [
-        IconButton(
-          tooltip: widget.url,
-          icon: const Icon(Icons.open_in_browser_rounded),
-          onPressed: () => openLink(context, widget.url),
-        ),
-      ],
-    ),
-    body: Stack(
-      children: [
-        Positioned.fill(child: wf.WebViewWidget(controller: _view)),
-        if (_loading)
-          const Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: LinearProgressIndicator(),
+  void dispose() {
+    if (_proxied) AndroidCore.setWebViewProxy(null).ignore();
+    if (Platform.isAndroid) NyxSaverApi.signupProxyClose().ignore();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final view = _view;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.title),
+        actions: [
+          if (widget.guide != null) SignupGuideButton(guide: widget.guide!),
+          IconButton(
+            tooltip: widget.url,
+            icon: const Icon(Icons.open_in_browser_rounded),
+            onPressed: () => openLink(context, widget.url),
           ),
-      ],
-    ),
-  );
+        ],
+      ),
+      body: Column(
+        children: [
+          if (_direct)
+            MaterialBanner(
+              content: Text(AppLocalizations.of(context).nyxSignupDirect),
+              leading: const Icon(Icons.info_outline_rounded),
+              actions: const [SizedBox.shrink()],
+            ),
+          Expanded(
+            child: Stack(
+              children: [
+                if (view != null)
+                  Positioned.fill(child: wf.WebViewWidget(controller: view)),
+                if (_loading)
+                  const Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: LinearProgressIndicator(),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Imports a WireGuard (.conf) profile: from a file (Android's picker) or

@@ -4521,7 +4521,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here. Connecting through it is coming soon; until then you can use it in the WireGuard app.'**
+  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the WireGuard / Proton home.'**
   String get nyxProtonSteps;
 
   /// NyxonFX
@@ -5705,6 +5705,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signed in'**
   String get nyxSignedIn;
+
+  /// No description provided for @nyxDataSaver.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Saver'**
+  String get nyxDataSaver;
+
+  /// No description provided for @nyxDataSaverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian sites and apps skip the VPN (public configs and WireGuard), so they use domestic data. Off by default.'**
+  String get nyxDataSaverHint;
+
+  /// No description provided for @nyxDataSaverHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Also bypass heavy background apps'**
+  String get nyxDataSaverHeavy;
+
+  /// No description provided for @nyxDataSaverHeavyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Store updates and photo backup go around the VPN. Applies the next time you connect.'**
+  String get nyxDataSaverHeavyHint;
+
+  /// No description provided for @nyxDataSaverOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Saver on'**
+  String get nyxDataSaverOn;
+
+  /// No description provided for @nyxDataSaverOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Data Saver off'**
+  String get nyxDataSaverOff;
+
+  /// No description provided for @nyxDataSaverReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset usage counters'**
+  String get nyxDataSaverReset;
+
+  /// No description provided for @nyxDataSaverResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage counters reset'**
+  String get nyxDataSaverResetDone;
+
+  /// No description provided for @nyxFrontHop.
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox: how to reach Mozilla'**
+  String get nyxFrontHop;
+
+  /// No description provided for @nyxFrontHopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The path Firefox 50GB mode uses to reach Mozilla. Applies the next time Firefox mode starts.'**
+  String get nyxFrontHopHint;
+
+  /// No description provided for @nyxFrontHopRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Turn Firefox mode off and on to apply it.'**
+  String get nyxFrontHopRestart;
+
+  /// No description provided for @nyxFrontHopSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. It applies the next time Firefox mode starts.'**
+  String get nyxFrontHopSaved;
+
+  /// No description provided for @nyxHopAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get nyxHopAuto;
+
+  /// No description provided for @nyxHopRelay.
+  ///
+  /// In en, this message translates to:
+  /// **'Relay (default)'**
+  String get nyxHopRelay;
+
+  /// No description provided for @nyxHopWarp.
+  ///
+  /// In en, this message translates to:
+  /// **'WARP'**
+  String get nyxHopWarp;
+
+  /// No description provided for @nyxHopPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public config'**
+  String get nyxHopPublic;
+
+  /// No description provided for @nyxHopAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For now the same as Relay: direct first, then the engine\'s own WARP fallback.'**
+  String get nyxHopAutoHint;
+
+  /// No description provided for @nyxHopRelayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The engine as it is. Nothing changes.'**
+  String get nyxHopRelayHint;
+
+  /// No description provided for @nyxHopWarpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Through Cloudflare WARP from the start. WARP may still look Iranian to Mozilla.'**
+  String get nyxHopWarpHint;
+
+  /// No description provided for @nyxHopPublicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Through the best public config in the pool. The reliable path; refresh the pool first.'**
+  String get nyxHopPublicHint;
+
+  /// No description provided for @nyxUsageMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month\'s data'**
+  String get nyxUsageMonth;
+
+  /// No description provided for @nyxUsageDomestic.
+  ///
+  /// In en, this message translates to:
+  /// **'Domestic'**
+  String get nyxUsageDomestic;
+
+  /// No description provided for @nyxUsageInternational.
+  ///
+  /// In en, this message translates to:
+  /// **'International'**
+  String get nyxUsageInternational;
+
+  /// No description provided for @nyxUsageSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved ≈'**
+  String get nyxUsageSaved;
+
+  /// No description provided for @nyxUsageCaveat.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate: your operator decides what it bills as domestic. Irancell bills everything as international while a VPN is on.'**
+  String get nyxUsageCaveat;
+
+  /// No description provided for @nyxSignupGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up guide'**
+  String get nyxSignupGuide;
+
+  /// No description provided for @nyxSignupDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'No public config is ready, so this page opens directly and may be filtered. Connect first, or refresh the public pool.'**
+  String get nyxSignupDirect;
+
+  /// No description provided for @nyxGuideNoAutofill.
+  ///
+  /// In en, this message translates to:
+  /// **'You fill every form yourself. NyxonFX never fills or creates accounts for you.'**
+  String get nyxGuideNoAutofill;
+
+  /// No description provided for @nyxGuideMozilla1.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn NyxonFX on first.'**
+  String get nyxGuideMozilla1;
+
+  /// No description provided for @nyxGuideMozilla2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the sign-up page here.'**
+  String get nyxGuideMozilla2;
+
+  /// No description provided for @nyxGuideMozilla3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a real email you can open (Gmail).'**
+  String get nyxGuideMozilla3;
+
+  /// No description provided for @nyxGuideMozilla4.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code Mozilla emails you.'**
+  String get nyxGuideMozilla4;
+
+  /// No description provided for @nyxGuideMozilla5.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the account in Accounts.'**
+  String get nyxGuideMozilla5;
+
+  /// No description provided for @nyxGuideProton1.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect first (any mode).'**
+  String get nyxGuideProton1;
+
+  /// No description provided for @nyxGuideProton2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open account.proton.me/signup.'**
+  String get nyxGuideProton2;
+
+  /// No description provided for @nyxGuideProton3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the Free plan.'**
+  String get nyxGuideProton3;
+
+  /// No description provided for @nyxGuideProton4.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify with the code sent to your email.'**
+  String get nyxGuideProton4;
+
+  /// No description provided for @nyxGuideProton5.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads › WireGuard: download a config.'**
+  String get nyxGuideProton5;
+
+  /// No description provided for @nyxGuideProton6.
+  ///
+  /// In en, this message translates to:
+  /// **'Import the .conf file here.'**
+  String get nyxGuideProton6;
+
+  /// No description provided for @nyxGuideWindscribe2.
+  ///
+  /// In en, this message translates to:
+  /// **'Open windscribe.com/signup.'**
+  String get nyxGuideWindscribe2;
+
+  /// No description provided for @nyxGuideWindscribe3.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your email (10 GB a month free).'**
+  String get nyxGuideWindscribe3;
+
+  /// No description provided for @nyxGuideWindscribe4.
+  ///
+  /// In en, this message translates to:
+  /// **'Config generator › WireGuard: download one.'**
+  String get nyxGuideWindscribe4;
+
+  /// No description provided for @nyxWgImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a WireGuard file (.conf)'**
+  String get nyxWgImport;
+
+  /// No description provided for @nyxWgNoFile.
+  ///
+  /// In en, this message translates to:
+  /// **'No WireGuard file yet'**
+  String get nyxWgNoFile;
+
+  /// No description provided for @nyxWgNotInBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'This build cannot run WireGuard yet; the file is kept for when it can.'**
+  String get nyxWgNotInBuild;
+
+  /// No description provided for @nyxWgOpensInApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-up pages open in the in-app browser, through a working config.'**
+  String get nyxWgOpensInApp;
+
+  /// No description provided for @nyxWgSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get nyxWgSignUp;
+
+  /// No description provided for @nyxWgGetConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'Config'**
+  String get nyxWgGetConfig;
 }
 
 class _AppLocalizationsDelegate

@@ -8,6 +8,7 @@ import '../ui/widgets.dart' show CountryFlag, countryName;
 import 'config_badges.dart';
 import 'nyx_accordion.dart';
 import 'nyx_platform.dart';
+import 'nyx_saver.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_tools.dart';
@@ -512,6 +513,8 @@ class PublicHome extends StatelessWidget {
                 ],
               ),
             ),
+            // Data Saver's usage: domestic vs international (Android).
+            if (engine.available) const DataSaverCard(),
             const SizedBox(height: 16),
             if (engine.available) ...[
               NyxButton(

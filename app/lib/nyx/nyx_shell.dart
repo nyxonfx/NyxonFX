@@ -357,7 +357,7 @@ class _NyxShellState extends State<NyxShell> {
                   Icons.hub_rounded,
                   l.nyxPublicConfigs,
                   NyxScope.of(context).look.accent,
-                  art: (size, selected) => NyxHexHMark(
+                  art: (size, selected) => NyxNXMark(
                     size: size,
                     color: selected
                         ? const Color(0xFF0B2A3A)

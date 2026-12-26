@@ -45,8 +45,9 @@ abstract final class NyxSaverApi {
 
   static Future<Map<String, Object?>> setSettings(
     Map<String, Object?> changes,
-  ) async =>
-      _object(await _call<String>('setSettings', {'json': jsonEncode(changes)}));
+  ) async => _object(
+    await _call<String>('setSettings', {'json': jsonEncode(changes)}),
+  );
 
   static Future<SaverSummary?> usage() async {
     final s = await _call<String>('usage');
@@ -127,8 +128,10 @@ class SaverSummary {
   final SaverPeriod today;
   final SaverPeriod month;
 
-  static SaverSummary parse(Map<String, Object?> j) =>
-      SaverSummary(SaverPeriod.parse(j['today']), SaverPeriod.parse(j['month']));
+  static SaverSummary parse(Map<String, Object?> j) => SaverSummary(
+    SaverPeriod.parse(j['today']),
+    SaverPeriod.parse(j['month']),
+  );
 }
 
 /// 1.2 GB, 340 MB, 12 KB.

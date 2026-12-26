@@ -2319,7 +2319,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxFaqProblemsQ => 'مشکلات اتصال';
 
   @override
-  String get nyxFirefox50 => 'فایرفاکس ۵۰ گیگ';
+  String get nyxFirefox50 => 'Foxy Fast';
 
   @override
   String nyxFreePlan(String limit) {
@@ -3392,4 +3392,8 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxAutoSwitchFull => 'تعویض خودکار وقتی پر شد';
+
+  @override
+  String get nyxTrademarks =>
+      'نام، لوگو و طرح‌های NyxonFX علامت تجاری هستند و زیر GPL نیستند (TRADEMARKS.md)';
 }

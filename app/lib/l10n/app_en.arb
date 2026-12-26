@@ -1356,7 +1356,7 @@
   "@nyxFaqProblemsA": {"description": "NyxonFX"},
   "nyxFaqProblemsQ": "Connection problems",
   "@nyxFaqProblemsQ": {"description": "NyxonFX"},
-  "nyxFirefox50": "Firefox 50GB",
+  "nyxFirefox50": "Foxy Fast",
   "@nyxFirefox50": {"description": "NyxonFX"},
   "nyxFreePlan": "Free {limit} plan",
   "@nyxFreePlan": {"description": "NyxonFX", "placeholders": {"limit": {"type": "String"}}},
@@ -1947,5 +1947,6 @@
   "nyxGroupConnection": "Connection",
   "nyxGroupApp": "App",
   "nyxGroupData": "Data",
-  "nyxAutoSwitchFull": "Auto-switch when full"
+  "nyxAutoSwitchFull": "Auto-switch when full",
+  "nyxTrademarks": "The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)"
 }

@@ -239,9 +239,8 @@ class _WireGuardHomeState extends State<WireGuardHome> {
                         ),
                       ),
                       IconButton(
-                        tooltip: MaterialLocalizations.of(
-                          context,
-                        ).deleteButtonTooltip,
+                        tooltip: MaterialLocalizations.of(context)
+                            .deleteButtonTooltip,
                         icon: const Icon(
                           Icons.delete_outline_rounded,
                           color: NyxColors.muted,

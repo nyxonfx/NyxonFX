@@ -422,9 +422,8 @@ class _GridFloorPainter extends CustomPainter {
     final horizon = h * 0.7;
     final depth = h - horizon;
     final floor = Rect.fromLTRB(0, horizon, w, h);
-    final colors = LinearGradient(
-      colors: [cyan, magenta, cyan],
-    ).createShader(floor);
+    final colors = LinearGradient(colors: [cyan, magenta, cyan])
+        .createShader(floor);
     canvas.save();
     canvas.clipRect(floor);
     final line = Paint()
@@ -526,8 +525,9 @@ class _ScanlinePainter extends CustomPainter {
         canvas.drawRect(
           Rect.fromLTWH(0, y, w, 1 + rnd.nextDouble() * 3),
           Paint()
-            ..color = (i.isEven ? const Color(0xFF00E5FF) : const Color(0xFFFF2BD6))
-                .withValues(alpha: 0.25),
+            ..color =
+                (i.isEven ? const Color(0xFF00E5FF) : const Color(0xFFFF2BD6))
+                    .withValues(alpha: 0.25),
         );
       }
     }

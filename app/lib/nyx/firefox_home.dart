@@ -118,10 +118,7 @@ class FirefoxHome extends StatelessWidget {
           ],
         ),
         const Center(
-          child: SignupGuideButton(
-            guide: SignupGuide.mozilla,
-            compact: false,
-          ),
+          child: SignupGuideButton(guide: SignupGuide.mozilla, compact: false),
         ),
         if (browserSignInSupported)
           Padding(

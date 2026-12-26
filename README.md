@@ -247,7 +247,7 @@ Found a bug? [Open an issue](https://github.com/nyxonfx/NyxonFX/issues/new/choos
 
 NyxonFX is free software under the **[GNU General Public License v3.0](LICENSE)**. You may use, study, change and share it under the same license, and the source stays open.
 
-**Trademark.** The NyxonFX name, logo and artwork are not covered by the GPL; forks must use their own name and branding.
+**Trademark.** The NyxonFX name, logo, NX mark, icons and artwork are not covered by the GPL and may not be used in forks or copies without written permission; forks must rename. See **[TRADEMARKS.md](TRADEMARKS.md)**.
 
 **Disclaimer.** NyxonFX is an unofficial client, not affiliated with, sponsored or endorsed by Mozilla, Proton or Google. "Firefox" is a trademark of the Mozilla Foundation. Use it lawfully where you live.
 

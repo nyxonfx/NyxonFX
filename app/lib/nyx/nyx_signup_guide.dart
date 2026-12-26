@@ -58,7 +58,11 @@ const windscribeConfigUrl = 'https://windscribe.com/getconfig/wireguard';
 
 /// The "Sign-up guide" button for an app bar or a row.
 class SignupGuideButton extends StatelessWidget {
-  const SignupGuideButton({super.key, required this.guide, this.compact = true});
+  const SignupGuideButton({
+    super.key,
+    required this.guide,
+    this.compact = true,
+  });
 
   final SignupGuide guide;
   final bool compact;
@@ -89,7 +93,9 @@ Future<void> showSignupGuide(BuildContext context, SignupGuide guide) {
     barrierDismissible: true,
     barrierLabel: MaterialLocalizations.of(context).closeButtonLabel,
     barrierColor: const Color(0x99000000),
-    transitionDuration: still ? Duration.zero : const Duration(milliseconds: 560),
+    transitionDuration: still
+        ? Duration.zero
+        : const Duration(milliseconds: 560),
     pageBuilder: (context, _, _) => _GuidePanel(guide: guide),
     transitionBuilder: (context, a, _, child) {
       final t = Curves.easeOutBack.transform(a.value.clamp(0, 1));
@@ -203,9 +209,8 @@ class _GuidePanel extends StatelessWidget {
                             child: TextButton(
                               onPressed: () => Navigator.of(context).pop(),
                               child: Text(
-                                MaterialLocalizations.of(
-                                  context,
-                                ).closeButtonLabel,
+                                MaterialLocalizations.of(context)
+                                    .closeButtonLabel,
                               ),
                             ),
                           ),

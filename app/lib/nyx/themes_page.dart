@@ -96,9 +96,9 @@ class ThemesPage extends StatelessWidget {
                 itemBuilder: (context, i) {
                   final st = NyxStyle.values[i];
                   return _StyleCard(
-                    look: look.withStyle(st).copyWith(
-                      dynamicColor: look.dynamicColor,
-                    ),
+                    look: look
+                        .withStyle(st)
+                        .copyWith(dynamicColor: look.dynamicColor),
                     name: styleName(l, st),
                     selected: st == style,
                     onTap: () => applyLook(settings, look.withStyle(st)),

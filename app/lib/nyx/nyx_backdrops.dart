@@ -103,11 +103,12 @@ class NyxSkyPainter extends CustomPainter {
 
   /// 3D Neon: deep navy, the accent's glow and stars (the original sky).
   void _space(Canvas canvas, Size size) {
-    _base(canvas, size, const [
-      NyxColors.deep,
-      NyxColors.navy,
-      NyxColors.space,
-    ], const [0, 0.45, 1]);
+    _base(
+      canvas,
+      size,
+      const [NyxColors.deep, NyxColors.navy, NyxColors.space],
+      const [0, 0.45, 1],
+    );
     final a = _a;
     _blob(
       canvas,
@@ -135,11 +136,12 @@ class NyxSkyPainter extends CustomPainter {
   /// Midnight Teal Glass: midnight blue, soft rays falling from the top
   /// corner, and teal motes floating up.
   void _midnight(Canvas canvas, Size size) {
-    _base(canvas, size, const [
-      Color(0xFF0C2B4D),
-      Color(0xFF071B36),
-      Color(0xFF030B1A),
-    ], const [0, 0.5, 1]);
+    _base(
+      canvas,
+      size,
+      const [Color(0xFF0C2B4D), Color(0xFF071B36), Color(0xFF030B1A)],
+      const [0, 0.5, 1],
+    );
     final w = size.width, h = size.height;
     _blob(canvas, Offset(w * 0.5, h * 0.42), w * 0.9, accent, 0.07);
     // Light rays: long soft wedges from above the top right corner.
@@ -149,8 +151,12 @@ class NyxSkyPainter extends CustomPainter {
       final angle = 2.05 + i * 0.11 + sway;
       final spread = 0.035 + 0.012 * (i % 3);
       final len = h * 1.25;
-      final p1 = origin + Offset(math.cos(angle - spread), math.sin(angle - spread)) * len;
-      final p2 = origin + Offset(math.cos(angle + spread), math.sin(angle + spread)) * len;
+      final p1 =
+          origin +
+          Offset(math.cos(angle - spread), math.sin(angle - spread)) * len;
+      final p2 =
+          origin +
+          Offset(math.cos(angle + spread), math.sin(angle + spread)) * len;
       final ray = Path()
         ..moveTo(origin.dx, origin.dy)
         ..lineTo(p1.dx, p1.dy)
@@ -164,9 +170,11 @@ class NyxSkyPainter extends CustomPainter {
             begin: Alignment.topRight,
             end: Alignment.bottomLeft,
             colors: [
-              Color.lerp(Colors.white, accent, 0.4)!.withValues(
-                alpha: (0.07 + 0.04 * pulse) * _k,
-              ),
+              Color.lerp(
+                Colors.white,
+                accent,
+                0.4,
+              )!.withValues(alpha: (0.07 + 0.04 * pulse) * _k),
               Colors.white.withValues(alpha: 0),
             ],
           ).createShader(Offset.zero & size),
@@ -183,9 +191,11 @@ class NyxSkyPainter extends CustomPainter {
       final flicker = 0.55 + 0.45 * math.sin(_a * 4 + x * 40);
       glow.color = accent.withValues(alpha: 0.12 * z * flicker * _k);
       canvas.drawCircle(c, r * 4, glow);
-      core.color = Color.lerp(accent, Colors.white, 0.3)!.withValues(
-        alpha: (0.25 + 0.6 * z) * flicker * _k,
-      );
+      core.color = Color.lerp(
+        accent,
+        Colors.white,
+        0.3,
+      )!.withValues(alpha: (0.25 + 0.6 * z) * flicker * _k);
       canvas.drawCircle(c, r * 0.7, core);
     }
   }
@@ -193,11 +203,12 @@ class NyxSkyPainter extends CustomPainter {
   /// Aurora: deep violet, ribbons of the accent and its partner flowing
   /// across the upper half, a few stars.
   void _aurora(Canvas canvas, Size size) {
-    _base(canvas, size, const [
-      Color(0xFF170B3B),
-      Color(0xFF0C0726),
-      Color(0xFF05040F),
-    ], const [0, 0.5, 1]);
+    _base(
+      canvas,
+      size,
+      const [Color(0xFF170B3B), Color(0xFF0C0726), Color(0xFF05040F)],
+      const [0, 0.5, 1],
+    );
     _starfield(canvas, size, 0.5);
     final w = size.width, h = size.height;
     for (var i = 0; i < 3; i++) {
@@ -243,11 +254,12 @@ class NyxSkyPainter extends CustomPainter {
   /// Obsidian Neon: near black, a faint HUD grid, and glows of the accent
   /// and its partner at the edges; a scan line sweeps down.
   void _obsidian(Canvas canvas, Size size) {
-    _base(canvas, size, const [
-      Color(0xFF0C0C12),
-      Color(0xFF07070B),
-      Color(0xFF030305),
-    ], const [0, 0.5, 1]);
+    _base(
+      canvas,
+      size,
+      const [Color(0xFF0C0C12), Color(0xFF07070B), Color(0xFF030305)],
+      const [0, 0.5, 1],
+    );
     final w = size.width, h = size.height;
     final grid = Paint()
       ..color = Colors.white.withValues(alpha: 0.035 * _k)
@@ -279,11 +291,12 @@ class NyxSkyPainter extends CustomPainter {
   /// Eclipse: black, a golden corona around a dark disc near the top, and
   /// specks of gold dust.
   void _eclipse(Canvas canvas, Size size) {
-    _base(canvas, size, const [
-      Color(0xFF0D0906),
-      Color(0xFF060403),
-      Color(0xFF000000),
-    ], const [0, 0.5, 1]);
+    _base(
+      canvas,
+      size,
+      const [Color(0xFF0D0906), Color(0xFF060403), Color(0xFF000000)],
+      const [0, 0.5, 1],
+    );
     final w = size.width, h = size.height;
     final c = Offset(w * 0.5, h * 0.2);
     final r = w * 0.3;
@@ -303,9 +316,11 @@ class NyxSkyPainter extends CustomPainter {
     final dust = Paint();
     for (final (x, y, z) in _motes) {
       final py = (y + t * 0.1 * z) % 1.0;
-      dust.color = Color.lerp(accent, Colors.white, 0.3)!.withValues(
-        alpha: (0.1 + 0.4 * z) * _k,
-      );
+      dust.color = Color.lerp(
+        accent,
+        Colors.white,
+        0.3,
+      )!.withValues(alpha: (0.1 + 0.4 * z) * _k);
       canvas.drawCircle(Offset(x * w, py * h), 0.5 + 0.9 * z, dust);
     }
   }

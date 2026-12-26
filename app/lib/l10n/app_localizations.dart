@@ -4107,7 +4107,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Firefox 50GB'**
+  /// **'Foxy Fast'**
   String get nyxFirefox50;
 
   /// NyxonFX
@@ -6053,6 +6053,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto-switch when full'**
   String get nyxAutoSwitchFull;
+
+  /// No description provided for @nyxTrademarks.
+  ///
+  /// In en, this message translates to:
+  /// **'The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)'**
+  String get nyxTrademarks;
 }
 
 class _AppLocalizationsDelegate

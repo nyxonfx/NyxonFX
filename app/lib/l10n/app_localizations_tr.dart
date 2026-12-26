@@ -2337,7 +2337,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get nyxFaqProblemsQ => 'Connection problems';
 
   @override
-  String get nyxFirefox50 => 'Firefox 50GB';
+  String get nyxFirefox50 => 'Foxy Fast';
 
   @override
   String nyxFreePlan(String limit) {
@@ -3409,4 +3409,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get nyxAutoSwitchFull => 'Auto-switch when full';
+
+  @override
+  String get nyxTrademarks =>
+      'The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)';
 }

@@ -56,7 +56,7 @@ class _NPainter extends CustomPainter {
   bool shouldRepaint(_NPainter old) => false;
 }
 
-/// A Hiddify-style mark: an H in a hexagon outline.
+/// A hexagon mark with an H in it (not used on the home).
 class NyxHexHMark extends StatelessWidget {
   const NyxHexHMark({super.key, required this.color, this.size = 40});
 
@@ -191,4 +191,66 @@ class _FoxPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FoxPainter old) => false;
+}
+
+/// The NX monogram as a mark (the Public Configs tile).
+class NyxNXMark extends StatelessWidget {
+  const NyxNXMark({super.key, required this.color, this.size = 40});
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: CustomPaint(painter: _NXPainter(color)),
+  );
+}
+
+class _NXPainter extends CustomPainter {
+  _NXPainter(this.color);
+  final Color color;
+
+  static const _polys = <List<Offset>>[
+    [
+      Offset(0.04, 0.2),
+      Offset(0.18, 0.2),
+      Offset(0.18, 0.8),
+      Offset(0.04, 0.8),
+    ],
+    [
+      Offset(0.04, 0.2),
+      Offset(0.18, 0.2),
+      Offset(0.48, 0.8),
+      Offset(0.34, 0.8),
+    ],
+    [
+      Offset(0.34, 0.2),
+      Offset(0.48, 0.2),
+      Offset(0.48, 0.8),
+      Offset(0.34, 0.8),
+    ],
+    [Offset(0.5, 0.2), Offset(0.65, 0.2), Offset(0.96, 0.8), Offset(0.81, 0.8)],
+    [Offset(0.81, 0.2), Offset(0.96, 0.2), Offset(0.65, 0.8), Offset(0.5, 0.8)],
+  ];
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    final path = Path();
+    for (final p in _polys) {
+      path.addPolygon([
+        for (final o in p) Offset(o.dx * s.width, o.dy * s.height),
+      ], true);
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color.withValues(alpha: 0.6)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+    canvas.drawPath(path, Paint()..color = color);
+  }
+
+  @override
+  bool shouldRepaint(_NXPainter old) => old.color != color;
 }

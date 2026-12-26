@@ -119,9 +119,8 @@ class ConfigTile extends StatelessWidget {
     final c = config;
     final country = configCountry(c.name, c.host);
     final detail = [
-      if (country != null) countryName(l, country),
       c.protocol.label,
-      if (country == null && c.detail.isNotEmpty) c.detail,
+      if (c.detail.isNotEmpty) c.detail,
     ].join(' · ');
     final measured = !c.protocol.udp || PublicConfigStore.realTest != null;
     final ping = !measured
@@ -182,7 +181,7 @@ class ConfigTile extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Text(
-                        c.name,
+                        displayConfigName(l, c),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -447,13 +446,18 @@ class PublicHome extends StatelessWidget {
         final st = engine.status;
         final connected = st.connected;
         final busy = engine.busy || st.starting;
+        final running = store.configs.where((c) => c.uri == st.uri).firstOrNull;
         final line = connected
             ? [
                 if (st.country.isNotEmpty) countryFlag(st.country),
-                st.name,
+                running != null
+                    ? displayConfigName(l, running)
+                    : stripConfigBrand(st.name),
                 if (st.delayMs > 0) l.nyxMs(st.delayMs),
               ].join('  ·  ')
-            : chosen?.name;
+            : chosen == null
+            ? null
+            : displayConfigName(l, chosen);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -1225,4 +1229,28 @@ class _StatusLine extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Provider brands some config names start with ("Hiddify · Reality"):
+/// the app shows its own names, not theirs.
+final _brands = RegExp(r'\b(hiddify|hiddify-?next)\b', caseSensitive: false);
+
+/// [name] without provider brands and the separators left around them.
+String stripConfigBrand(String name) => name
+    .replaceAll(_brands, '')
+    .replaceAll(RegExp(r'^[\s·|•\-_:]+|[\s·|•\-_:]+$'), '')
+    .replaceAll(RegExp(r'\s*[·|•]\s*[·|•]\s*'), ' · ')
+    .trim();
+
+/// A config's name in the app: its protocol (Reality for a Reality link)
+/// and country, as "Reality · Germany"; without a country, the protocol
+/// and its own name without provider brands.
+String displayConfigName(AppLocalizations l, PublicConfig c) {
+  final proto = (c.params['security'] ?? '') == 'reality'
+      ? 'Reality'
+      : c.protocol.label;
+  final country = configCountry(c.name, c.host);
+  if (country != null) return '$proto · ${countryName(l, country)}';
+  final own = stripConfigBrand(c.name);
+  return own.isEmpty || own == proto ? proto : '$proto · $own';
 }

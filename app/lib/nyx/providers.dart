@@ -64,11 +64,10 @@ class ProviderContext {
   final VoidCallback openFirefox;
 }
 
-
 final nyxProviders = <VpnProvider>[
   VpnProvider(
     id: 'firefox',
-    name: 'Firefox 50GB',
+    name: 'Foxy Fast',
     icon: Icons.local_fire_department_rounded,
     color: NyxColors.firefox,
     stage: ProviderStage.works,

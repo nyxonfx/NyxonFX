@@ -664,7 +664,7 @@
   "nyxFaqConfigsQ": "چطور کانفیگ اضافه کنم؟",
   "nyxFaqProblemsA": "مکان یا کانفیگ دیگری امتحان کنید، WARP را در «همه تنظیمات شبکه» روشن کنید و لاگ‌ها (تنظیمات › لاگ‌ها) را در تلگرام برای ما بفرستید.",
   "nyxFaqProblemsQ": "مشکلات اتصال",
-  "nyxFirefox50": "فایرفاکس ۵۰ گیگ",
+  "nyxFirefox50": "Foxy Fast",
   "nyxFreePlan": "طرح رایگان {limit}",
   "nyxGlass": "شیشه",
   "nyxGlassOpacity": "کدری شیشه",
@@ -988,5 +988,6 @@
   "nyxGroupConnection": "اتصال",
   "nyxGroupApp": "برنامه",
   "nyxGroupData": "داده‌ها",
-  "nyxAutoSwitchFull": "تعویض خودکار وقتی پر شد"
+  "nyxAutoSwitchFull": "تعویض خودکار وقتی پر شد",
+  "nyxTrademarks": "نام، لوگو و طرح‌های NyxonFX علامت تجاری هستند و زیر GPL نیستند (TRADEMARKS.md)"
 }

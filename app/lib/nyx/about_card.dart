@@ -71,6 +71,10 @@ class NyxAboutCard extends StatelessWidget {
 
 /// The maker's credit, small and centered at the foot of Settings and
 /// About, with the version under it.
+/// TRADEMARKS.md: the brand is not under the GPL.
+const nyxTrademarksUrl =
+    'https://github.com/nyxonfx/NyxonFX/blob/nyxonfx-redesign/TRADEMARKS.md';
+
 class NyxCredit extends StatelessWidget {
   const NyxCredit({super.key});
 
@@ -115,6 +119,15 @@ class NyxCredit extends StatelessWidget {
             l.nyxVersionLine(appVersion),
             textAlign: TextAlign.center,
             style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+          ),
+          // The code is GPL-3.0; the name, marks and artwork are not.
+          TextButton(
+            onPressed: () => openLink(context, nyxTrademarksUrl),
+            child: Text(
+              l.nyxTrademarks,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 11.5),
+            ),
           ),
         ],
       ),

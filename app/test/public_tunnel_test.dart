@@ -41,9 +41,9 @@ void main() {
   test('remote defaults leave what the user set alone', () {
     const remote = RemotePublic(switchMs: 500, refreshMin: 60);
     final current = <String, Object?>{
-      'max_delay_ms': 330,
+      'max_delay_ms': 200,
       'refresh_min': 45,
-      'per_country': 5,
+      'per_country': 8,
     };
     expect(remotePublicChanges(remote, current, {}), {
       'max_delay_ms': 500,
@@ -52,6 +52,14 @@ void main() {
     expect(remotePublicChanges(remote, current, {'max_delay_ms'}), {
       'refresh_min': 60,
     });
+    // An older remote file (330 ms, 5 per country, the old list) keeps
+    // the engine's own values.
+    const legacy = RemotePublic(
+      switchMs: 330,
+      perCountry: 5,
+      sources: RemotePublic.legacyDefaultSources,
+    );
+    expect(remotePublicChanges(legacy, current, {}), isEmpty);
     // Defaults everywhere: nothing to send.
     expect(remotePublicChanges(const RemotePublic(), current, {}), isEmpty);
     // A remote list of its own replaces the built-in one.

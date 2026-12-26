@@ -18,7 +18,7 @@ func TestLiveRefresh(t *testing.T) {
 	f := &fetcher{direct: newDirectClient(nil)}
 	ctx, cancel := context.WithTimeout(context.Background(), 100*time.Second)
 	defer cancel()
-	p, rep := refreshPool(ctx, s, DefaultSources, PoolData{}, f, "1.1.1.1")
+	p, rep := refreshPool(ctx, s, DefaultSources, PoolData{}, f, "1.1.1.1", func(p PoolData) { t.Logf("partial: %d", p.Count()) })
 	b, _ := json.MarshalIndent(rep, "", " ")
 	t.Logf("report: %s", b)
 	for _, c := range sortedKeys(p.Countries) {

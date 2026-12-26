@@ -17,43 +17,61 @@ import (
 	"time"
 )
 
-// Source is a public subscription and its jsDelivr mirror.
+// Source is a public subscription: its address and other addresses of the
+// same file (CDN copies and GitHub proxies), tried when it does not answer:
+// raw.githubusercontent.com is often blocked in Iran while one of them is
+// not.
 type Source struct {
-	URL    string
-	Mirror string
+	URL     string
+	Mirrors []string
 }
 
-// DefaultSources are public, community-run subscription lists on GitHub.
-// Their servers are run by unknown third parties.
+// DefaultSources are public, community-run subscription lists on GitHub,
+// each refreshed several times a day (checked 2026-12-27: every one
+// answered with configs). Their servers are run by unknown third parties.
 var DefaultSources = []Source{
-	gh("mahdibland/V2RayAggregator", "master", "sub/sub_merge.txt"),
-	gh("mahdibland/V2RayAggregator", "master", "Eternity.txt"),
-	gh("MatinGhanbari/v2ray-configs", "main", "subscriptions/v2ray/all_sub.txt"),
 	gh("MatinGhanbari/v2ray-configs", "main", "subscriptions/v2ray/super-sub.txt"),
-	gh("ALIILAPRO/v2rayNG-Config", "main", "sub.txt"),
-	gh("Pawdroid/Free-servers", "main", "sub"),
-	gh("roosterkid/openproxylist", "main", "V2RAY_BASE64.txt"),
 	gh("barry-far/V2ray-Config", "main", "Sub1.txt"),
+	gh("mahdibland/V2RayAggregator", "master", "sub/sub_merge.txt"),
+	gh("MatinGhanbari/v2ray-configs", "main", "subscriptions/v2ray/all_sub.txt"),
+	gh("barry-far/V2ray-Config", "main", "All_Configs_Sub.txt"),
+	gh("ALIILAPRO/v2rayNG-Config", "main", "sub.txt"),
+	gh("MhdiTaheri/V2rayCollector", "main", "sub/mix"),
+	gh("mahdibland/V2RayAggregator", "master", "Eternity.txt"),
+	gh("roosterkid/openproxylist", "main", "V2RAY_BASE64.txt"),
+	gh("Pawdroid/Free-servers", "main", "sub"),
 }
 
+// gh is a file on GitHub with its mirrors: jsDelivr's CDNs (cdn, fastly,
+// gcore, testingcf), two GitHub proxies, and github.com's own raw link.
 func gh(repo, branch, path string) Source {
+	raw := "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + path
+	cdn := "jsdelivr.net/gh/" + repo + "@" + branch + "/" + path
 	return Source{
-		URL:    "https://raw.githubusercontent.com/" + repo + "/" + branch + "/" + path,
-		Mirror: "https://cdn.jsdelivr.net/gh/" + repo + "@" + branch + "/" + path,
+		URL: raw,
+		Mirrors: []string{
+			"https://cdn." + cdn,
+			"https://fastly." + cdn,
+			"https://gcore." + cdn,
+			"https://testingcf." + cdn,
+			"https://gh-proxy.com/" + raw,
+			"https://ghproxy.net/" + raw,
+			"https://github.com/" + repo + "/raw/" + branch + "/" + path,
+		},
 	}
 }
 
-// mirrorOf is the jsDelivr copy of a raw.githubusercontent.com URL, or "".
-func mirrorOf(u string) string {
+// mirrorsOf are the mirrors of a raw.githubusercontent.com URL, or nil.
+func mirrorsOf(u string) []string {
 	rest, ok := strings.CutPrefix(u, "https://raw.githubusercontent.com/")
 	if !ok {
-		return ""
+		return nil
 	}
 	parts := strings.SplitN(rest, "/", 4)
 	if len(parts) < 4 {
-		return ""
+		return nil
 	}
-	return gh(parts[0]+"/"+parts[1], parts[2], parts[3]).Mirror
+	return gh(parts[0]+"/"+parts[1], parts[2], parts[3]).Mirrors
 }
 
 // Entry is one tested config in the pool.
@@ -177,28 +195,80 @@ func get(ctx context.Context, c *http.Client, u string) (string, error) {
 	return string(b), err
 }
 
+// mirrorStagger is how long one address of a source has before the next
+// one is tried beside it; attemptTimeout bounds one address.
+const (
+	mirrorStagger  = 3 * time.Second
+	attemptTimeout = 25 * time.Second
+)
+
 func (f *fetcher) fetch(ctx context.Context, s Source) (string, error) {
-	urls := []string{s.URL}
-	if s.Mirror != "" {
-		urls = append(urls, s.Mirror)
-	}
-	var lastErr error
-	for _, u := range urls {
-		body, err := get(ctx, f.direct, u)
-		if err == nil && strings.TrimSpace(body) != "" {
-			return body, nil
-		}
-		lastErr = err
+	urls := append([]string{s.URL}, s.Mirrors...)
+	body, err := race(ctx, f.direct, urls)
+	if err == nil {
+		return body, nil
 	}
 	if f.through != nil {
 		if c := f.through(); c != nil {
-			for _, u := range urls {
-				body, err := get(ctx, c, u)
-				if err == nil && strings.TrimSpace(body) != "" {
-					return body, nil
-				}
-				lastErr = err
+			if body, err2 := race(ctx, c, urls); err2 == nil {
+				return body, nil
 			}
+		}
+	}
+	return "", err
+}
+
+// race asks urls for the same file: the first at once, each next one
+// mirrorStagger later (or as soon as an earlier one fails), and answers
+// the first that gives a non-empty body; the rest are cancelled.
+func race(ctx context.Context, c *http.Client, urls []string) (string, error) {
+	if len(urls) == 0 {
+		return "", errors.New("no address")
+	}
+	ctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	type answer struct {
+		body string
+		err  error
+	}
+	answers := make(chan answer, len(urls))
+	start := func(u string) {
+		go func() {
+			actx, acancel := context.WithTimeout(ctx, attemptTimeout)
+			defer acancel()
+			body, err := get(actx, c, u)
+			if err == nil && strings.TrimSpace(body) == "" {
+				err = errors.New("empty")
+			}
+			answers <- answer{body, err}
+		}()
+	}
+	next, pending := 0, 0
+	launch := func() {
+		if next < len(urls) {
+			start(urls[next])
+			next++
+			pending++
+		}
+	}
+	launch()
+	timer := time.NewTimer(mirrorStagger)
+	defer timer.Stop()
+	var lastErr error
+	for pending > 0 {
+		select {
+		case <-ctx.Done():
+			return "", ctx.Err()
+		case <-timer.C:
+			launch()
+			timer.Reset(mirrorStagger)
+		case a := <-answers:
+			pending--
+			if a.err == nil {
+				return a.body, nil
+			}
+			lastErr = a.err
+			launch()
 		}
 	}
 	if lastErr == nil {
@@ -235,7 +305,11 @@ type RefreshReport struct {
 
 // refreshPool fetches the sources, tests a bounded sample, and keeps the
 // best few per exit country. old's configs are tested again too.
-func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData, f *fetcher, dns string) (PoolData, RefreshReport) {
+//
+// publish, when set, gets the pool as it grows (after each batch of full
+// tests: the new results over old's), so the app shows the first working
+// configs within seconds instead of after the whole refresh.
+func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData, f *fetcher, dns string, publish func(PoolData)) (PoolData, RefreshReport) {
 	var rep RefreshReport
 	var mu sync.Mutex
 	var wg sync.WaitGroup
@@ -345,26 +419,38 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 	}
 	candidates = append(candidates, udp[:quic]...)
 	rep.Tested = len(candidates)
-	results := BatchTest(ctx, candidates, s.TestURL, s.timeout(), dns, s.Concurrency, true)
 
 	next := PoolData{UpdatedAt: time.Now(), Countries: map[string][]Entry{}}
-	for i, r := range results {
-		if r.DelayMS <= 0 {
-			continue
+	// The full tests run in batches; after each one the pool so far is
+	// published.
+	batch := max(s.Concurrency*2, 16)
+	for from := 0; from < len(candidates); from += batch {
+		if ctx.Err() != nil {
+			break
 		}
-		rep.Working++
-		l := candidates[i]
-		c := r.Country
-		if c == "" {
-			c = FlagCountry(l.Name)
+		part := candidates[from:min(from+batch, len(candidates))]
+		results := BatchTest(ctx, part, s.TestURL, s.timeout(), dns, s.Concurrency, true)
+		for i, r := range results {
+			if r.DelayMS <= 0 {
+				continue
+			}
+			rep.Working++
+			l := part[i]
+			c := r.Country
+			if c == "" {
+				c = FlagCountry(l.Name)
+			}
+			if c == "" {
+				c = "ZZ" // unknown
+			}
+			next.Countries[c] = append(next.Countries[c], Entry{
+				URI: l.URI, Name: l.Name, Protocol: l.Protocol, Country: c,
+				DelayMS: r.DelayMS, TestedAt: time.Now(),
+			})
 		}
-		if c == "" {
-			c = "ZZ" // unknown
+		if publish != nil && next.Count() > 0 {
+			publish(mergePools(old, next, s.PerCountry))
 		}
-		next.Countries[c] = append(next.Countries[c], Entry{
-			URI: l.URI, Name: l.Name, Protocol: l.Protocol, Country: c,
-			DelayMS: r.DelayMS, TestedAt: time.Now(),
-		})
 	}
 	for c, list := range next.Countries {
 		sort.SliceStable(list, func(i, j int) bool { return list[i].DelayMS < list[j].DelayMS })
@@ -375,4 +461,33 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 		rep.Kept += len(list)
 	}
 	return next, rep
+}
+
+// mergePools is fresh's results over old's: a config in both takes its
+// fresh test, the rest of old stays until the refresh ends; each country
+// keeps its fastest perCountry.
+func mergePools(old, fresh PoolData, perCountry int) PoolData {
+	out := PoolData{UpdatedAt: fresh.UpdatedAt, Countries: map[string][]Entry{}}
+	seen := map[string]bool{}
+	for c, list := range fresh.Countries {
+		for _, e := range list {
+			seen[e.URI] = true
+			out.Countries[c] = append(out.Countries[c], e)
+		}
+	}
+	for c, list := range old.Countries {
+		for _, e := range list {
+			if !seen[e.URI] {
+				out.Countries[c] = append(out.Countries[c], e)
+			}
+		}
+	}
+	for c, list := range out.Countries {
+		sort.SliceStable(list, func(i, j int) bool { return list[i].DelayMS < list[j].DelayMS })
+		if len(list) > perCountry {
+			list = list[:perCountry]
+		}
+		out.Countries[c] = list
+	}
+	return out
 }

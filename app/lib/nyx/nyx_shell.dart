@@ -144,6 +144,20 @@ class _NyxShellState extends State<NyxShell> {
     );
     store.pingTimeout = Duration(milliseconds: NyxPrefs.instance.timeoutMs);
     NyxPrefs.instance.addListener(_scheduleUpdates);
+    // Public configs: the saved list at once, a fresh one in the
+    // background when it is old or empty; the user's own configs that
+    // were never tested are tested, so the list sorts fastest first.
+    unawaited(PublicEngine.instance.warmUp());
+    if (store.configs.isNotEmpty &&
+        store.configs.length <= 300 &&
+        store.configs.any((c) => c.pingMs == null)) {
+      unawaited(
+        Future<void>.delayed(
+          const Duration(seconds: 3),
+          () => store.pingAll(),
+        ).catchError((Object _) {}),
+      );
+    }
     if (!mounted) return;
     setState(() {
       _store = store;

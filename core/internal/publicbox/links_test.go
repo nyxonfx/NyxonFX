@@ -126,21 +126,30 @@ func TestFlagAndTrace(t *testing.T) {
 	}
 }
 
-func TestMirrorOf(t *testing.T) {
-	got := mirrorOf("https://raw.githubusercontent.com/a/b/main/x/y.txt")
-	if got != "https://cdn.jsdelivr.net/gh/a/b@main/x/y.txt" {
+func TestMirrorsOf(t *testing.T) {
+	got := mirrorsOf("https://raw.githubusercontent.com/a/b/main/x/y.txt")
+	if len(got) == 0 || got[0] != "https://cdn.jsdelivr.net/gh/a/b@main/x/y.txt" {
 		t.Fatal(got)
 	}
+	if mirrorsOf("https://example.com/sub.txt") != nil {
+		t.Fatal("a non-GitHub source has no mirrors")
+	}
 	for _, s := range DefaultSources {
-		if mirrorOf(s.URL) != s.Mirror {
-			t.Fatalf("%s: %s", s.URL, s.Mirror)
+		m := mirrorsOf(s.URL)
+		if len(m) != len(s.Mirrors) || len(m) < 4 {
+			t.Fatalf("%s: %v", s.URL, s.Mirrors)
+		}
+		for i := range m {
+			if m[i] != s.Mirrors[i] {
+				t.Fatalf("%s: %s", s.URL, s.Mirrors[i])
+			}
 		}
 	}
 }
 
 func TestSettingsNormalized(t *testing.T) {
 	s := Settings{MaxDelayMS: 1, Country: "x"}.normalized()
-	if s.MaxDelayMS != 330 || s.CheckIntervalSec != 30 || s.Country != "" || s.PerCountry != 5 {
+	if s.MaxDelayMS != 200 || s.CheckIntervalSec != 15 || s.Country != "" || s.PerCountry != 8 {
 		t.Fatalf("%+v", s)
 	}
 }
@@ -156,5 +165,42 @@ func TestPoolBest(t *testing.T) {
 	}
 	if p.Best("")[0].URI != "c" || p.Count() != 3 {
 		t.Fatal("best overall")
+	}
+}
+
+func TestBetterDoesNotFlap(t *testing.T) {
+	cases := []struct {
+		ms, last int
+		want     bool
+	}{
+		{150, 260, true},  // within the limit
+		{240, 260, false}, // over it and barely faster: stay
+		{180, -1, true},   // the current one died
+		{500, -1, true},   // dead: anything within three times the limit
+		{700, -1, false},
+		{300, 450, true}, // a quarter faster
+		{-1, 300, false},
+	}
+	for _, c := range cases {
+		if got := better(c.ms, c.last, 200); got != c.want {
+			t.Fatalf("better(%d, %d) = %v", c.ms, c.last, got)
+		}
+	}
+}
+
+func TestMergePools(t *testing.T) {
+	old := PoolData{Countries: map[string][]Entry{
+		"DE": {{URI: "a", DelayMS: 300}, {URI: "b", DelayMS: 100}},
+	}}
+	fresh := PoolData{Countries: map[string][]Entry{
+		"DE": {{URI: "a", DelayMS: 50}},
+		"NL": {{URI: "c", DelayMS: 80}},
+	}}
+	m := mergePools(old, fresh, 8)
+	if m.Count() != 3 || m.Countries["DE"][0].URI != "a" || m.Countries["DE"][0].DelayMS != 50 {
+		t.Fatalf("%+v", m)
+	}
+	if n := mergePools(old, fresh, 1).Count(); n != 2 {
+		t.Fatalf("per country: %d", n)
 	}
 }

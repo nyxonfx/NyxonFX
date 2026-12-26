@@ -535,7 +535,7 @@ class PublicHome extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
-            if (shown.isEmpty && !connected)
+            if (shown.isEmpty && !connected && engine.pool.count == 0)
               NyxGlass(
                 skew: -0.08,
                 tilt: false,
@@ -667,8 +667,11 @@ Future<void> runPublicConnect(
   }
 }
 
-/// The engine's pool: the tested public servers, grouped by exit country
-/// with their flags, and a warning about who runs them.
+/// How many of the pool's configs the home lists.
+const _shownPool = 40;
+
+/// The engine's pool: the tested public servers, fastest first with their
+/// countries' flags, and a warning about who runs them.
 class PublicPoolSection extends StatelessWidget {
   const PublicPoolSection({super.key});
 
@@ -738,74 +741,65 @@ class PublicPoolSection extends StatelessWidget {
           style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
         ),
         const SizedBox(height: 8),
-        for (final code in pool.order) ...[
+        // Fastest first, whatever the country; filled as the engine tests.
+        for (final e in pool.fastest.take(_shownPool))
           Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 4, 6),
-            child: Text(
-              '${countryFlag(code)}  ${code == 'ZZ' ? '?' : code}',
-              style: TextStyle(
-                color: accent,
-                fontWeight: FontWeight.w700,
-                fontSize: 15,
+            padding: const EdgeInsets.only(bottom: 8),
+            child: NyxGlass(
+              skew: -0.06,
+              tilt: false,
+              glow: st.connected && st.uri == e.uri ? 1 : 0.25,
+              onTap: engine.busy
+                  ? null
+                  : () => runPublicConnect(
+                      context,
+                      () => engine.connectUri(e.uri),
+                    ),
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+              child: Row(
+                children: [
+                  Text(
+                    countryFlag(e.country),
+                    style: const TextStyle(fontSize: 20),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          ltr(stripConfigBrand(e.name)),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: NyxColors.text,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        Text(
+                          ltr(
+                            '${e.protocol} · '
+                            '${e.country == 'ZZ' ? '?' : e.country}',
+                          ),
+                          style: TextStyle(
+                            color: accent.withValues(alpha: 0.8),
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Text(
+                    ltr(l.nyxMs(e.delayMs)),
+                    style: TextStyle(
+                      color: pingColor(e.delayMs),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
-          for (final e in pool.countries[code]!)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: NyxGlass(
-                skew: -0.06,
-                tilt: false,
-                glow: st.connected && st.uri == e.uri ? 1 : 0.25,
-                onTap: engine.busy
-                    ? null
-                    : () => runPublicConnect(
-                        context,
-                        () => engine.connectUri(e.uri),
-                      ),
-                padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-                child: Row(
-                  children: [
-                    Text(
-                      countryFlag(code),
-                      style: const TextStyle(fontSize: 20),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            ltr(e.name),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: NyxColors.text,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Text(
-                            e.protocol,
-                            style: const TextStyle(
-                              color: NyxColors.muted,
-                              fontSize: 12.5,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Text(
-                      ltr(l.nyxMs(e.delayMs)),
-                      style: TextStyle(
-                        color: pingColor(e.delayMs),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-        ],
       ],
     );
   }
@@ -828,152 +822,160 @@ class ConfigsPage extends StatelessWidget {
       listenable: store,
       builder: (context, _) {
         final vipId = ConfigBadges.vipId(store.configs);
-        return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
-          children: [
-            ?header,
-            Row(
-              children: [
-                Expanded(
-                  child: NyxButton(
-                    filled: true,
-                    icon: Icons.add_link_rounded,
-                    label: l.nyxAddConfig,
-                    onPressed: () => showAddConfigDialog(context, store),
-                  ),
+        // Built as it scrolls: a subscription can bring thousands.
+        final before = <Widget>[
+          ?header,
+          Row(
+            children: [
+              Expanded(
+                child: NyxButton(
+                  filled: true,
+                  icon: Icons.add_link_rounded,
+                  label: l.nyxAddConfig,
+                  onPressed: () => showAddConfigDialog(context, store),
                 ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: NyxButton(
+                  icon: Icons.network_ping_rounded,
+                  label: l.nyxTestAllPings,
+                  onPressed: store.configs.isEmpty || store.pinging.isNotEmpty
+                      ? null
+                      : store.pingAll,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          if (store.subscriptions.isNotEmpty)
+            NyxGroup(
+              title: l.nyxSubscriptions,
+              children: [
+                for (final s in store.subscriptions)
+                  ListTile(
+                    leading: Icon(Icons.rss_feed_rounded, color: accent),
+                    title: Text(
+                      s.name.isEmpty ? s.url : s.name,
+                      style: const TextStyle(color: NyxColors.text),
+                    ),
+                    subtitle: Text(
+                      s.updatedAt == null
+                          ? s.url
+                          : l.nyxUpdatedAgo(formatAgo(l, s.updatedAt!)),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: NyxColors.muted),
+                    ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        store.updating.contains(s.id)
+                            ? const Padding(
+                                padding: EdgeInsets.all(12),
+                                child: SizedBox.square(
+                                  dimension: 18,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                  ),
+                                ),
+                              )
+                            : IconButton(
+                                tooltip: l.nyxUpdateSubscription,
+                                icon: const Icon(Icons.sync_rounded),
+                                onPressed: () async {
+                                  final messenger = ScaffoldMessenger.of(
+                                    context,
+                                  );
+                                  try {
+                                    final n = await store.updateSubscription(s);
+                                    messenger.showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          l.nyxSubscriptionUpdated(n),
+                                        ),
+                                      ),
+                                    );
+                                  } on Exception catch (e) {
+                                    messenger.showSnackBar(
+                                      SnackBar(
+                                        content: Text(
+                                          l.nyxSubscriptionFailed('$e'),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
+                              ),
+                        IconButton(
+                          tooltip: l.nyxDelete,
+                          icon: const Icon(Icons.delete_outline_rounded),
+                          onPressed: () => store.removeSubscription(s),
+                        ),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+            child: Text(
+              l.nyxConfigsCount(store.configs.length),
+              style: const TextStyle(
+                color: NyxColors.text,
+                fontWeight: FontWeight.w700,
+                fontSize: 17,
+              ),
+            ),
+          ),
+          if (store.configs.isEmpty)
+            Text(
+              l.nyxConfigsEmpty,
+              style: const TextStyle(color: NyxColors.muted),
+            ),
+        ];
+        final configs = store.configs;
+        final after = <Widget>[
+          const SizedBox(height: 8),
+          NyxGlass(
+            skew: -0.04,
+            tilt: false,
+            padding: const EdgeInsets.all(14),
+            child: Row(
+              children: [
+                Icon(Icons.info_outline_rounded, color: accent),
                 const SizedBox(width: 10),
                 Expanded(
-                  child: NyxButton(
-                    icon: Icons.network_ping_rounded,
-                    label: l.nyxTestAllPings,
-                    onPressed: store.configs.isEmpty || store.pinging.isNotEmpty
-                        ? null
-                        : store.pingAll,
+                  child: Text(
+                    l.nyxEngineNote,
+                    style: const TextStyle(
+                      color: NyxColors.muted,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 16),
-            if (store.subscriptions.isNotEmpty)
-              NyxGroup(
-                title: l.nyxSubscriptions,
-                children: [
-                  for (final s in store.subscriptions)
-                    ListTile(
-                      leading: Icon(Icons.rss_feed_rounded, color: accent),
-                      title: Text(
-                        s.name.isEmpty ? s.url : s.name,
-                        style: const TextStyle(color: NyxColors.text),
-                      ),
-                      subtitle: Text(
-                        s.updatedAt == null
-                            ? s.url
-                            : l.nyxUpdatedAgo(formatAgo(l, s.updatedAt!)),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: NyxColors.muted),
-                      ),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          store.updating.contains(s.id)
-                              ? const Padding(
-                                  padding: EdgeInsets.all(12),
-                                  child: SizedBox.square(
-                                    dimension: 18,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  ),
-                                )
-                              : IconButton(
-                                  tooltip: l.nyxUpdateSubscription,
-                                  icon: const Icon(Icons.sync_rounded),
-                                  onPressed: () async {
-                                    final messenger = ScaffoldMessenger.of(
-                                      context,
-                                    );
-                                    try {
-                                      final n = await store.updateSubscription(
-                                        s,
-                                      );
-                                      messenger.showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            l.nyxSubscriptionUpdated(n),
-                                          ),
-                                        ),
-                                      );
-                                    } on Exception catch (e) {
-                                      messenger.showSnackBar(
-                                        SnackBar(
-                                          content: Text(
-                                            l.nyxSubscriptionFailed('$e'),
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                  },
-                                ),
-                          IconButton(
-                            tooltip: l.nyxDelete,
-                            icon: const Icon(Icons.delete_outline_rounded),
-                            onPressed: () => store.removeSubscription(s),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-              child: Text(
-                l.nyxConfigsCount(store.configs.length),
-                style: const TextStyle(
-                  color: NyxColors.text,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 17,
-                ),
-              ),
-            ),
-            if (store.configs.isEmpty)
-              Text(
-                l.nyxConfigsEmpty,
-                style: const TextStyle(color: NyxColors.muted),
-              ),
-            for (final c in store.configs)
-              ConfigTile(
-                config: c,
-                vip: c.id == vipId,
-                selected: c.id == store.selectedId,
-                pinging: store.pinging.contains(c.id),
-                onTap: () => store.select(c),
-                onPing: () => store.ping(c),
-                onDelete: () => store.remove(c),
-              ),
-            const SizedBox(height: 8),
-            NyxGlass(
-              skew: -0.04,
-              tilt: false,
-              padding: const EdgeInsets.all(14),
-              child: Row(
-                children: [
-                  Icon(Icons.info_outline_rounded, color: accent),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      l.nyxEngineNote,
-                      style: const TextStyle(
-                        color: NyxColors.muted,
-                        fontSize: 13,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          ),
+        ];
+        return ListView.builder(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
+          itemCount: before.length + configs.length + after.length,
+          itemBuilder: (context, i) {
+            if (i < before.length) return before[i];
+            i -= before.length;
+            if (i >= configs.length) return after[i - configs.length];
+            final c = configs[i];
+            return ConfigTile(
+              config: c,
+              vip: c.id == vipId,
+              selected: c.id == store.selectedId,
+              pinging: store.pinging.contains(c.id),
+              onTap: () => store.select(c),
+              onPing: () => store.ping(c),
+              onDelete: () => store.remove(c),
+            );
+          },
         );
       },
     );
@@ -1103,22 +1105,22 @@ class _PublicEngineSettingsGroupState extends State<PublicEngineSettingsGroup> {
       NyxRow(
         icon: Icons.timer_outlined,
         title: l.nyxPublicMaxDelay,
-        value: ltr('${_int('max_delay_ms', 330)}'),
+        value: ltr('${_int('max_delay_ms', 200)}'),
         onTap: () => _edit(
           l.nyxPublicMaxDelay,
           'max_delay_ms',
-          '${_int('max_delay_ms', 330)}',
+          '${_int('max_delay_ms', 200)}',
           number: true,
         ),
       ),
       NyxRow(
         icon: Icons.update_rounded,
         title: l.nyxPublicCheckEvery,
-        value: ltr('${_int('check_interval_sec', 30)}'),
+        value: ltr('${_int('check_interval_sec', 15)}'),
         onTap: () => _edit(
           l.nyxPublicCheckEvery,
           'check_interval_sec',
-          '${_int('check_interval_sec', 30)}',
+          '${_int('check_interval_sec', 15)}',
           number: true,
         ),
       ),

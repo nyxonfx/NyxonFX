@@ -218,6 +218,11 @@ class PublicPool {
 
   int get count => countries.values.fold(0, (n, l) => n + l.length);
 
+  /// Every config, fastest first.
+  List<PoolEntry> get fastest =>
+      [for (final l in countries.values) ...l]
+        ..sort((a, b) => a.delayMs.compareTo(b.delayMs));
+
   /// Countries by their fastest config.
   List<String> get order {
     int best(String c) => countries[c]!
@@ -354,6 +359,37 @@ class PublicEngine extends ChangeNotifier {
 
   Future<void> disconnect() => _busy(PublicTunnel.stop);
 
+  bool _warmed = false;
+
+  /// Once per start of the app: the saved pool shows at once (it is read
+  /// with the first poll), and when it is empty or older than the engine's
+  /// refresh interval the sources are fetched and tested again in the
+  /// background, so the list fills by itself and nobody has to search.
+  Future<void> warmUp() async {
+    if (_warmed) return;
+    _warmed = true;
+    try {
+      if (!await PublicTunnel.available()) return;
+      final s = await PublicTunnel.status();
+      final saved = await PublicTunnel.pool();
+      pool = saved;
+      _poolAt = DateTime.now();
+      status = s;
+      notifyListeners();
+      final settings = await PublicTunnel.settings();
+      final every = settings['refresh_min'] is num
+          ? (settings['refresh_min']! as num).toInt()
+          : 45;
+      final at = saved.updatedAt;
+      final stale =
+          at == null ||
+          DateTime.now().difference(at) > Duration(minutes: every);
+      if ((saved.count == 0 || stale) && !s.refreshing) await refresh();
+    } on Object {
+      // Offline or no engine: the next refresh is the user's or the timer's.
+    }
+  }
+
   Future<void> refresh() async {
     await PublicTunnel.refresh();
     await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -370,14 +406,23 @@ Map<String, Object?> remotePublicChanges(
   Map<String, Object?> current,
   Set<String> userKeys,
 ) {
+  // An older remote file's values (330 ms, 5 per country, the old list)
+  // stand for "the engine's own", not for a choice.
+  final switchMs = remote.switchMs == RemotePublic.legacySwitchMs
+      ? const RemotePublic().switchMs
+      : remote.switchMs;
+  final perCountry = remote.perCountry == RemotePublic.legacyPerCountry
+      ? const RemotePublic().perCountry
+      : remote.perCountry;
+  final builtIn =
+      listEquals(remote.sources, RemotePublic.defaultSources) ||
+      listEquals(remote.sources, RemotePublic.legacyDefaultSources);
   final want = <String, Object?>{
-    'max_delay_ms': remote.switchMs,
+    'max_delay_ms': switchMs,
     'refresh_min': remote.refreshMin,
-    'per_country': remote.perCountry,
+    'per_country': perCountry,
     // The default list is the engine's built-in one (empty here).
-    'sources': listEquals(remote.sources, RemotePublic.defaultSources)
-        ? const <String>[]
-        : remote.sources,
+    'sources': builtIn ? const <String>[] : remote.sources,
   };
   final changes = <String, Object?>{};
   for (final MapEntry(:key, :value) in want.entries) {

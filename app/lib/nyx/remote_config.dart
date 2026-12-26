@@ -32,13 +32,30 @@ const remoteConfigSchema = 1;
 class RemotePublic {
   const RemotePublic({
     this.sources = defaultSources,
-    this.switchMs = 330,
+    this.switchMs = 200,
     this.refreshMin = 45,
-    this.perCountry = 5,
+    this.perCountry = 8,
   });
 
-  /// Public, community-run subscription lists.
+  /// Public, community-run subscription lists: the engine's built-in ones
+  /// (core/internal/publicbox DefaultSources), which it also fetches from
+  /// their CDN copies and GitHub proxies.
   static const defaultSources = [
+    'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/super-sub.txt',
+    'https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt',
+    'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt',
+    'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt',
+    'https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt',
+    'https://raw.githubusercontent.com/ALIILAPRO/v2rayNG-Config/main/sub.txt',
+    'https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix',
+    'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt',
+    'https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt',
+    'https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub',
+  ];
+
+  /// The list older remote files carry: taken as the built-in one too, so
+  /// such a file does not hold the engine to it.
+  static const legacyDefaultSources = [
     'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge.txt',
     'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt',
     'https://raw.githubusercontent.com/MatinGhanbari/v2ray-configs/main/subscriptions/v2ray/all_sub.txt',
@@ -48,6 +65,10 @@ class RemotePublic {
     'https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt',
     'https://raw.githubusercontent.com/barry-far/V2ray-Config/main/Sub1.txt',
   ];
+
+  /// The switch limit and configs per country older remote files carry:
+  /// taken as "the engine's own" (200 ms, 8), not as a choice.
+  static const legacySwitchMs = 330, legacyPerCountry = 5;
 
   final List<String> sources;
 
@@ -77,9 +98,9 @@ class RemotePublic {
         : const <String>[];
     return RemotePublic(
       sources: sources.isEmpty ? defaultSources : List.unmodifiable(sources),
-      switchMs: pick(j['switch_ms'], 50, 5000, 330),
+      switchMs: pick(j['switch_ms'], 50, 5000, 200),
       refreshMin: pick(j['refresh_min'], 5, 1440, 45),
-      perCountry: pick(j['per_country'], 1, 50, 5),
+      perCountry: pick(j['per_country'], 1, 50, 8),
     );
   }
 }

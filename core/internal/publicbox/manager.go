@@ -330,6 +330,7 @@ func (m *Manager) switchAway(ctx context.Context, country, current string) {
 	m.mu.Lock()
 	candidates := m.pool.Best(country)
 	s := m.settings
+	last := m.lastDelay
 	bad := make(map[string]bool, len(m.recentBad))
 	for u := range m.recentBad {
 		bad[u] = true
@@ -349,8 +350,10 @@ func (m *Manager) switchAway(ctx context.Context, country, current string) {
 			continue
 		}
 		r := Test(ctx, l, s.TestURL, s.timeout(), m.dns.Get(), false)
-		if r.DelayMS <= 0 || r.DelayMS > s.MaxDelayMS*2 {
-			m.markBad(e.URI)
+		if !better(r.DelayMS, last, s.MaxDelayMS) {
+			if r.DelayMS <= 0 {
+				m.markBad(e.URI)
+			}
 			continue
 		}
 		if ctx.Err() != nil {
@@ -369,6 +372,25 @@ func (m *Manager) switchAway(ctx context.Context, country, current string) {
 	m.mu.Unlock()
 }
 
+// better reports whether a candidate that tested at ms is worth switching
+// to from a config whose last test was last (-1: it failed): within the
+// limit, or, when nothing is, clearly (a quarter) faster than the current
+// one. A dead current config takes anything up to three times the limit.
+// This keeps the switch from flapping between two configs that are both a
+// little over the limit.
+func better(ms, last, limit int) bool {
+	switch {
+	case ms <= 0:
+		return false
+	case ms <= limit:
+		return true
+	case last <= 0:
+		return ms <= limit*3
+	default:
+		return ms*4 <= last*3
+	}
+}
+
 func (m *Manager) sources() []Source {
 	s := m.Settings()
 	if len(s.Sources) == 0 {
@@ -376,7 +398,7 @@ func (m *Manager) sources() []Source {
 	}
 	out := make([]Source, 0, len(s.Sources))
 	for _, u := range s.Sources {
-		out = append(out, Source{URL: u, Mirror: mirrorOf(u)})
+		out = append(out, Source{URL: u, Mirrors: mirrorsOf(u)})
 	}
 	return out
 }
@@ -405,7 +427,12 @@ func (m *Manager) Refresh(ctx context.Context) (RefreshReport, error) {
 	if r != nil {
 		f.through = func() *http.Client { return r.HTTPClient(40 * time.Second) }
 	}
-	next, rep := refreshPool(ctx, s, m.sources(), old, f, m.dns.Get())
+	publish := func(p PoolData) {
+		m.mu.Lock()
+		m.pool = p
+		m.mu.Unlock()
+	}
+	next, rep := refreshPool(ctx, s, m.sources(), old, f, m.dns.Get(), publish)
 	m.mu.Lock()
 	m.lastRefresh = time.Now()
 	m.lastReport = &rep

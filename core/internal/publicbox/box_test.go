@@ -171,7 +171,7 @@ func TestManagerSettingsAndPersistence(t *testing.T) {
 	}
 	m2 := NewManager(dir)
 	s := m2.Settings()
-	if s.AutoSwitch || s.MaxDelayMS != 500 || s.CheckIntervalSec != 30 {
+	if s.AutoSwitch || s.MaxDelayMS != 500 || s.CheckIntervalSec != 15 {
 		t.Fatalf("%+v", s)
 	}
 	if err := savePool(dir, PoolData{UpdatedAt: time.Now(), Countries: map[string][]Entry{"DE": {{URI: "x", DelayMS: 9}}}}); err != nil {

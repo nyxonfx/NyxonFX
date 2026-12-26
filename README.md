@@ -53,7 +53,7 @@ Add subscription links or `vless` · `vmess` · `trojan` · `ss` · `hysteria2` 
 <td valign="top">
 
 ### 🛰️ Smart server picking &nbsp;<sup>`coming with the sing-box engine`</sup>
-Public configs gathered automatically, the best one per country, an automatic switch when latency goes over **330 ms**, and a refresh every **45 minutes**. Arrives with the sing-box engine; until then the app says "coming soon" and never pretends to connect.
+Public configs gathered automatically from 10 built-in subscriptions (with CDN mirrors), tested and listed fastest first, an automatic switch when latency stays over **200 ms**, and a refresh every **45 minutes**. Arrives with the sing-box engine; until then the app says "coming soon" and never pretends to connect.
 
 </td>
 <td valign="top">

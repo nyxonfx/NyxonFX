@@ -46,18 +46,21 @@ type Settings struct {
 // DefaultSettings are the engine's own.
 func DefaultSettings() Settings {
 	return Settings{
-		AutoSwitch:       true,
-		CheckIntervalSec: 30,
-		MaxDelayMS:       330,
-		SlowChecks:       2,
-		FailChecks:       3,
-		CooldownSec:      90,
+		AutoSwitch: true,
+		// A config over 200 ms for three checks in a row (45 s), or failing
+		// twice (30 s), is switched away from; at most once a minute, so
+		// the VPN does not flap between two slow configs.
+		CheckIntervalSec: 15,
+		MaxDelayMS:       200,
+		SlowChecks:       3,
+		FailChecks:       2,
+		CooldownSec:      60,
 		RefreshMin:       45,
 		TestURL:          DefaultTestURL,
 		TestTimeoutMS:    6000,
-		Concurrency:      16,
-		MaxTest:          200,
-		PerCountry:       5,
+		Concurrency:      24,
+		MaxTest:          240,
+		PerCountry:       8,
 	}
 }
 

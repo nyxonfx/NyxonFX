@@ -269,9 +269,9 @@ class NyxBridge(private val activity: Activity, messenger: BinaryMessenger) {
 
         /** The launcher aliases in AndroidManifest.xml, one per preset. */
         val ALIASES = listOf(
-            "IconCyan", "IconViolet", "IconGreen", "IconMagenta", "IconGold", "IconIce",
+            "IconNX", "IconCyan", "IconViolet", "IconGreen", "IconMagenta", "IconGold", "IconIce",
             "IconTeal", "IconObsidian",
         )
-        const val DEFAULT_ALIAS = "IconCyan"
+        const val DEFAULT_ALIAS = "IconNX"
     }
 }

@@ -46,7 +46,7 @@ class NyxPrefs extends ChangeNotifier {
 
   /// The launcher icon the user chose (NyxAppIcon's name), or 'auto' to
   /// follow the theme.
-  String appIcon = 'auto';
+  String appIcon = 'nx';
 
   /// The public engine's settings the user changed in Settings; the remote
   /// config's defaults leave these alone.

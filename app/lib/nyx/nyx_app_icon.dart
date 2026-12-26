@@ -11,6 +11,7 @@ import 'nyx_widgets.dart';
 /// The launcher icons: the 3D NFX tiles (tool/nyx/nyx_icons_3d.py), each
 /// an activity-alias in AndroidManifest.xml.
 enum NyxAppIcon {
+  nx('IconNX'),
   cyan('IconCyan'),
   teal('IconTeal'),
   violet('IconViolet'),
@@ -43,6 +44,7 @@ enum NyxAppIcon {
   }
 
   String label(AppLocalizations l) => switch (this) {
+    nx => l.nyxIconNX,
     cyan => l.nyxPresetCyberCyan,
     teal => l.nyxIconTeal,
     violet => l.nyxPresetNeonViolet,

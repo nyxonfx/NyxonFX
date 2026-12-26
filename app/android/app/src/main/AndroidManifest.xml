@@ -58,10 +58,23 @@
         </activity>
         <!-- NyxonFX: the launcher icon follows the theme's color. One alias
              per preset (tool/nyx/nyx_icons.py makes their icons); exactly one
-             is enabled at a time (NyxBridge.setIcon), Cyber Cyan at first. -->
+             is enabled at a time (NyxBridge.setIcon), the NX monogram at first. -->
+        <activity-alias
+            android:name=".IconNX"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_nx"
+            android:roundIcon="@mipmap/ic_launcher_nx"
+            android:label="@string/app_name"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
         <activity-alias
             android:name=".IconCyan"
-            android:enabled="true"
+            android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_cyan"
             android:roundIcon="@mipmap/ic_launcher_cyan"

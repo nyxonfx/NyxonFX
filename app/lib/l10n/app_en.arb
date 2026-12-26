@@ -1954,5 +1954,7 @@
   "nyxGroupApp": "App",
   "nyxGroupData": "Data",
   "nyxAutoSwitchFull": "Auto-switch when full",
-  "nyxTrademarks": "The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)"
+  "nyxTrademarks": "The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)",
+  "nyxIconNX": "NX (main)",
+  "@nyxIconNX": {"description": "NyxonFX"}
 }

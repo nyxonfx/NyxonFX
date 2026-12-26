@@ -16,7 +16,7 @@ class NyxHubMode {
 }
 
 /// The mode hub on the home: one beveled 3D card holding every mode
-/// (Public configs, Firefox 50GB, WireGuard / Proton) side by side as
+/// (Public configs, Firefox 50GB) side by side as
 /// tiles; the card tilts on press and a tap opens that mode's own home.
 class NyxModeHub extends StatelessWidget {
   const NyxModeHub({

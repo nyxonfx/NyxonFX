@@ -3221,7 +3221,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxDataSaverHint =>
-      'سایت‌ها و برنامه‌های ایرانی از VPN عبور نمی‌کنند (کانفیگ‌های عمومی و WireGuard) و حجم داخلی مصرف می‌کنند. به طور پیش‌فرض خاموش است.';
+      'سایت‌ها و برنامه‌های ایرانی از VPN عبور نمی‌کنند (کانفیگ‌های عمومی) و حجم داخلی مصرف می‌کنند. به طور پیش‌فرض خاموش است.';
 
   @override
   String get nyxDataSaverHeavy => 'برنامه‌های پرمصرف پس‌زمینه هم عبور نکنند';

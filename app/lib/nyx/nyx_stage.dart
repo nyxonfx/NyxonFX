@@ -353,11 +353,11 @@ class NyxModeTint extends StatelessWidget {
     this.washColor = NyxModeColors.firefox,
   });
 
-  /// A mode with its own colors is shown (Firefox, WireGuard / Proton).
+  /// A mode with its own colors is shown (Firefox).
   final bool firefox;
 
   /// The mode's colors: the tiles' and rims' tint, and the wash's warm end
-  /// (Firefox: violet and orange; WireGuard: Proton's purples).
+  /// (Firefox: violet and orange).
   final Color tintColor;
   final Color washColor;
 

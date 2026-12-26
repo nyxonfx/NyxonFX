@@ -5733,7 +5733,7 @@ abstract class AppLocalizations {
   /// No description provided for @nyxDataSaverHint.
   ///
   /// In en, this message translates to:
-  /// **'Iranian sites and apps skip the VPN (public configs and WireGuard), so they use domestic data. Off by default.'**
+  /// **'Iranian sites and apps skip the VPN (public configs), so they use domestic data. Off by default.'**
   String get nyxDataSaverHint;
 
   /// No description provided for @nyxDataSaverHeavy.

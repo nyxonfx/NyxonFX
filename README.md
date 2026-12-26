@@ -13,7 +13,7 @@
 # NyxonFX
 
 **A free, open-source VPN for Android, built to stay connected.**<br>
-Firefox's free 50 GB, public configs, Proton and WireGuard import, one neon-glass app.
+Firefox's free 50 GB and public configs, one neon-glass app.
 
 <br>
 
@@ -58,32 +58,26 @@ Public configs gathered automatically, the best one per country, an automatic sw
 </td>
 <td valign="top">
 
-### 🆓 Proton & WireGuard import
-Sign up for Proton VPN's free plan in the in-app browser, then import its config. WireGuard (and OpenVPN) files import and are stored today; the tunnel for them comes with the sing-box engine.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
 ### 💜 VIP: the fastest config
 The quickest config in your list wears the VIP badge, so the best choice is one glance away. It unlocks with a ⭐ on this repository.
 
 </td>
+</tr>
+<tr>
 <td valign="top">
 
 ### 🎨 5 styles · 15 palettes
 **Midnight Teal Glass**, **3D Neon**, **Aurora**, **Obsidian** and **Eclipse** styles; 6 neon presets plus 9 curated palettes; any custom color; **AMOLED** black; **Material You** colors from your wallpaper. The NFX launcher icon follows your theme.
 
 </td>
-</tr>
-<tr>
 <td valign="top">
 
 ### 🇮🇷 Bypass Iran & clean IP scanner
 **Bypass Iran** sends Iranian sites and apps directly, so banking and local services keep working while you are connected. The **clean IP scanner** finds the quickest Cloudflare address on port 443 from your network and can put it into the chosen config.
 
 </td>
+</tr>
+<tr>
 <td valign="top">
 
 ### ⚡ Glitch cyberpunk splash

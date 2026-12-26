@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-/// "Warp Portal", the connect button of the Firefox and WireGuard homes: a
+/// "Warp Portal", the connect button of the Firefox home: a
 /// thick tilted titanium ring with engraved tick marks and a small NX
 /// monogram on its rim, closed by an iris of nine brushed-metal blades.
 ///

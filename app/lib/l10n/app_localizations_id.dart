@@ -3235,7 +3235,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get nyxDataSaverHint =>
-      'Iranian sites and apps skip the VPN (public configs and WireGuard), so they use domestic data. Off by default.';
+      'Iranian sites and apps skip the VPN (public configs), so they use domestic data. Off by default.';
 
   @override
   String get nyxDataSaverHeavy => 'Also bypass heavy background apps';

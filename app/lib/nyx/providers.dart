@@ -83,24 +83,6 @@ final nyxProviders = <VpnProvider>[
     description: (l) => l.nyxProvPublic,
     open: (context, p) => showAddConfigDialog(context, p.configs),
   ),
-  VpnProvider(
-    id: 'proton',
-    name: 'Proton VPN',
-    icon: Icons.shield_moon_rounded,
-    color: NyxModeColors.proton,
-    stage: ProviderStage.works,
-    description: (l) => l.nyxProvProton,
-    open: (context, p) => _openProton(context, p),
-  ),
-  VpnProvider(
-    id: 'wireguard',
-    name: 'WireGuard',
-    icon: Icons.vpn_key_rounded,
-    color: const Color(0xFFFF4D4D),
-    stage: ProviderStage.works,
-    description: (l) => l.nyxProvWireGuard,
-    open: (context, p) => showImportProfile(context, p.profiles),
-  ),
 ];
 
 String stageLabel(AppLocalizations l, ProviderStage s) => switch (s) {
@@ -108,137 +90,6 @@ String stageLabel(AppLocalizations l, ProviderStage s) => switch (s) {
   ProviderStage.importOnly => l.nyxStageImport,
   ProviderStage.comingSoon => l.nyxStageSoon,
 };
-
-/// Proton VPN's free plan: sign up in the in-app browser, then download a
-/// WireGuard file from Proton's downloads page and import it.
-Future<void> _openProton(BuildContext context, ProviderContext p) async {
-  final scope = NyxScope.of(context);
-  await showModalBottomSheet<void>(
-    context: context,
-    backgroundColor: const Color(0xFF0E0B26),
-    isScrollControlled: true,
-    builder: (sheet) => NyxScope(
-      look: scope.look,
-      tint: NyxModeColors.protonLavender,
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-          child: ProtonPanel(sources: p),
-        ),
-      ),
-    ),
-  );
-}
-
-/// Proton VPN's steps in its own purple: sign up, download a WireGuard
-/// file, import it.
-class ProtonPanel extends StatelessWidget {
-  const ProtonPanel({super.key, required this.sources});
-
-  final ProviderContext sources;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    return NyxGlass(
-      skew: -0.04,
-      tilt: false,
-      color: NyxModeColors.proton,
-      bevel: 1,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      NyxModeColors.protonLavender.withValues(alpha: 0.55),
-                      NyxModeColors.proton.withValues(alpha: 0.25),
-                      Colors.black.withValues(alpha: 0.35),
-                    ],
-                  ),
-                  border: Border.all(
-                    color: NyxModeColors.protonLavender.withValues(alpha: 0.6),
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: NyxModeColors.proton.withValues(alpha: 0.5),
-                      blurRadius: 14,
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  Icons.shield_moon_rounded,
-                  color: Colors.white,
-                  size: 22,
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Text(
-                'Proton VPN',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.w700,
-                  color: NyxColors.text,
-                  shadows: [
-                    Shadow(color: NyxModeColors.proton, blurRadius: 14),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 10),
-          Text(
-            l.nyxProtonSteps,
-            style: const TextStyle(color: NyxColors.muted),
-          ),
-          const SizedBox(height: 16),
-          NyxButton(
-            filled: true,
-            color: NyxModeColors.proton,
-            icon: Icons.person_add_alt_1_rounded,
-            label: l.nyxProtonSignUp,
-            onPressed: () => openInAppBrowser(
-              context,
-              'Proton VPN',
-              protonSignupUrl,
-              guide: SignupGuide.proton,
-            ),
-          ),
-          const SizedBox(height: 10),
-          NyxButton(
-            color: NyxModeColors.protonLavender,
-            icon: Icons.download_rounded,
-            label: l.nyxProtonDownloads,
-            onPressed: () => openInAppBrowser(
-              context,
-              'Proton VPN',
-              protonDownloadsUrl,
-              guide: SignupGuide.proton,
-            ),
-          ),
-          const SizedBox(height: 10),
-          NyxButton(
-            color: NyxModeColors.protonLavender,
-            icon: Icons.file_open_outlined,
-            label: l.nyxImportProfile,
-            onPressed: () =>
-                showImportProfile(context, sources.profiles, source: 'proton'),
-          ),
-        ],
-      ),
-    );
-  }
-}
 
 /// A web page in the in-app browser (Android, macOS); elsewhere the
 /// system's browser. The user fills the site's own forms themselves.
@@ -449,7 +300,7 @@ Future<void> showImportProfile(
   );
 }
 
-/// The free VPN sources, and the WireGuard profiles imported.
+/// The free VPN sources: Foxy Fast (Firefox 50GB) and public configs.
 class ProvidersSection extends StatelessWidget {
   const ProvidersSection({super.key, required this.sources});
 
@@ -458,9 +309,8 @@ class ProvidersSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return ListenableBuilder(
-      listenable: sources.profiles,
-      builder: (context, _) => Column(
+    return Builder(
+      builder: (context) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
@@ -486,32 +336,6 @@ class ProvidersSection extends StatelessWidget {
               ),
             ),
           ),
-          if (_wireguard(sources.profiles).isNotEmpty) ...[
-            const SizedBox(height: 14),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-              child: Text(
-                l.nyxProfiles,
-                style: const TextStyle(
-                  color: NyxColors.text,
-                  fontWeight: FontWeight.w700,
-                  fontSize: 17,
-                ),
-              ),
-            ),
-            for (final p in _wireguard(sources.profiles))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: _protonTint(
-                  context,
-                  p.source == 'proton',
-                  _ProfileTile(
-                    profile: p,
-                    onDelete: () => sources.profiles.remove(p),
-                  ),
-                ),
-              ),
-          ],
           const SizedBox(height: 16),
         ],
       ),
@@ -519,103 +343,7 @@ class ProvidersSection extends StatelessWidget {
   }
 }
 
-/// Proton's own purple below [child] when [on].
-Widget _protonTint(BuildContext context, bool on, Widget child) => on
-    ? NyxScope(
-        look: NyxScope.of(context).look,
-        tint: NyxModeColors.proton,
-        child: child,
-      )
-    : child;
-
-/// A saved WireGuard profile as a server row, like the home's: its
-/// country's flag, the name, the kind and country, and "coming soon".
-class _ProfileTile extends StatelessWidget {
-  const _ProfileTile({required this.profile, required this.onDelete});
-
-  final TunnelProfile profile;
-  final VoidCallback onDelete;
-
-  @override
-  Widget build(BuildContext context) {
-    final l = AppLocalizations.of(context);
-    final accent = NyxScope.of(context).accent;
-    final p = profile;
-    final country = configCountry(p.name, p.host);
-    final proton = p.source == 'proton';
-    return NyxGlass(
-      skew: -0.1,
-      tilt: false,
-      glow: proton ? 0.7 : 0.35,
-      bevel: proton ? 0.6 : 0,
-      padding: const EdgeInsets.fromLTRB(14, 10, 4, 10),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 40,
-            height: 40,
-            child: Center(
-              child: country == null
-                  ? Icon(
-                      proton
-                          ? Icons.shield_moon_rounded
-                          : Icons.vpn_key_rounded,
-                      color: proton ? NyxModeColors.protonLavender : accent,
-                    )
-                  : CountryFlag(code: country, width: 36),
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  p.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: NyxColors.text,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                Text(
-                  [
-                    if (country != null) countryName(l, country),
-                    p.kind.label,
-                    l.nyxTunnelSoon,
-                  ].join(' · '),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: NyxColors.muted,
-                    fontSize: 12.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          IconButton(
-            tooltip: l.nyxDelete,
-            icon: const Icon(
-              Icons.delete_outline_rounded,
-              color: NyxColors.muted,
-            ),
-            onPressed: onDelete,
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The saved profiles the app shows: WireGuard only (an OpenVPN file saved
-/// by an earlier version stays in the file but is not listed).
-List<TunnelProfile> _wireguard(TunnelProfileStore store) => [
-  for (final p in store.profiles)
-    if (p.kind == ProfileKind.wireguard) p,
-];
-
+/// One source: its icon, name, what it does and how far it goes.
 class _ProviderCard extends StatelessWidget {
   const _ProviderCard({required this.provider, required this.onTap});
 
@@ -637,7 +365,6 @@ class _ProviderCard extends StatelessWidget {
         tilt: false,
         color: provider.color,
         glow: 0.6,
-        bevel: provider.id == 'proton' ? 1 : 0,
         onTap: onTap,
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
         child: Column(
@@ -645,9 +372,7 @@ class _ProviderCard extends StatelessWidget {
           children: [
             Icon(
               provider.icon,
-              color: provider.id == 'proton'
-                  ? NyxModeColors.protonLavender
-                  : provider.color,
+              color: provider.color,
               size: 26,
               shadows: [
                 Shadow(

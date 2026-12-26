@@ -28,7 +28,6 @@ import 'public_configs_ui.dart';
 import 'public_tunnel.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
-import 'wireguard_home.dart';
 import 'config_badges.dart';
 import 'nyx_tools.dart';
 import 'themes_page.dart';
@@ -67,8 +66,8 @@ class _NyxShellState extends State<NyxShell> {
 
   int _tab = 0;
 
-  /// The home page's mode: 0 Public Configs, 1 Firefox 50GB, 2 WireGuard /
-  /// Proton (the mode hub).
+  /// The home page's mode: 0 Public Configs, 1 Firefox 50GB (the mode
+  /// hub).
   int _mode = 1;
   PublicConfigStore? _store;
   TunnelProfileStore? _profiles;
@@ -355,12 +354,8 @@ class _NyxShellState extends State<NyxShell> {
         ),
         bottomNavigationBar: NyxModeTint(
           firefox: _tab == 0 && _mode != 0,
-          tintColor: _mode == 2
-              ? NyxModeColors.proton
-              : NyxModeColors.firefoxViolet,
-          washColor: _mode == 2
-              ? NyxModeColors.protonLavender
-              : NyxModeColors.firefox,
+          tintColor: NyxModeColors.firefoxViolet,
+          washColor: NyxModeColors.firefox,
           wash: false,
           child: NyxNavBar(
             tiles: _tab == 0 && _mode == 1,
@@ -394,12 +389,8 @@ class _NyxShellState extends State<NyxShell> {
     return RepaintBoundary(
       child: NyxModeTint(
         firefox: mode != 0,
-        tintColor: mode == 2
-            ? NyxModeColors.proton
-            : NyxModeColors.firefoxViolet,
-        washColor: mode == 2
-            ? NyxModeColors.protonLavender
-            : NyxModeColors.firefox,
+        tintColor: NyxModeColors.firefoxViolet,
+        washColor: NyxModeColors.firefox,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
           children: [
@@ -426,11 +417,6 @@ class _NyxShellState extends State<NyxShell> {
                     NyxModeColors.firefox,
                     art: (size, _) => NyxFoxGlobeMark(size: size * 1.1),
                   ),
-                  const NyxHubMode(
-                    Icons.shield_moon_rounded,
-                    'WireGuard / Proton',
-                    NyxModeColors.proton,
-                  ),
                 ],
                 onChanged: (i) => setState(() => _mode = i),
               ),
@@ -443,11 +429,6 @@ class _NyxShellState extends State<NyxShell> {
                       key: const ValueKey('public'),
                       store: store,
                       onOpenConfigs: () => setState(() => _tab = 1),
-                    )
-                  : mode == 2 && _profiles != null
-                  ? WireGuardHome(
-                      key: const ValueKey('wireguard'),
-                      profiles: _profiles!,
                     )
                   : widget.noCore != null
                   ? SizedBox(

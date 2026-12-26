@@ -1897,7 +1897,7 @@
   "nyxSignedIn": "Signed in",
   "@nyxSignedIn": {"description": "NyxonFX"},
   "nyxDataSaver": "Data Saver",
-  "nyxDataSaverHint": "Iranian sites and apps skip the VPN (public configs and WireGuard), so they use domestic data. Off by default.",
+  "nyxDataSaverHint": "Iranian sites and apps skip the VPN (public configs), so they use domestic data. Off by default.",
   "nyxDataSaverHeavy": "Also bypass heavy background apps",
   "nyxDataSaverHeavyHint": "Play Store updates and photo backup go around the VPN. Applies the next time you connect.",
   "nyxDataSaverOn": "Data Saver on",

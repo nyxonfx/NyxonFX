@@ -522,7 +522,9 @@ class PublicHome extends StatelessWidget {
             // Data Saver's usage: domestic vs international (Android).
             if (engine.available) const DataSaverCard(),
             const SizedBox(height: 16),
-            if (engine.available) ...[
+            // Connected: only the status, the server and the list; the
+            // choices that do not apply while connected are hidden.
+            if (engine.available && !connected && !busy) ...[
               NyxButton(
                 icon: Icons.auto_awesome_rounded,
                 label: l.nyxPublicAuto,
@@ -533,7 +535,7 @@ class PublicHome extends StatelessWidget {
               ),
               const SizedBox(height: 10),
             ],
-            if (shown.isEmpty)
+            if (shown.isEmpty && !connected)
               NyxGlass(
                 skew: -0.08,
                 tilt: false,
@@ -571,37 +573,41 @@ class PublicHome extends StatelessWidget {
                   child: Text(l.nyxAllConfigs(store.configs.length)),
                 ),
               ),
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                Expanded(
-                  child: NyxButton(
-                    icon: Icons.sync_rounded,
-                    label: l.nyxUpdateSubscription,
-                    onPressed:
-                        store.subscriptions.isEmpty || store.updating.isNotEmpty
-                        ? null
-                        : () => _updateAll(context),
+            if (!connected && !busy) ...[
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Expanded(
+                    child: NyxButton(
+                      icon: Icons.sync_rounded,
+                      label: l.nyxUpdateSubscription,
+                      onPressed:
+                          store.subscriptions.isEmpty ||
+                              store.updating.isNotEmpty
+                          ? null
+                          : () => _updateAll(context),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: NyxButton(
-                    icon: Icons.network_ping_rounded,
-                    label: l.nyxTestAllPings,
-                    onPressed: store.configs.isEmpty || store.pinging.isNotEmpty
-                        ? null
-                        : store.pingAll,
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: NyxButton(
+                      icon: Icons.network_ping_rounded,
+                      label: l.nyxTestAllPings,
+                      onPressed:
+                          store.configs.isEmpty || store.pinging.isNotEmpty
+                          ? null
+                          : store.pingAll,
+                    ),
                   ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            NyxButton(
-              icon: Icons.add_link_rounded,
-              label: l.nyxAddConfig,
-              onPressed: () => showAddConfigDialog(context, store),
-            ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              NyxButton(
+                icon: Icons.add_link_rounded,
+                label: l.nyxAddConfig,
+                onPressed: () => showAddConfigDialog(context, store),
+              ),
+            ],
             if (engine.available) ...[
               const SizedBox(height: 16),
               const PublicPoolSection(),

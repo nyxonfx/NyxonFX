@@ -25,17 +25,12 @@ class FirefoxHome extends StatelessWidget {
     required this.settings,
     required this.onOpenAccounts,
     required this.onOpenServers,
-    required this.onOpenClassic,
   });
 
   final CoreController core;
   final AppSettings settings;
   final VoidCallback onOpenAccounts;
   final VoidCallback onOpenServers;
-
-  /// The upstream home page, with everything it shows (WARP, the exit, the
-  /// connection test).
-  final VoidCallback onOpenClassic;
 
   @override
   Widget build(BuildContext context) {
@@ -92,43 +87,49 @@ class FirefoxHome extends StatelessWidget {
               ],
             ),
           ),
-        const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              flex: 3,
-              child: NyxButton(
-                filled: true,
-                color: NyxColors.firefoxViolet,
-                icon: Icons.person_add_alt_1_rounded,
-                label: l.nyxCreateFirefoxAccount,
-                onPressed: () =>
-                    openFirefoxAccountBrowser(context, core, signUp: true),
+        // Signing up or in is for before connecting: hidden while on.
+        if (!on) ...[
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                flex: 3,
+                child: NyxButton(
+                  filled: true,
+                  color: NyxColors.firefoxViolet,
+                  icon: Icons.person_add_alt_1_rounded,
+                  label: l.nyxCreateFirefoxAccount,
+                  onPressed: () =>
+                      openFirefoxAccountBrowser(context, core, signUp: true),
+                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              flex: 2,
-              child: NyxButton(
-                icon: Icons.login_rounded,
-                label: l.nyxSignIn,
-                onPressed: () => openFirefoxAccountBrowser(context, core),
+              const SizedBox(width: 10),
+              Expanded(
+                flex: 2,
+                child: NyxButton(
+                  icon: Icons.login_rounded,
+                  label: l.nyxSignIn,
+                  onPressed: () => openFirefoxAccountBrowser(context, core),
+                ),
               ),
-            ),
-          ],
-        ),
-        const Center(
-          child: SignupGuideButton(guide: SignupGuide.mozilla, compact: false),
-        ),
-        if (browserSignInSupported)
-          Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Text(
-              l.nyxOpensInAppBrowser,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+            ],
+          ),
+          const Center(
+            child: SignupGuideButton(
+              guide: SignupGuide.mozilla,
+              compact: false,
             ),
           ),
+          if (browserSignInSupported)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                l.nyxOpensInAppBrowser,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+              ),
+            ),
+        ],
         const SizedBox(height: 12),
         _AccountsCard(
           core: core,
@@ -256,14 +257,6 @@ class FirefoxHome extends StatelessWidget {
               ),
             ),
           ],
-        ),
-        const SizedBox(height: 10),
-        Center(
-          child: TextButton.icon(
-            onPressed: onOpenClassic,
-            icon: const Icon(Icons.dashboard_customize_outlined, size: 18),
-            label: Text(l.nyxClassicDashboard),
-          ),
         ),
       ],
     );

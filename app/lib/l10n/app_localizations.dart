@@ -6101,6 +6101,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Blur and the moving background apply with Full effects on.'**
   String get nyxEffectsOnlyFull;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get nyxSecAdvanced;
 }
 
 class _AppLocalizationsDelegate

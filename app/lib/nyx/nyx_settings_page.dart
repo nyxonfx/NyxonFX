@@ -47,11 +47,16 @@ class NyxSettingsPage extends StatefulWidget {
     required this.core,
     required this.settings,
     required this.store,
+    this.onOpenClassic,
   });
 
   final CoreController core;
   final AppSettings settings;
   final PublicConfigStore store;
+
+  /// Opens the classic dashboard (WARP, the exit, the connection test):
+  /// Settings › Advanced, no longer on Home.
+  final VoidCallback? onOpenClassic;
 
   /// Shows the Android-only rows elsewhere (previews and tests).
   @visibleForTesting
@@ -895,6 +900,19 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 title: l.nyxClearCache,
                 onTap: _clearCache,
               ),
+            ],
+          ),
+          NyxAccordion(
+            icon: Icons.tune_rounded,
+            title: l.nyxSecAdvanced,
+            color: NyxSectionColors.network,
+            children: [
+              if (widget.onOpenClassic != null)
+                NyxRow(
+                  icon: Icons.dashboard_customize_outlined,
+                  title: l.nyxClassicDashboard,
+                  onTap: widget.onOpenClassic,
+                ),
               NyxRow(
                 icon: Icons.tune_rounded,
                 title: l.nyxAdvanced,
@@ -917,6 +935,15 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                       settings: settings,
                     ),
                   ),
+                ),
+              ),
+              NyxRow(
+                icon: Icons.speed_rounded,
+                title: l.nyxFullEffects,
+                subtitle: l.nyxFullEffectsHint,
+                toggle: settings.look.fullEffects,
+                onToggle: (v) => settings.update(
+                  look: settings.look.copyWith(fullEffects: v),
                 ),
               ),
             ],

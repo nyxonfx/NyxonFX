@@ -73,6 +73,20 @@ class _NyxShellState extends State<NyxShell> {
   PublicConfigStore? _store;
   TunnelProfileStore? _profiles;
 
+  /// The mode that is connected (0 public, 1 Firefox), or null: while one
+  /// is, Home shows only that mode, without the mode switch.
+  final _connectedMode = ValueNotifier<int?>(null);
+
+  void _syncConnected() {
+    final public = PublicEngine.instance.status;
+    final int? mode = public.connected || public.starting
+        ? 0
+        : (widget.core.status?.proxyOn ?? false)
+        ? 1
+        : null;
+    if (_connectedMode.value != mode) _connectedMode.value = mode;
+  }
+
   /// Settings › Auto-update: subscriptions are fetched again on this timer
   /// while the app runs (in the foreground or the background with its
   /// process alive); there is no background job when Android stops it.
@@ -100,6 +114,8 @@ class _NyxShellState extends State<NyxShell> {
     super.initState();
     AndroidCore.homeRequests.addListener(_openHome);
     widget.core.addListener(_maybeAutoConnect);
+    widget.core.addListener(_syncConnected);
+    PublicEngine.instance.addListener(_syncConnected);
     RemoteConfig.instance.addListener(_remoteNotice);
     RemoteConfig.instance.addListener(_remotePublic);
     // The wallpaper's color for Themes › Dynamic color (Android 12+).
@@ -173,6 +189,9 @@ class _NyxShellState extends State<NyxShell> {
   void dispose() {
     AndroidCore.homeRequests.removeListener(_openHome);
     widget.core.removeListener(_maybeAutoConnect);
+    widget.core.removeListener(_syncConnected);
+    PublicEngine.instance.removeListener(_syncConnected);
+    _connectedMode.dispose();
     RemoteConfig.instance.removeListener(_remoteNotice);
     RemoteConfig.instance.removeListener(_remotePublic);
     _store?.dispose();
@@ -303,6 +322,7 @@ class _NyxShellState extends State<NyxShell> {
               core: widget.core,
               settings: settings,
               store: store,
+              onOpenClassic: _openClassic,
             ),
           ),
         ),
@@ -353,17 +373,31 @@ class _NyxShellState extends State<NyxShell> {
     );
   }
 
-  Widget _home(BuildContext context, PublicConfigStore store) {
+  Widget _home(BuildContext context, PublicConfigStore store) =>
+      ValueListenableBuilder<int?>(
+        valueListenable: _connectedMode,
+        builder: (context, connected, _) => _homeFor(context, store, connected),
+      );
+
+  /// Home. While a mode is connected ([connected]) it shows only that
+  /// mode's status, server, speed and list: the mode switch and what
+  /// cannot change while connected are hidden.
+  Widget _homeFor(
+    BuildContext context,
+    PublicConfigStore store,
+    int? connected,
+  ) {
     final l = AppLocalizations.of(context);
+    final mode = connected ?? _mode;
     // Only the Firefox half follows the core's polls (every 2 s): the
     // header, the mode switch and the public half are not rebuilt by them.
     return RepaintBoundary(
       child: NyxModeTint(
-        firefox: _mode != 0,
-        tintColor: _mode == 2
+        firefox: mode != 0,
+        tintColor: mode == 2
             ? NyxModeColors.proton
             : NyxModeColors.firefoxViolet,
-        washColor: _mode == 2
+        washColor: mode == 2
             ? NyxModeColors.protonLavender
             : NyxModeColors.firefox,
         child: ListView(
@@ -371,44 +405,46 @@ class _NyxShellState extends State<NyxShell> {
           children: [
             NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
             const SizedBox(height: 16),
-            NyxModeHub(
-              index: _mode,
-              modes: [
-                NyxHubMode(
-                  Icons.hub_rounded,
-                  l.nyxPublicConfigs,
-                  NyxScope.of(context).look.accent,
-                  art: (size, selected) => NyxNXMark(
-                    size: size,
-                    color: selected
-                        ? const Color(0xFF0B2A3A)
-                        : NyxScope.of(context).look.accent,
+            if (connected == null) ...[
+              NyxModeHub(
+                index: mode,
+                modes: [
+                  NyxHubMode(
+                    Icons.hub_rounded,
+                    l.nyxPublicConfigs,
+                    NyxScope.of(context).look.accent,
+                    art: (size, selected) => NyxNXMark(
+                      size: size,
+                      color: selected
+                          ? const Color(0xFF0B2A3A)
+                          : NyxScope.of(context).look.accent,
+                    ),
                   ),
-                ),
-                NyxHubMode(
-                  Icons.local_fire_department_rounded,
-                  l.nyxFirefox50,
-                  NyxModeColors.firefox,
-                  art: (size, _) => NyxFoxGlobeMark(size: size * 1.1),
-                ),
-                const NyxHubMode(
-                  Icons.shield_moon_rounded,
-                  'WireGuard / Proton',
-                  NyxModeColors.proton,
-                ),
-              ],
-              onChanged: (i) => setState(() => _mode = i),
-            ),
-            const SizedBox(height: 10),
+                  NyxHubMode(
+                    Icons.local_fire_department_rounded,
+                    l.nyxFirefox50,
+                    NyxModeColors.firefox,
+                    art: (size, _) => NyxFoxGlobeMark(size: size * 1.1),
+                  ),
+                  const NyxHubMode(
+                    Icons.shield_moon_rounded,
+                    'WireGuard / Proton',
+                    NyxModeColors.proton,
+                  ),
+                ],
+                onChanged: (i) => setState(() => _mode = i),
+              ),
+              const SizedBox(height: 10),
+            ],
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 250),
-              child: _mode == 0
+              child: mode == 0
                   ? PublicHome(
                       key: const ValueKey('public'),
                       store: store,
                       onOpenConfigs: () => setState(() => _tab = 1),
                     )
-                  : _mode == 2 && _profiles != null
+                  : mode == 2 && _profiles != null
                   ? WireGuardHome(
                       key: const ValueKey('wireguard'),
                       profiles: _profiles!,
@@ -427,7 +463,6 @@ class _NyxShellState extends State<NyxShell> {
                         settings: widget.settings,
                         onOpenAccounts: _openAccounts,
                         onOpenServers: _openServers,
-                        onOpenClassic: _openClassic,
                       ),
                     ),
             ),

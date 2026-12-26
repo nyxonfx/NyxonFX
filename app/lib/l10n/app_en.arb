@@ -1962,5 +1962,7 @@
   "nyxFullEffectsHint": "Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.",
   "@nyxFullEffectsHint": {"description": "NyxonFX"},
   "nyxEffectsOnlyFull": "Blur and the moving background apply with Full effects on.",
-  "@nyxEffectsOnlyFull": {"description": "NyxonFX"}
+  "@nyxEffectsOnlyFull": {"description": "NyxonFX"},
+  "nyxSecAdvanced": "Advanced",
+  "@nyxSecAdvanced": {"description": "NyxonFX"}
 }

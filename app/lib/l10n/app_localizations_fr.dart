@@ -3458,4 +3458,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get nyxEffectsOnlyFull =>
       'Blur and the moving background apply with Full effects on.';
+
+  @override
+  String get nyxSecAdvanced => 'Advanced';
 }

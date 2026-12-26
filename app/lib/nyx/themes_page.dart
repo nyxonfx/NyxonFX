@@ -375,136 +375,136 @@ class _PreviewCard extends StatelessWidget {
       // Painted once and kept: nothing in it moves.
       child: RepaintBoundary(
         child: Container(
-        height: 236,
-        decoration: BoxDecoration(
-          borderRadius: radius,
-          border: Border.all(color: accent.withValues(alpha: 0.55)),
-          boxShadow: [
-            BoxShadow(
-              color: accent.withValues(alpha: 0.25 * style.glow),
-              blurRadius: 24,
-              spreadRadius: -4,
-            ),
-          ],
-        ),
-        child: ClipRRect(
-          borderRadius: radius,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              CustomPaint(
-                painter: NyxSkyPainter(
-                  backdrop: style.backdrop,
-                  accent: accent,
-                  partner: style.partner,
-                  amoled: look.amoled,
-                  t: 0.3,
-                ),
+          height: 236,
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(color: accent.withValues(alpha: 0.55)),
+            boxShadow: [
+              BoxShadow(
+                color: accent.withValues(alpha: 0.25 * style.glow),
+                blurRadius: 24,
+                spreadRadius: -4,
               ),
-              Padding(
-                padding: const EdgeInsets.all(14),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 11,
-                      child: IgnorePointer(
-                        child: NyxGlass(
-                          skew: -0.08,
-                          tilt: false,
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 10,
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const NyxWordmark(size: 15),
-                              const SizedBox(height: 4),
-                              // A still icon: the preview never animates.
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 10,
-                                ),
-                                child: Container(
-                                  width: 64,
-                                  height: 64,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: radius,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                CustomPaint(
+                  painter: NyxSkyPainter(
+                    backdrop: style.backdrop,
+                    accent: accent,
+                    partner: style.partner,
+                    amoled: look.amoled,
+                    t: 0.3,
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 11,
+                        child: IgnorePointer(
+                          child: NyxGlass(
+                            skew: -0.08,
+                            tilt: false,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 10,
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                const NyxWordmark(size: 15),
+                                const SizedBox(height: 4),
+                                // A still icon: the preview never animates.
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 10,
+                                  ),
+                                  child: Container(
+                                    width: 64,
+                                    height: 64,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      border: Border.all(
+                                        color: NyxColors.good,
+                                        width: 2,
+                                      ),
+                                      color: NyxColors.good.withValues(
+                                        alpha: 0.12,
+                                      ),
+                                    ),
+                                    child: const Icon(
+                                      Icons.power_settings_new_rounded,
                                       color: NyxColors.good,
-                                      width: 2,
-                                    ),
-                                    color: NyxColors.good.withValues(
-                                      alpha: 0.12,
+                                      size: 34,
                                     ),
                                   ),
-                                  child: const Icon(
-                                    Icons.power_settings_new_rounded,
-                                    color: NyxColors.good,
-                                    size: 34,
+                                ),
+                                Text(
+                                  l.nyxPreviewProtected,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(
+                                    color: NyxColors.text,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 14,
                                   ),
-                                ),
-                              ),
-                              Text(
-                                l.nyxPreviewProtected,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: NyxColors.text,
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 14,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      flex: 9,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const NyxLogo(size: 76),
-                          const SizedBox(height: 10),
-                          Text(
-                            styleName(l, style),
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            style: TextStyle(
-                              color: accent,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 14.5,
-                              shadows: [
-                                Shadow(
-                                  color: accent.withValues(alpha: 0.6),
-                                  blurRadius: 10,
                                 ),
                               ],
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          Text(
-                            iconNote,
-                            textAlign: TextAlign.center,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: NyxColors.muted,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 12),
+                      Expanded(
+                        flex: 9,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const NyxLogo(size: 76),
+                            const SizedBox(height: 10),
+                            Text(
+                              styleName(l, style),
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              style: TextStyle(
+                                color: accent,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 14.5,
+                                shadows: [
+                                  Shadow(
+                                    color: accent.withValues(alpha: 0.6),
+                                    blurRadius: 10,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              iconNote,
+                              textAlign: TextAlign.center,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: NyxColors.muted,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
       ),
     );
   }

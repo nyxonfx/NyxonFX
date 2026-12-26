@@ -3423,4 +3423,7 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nyxEffectsOnlyFull =>
       'تاری و پس‌زمینه متحرک فقط با روشن بودن جلوه‌های کامل اعمال می‌شوند.';
+
+  @override
+  String get nyxSecAdvanced => 'پیشرفته';
 }

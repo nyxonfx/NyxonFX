@@ -30,11 +30,14 @@ var (
 	publicTunFile string
 )
 
+// errNoPublicInit is the error before PublicInit.
+var errNoPublicInit = errors.New("public configs: PublicInit was not called")
+
 func publicEngine() (*publicbox.Manager, error) {
 	publicMu.Lock()
 	defer publicMu.Unlock()
 	if publicManager == nil {
-		return nil, errors.New("public configs: PublicInit was not called")
+		return nil, errNoPublicInit
 	}
 	return publicManager, nil
 }
@@ -55,6 +58,7 @@ func PublicInit(dataDir, dnsServers string) error {
 		publicDir = dataDir
 		publicTunFile = filepath.Join(dataDir, "public-tun2socks.yml")
 		publicManager = publicbox.NewManager(dataDir)
+		saverSetup(dataDir) // NyxonFX Data Saver (saver.go)
 	}
 	var list []string
 	for _, s := range strings.Split(dnsServers, ",") {
@@ -291,3 +295,18 @@ func PublicRefresh() error {
 	}()
 	return nil
 }
+
+// PublicWireGuardLink reads a WireGuard .conf (Proton VPN, Windscribe,
+// WARP) and answers its link (wg://...), which PublicStart, PublicTest and
+// the app's list take like any other config. name is shown for it (the
+// file's name; empty: its server).
+func PublicWireGuardLink(conf, name string) (string, error) {
+	l, err := publicbox.WireGuardLink(conf, name)
+	if err != nil {
+		return "", err
+	}
+	return l.URI, nil
+}
+
+// PublicWireGuardSupported reports whether this build runs WireGuard.
+func PublicWireGuardSupported() bool { return publicbox.WireGuardSupported }

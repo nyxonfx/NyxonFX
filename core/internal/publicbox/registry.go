@@ -42,6 +42,9 @@ func boxContext(ctx context.Context) context.Context {
 	transport.RegisterUDP(dnsTransports)
 	transport.RegisterTCP(dnsTransports)
 
-	return box.Context(ctx, in, out, endpoint.NewRegistry(), dnsTransports,
+	endpoints := endpoint.NewRegistry()
+	registerEndpoints(endpoints) // WireGuard with the with_gvisor tag
+
+	return box.Context(ctx, in, out, endpoints, dnsTransports,
 		service.NewRegistry(), certificate.NewRegistry())
 }

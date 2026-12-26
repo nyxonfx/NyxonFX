@@ -100,7 +100,7 @@ jobs:
           go test -tags with_gvisor ./internal/tunstack/
           # NyxonFX's public configs engine as the Android build has it.
           go vet -tags "with_quic with_utls with_gvisor" ./internal/publicbox/ ./mobile/
-          go test -tags "with_quic with_utls with_gvisor" ./internal/publicbox/ ./mobile/
+          go test -tags "with_quic with_utls with_gvisor" ./internal/publicbox/ ./internal/saver/ ./mobile/
       - uses: actions/setup-node@v7
         with:
           node-version: 24

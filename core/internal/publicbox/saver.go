@@ -9,6 +9,7 @@ package publicbox
 
 import (
 	"context"
+	"errors"
 	"net"
 	"sync/atomic"
 
@@ -16,6 +17,7 @@ import (
 	"github.com/sagernet/sing-box/adapter"
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/bufio"
+	M "github.com/sagernet/sing/common/metadata"
 	N "github.com/sagernet/sing/common/network"
 )
 
@@ -121,3 +123,23 @@ func FreePort() (int, error) { return freePort() }
 
 // RandomToken is a random token of n bytes, in text.
 func RandomToken(n int) string { return randomToken(n) }
+
+// DialContext connects to addr ("host:port") through the running config.
+func (r *Runner) DialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+	d := r.dialer()
+	if d == nil {
+		return nil, errors.New("not running")
+	}
+	return d.DialContext(ctx, network, M.ParseSocksaddr(addr))
+}
+
+// DialContext connects to addr through the config the VPN runs now.
+func (m *Manager) DialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+	m.mu.Lock()
+	r := m.runner
+	m.mu.Unlock()
+	if r == nil {
+		return nil, errors.New("not running")
+	}
+	return r.DialContext(ctx, network, addr)
+}

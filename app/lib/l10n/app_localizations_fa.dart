@@ -2993,6 +2993,19 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxReportEmailHint => 'گزارش کپی شد: آن را در ایمیل بچسبانید.';
 
   @override
+  String get nyxReportSendTo => 'گزارش را برای پشتیبانی بفرستید';
+
+  @override
+  String nyxReportTelegram(String id) {
+    return 'تلگرام: $id';
+  }
+
+  @override
+  String nyxReportGmail(String address) {
+    return 'جیمیل: $address';
+  }
+
+  @override
   String get nyxTrust => 'اعتماد و حریم خصوصی';
 
   @override

@@ -5319,6 +5319,24 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'Send the report to support'**
+  String get nyxReportSendTo;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram: {id}'**
+  String nyxReportTelegram(String id);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Gmail: {address}'**
+  String nyxReportGmail(String address);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Trust & privacy'**
   String get nyxTrust;
 

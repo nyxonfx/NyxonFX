@@ -171,6 +171,19 @@ Future<void> showErrorReport(BuildContext context, CoreController core) async {
                 ),
               ),
             ),
+            const SizedBox(height: 12),
+            Text(
+              l.nyxReportSendTo,
+              style: const TextStyle(
+                color: NyxColors.text,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            const SizedBox(height: 8),
+            ReportContacts(
+              onTelegram: () => Navigator.of(dialog).pop('telegram'),
+              onEmail: () => Navigator.of(dialog).pop('email'),
+            ),
           ],
         ),
       ),
@@ -187,10 +200,6 @@ Future<void> showErrorReport(BuildContext context, CoreController core) async {
         TextButton(
           onPressed: () => Navigator.of(dialog).pop('copy'),
           child: Text(l.nyxReportCopy),
-        ),
-        FilledButton(
-          onPressed: () => Navigator.of(dialog).pop('email'),
-          child: Text(l.nyxReportEmail),
         ),
       ],
     ),
@@ -209,10 +218,72 @@ Future<void> showErrorReport(BuildContext context, CoreController core) async {
       } on Exception catch (e) {
         messenger.showSnackBar(SnackBar(content: Text('$e')));
       }
+    case 'telegram':
+      await Clipboard.setData(ClipboardData(text: report));
+      messenger.showSnackBar(SnackBar(content: Text(l.nyxReportCopied)));
+      if (context.mounted) await NyxSupport.openTelegram(context);
     case 'email':
       await Clipboard.setData(ClipboardData(text: report));
       messenger.showSnackBar(SnackBar(content: Text(l.nyxReportEmailHint)));
       if (context.mounted) await NyxSupport.openEmail(context);
+  }
+}
+
+/// The support contacts under the error report: Telegram first, as the
+/// filled button, and Gmail under it.
+class ReportContacts extends StatelessWidget {
+  const ReportContacts({
+    super.key,
+    required this.onTelegram,
+    required this.onEmail,
+  });
+
+  final VoidCallback onTelegram;
+  final VoidCallback onEmail;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    const shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(12)),
+    );
+    const pad = EdgeInsets.symmetric(horizontal: 14, vertical: 12);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton.icon(
+          style: FilledButton.styleFrom(
+            backgroundColor: NyxColors.telegram,
+            foregroundColor: Colors.white,
+            alignment: AlignmentDirectional.centerStart,
+            padding: pad,
+            shape: shape,
+          ),
+          onPressed: onTelegram,
+          icon: const Icon(Icons.send_rounded, size: 18),
+          label: Text(
+            l.nyxReportTelegram('\u2066@${NyxSupport.telegram}\u2069'),
+          ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          style: OutlinedButton.styleFrom(
+            foregroundColor: NyxColors.text,
+            side: BorderSide(color: NyxColors.gmail.withValues(alpha: 0.7)),
+            alignment: AlignmentDirectional.centerStart,
+            padding: pad,
+            shape: shape,
+          ),
+          onPressed: onEmail,
+          icon: const Icon(
+            Icons.mail_rounded,
+            size: 18,
+            color: NyxColors.gmail,
+          ),
+          label: Text(l.nyxReportGmail('\u2066${NyxSupport.email}\u2069')),
+        ),
+      ],
+    );
   }
 }
 

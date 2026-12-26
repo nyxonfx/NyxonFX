@@ -883,7 +883,10 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
               NyxRow(
                 icon: Icons.bug_report_outlined,
                 title: l.nyxErrorReport,
-                subtitle: l.nyxErrorReportHint,
+                subtitle:
+                    '${l.nyxErrorReportHint}\n'
+                    '${l.nyxReportTelegram('\u2066@${NyxSupport.telegram}\u2069')}\n'
+                    '${l.nyxReportGmail('\u2066${NyxSupport.email}\u2069')}',
                 onTap: () => showErrorReport(context, core),
               ),
               NyxSubHeader(l.nyxSubMaintenance),

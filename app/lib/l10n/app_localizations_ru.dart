@@ -3024,6 +3024,19 @@ class AppLocalizationsRu extends AppLocalizations {
       'The report is copied: paste it into the email.';
 
   @override
+  String get nyxReportSendTo => 'Send the report to support';
+
+  @override
+  String nyxReportTelegram(String id) {
+    return 'Telegram: $id';
+  }
+
+  @override
+  String nyxReportGmail(String address) {
+    return 'Gmail: $address';
+  }
+
+  @override
   String get nyxTrust => 'Trust & privacy';
 
   @override

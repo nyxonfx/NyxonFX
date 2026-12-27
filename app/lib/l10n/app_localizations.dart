@@ -6087,6 +6087,138 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'Routing'**
+  String get nyxSecRouting;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Always on: when Wi-Fi or mobile data changes, the VPN reconnects by itself'**
+  String get nyxReconnectHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian sites & apps direct'**
+  String get nyxIranDirect;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Iranian sites and apps skip the VPN in both modes, so they stay fast and use domestic data'**
+  String get nyxIranDirectHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Secure DNS'**
+  String get nyxSecureDns;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'DNS over HTTPS and the servers the VPN asks'**
+  String get nyxSecureDnsHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnose'**
+  String get nyxDiagnose;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'One tap: network, tunnel and server checks, the ping test and an error report'**
+  String get nyxDiagnoseHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public config (delay through it)'**
+  String get nyxDiagnosePublic;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Backup & Restore'**
+  String get nyxBackupRestore;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Settings, configs, subscriptions and Firefox accounts'**
+  String get nyxBackupRestoreHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copy subscription links'**
+  String get nyxSubscriptionBackup;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{count} subscription links copied'**
+  String nyxSubscriptionsCopied(int count);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get nyxShortcuts;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Settings tile, home-screen widget and Edge panel'**
+  String get nyxShortcutsHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Home-screen widget'**
+  String get nyxHomeWidget;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The VPN\'s state and one-tap connect on your home screen'**
+  String get nyxHomeWidgetHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press your home screen, tap Widgets and drag NyxonFX in.'**
+  String get nyxHomeWidgetManual;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'IPv4 / IPv6 & core'**
+  String get nyxIpVersion;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The IP version and the core\'s connection settings'**
+  String get nyxIpVersionHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Network settings & classic dashboard'**
+  String get nyxNetworkDashboard;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Classic dashboard, Firefox servers, relay, upstream proxy and every network setting'**
+  String get nyxNetworkDashboardHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Full effects'**
   String get nyxFullEffects;
 

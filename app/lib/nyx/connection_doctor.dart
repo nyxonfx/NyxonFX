@@ -10,6 +10,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
+import 'public_tunnel.dart';
 
 /// One check's outcome.
 enum CheckState { waiting, running, ok, failed, skipped }
@@ -57,7 +58,16 @@ class ConnectionDoctorPage extends StatefulWidget {
     required this.onOpenWarp,
     required this.onOpenRelay,
     required this.onOpenAccounts,
+    this.autoRun = false,
+    this.footer = const [],
   });
+
+  /// Runs the checks as soon as the page opens (Settings › Tools ›
+  /// Diagnose: one tap).
+  final bool autoRun;
+
+  /// Rows under the checks: the ping test's settings and the error report.
+  final List<Widget> footer;
 
   final CoreController core;
   final VoidCallback onOpenDns;
@@ -76,7 +86,25 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
   bool _busy = false;
   DoctorCause? _cause;
 
-  static const _order = ['dns', 'tcp', 'tls', 'udp', 'relay', 'tunnel'];
+  static const _order = [
+    'dns',
+    'tcp',
+    'tls',
+    'udp',
+    'relay',
+    'tunnel',
+    'public',
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.autoRun) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && !_busy) _run();
+      });
+    }
+  }
 
   void _set(String id, CheckState s, [String detail = '']) {
     if (!mounted) return;
@@ -262,6 +290,18 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
         ].where((s) => s.isNotEmpty).join(' · ');
       });
     }
+    // The public config, when one is connected: its delay through it.
+    final engine = PublicEngine.instance;
+    if (!engine.status.connected) {
+      _set('public', CheckState.skipped, l.nyxDoctorNotConnected);
+    } else {
+      // Shown on its row; the verdict stays about the network itself.
+      await _check('public', () async {
+        final ms = await PublicTunnel.delay();
+        if (ms <= 0) throw const SocketException('timeout');
+        return '$ms ms';
+      });
+    }
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -283,6 +323,7 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
     'tls' => l.nyxDoctorTls,
     'udp' => l.nyxDoctorUdp,
     'relay' => l.nyxDoctorRelay,
+    'public' => l.nyxDiagnosePublic,
     _ => l.nyxDoctorTunnel,
   };
 
@@ -388,6 +429,10 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
               height: 1.4,
             ),
           ),
+        ],
+        if (widget.footer.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          NyxGroup(title: l.nyxSubDiagnostics, children: widget.footer),
         ],
       ],
     );

@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
-import 'nyx_accordion.dart' show NyxSubHeader;
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 
@@ -147,18 +146,17 @@ String saverBytes(int b) {
   return '$text ${units[i]}';
 }
 
-/// Settings › Servers: Data Saver (off by default) and the Firefox front
-/// hop (Relay by default), Android only.
-class DataSaverSettingsGroup extends StatefulWidget {
-  const DataSaverSettingsGroup({super.key});
+/// Settings › Advanced: the Firefox front hop (Relay by default), Android
+/// only. Data Saver's own switch is Settings › Routing › Iranian sites
+/// direct.
+class FrontHopRow extends StatefulWidget {
+  const FrontHopRow({super.key});
 
   @override
-  State<DataSaverSettingsGroup> createState() => _DataSaverSettingsGroupState();
+  State<FrontHopRow> createState() => _FrontHopRowState();
 }
 
-class _DataSaverSettingsGroupState extends State<DataSaverSettingsGroup> {
-  bool _enabled = false;
-  bool _heavy = false;
+class _FrontHopRowState extends State<FrontHopRow> {
   String _hop = 'relay';
 
   @override
@@ -168,24 +166,10 @@ class _DataSaverSettingsGroupState extends State<DataSaverSettingsGroup> {
   }
 
   Future<void> _load() async {
-    final s = await NyxSaverApi.settings();
     final h = await NyxSaverApi.frontHop();
     if (!mounted) return;
-    setState(() {
-      _enabled = s['enabled'] == true;
-      _heavy = s['heavy_apps'] == true;
-      final mode = h['mode'];
-      if (mode is String) _hop = mode;
-    });
-  }
-
-  Future<void> _set(Map<String, Object?> changes) async {
-    final s = await NyxSaverApi.setSettings(changes);
-    if (!mounted) return;
-    setState(() {
-      _enabled = s['enabled'] == true;
-      _heavy = s['heavy_apps'] == true;
-    });
+    final mode = h['mode'];
+    if (mode is String) setState(() => _hop = mode);
   }
 
   String _hopLabel(AppLocalizations l, String m) => switch (m) {
@@ -243,45 +227,11 @@ class _DataSaverSettingsGroupState extends State<DataSaverSettingsGroup> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        NyxSubHeader(l.nyxDataSaver),
-        NyxRow(
-          icon: Icons.savings_outlined,
-          title: l.nyxDataSaver,
-          subtitle: l.nyxDataSaverHint,
-          toggle: _enabled,
-          onToggle: (v) => _set({'enabled': v}),
-        ),
-        if (_enabled)
-          NyxRow(
-            icon: Icons.cloud_sync_outlined,
-            title: l.nyxDataSaverHeavy,
-            subtitle: l.nyxDataSaverHeavyHint,
-            toggle: _heavy,
-            onToggle: (v) => _set({'heavy_apps': v}),
-          ),
-        NyxRow(
-          icon: Icons.restart_alt_rounded,
-          title: l.nyxDataSaverReset,
-          onTap: () async {
-            await NyxSaverApi.resetUsage();
-            if (context.mounted) {
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(l.nyxDataSaverResetDone)));
-            }
-          },
-        ),
-        NyxSubHeader(l.nyxFrontHop),
-        NyxRow(
-          icon: Icons.alt_route_rounded,
-          title: l.nyxFrontHop,
-          value: _hopLabel(l, _hop),
-          onTap: _pickHop,
-        ),
-      ],
+    return NyxRow(
+      icon: Icons.alt_route_rounded,
+      title: l.nyxFrontHop,
+      value: _hopLabel(l, _hop),
+      onTap: _pickHop,
     );
   }
 }

@@ -3414,6 +3414,74 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconNX => 'NX (اصلی)';
 
   @override
+  String get nyxSecRouting => 'مسیریابی';
+
+  @override
+  String get nyxReconnectHint => 'همیشه فعال: با عوض شدن وای‌فای یا داده همراه، VPN خودش دوباره وصل می‌شود';
+
+  @override
+  String get nyxIranDirect => 'سایت‌ها و برنامه‌های ایرانی مستقیم';
+
+  @override
+  String get nyxIranDirectHint => 'سایت‌ها و برنامه‌های ایرانی در هر دو حالت از VPN عبور نمی‌کنند؛ پس سریع می‌مانند و داده داخلی مصرف می‌کنند';
+
+  @override
+  String get nyxSecureDns => 'DNS امن';
+
+  @override
+  String get nyxSecureDnsHint => 'DNS روی HTTPS و سرورهایی که VPN از آن‌ها می‌پرسد';
+
+  @override
+  String get nyxDiagnose => 'عیب‌یابی';
+
+  @override
+  String get nyxDiagnoseHint => 'با یک لمس: بررسی شبکه، تونل و سرور، تست پینگ و گزارش خطا';
+
+  @override
+  String get nyxDiagnosePublic => 'کانفیگ عمومی (تاخیر از طریق آن)';
+
+  @override
+  String get nyxBackupRestore => 'پشتیبان‌گیری و بازیابی';
+
+  @override
+  String get nyxBackupRestoreHint => 'تنظیمات، کانفیگ‌ها، اشتراک‌ها و حساب‌های فایرفاکس';
+
+  @override
+  String get nyxSubscriptionBackup => 'کپی لینک‌های اشتراک';
+
+  @override
+  String nyxSubscriptionsCopied(int count) {
+    return '$count لینک اشتراک کپی شد';
+  }
+
+  @override
+  String get nyxShortcuts => 'میان‌برها';
+
+  @override
+  String get nyxShortcutsHint => 'کاشی تنظیمات سریع، ویجت صفحه اصلی و پنل Edge';
+
+  @override
+  String get nyxHomeWidget => 'ویجت صفحه اصلی';
+
+  @override
+  String get nyxHomeWidgetHint => 'وضعیت VPN و اتصال با یک لمس روی صفحه اصلی';
+
+  @override
+  String get nyxHomeWidgetManual => 'صفحه اصلی را لمس طولانی کنید، «ویجت‌ها» را بزنید و NyxonFX را به صفحه بکشید.';
+
+  @override
+  String get nyxIpVersion => 'IPv4 / IPv6 و هسته';
+
+  @override
+  String get nyxIpVersionHint => 'نسخه IP و تنظیمات اتصال هسته';
+
+  @override
+  String get nyxNetworkDashboard => 'تنظیمات شبکه و داشبورد کلاسیک';
+
+  @override
+  String get nyxNetworkDashboardHint => 'داشبورد کلاسیک، سرورهای فایرفاکس، رله، پراکسی بالادستی و همه تنظیمات شبکه';
+
+  @override
   String get nyxFullEffects => 'جلوه‌های کامل';
 
   @override

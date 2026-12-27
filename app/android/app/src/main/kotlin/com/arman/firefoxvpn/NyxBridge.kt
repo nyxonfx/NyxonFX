@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.NotificationManager
 import android.app.StatusBarManager
+import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
@@ -51,6 +52,8 @@ class NyxBridge(private val activity: Activity, messenger: BinaryMessenger) {
                     "openVpnSettings" -> result.success(start(Intent(Settings.ACTION_VPN_SETTINGS)))
                     "openNotificationSettings" -> result.success(openNotificationSettings())
                     "requestAddTile" -> result.success(requestAddTile())
+                    "requestPinWidget" -> result.success(requestPinWidget())
+                    "shareText" -> result.success(shareText(call.argument<String>("text") ?: ""))
                     "openTelegram" -> result.success(openTelegram(call.argument<String>("domain") ?: "nyxonfx"))
                     "openEmail" -> result.success(
                         openEmail(
@@ -211,6 +214,27 @@ class NyxBridge(private val activity: Activity, messenger: BinaryMessenger) {
             activity.mainExecutor,
         ) { }
         return true
+    }
+
+    /**
+     * Android 8+: asks the launcher to add the home-screen widget
+     * (ConnectWidget). False when the launcher cannot pin widgets; the user
+     * then adds it from the launcher's widget list.
+     */
+    private fun requestPinWidget(): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return false
+        val manager = activity.getSystemService(AppWidgetManager::class.java) ?: return false
+        if (!manager.isRequestPinAppWidgetSupported) return false
+        return manager.requestPinAppWidget(ComponentName(activity, ConnectWidget::class.java), null, null)
+    }
+
+    /** Android's share sheet with [text] (a public config's link). */
+    private fun shareText(text: String): Boolean {
+        if (text.isEmpty()) return false
+        val send = Intent(Intent.ACTION_SEND)
+            .setType("text/plain")
+            .putExtra(Intent.EXTRA_TEXT, text)
+        return start(Intent.createChooser(send, null))
     }
 
     // ------------------------------------------------------------- support

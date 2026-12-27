@@ -77,6 +77,15 @@ abstract final class NyxPlatform {
   static Future<bool> requestAddTile() async =>
       await _call<bool>('requestAddTile') ?? false;
 
+  /// Android 8+: asks the launcher to add the home-screen widget; false
+  /// where the launcher cannot (the user adds it from its widget list).
+  static Future<bool> requestPinWidget() async =>
+      await _call<bool>('requestPinWidget') ?? false;
+
+  /// Android's share sheet with [text] (a config link).
+  static Future<bool> shareText(String text) async =>
+      await _call<bool>('shareText', {'text': text}) ?? false;
+
   /// The Telegram app on @[domain], else t.me in the browser.
   /// False off Android: the caller opens the web link itself.
   static Future<bool> openTelegram(String domain) async =>

@@ -996,14 +996,32 @@ Future<void> exportConfigs(
   }
 }
 
+/// Which of the engine's settings a [PublicEngineSettingsGroup] shows.
+enum PublicEnginePart {
+  /// Switch when slow and its threshold (Settings › Connection).
+  switching,
+
+  /// How often it checks, the pool's refresh, the preferred country and
+  /// the test URL (Settings › Advanced).
+  pool,
+
+  all,
+}
+
 /// Settings › the public configs engine (core/internal/publicbox): the
 /// automatic switch, its thresholds, the pool's refresh, the preferred
 /// country and the test URL. Shown where the engine is (Android).
 class PublicEngineSettingsGroup extends StatefulWidget {
-  const PublicEngineSettingsGroup({super.key, this.inline = false});
+  const PublicEngineSettingsGroup({
+    super.key,
+    this.inline = false,
+    this.part = PublicEnginePart.all,
+  });
 
   /// Inside a settings section: a sub-heading and the rows, no card.
   final bool inline;
+
+  final PublicEnginePart part;
 
   @override
   State<PublicEngineSettingsGroup> createState() =>
@@ -1094,67 +1112,82 @@ class _PublicEngineSettingsGroupState extends State<PublicEngineSettingsGroup> {
     if (!_available) return const SizedBox.shrink();
     final l = AppLocalizations.of(context);
     final country = _str('country');
+    final part = widget.part;
+    final switching = part != PublicEnginePart.pool;
+    final poolRows = part != PublicEnginePart.switching;
     final rows = <Widget>[
-      NyxRow(
-        icon: Icons.swap_horiz_rounded,
-        title: l.nyxPublicAutoSwitch,
-        subtitle: l.nyxPublicAutoSwitchHint,
-        toggle: _s['auto_switch'] != false,
-        onToggle: (v) => _set({'auto_switch': v}),
-      ),
-      NyxRow(
-        icon: Icons.timer_outlined,
-        title: l.nyxPublicMaxDelay,
-        value: ltr('${_int('max_delay_ms', 200)}'),
-        onTap: () => _edit(
-          l.nyxPublicMaxDelay,
-          'max_delay_ms',
-          '${_int('max_delay_ms', 200)}',
-          number: true,
+      if (switching)
+        NyxRow(
+          icon: Icons.swap_horiz_rounded,
+          title: l.nyxPublicAutoSwitch,
+          subtitle: l.nyxPublicAutoSwitchHint,
+          toggle: _s['auto_switch'] != false,
+          onToggle: (v) => _set({'auto_switch': v}),
         ),
-      ),
-      NyxRow(
-        icon: Icons.update_rounded,
-        title: l.nyxPublicCheckEvery,
-        value: ltr('${_int('check_interval_sec', 15)}'),
-        onTap: () => _edit(
-          l.nyxPublicCheckEvery,
-          'check_interval_sec',
-          '${_int('check_interval_sec', 15)}',
-          number: true,
+      if (switching)
+        NyxRow(
+          icon: Icons.timer_outlined,
+          title: l.nyxPublicMaxDelay,
+          value: ltr('${_int('max_delay_ms', 200)}'),
+          onTap: () => _edit(
+            l.nyxPublicMaxDelay,
+            'max_delay_ms',
+            '${_int('max_delay_ms', 200)}',
+            number: true,
+          ),
         ),
-      ),
-      NyxRow(
-        icon: Icons.travel_explore_rounded,
-        title: l.nyxPublicRefreshEvery,
-        value: ltr('${_int('refresh_min', 45)}'),
-        onTap: () => _edit(
-          l.nyxPublicRefreshEvery,
-          'refresh_min',
-          '${_int('refresh_min', 45)}',
-          number: true,
+      if (poolRows)
+        NyxRow(
+          icon: Icons.update_rounded,
+          title: l.nyxPublicCheckEvery,
+          value: ltr('${_int('check_interval_sec', 15)}'),
+          onTap: () => _edit(
+            l.nyxPublicCheckEvery,
+            'check_interval_sec',
+            '${_int('check_interval_sec', 15)}',
+            number: true,
+          ),
         ),
-      ),
-      NyxRow(
-        icon: Icons.flag_outlined,
-        title: l.nyxPublicCountry,
-        value: country.isEmpty
-            ? l.nyxPublicCountryAny
-            : '${countryFlag(country)} $country',
-        onTap: () => _edit(
-          l.nyxPublicCountry,
-          'country',
-          country,
-          hint: l.nyxPublicCountryHint,
+      if (poolRows)
+        NyxRow(
+          icon: Icons.travel_explore_rounded,
+          title: l.nyxPublicRefreshEvery,
+          value: ltr('${_int('refresh_min', 45)}'),
+          onTap: () => _edit(
+            l.nyxPublicRefreshEvery,
+            'refresh_min',
+            '${_int('refresh_min', 45)}',
+            number: true,
+          ),
         ),
-      ),
-      NyxRow(
-        icon: Icons.link_rounded,
-        title: l.nyxPublicTestUrl,
-        subtitle: ltr(_str('test_url')),
-        onTap: () => _edit(l.nyxPublicTestUrl, 'test_url', _str('test_url')),
-      ),
+      if (poolRows)
+        NyxRow(
+          icon: Icons.flag_outlined,
+          title: l.nyxPublicCountry,
+          value: country.isEmpty
+              ? l.nyxPublicCountryAny
+              : '${countryFlag(country)} $country',
+          onTap: () => _edit(
+            l.nyxPublicCountry,
+            'country',
+            country,
+            hint: l.nyxPublicCountryHint,
+          ),
+        ),
+      if (poolRows)
+        NyxRow(
+          icon: Icons.link_rounded,
+          title: l.nyxPublicTestUrl,
+          subtitle: ltr(_str('test_url')),
+          onTap: () => _edit(l.nyxPublicTestUrl, 'test_url', _str('test_url')),
+        ),
     ];
+    if (part == PublicEnginePart.switching) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: rows,
+      );
+    }
     if (!widget.inline) {
       return NyxGroup(title: l.nyxPublicEngine, children: rows);
     }

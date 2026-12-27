@@ -3427,6 +3427,74 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nyxIconNX => 'NX (main)';
 
   @override
+  String get nyxSecRouting => 'Routing';
+
+  @override
+  String get nyxReconnectHint => 'Always on: when Wi-Fi or mobile data changes, the VPN reconnects by itself';
+
+  @override
+  String get nyxIranDirect => 'Iranian sites & apps direct';
+
+  @override
+  String get nyxIranDirectHint => 'Iranian sites and apps skip the VPN in both modes, so they stay fast and use domestic data';
+
+  @override
+  String get nyxSecureDns => 'Secure DNS';
+
+  @override
+  String get nyxSecureDnsHint => 'DNS over HTTPS and the servers the VPN asks';
+
+  @override
+  String get nyxDiagnose => 'Diagnose';
+
+  @override
+  String get nyxDiagnoseHint => 'One tap: network, tunnel and server checks, the ping test and an error report';
+
+  @override
+  String get nyxDiagnosePublic => 'Public config (delay through it)';
+
+  @override
+  String get nyxBackupRestore => 'Backup & Restore';
+
+  @override
+  String get nyxBackupRestoreHint => 'Settings, configs, subscriptions and Firefox accounts';
+
+  @override
+  String get nyxSubscriptionBackup => 'Copy subscription links';
+
+  @override
+  String nyxSubscriptionsCopied(int count) {
+    return '$count subscription links copied';
+  }
+
+  @override
+  String get nyxShortcuts => 'Shortcuts';
+
+  @override
+  String get nyxShortcutsHint => 'Quick Settings tile, home-screen widget and Edge panel';
+
+  @override
+  String get nyxHomeWidget => 'Home-screen widget';
+
+  @override
+  String get nyxHomeWidgetHint => 'The VPN\'s state and one-tap connect on your home screen';
+
+  @override
+  String get nyxHomeWidgetManual => 'Long-press your home screen, tap Widgets and drag NyxonFX in.';
+
+  @override
+  String get nyxIpVersion => 'IPv4 / IPv6 & core';
+
+  @override
+  String get nyxIpVersionHint => 'The IP version and the core\'s connection settings';
+
+  @override
+  String get nyxNetworkDashboard => 'Network settings & classic dashboard';
+
+  @override
+  String get nyxNetworkDashboardHint => 'Classic dashboard, Firefox servers, relay, upstream proxy and every network setting';
+
+  @override
   String get nyxFullEffects => 'Full effects';
 
   @override

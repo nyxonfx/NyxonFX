@@ -6087,6 +6087,48 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'NX Teal'**
+  String get nyxThemeTeal;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Gold'**
+  String get nyxThemeGold;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Violet'**
+  String get nyxThemeViolet;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Charcoal matte with electric teal. The default.'**
+  String get nyxThemeTealHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite with warm gold.'**
+  String get nyxThemeGoldHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Near black with violet and magenta.'**
+  String get nyxThemeVioletHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Three looks, all light on the phone: matte cards, soft shadows, no live blur.'**
+  String get nyxThemesHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Usage'**
   String get nyxUsage;
 

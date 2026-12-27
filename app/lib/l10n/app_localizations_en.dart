@@ -3437,6 +3437,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nyxIconNX => 'NX (main)';
 
   @override
+  String get nyxThemeTeal => 'NX Teal';
+
+  @override
+  String get nyxThemeGold => 'NX Gold';
+
+  @override
+  String get nyxThemeViolet => 'NX Violet';
+
+  @override
+  String get nyxThemeTealHint => 'Charcoal matte with electric teal. The default.';
+
+  @override
+  String get nyxThemeGoldHint => 'Graphite with warm gold.';
+
+  @override
+  String get nyxThemeVioletHint => 'Near black with violet and magenta.';
+
+  @override
+  String get nyxThemesHint => 'Three looks, all light on the phone: matte cards, soft shadows, no live blur.';
+
+  @override
   String get nyxUsage => 'Usage';
 
   @override

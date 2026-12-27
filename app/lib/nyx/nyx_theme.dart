@@ -49,149 +49,83 @@ enum NyxPreset {
   }
 }
 
-/// What a style paints behind the pages (NyxBackground).
-enum NyxBackdrop {
-  /// Deep navy, stars and a drifting glow of the accent (3D Neon).
-  space,
+/// What a theme paints behind the pages: charcoal matte with a fine
+/// diagonal texture and a soft glow of the accent, painted once.
+enum NyxBackdrop { matte }
 
-  /// Midnight blue, soft diagonal light rays and floating particles.
-  midnight,
+/// How a theme draws the power button: a glowing ring.
+enum NyxPowerLook { ring }
 
-  /// Deep violet with flowing ribbons of the accent and its partner.
-  aurora,
-
-  /// Near black with a faint HUD grid and edge glows.
-  obsidian,
-
-  /// Black with a glowing corona of the accent near the top.
-  eclipse,
-}
-
-/// How a style draws the power button.
-enum NyxPowerLook { orbit, solid, hex, corona }
-
-/// A whole look: the background, the cards' shape (leaning or upright,
-/// how round), their border and glow, the power button, and the palette
-/// it comes with. Every page draws through NyxGlass, NyxBackground and
-/// NyxPowerButton, which read the chosen style, so no page has its own.
+/// The three NyxonFX themes. Each is a whole look: the matte charcoal
+/// base and cards, the accent and its partner. Every page draws through
+/// NyxGlass, NyxBackground and NyxPowerButton, which read the chosen
+/// theme, so no page has its own.
 enum NyxStyle {
-  neon3d(
-    backdrop: NyxBackdrop.space,
-    skewed: true,
-    radiusScale: 1,
-    border: 1.3,
-    glow: 1,
-    power: NyxPowerLook.orbit,
-    palette: null,
-    partner: Color(0xFF8B3DFF),
+  /// Charcoal matte with electric teal-cyan (the default).
+  nxTeal(
+    accent: Color(0xFF22E5CF),
+    partner: Color(0xFF0E9E95),
+    baseTop: Color(0xFF1B2225),
+    baseBottom: Color(0xFF0C1012),
+    cardTop: Color(0xFF283033),
+    cardBottom: Color(0xFF1A2023),
   ),
-  midnightTeal(
-    backdrop: NyxBackdrop.midnight,
-    skewed: false,
-    radiusScale: 1.2,
-    border: 1.0,
-    glow: 0.5,
-    power: NyxPowerLook.solid,
-    palette: 'midnightTeal',
-    partner: Color(0xFF3FA9FF),
+
+  /// Graphite with warm gold.
+  nxGold(
+    accent: Color(0xFFE7B85A),
+    partner: Color(0xFFB07A26),
+    baseTop: Color(0xFF26272B),
+    baseBottom: Color(0xFF131416),
+    cardTop: Color(0xFF323337),
+    cardBottom: Color(0xFF232427),
   ),
-  aurora(
-    backdrop: NyxBackdrop.aurora,
-    skewed: false,
-    radiusScale: 1.35,
-    border: 1.0,
-    glow: 0.6,
-    power: NyxPowerLook.orbit,
-    palette: 'auroraViolet',
-    partner: Color(0xFF2DE2FF),
-  ),
-  obsidian(
-    backdrop: NyxBackdrop.obsidian,
-    skewed: false,
-    radiusScale: 0.4,
-    border: 1.4,
-    glow: 0.9,
-    power: NyxPowerLook.hex,
-    palette: 'obsidianMagenta',
-    partner: Color(0xFFB6FF3B),
-  ),
-  eclipse(
-    backdrop: NyxBackdrop.eclipse,
-    skewed: false,
-    radiusScale: 0.85,
-    border: 1.0,
-    glow: 0.55,
-    power: NyxPowerLook.corona,
-    palette: 'eclipseGold',
-    partner: Color(0xFFFF8A3D),
+
+  /// Near black with violet and magenta.
+  nxViolet(
+    accent: Color(0xFFA95BFF),
+    partner: Color(0xFFE040FB),
+    baseTop: Color(0xFF17131F),
+    baseBottom: Color(0xFF08070C),
+    cardTop: Color(0xFF221D2C),
+    cardBottom: Color(0xFF15121B),
   );
 
   const NyxStyle({
-    required this.backdrop,
-    required this.skewed,
-    required this.radiusScale,
-    required this.border,
-    required this.glow,
-    required this.power,
-    required this.palette,
+    required this.accent,
     required this.partner,
+    required this.baseTop,
+    required this.baseBottom,
+    required this.cardTop,
+    required this.cardBottom,
   });
 
-  final NyxBackdrop backdrop;
+  /// The theme's accent: rings, icons, the chosen card's rim.
+  final Color accent;
 
-  /// Whether cards lean (and, with 3D depth on, tilt in perspective).
-  final bool skewed;
-
-  /// The cards' corner radius against 3D Neon's.
-  final double radiusScale;
-
-  /// The border's width against 3D Neon's.
-  final double border;
-
-  /// The neon glow's strength against 3D Neon's.
-  final double glow;
-  final NyxPowerLook power;
-
-  /// The palette (NyxPalette.id) the style comes with; null is the Cyber
-  /// Cyan preset.
-  final String? palette;
-
-  /// The second color of its background (rays, ribbons, edge glows).
+  /// The second color of its glows (the violet theme's magenta).
   final Color partner;
 
+  /// The page behind everything, top to bottom.
+  final Color baseTop;
+  final Color baseBottom;
+
+  /// A card's matte fill, its lit top-left to its bottom-right.
+  final Color cardTop;
+  final Color cardBottom;
+
+  NyxBackdrop get backdrop => NyxBackdrop.matte;
+  NyxPowerLook get power => NyxPowerLook.ring;
+
+  /// Cards stand upright.
+  bool get skewed => false;
+  double get radiusScale => 0.9;
+  double get border => 1.0;
+  double get glow => 0.55;
+
+  /// Any other saved name (the older styles) is NX Teal.
   static NyxStyle byName(String name) =>
-      NyxStyle.values.asNameMap()[name] ?? NyxStyle.neon3d;
-}
-
-/// The curated palettes beside the presets. They have no launcher icon of
-/// their own: the icon is the nearest preset's, as for a custom color.
-class NyxPalette {
-  const NyxPalette(this.id, this.color, this.partner);
-
-  final String id;
-  final Color color;
-
-  /// The color its preview chip blends into.
-  final Color partner;
-
-  static const values = [
-    NyxPalette('midnightTeal', Color(0xFF1FE5D2), Color(0xFF0E6B8C)),
-    NyxPalette('auroraViolet', Color(0xFFA46BFF), Color(0xFF2DE2FF)),
-    NyxPalette('obsidianMagenta', Color(0xFFFF2BD6), Color(0xFFB6FF3B)),
-    NyxPalette('limeVolt', Color(0xFFB6FF3B), Color(0xFF1FA35C)),
-    NyxPalette('eclipseGold', Color(0xFFFFC46B), Color(0xFFFF7A1A)),
-    NyxPalette('sunsetCoral', Color(0xFFFF6B5A), Color(0xFFFFB547)),
-    NyxPalette('crimsonPulse', Color(0xFFFF3355), Color(0xFF7A0A2A)),
-    NyxPalette('oceanBlue', Color(0xFF3D8BFF), Color(0xFF00E5FF)),
-    NyxPalette('arcticFrost', Color(0xFFDDEBFF), Color(0xFF7FD8FF)),
-  ];
-
-  static NyxPalette? byId(String? id) {
-    for (final p in values) {
-      if (p.id == id) return p;
-    }
-    return null;
-  }
+      NyxStyle.values.asNameMap()[name] ?? NyxStyle.nxTeal;
 }
 
 /// The phone's wallpaper color (Material You), read once at start on
@@ -215,11 +149,11 @@ abstract final class NyxDynamic {
 
 /// The deep space behind every page.
 abstract final class NyxColors {
-  static const space = Color(0xFF03050C);
-  static const navy = Color(0xFF070C1F);
-  static const deep = Color(0xFF0B1433);
-  static const text = Color(0xFFEAF2FF);
-  static const muted = Color(0xFF9AA8C7);
+  static const space = Color(0xFF0B0E10);
+  static const navy = Color(0xFF14191C);
+  static const deep = Color(0xFF1D2427);
+  static const text = Color(0xFFECF3F3);
+  static const muted = Color(0xFF93A2A5);
   static const good = Color(0xFF39FF88);
   static const warn = Color(0xFFFFB547);
   static const bad = Color(0xFFFF4D6D);
@@ -257,42 +191,23 @@ extension NyxLookColors on NyxLook {
 
   NyxStyle get styleValue => NyxStyle.byName(style);
 
-  /// Cards lean and tilt: a leaning style with 3D depth on.
-  bool get is3d => styleValue.skewed && depth3d;
+  /// Cards never lean in the three NX themes.
+  bool get is3d => false;
 
-  /// The wallpaper's color when Dynamic is on and the phone has one.
-  Color? get wallpaper => dynamicColor ? NyxDynamic.color.value : null;
+  /// The accent the whole UI follows: the theme's own.
+  Color get accent => styleValue.accent;
 
-  /// The accent the whole UI follows.
-  Color get accent => switch ((wallpaper, customAccent)) {
-    (final Color w, _) => w,
-    (null, final int c) => Color(c),
-    (null, null) => presetValue.color,
-  };
+  /// The launcher icon's preset when the icon follows the theme: the
+  /// nearest to the theme's accent.
+  NyxPreset get iconPreset => NyxPreset.nearest(accent);
 
-  /// The launcher icon's preset: the chosen one, or the nearest to a
-  /// custom color, a palette or the wallpaper.
-  NyxPreset get iconPreset => switch ((wallpaper, customAccent)) {
-    (final Color w, _) => NyxPreset.nearest(w),
-    (null, final int c) => NyxPreset.nearest(Color(c)),
-    (null, null) => presetValue,
-  };
-
-  /// [s] with the palette it comes with.
-  NyxLook withStyle(NyxStyle s) {
-    final palette = NyxPalette.byId(s.palette);
-    if (palette == null) {
-      return copyWith(
-        style: s.name,
-        preset: NyxPreset.cyberCyan.name,
-        clearCustom: true,
-      );
-    }
-    return withPalette(palette).copyWith(style: s.name);
-  }
-
-  NyxLook withPalette(NyxPalette p) =>
-      copyWith(customAccent: p.color.toARGB32(), palette: p.id);
+  /// [s], with nothing of an older look left over.
+  NyxLook withStyle(NyxStyle s) => copyWith(
+    style: s.name,
+    clearCustom: true,
+    amoled: false,
+    dynamicColor: false,
+  );
 }
 
 /// The look and its accent for the widgets below it.
@@ -328,7 +243,12 @@ Color onAccent(Color accent) =>
 
 /// The dark glass theme for [accent], with [font] (Vazirmatn for Persian).
 /// With [amoled], pure black behind everything.
-ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
+ThemeData nyxThemeData(
+  Color accent, {
+  String? font,
+  bool amoled = false,
+  NyxStyle style = NyxStyle.nxTeal,
+}) {
   final scheme =
       ColorScheme.fromSeed(
         seedColor: accent,
@@ -337,22 +257,20 @@ ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
         primary: accent,
         onPrimary: onAccent(accent),
         secondary: accent,
-        surface: amoled ? Colors.black : NyxColors.navy,
+        surface: amoled ? Colors.black : style.cardBottom,
         onSurface: NyxColors.text,
         onSurfaceVariant: NyxColors.muted,
         surfaceContainerLowest: amoled ? Colors.black : NyxColors.space,
         surfaceContainerLow: amoled
             ? const Color(0xFF050608)
-            : const Color(0xFF0A1128),
-        surfaceContainer: amoled
-            ? const Color(0xFF08090C)
-            : const Color(0xFF0D1530),
+            : style.baseBottom,
+        surfaceContainer: amoled ? const Color(0xFF08090C) : style.cardBottom,
         surfaceContainerHigh: amoled
             ? const Color(0xFF0C0E12)
-            : const Color(0xFF111B3A),
+            : Color.lerp(style.cardBottom, style.cardTop, 0.5)!,
         surfaceContainerHighest: amoled
             ? const Color(0xFF111318)
-            : const Color(0xFF162246),
+            : style.cardTop,
         outline: accent.withValues(alpha: 0.55),
         outlineVariant: Colors.white.withValues(alpha: 0.12),
       );
@@ -360,7 +278,7 @@ ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
     colorScheme: scheme,
     brightness: Brightness.dark,
     fontFamily: font,
-    scaffoldBackgroundColor: amoled ? Colors.black : NyxColors.space,
+    scaffoldBackgroundColor: amoled ? Colors.black : style.baseBottom,
   );
   return base.copyWith(
     cardTheme: CardThemeData(
@@ -378,9 +296,7 @@ ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
       foregroundColor: NyxColors.text,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: amoled
-          ? const Color(0xFF07080B)
-          : const Color(0xFF0B1330),
+      backgroundColor: amoled ? const Color(0xFF07080B) : style.cardBottom,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: accent.withValues(alpha: 0.5)),
@@ -401,9 +317,7 @@ ThemeData nyxThemeData(Color accent, {String? font, bool amoled = false}) {
       overlayColor: accent.withValues(alpha: 0.2),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: amoled
-          ? const Color(0xFF0C0E12)
-          : const Color(0xFF111B3A),
+      backgroundColor: amoled ? const Color(0xFF0C0E12) : style.cardTop,
       contentTextStyle: const TextStyle(color: NyxColors.text),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(

@@ -3414,6 +3414,27 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconNX => 'NX (اصلی)';
 
   @override
+  String get nyxThemeTeal => 'NX فیروزه‌ای';
+
+  @override
+  String get nyxThemeGold => 'NX طلایی';
+
+  @override
+  String get nyxThemeViolet => 'NX بنفش';
+
+  @override
+  String get nyxThemeTealHint => 'زغالی مات با فیروزه‌ای درخشان. پیش‌فرض.';
+
+  @override
+  String get nyxThemeGoldHint => 'گرافیتی با طلایی گرم.';
+
+  @override
+  String get nyxThemeVioletHint => 'تقریبا مشکی با بنفش و ارغوانی.';
+
+  @override
+  String get nyxThemesHint => 'سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.';
+
+  @override
   String get nyxUsage => 'مصرف';
 
   @override

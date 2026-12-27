@@ -88,61 +88,55 @@ void main() {
     expect(isSubscriptionUrl('vless://a@b:1'), isFalse);
   });
 
-  test('a custom color takes the nearest preset icon', () {
+  test('a color takes the nearest preset icon', () {
     expect(NyxPreset.nearest(const Color(0xFF00D0FF)), NyxPreset.cyberCyan);
     expect(NyxPreset.nearest(const Color(0xFF7A30F0)), NyxPreset.neonViolet);
     expect(NyxPreset.nearest(const Color(0xFF20E070)), NyxPreset.toxicGreen);
     expect(NyxPreset.nearest(const Color(0xFFFF2060)), NyxPreset.hotMagenta);
     expect(NyxPreset.nearest(const Color(0xFFFFA020)), NyxPreset.solarGold);
-    const look = NyxLook(customAccent: 0xFFFF00A0);
-    expect(look.iconPreset, NyxPreset.hotMagenta);
-    expect(look.accent, const Color(0xFFFF00A0));
   });
 
   test('the look survives a save', () {
-    const look = NyxLook(
-      preset: 'solarGold',
-      glassOpacity: 0.4,
-      blur: 12,
-      depth3d: false,
-      animatedBackground: false,
-    );
+    const look = NyxLook(style: 'nxGold', fullEffects: true);
     final back = NyxLook.fromJson(jsonDecode(jsonEncode(look.toJson())));
-    expect(back.preset, 'solarGold');
-    expect(back.glassOpacity, 0.4);
-    expect(back.blur, 12);
-    expect(back.depth3d, isFalse);
-    expect(back.animatedBackground, isFalse);
+    expect(back.styleValue, NyxStyle.nxGold);
+    expect(back.fullEffects, isTrue);
     expect(back.customAccent, isNull);
     // Out of range values are clamped.
     expect(const NyxLook().copyWith(glassOpacity: 5).glassOpacity, 0.95);
   });
 
-  test('styles and palettes survive a save', () {
-    final look = NyxLook.fresh
-        .withStyle(NyxStyle.obsidian)
-        .copyWith(amoled: true, dynamicColor: true);
-    final back = NyxLook.fromJson(jsonDecode(jsonEncode(look.toJson())));
-    expect(back.styleValue, NyxStyle.obsidian);
-    expect(back.palette, 'obsidianMagenta');
-    expect(back.amoled, isTrue);
-    expect(back.dynamicColor, isTrue);
-    // No wallpaper color here: the palette's color stays the accent.
-    expect(back.accent, const Color(0xFFFF2BD6));
-    // A look saved before styles keeps 3D Neon; a new install starts on
-    // 3D Neon too (listed first), whose icon is the cyan one.
-    expect(NyxLook.fromJson({'preset': 'iceBlue'}).styleValue, NyxStyle.neon3d);
-    expect(NyxLook.fromJson(null).styleValue, NyxStyle.neon3d);
-    expect(NyxStyle.values.first, NyxStyle.neon3d);
-    expect(NyxStyle.values[1], NyxStyle.midnightTeal);
-    expect(NyxLook.fresh.iconPreset, NyxPreset.cyberCyan);
-    // Only 3D Neon leans.
-    expect(NyxLook.fresh.is3d, isTrue);
-    expect(NyxLook.fresh.withStyle(NyxStyle.midnightTeal).is3d, isFalse);
-    // A preset is not a palette any more.
-    final preset = look.copyWith(preset: 'solarGold', clearCustom: true);
-    expect(preset.palette, isNull);
-    expect(preset.customAccent, isNull);
+  test('exactly three themes; older looks move to NX Teal', () {
+    expect(NyxStyle.values, [
+      NyxStyle.nxTeal,
+      NyxStyle.nxGold,
+      NyxStyle.nxViolet,
+    ]);
+    expect(NyxLook.fresh.styleValue, NyxStyle.nxTeal);
+    expect(NyxLook.fromJson(null).styleValue, NyxStyle.nxTeal);
+    // A look saved with an older style, palette, custom color, wallpaper
+    // color or AMOLED black is NX Teal now.
+    final old = NyxLook.fromJson({
+      'style': 'obsidian',
+      'palette': 'obsidianMagenta',
+      'custom_accent': 0xFFFF2BD6,
+      'dynamic_color': true,
+      'amoled': true,
+      'preset': 'iceBlue',
+    });
+    expect(old.styleValue, NyxStyle.nxTeal);
+    expect(old.accent, NyxStyle.nxTeal.accent);
+    expect(old.customAccent, isNull);
+    expect(old.amoled, isFalse);
+    expect(old.dynamicColor, isFalse);
+    // The accent is the theme's; cards stand upright.
+    final violet = NyxLook.fresh.withStyle(NyxStyle.nxViolet);
+    expect(violet.accent, NyxStyle.nxViolet.accent);
+    expect(violet.is3d, isFalse);
+    expect(
+      NyxLook.fresh.withStyle(NyxStyle.nxGold).iconPreset,
+      NyxPreset.solarGold,
+    );
   });
 
   test('the language menus offer Persian and English only', () {

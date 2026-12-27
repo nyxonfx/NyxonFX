@@ -29,19 +29,12 @@ enum NyxAppIcon {
 
   static NyxAppIcon? byName(String name) => NyxAppIcon.values.asNameMap()[name];
 
-  /// The icon that follows [look]: Midnight Teal's palette has its own;
-  /// otherwise the preset nearest to the accent.
-  static NyxAppIcon forLook(NyxLook look) {
-    if (look.wallpaper == null && look.palette == 'midnightTeal') return teal;
-    return switch (look.iconPreset) {
-      NyxPreset.cyberCyan => cyan,
-      NyxPreset.neonViolet => violet,
-      NyxPreset.toxicGreen => green,
-      NyxPreset.hotMagenta => magenta,
-      NyxPreset.solarGold => gold,
-      NyxPreset.iceBlue => ice,
-    };
-  }
+  /// The icon that follows [look]'s theme: teal, gold or violet.
+  static NyxAppIcon forLook(NyxLook look) => switch (look.styleValue) {
+    NyxStyle.nxTeal => teal,
+    NyxStyle.nxGold => gold,
+    NyxStyle.nxViolet => violet,
+  };
 
   String label(AppLocalizations l) => switch (this) {
     nx => l.nyxIconNX,

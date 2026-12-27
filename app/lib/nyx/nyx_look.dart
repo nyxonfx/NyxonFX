@@ -2,6 +2,9 @@
 /// glow), the neon preset, a curated palette or a custom accent, and the
 /// glass settings of the Themes page. Kept in app-settings.json (AppSettings,
 /// key "nyx_look") beside the app's other preferences.
+/// The saved names of the three NX themes (NyxStyle).
+const nxThemeNames = {'nxTeal', 'nxGold', 'nxViolet'};
+
 class NyxLook {
   const NyxLook({
     this.preset = 'cyberCyan',
@@ -10,7 +13,7 @@ class NyxLook {
     this.blur = 24,
     this.depth3d = true,
     this.animatedBackground = true,
-    this.style = 'neon3d',
+    this.style = 'nxTeal',
     this.palette,
     this.amoled = false,
     this.dynamicColor = false,
@@ -60,8 +63,7 @@ class NyxLook {
   /// Whether the background really drifts: only with full effects.
   bool get liveBackground => fullEffects && animatedBackground;
 
-  /// A new install's look: 3D Neon in Cyber Cyan, the first style on the
-  /// Themes page. (A saved look keeps its own style.)
+  /// A new install's look: NX Teal, the first theme on the Themes page.
   static const fresh = NyxLook();
 
   static const minOpacity = 0.1, maxOpacity = 0.95;
@@ -117,19 +119,16 @@ class NyxLook {
     if (j is! Map<String, Object?>) return fresh;
     double number(Object? v, double fallback) =>
         v is num ? v.toDouble() : fallback;
+    // The three NX themes only: an older style, palette, custom color,
+    // wallpaper color or AMOLED black becomes NX Teal.
+    final style = j['style'];
     return const NyxLook().copyWith(
       preset: j['preset'] is String ? j['preset']! as String : null,
-      customAccent: j['custom_accent'] is int
-          ? j['custom_accent']! as int
-          : null,
       glassOpacity: number(j['glass_opacity'], 0.65),
       blur: number(j['blur'], 24),
       depth3d: j['depth_3d'] != false,
       animatedBackground: j['animated_background'] != false,
-      style: j['style'] is String ? j['style']! as String : null,
-      palette: j['palette'] is String ? j['palette']! as String : null,
-      amoled: j['amoled'] == true,
-      dynamicColor: j['dynamic_color'] == true,
+      style: style is String && nxThemeNames.contains(style) ? style : 'nxTeal',
       fullEffects: j['full_effects'] == true,
     );
   }

@@ -2102,5 +2102,19 @@
   "nyxUsageFirefoxToday": "Firefox 50 GB today",
   "@nyxUsageFirefoxToday": {"description": "NyxonFX"},
   "nyxUsageNote": "Counted on this phone. Firefox left is the active account's own counter from Mozilla. A public config's connected time starts when the app first saw it connected.",
-  "@nyxUsageNote": {"description": "NyxonFX"}
+  "@nyxUsageNote": {"description": "NyxonFX"},
+  "nyxThemeTeal": "NX Teal",
+  "@nyxThemeTeal": {"description": "NyxonFX"},
+  "nyxThemeGold": "NX Gold",
+  "@nyxThemeGold": {"description": "NyxonFX"},
+  "nyxThemeViolet": "NX Violet",
+  "@nyxThemeViolet": {"description": "NyxonFX"},
+  "nyxThemeTealHint": "Charcoal matte with electric teal. The default.",
+  "@nyxThemeTealHint": {"description": "NyxonFX"},
+  "nyxThemeGoldHint": "Graphite with warm gold.",
+  "@nyxThemeGoldHint": {"description": "NyxonFX"},
+  "nyxThemeVioletHint": "Near black with violet and magenta.",
+  "@nyxThemeVioletHint": {"description": "NyxonFX"},
+  "nyxThemesHint": "Three looks, all light on the phone: matte cards, soft shadows, no live blur.",
+  "@nyxThemesHint": {"description": "NyxonFX"}
 }

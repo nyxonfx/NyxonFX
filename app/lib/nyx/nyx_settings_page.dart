@@ -503,7 +503,6 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.power_settings_new_rounded,
             title: l.nyxSecConnection,
-            color: NyxSectionColors.connection,
             initiallyExpanded: true,
             children: [
               NyxRow(
@@ -565,7 +564,6 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.alt_route_rounded,
             title: l.nyxSecRouting,
-            color: NyxSectionColors.antiFilter,
             children: [
               if (android)
                 NyxRow(
@@ -601,14 +599,11 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.palette_outlined,
             title: l.nyxSecAppearance,
-            color: NyxSectionColors.appearance,
             children: [
               NyxRow(
                 icon: Icons.palette_outlined,
                 title: l.nyxThemes,
-                value: settings.look.customAccent == null
-                    ? presetName(l, settings.look.presetValue)
-                    : hexOf(settings.look.accent),
+                value: styleName(l, settings.look.styleValue),
                 onTap: () =>
                     _push(l.nyxThemes, () => ThemesPage(settings: settings)),
               ),
@@ -657,7 +652,6 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.build_circle_outlined,
             title: l.nyxSecTools,
-            color: NyxSectionColors.tools,
             children: [
               NyxRow(
                 icon: Icons.health_and_safety_outlined,
@@ -699,7 +693,6 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.tune_rounded,
             title: l.nyxSecAdvanced,
-            color: NyxSectionColors.network,
             children: [
               NyxSubHeader(l.nyxSecAntiFilter),
               NyxRow(
@@ -771,7 +764,6 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
           NyxAccordion(
             icon: Icons.info_outline_rounded,
             title: l.nyxSecAbout,
-            color: NyxSectionColors.about,
             children: [
               NyxRow(
                 icon: Icons.support_agent_rounded,

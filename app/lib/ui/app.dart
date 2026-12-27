@@ -123,6 +123,7 @@ class VpnApp extends StatelessWidget {
                 settings.look.accent,
                 font: languageFont(locale.languageCode),
                 amoled: settings.look.amoled,
+                style: settings.look.styleValue,
               )
             : _theme(dark ? Brightness.dark : Brightness.light, locale);
         return NyxScope(

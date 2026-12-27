@@ -65,6 +65,8 @@ class _NyxBackgroundState extends State<NyxBackground>
                 partner: style.partner,
                 amoled: amoled,
                 t: _drift.value,
+                baseTop: style.baseTop,
+                baseBottom: style.baseBottom,
               ),
             ),
           ),
@@ -144,6 +146,17 @@ class NyxGlass extends StatelessWidget {
         child: InkWell(onTap: onTap, borderRadius: shape, child: body),
       );
     }
+    // NX matte card: a charcoal fill lit from the top-left, a hairline
+    // rim (the accent's when chosen or glowing), a soft drop shadow and,
+    // with [bevel], a raised edge. All static decorations: no blur
+    // filter unless full effects are on.
+    final rim = selected
+        ? neon.withValues(alpha: 0.9)
+        : Color.lerp(
+            Colors.white.withValues(alpha: 0.07),
+            neon.withValues(alpha: 0.5),
+            (glow * (color != null ? 1.2 : 0.35)).clamp(0.0, 1.0),
+          )!;
     final surface = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: shape,
@@ -152,43 +165,50 @@ class NyxGlass extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: selected
               ? [
-                  neon.withValues(alpha: 0.55 + 0.35 * opacity),
-                  neon.withValues(alpha: 0.25 + 0.3 * opacity),
-                ]
-              : amoled
-              // Darker glass on black: little light, most pixels off.
-              ? [
-                  Colors.white.withValues(alpha: 0.07 * opacity + 0.01),
-                  Colors.black.withValues(alpha: 0.5 * opacity),
+                  Color.lerp(style.cardTop, neon, 0.22)!,
+                  Color.lerp(style.cardBottom, neon, 0.1)!,
                 ]
               : [
-                  Colors.white.withValues(alpha: 0.16 * opacity + 0.02),
-                  Colors.white.withValues(alpha: 0.03 * opacity),
+                  style.cardTop.withValues(alpha: 0.55 + 0.45 * opacity),
+                  style.cardBottom.withValues(alpha: 0.55 + 0.45 * opacity),
                 ],
         ),
         border: Border.all(
-          color: neon.withValues(alpha: selected ? 0.95 : 0.25 + 0.5 * glow),
-          width: (selected ? 1.8 : 1.3) * style.border,
+          color: rim,
+          width: (selected ? 1.4 : 1) * style.border,
         ),
       ),
-      child: body,
+      // The top highlight of a matte card.
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: shape,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.center,
+            colors: [
+              Colors.white.withValues(alpha: amoled ? 0.02 : 0.045),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ),
+        ),
+        child: body,
+      ),
     );
     Widget card = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: shape,
         boxShadow: [
-          if (glow > 0)
+          const BoxShadow(
+            color: Color(0x80000000),
+            offset: Offset(0, 8),
+            blurRadius: 18,
+            spreadRadius: -4,
+          ),
+          if (selected || (color != null && glow > 0.3))
             BoxShadow(
-              color: neon.withValues(alpha: (selected ? 0.55 : 0.28) * glow),
-              blurRadius: selected ? 26 : 18,
-              spreadRadius: -2,
-            ),
-          if (depth)
-            const BoxShadow(
-              color: Color(0x99000000),
-              offset: Offset(0, 14),
-              blurRadius: 26,
-              spreadRadius: -6,
+              color: neon.withValues(alpha: (selected ? 0.3 : 0.16) * glow),
+              blurRadius: 18,
+              spreadRadius: -4,
             ),
         ],
       ),
@@ -590,7 +610,10 @@ class NyxSegmented extends StatelessWidget {
   }
 }
 
-/// The glowing 3D power button, with an orbit ring around it.
+/// The power button of the NX themes: a charcoal disc with a bevel shine
+/// in a glowing ring of the accent (bright when on, dim when off), the
+/// power sign in the middle. Static: only while connecting does an arc
+/// run round the ring.
 class NyxPowerButton extends StatefulWidget {
   const NyxPowerButton({
     super.key,
@@ -615,7 +638,7 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
     with SingleTickerProviderStateMixin {
   late final AnimationController _spin = AnimationController(
     vsync: this,
-    duration: const Duration(seconds: 6),
+    duration: const Duration(milliseconds: 1400),
   );
   bool _down = false;
 
@@ -631,15 +654,13 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
     _sync();
   }
 
+  /// The arc runs only while connecting; nothing ticks otherwise.
   void _sync() {
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    // The orbit turns while connecting; once on it holds still unless
-    // full effects are on, so nothing ticks while the phone is idle.
-    final full = NyxScope.of(context).look.fullEffects;
-    final moving = !still && (widget.busy || (widget.on && full));
+    final moving = !still && widget.busy;
     if (moving && !_spin.isAnimating) {
       _spin.repeat();
-    } else if (!moving) {
+    } else if (!moving && _spin.isAnimating) {
       _spin.stop();
     }
   }
@@ -654,10 +675,18 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
     final accent = scope.accent;
-    final glow = widget.on ? NyxColors.good : accent;
+    final style = scope.look.styleValue;
     final s = widget.size;
-    final depth = scope.look.is3d;
-    final power = scope.look.styleValue.power;
+    final lit = widget.on || widget.busy;
+    final ring = CustomPaint(
+      size: Size.square(s),
+      painter: _PowerRingPainter(
+        accent: accent,
+        on: widget.on,
+        busy: widget.busy,
+        t: _spin,
+      ),
+    );
     return Semantics(
       button: true,
       toggled: widget.on,
@@ -668,89 +697,85 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
         onTapUp: (_) => setState(() => _down = false),
         onTap: widget.onTap,
         child: AnimatedScale(
-          scale: _down ? 0.94 : 1,
+          scale: _down ? 0.95 : 1,
           duration: const Duration(milliseconds: 120),
-          child: SizedBox(
-            width: s * 1.6,
-            height: s * 1.15,
-            child: AnimatedBuilder(
-              animation: _spin,
-              builder: (context, _) => CustomPaint(
-                // Eclipse's corona is its ring.
-                painter: power == NyxPowerLook.corona
-                    ? null
-                    : _OrbitPainter(
-                        color: power == NyxPowerLook.solid ? accent : glow,
-                        accent: accent,
-                        t: _spin.value,
-                        depth: depth,
-                      ),
-                child: Center(
-                  child: power != NyxPowerLook.orbit
-                      ? _StyledDisc(
-                          power: power,
-                          accent: accent,
-                          on: widget.on,
-                          busy: widget.busy,
-                          size: s,
-                        )
-                      : Container(
-                          width: s,
-                          height: s,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: RadialGradient(
-                              center: depth
-                                  ? const Alignment(-0.3, -0.4)
-                                  : Alignment.center,
-                              colors: [
-                                Color.lerp(NyxColors.deep, glow, 0.35)!,
-                                NyxColors.navy,
-                                NyxColors.space,
-                              ],
-                              stops: const [0, 0.6, 1],
-                            ),
-                            border: Border.all(
-                              color: glow.withValues(alpha: 0.95),
-                              width: 3,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: glow.withValues(
-                                  alpha: widget.on ? 0.75 : 0.45,
-                                ),
-                                blurRadius: widget.on ? 46 : 28,
-                                spreadRadius: widget.on ? 4 : 0,
-                              ),
-                              if (depth)
-                                const BoxShadow(
-                                  color: Color(0xCC000000),
-                                  offset: Offset(0, 18),
-                                  blurRadius: 24,
-                                ),
-                            ],
-                          ),
-                          child: Center(
-                            child: widget.busy
-                                ? SizedBox.square(
-                                    dimension: s * 0.36,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 4,
-                                      color: glow,
-                                    ),
-                                  )
-                                : Icon(
-                                    Icons.power_settings_new_rounded,
-                                    size: s * 0.44,
-                                    color: Colors.white,
-                                    shadows: [
-                                      Shadow(color: glow, blurRadius: 18),
-                                    ],
-                                  ),
-                          ),
-                        ),
+          child: SizedBox.square(
+            dimension: s * 1.3,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                // The soft outer halo: a static shadow, no blur filter.
+                Container(
+                  width: s * 1.22,
+                  height: s * 1.22,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      colors: [
+                        accent.withValues(alpha: lit ? 0.16 : 0.05),
+                        accent.withValues(alpha: 0),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                // The bezel the ring sits in.
+                Container(
+                  width: s * 1.06,
+                  height: s * 1.06,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [style.cardTop, style.baseBottom],
+                    ),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.06),
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: accent.withValues(alpha: widget.on ? 0.45 : 0.1),
+                        blurRadius: s * 0.28,
+                      ),
+                      const BoxShadow(
+                        color: Color(0x99000000),
+                        offset: Offset(0, 12),
+                        blurRadius: 22,
+                      ),
+                    ],
+                  ),
+                ),
+                RepaintBoundary(child: ring),
+                // The inner disc with its bevel shine.
+                Container(
+                  width: s * 0.7,
+                  height: s * 0.7,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: RadialGradient(
+                      center: const Alignment(-0.35, -0.45),
+                      radius: 1.1,
+                      colors: [
+                        Color.lerp(style.cardTop, Colors.white, 0.06)!,
+                        style.cardBottom,
+                        style.baseBottom,
+                      ],
+                      stops: const [0, 0.65, 1],
+                    ),
+                    border: Border.all(
+                      color: Colors.white.withValues(alpha: 0.08),
+                    ),
+                  ),
+                  child: Icon(
+                    Icons.power_settings_new_rounded,
+                    size: s * 0.3,
+                    color: lit ? accent : accent.withValues(alpha: 0.65),
+                    shadows: lit
+                        ? [Shadow(color: accent, blurRadius: 14)]
+                        : null,
+                  ),
+                ),
+              ],
             ),
           ),
         ),
@@ -759,203 +784,99 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
   }
 }
 
-/// The power button's disc in the styles other than 3D Neon: Midnight's
-/// calm solid glow (filled when on), Obsidian's hexagon in a ring and
-/// Eclipse's dark disc in a corona.
-class _StyledDisc extends StatelessWidget {
-  const _StyledDisc({
-    required this.power,
+/// The ring of [NyxPowerButton]; repaints only while [t] runs (busy).
+class _PowerRingPainter extends CustomPainter {
+  _PowerRingPainter({
     required this.accent,
     required this.on,
     required this.busy,
-    required this.size,
-  });
+    required this.t,
+  }) : super(repaint: t);
 
-  final NyxPowerLook power;
   final Color accent;
   final bool on;
   final bool busy;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = size;
-    final solidOn = power == NyxPowerLook.solid && on;
-    // Midnight shows "on" in its own color; the others in green.
-    final glow = power == NyxPowerLook.solid || !on ? accent : NyxColors.good;
-    final iconColor = solidOn ? const Color(0xFF06203A) : Colors.white;
-    final Widget icon = busy
-        ? SizedBox.square(
-            dimension: s * 0.36,
-            child: CircularProgressIndicator(
-              strokeWidth: 4,
-              color: solidOn ? iconColor : glow,
-            ),
-          )
-        : Icon(
-            Icons.power_settings_new_rounded,
-            size: s * 0.42,
-            color: power == NyxPowerLook.solid && !on ? glow : iconColor,
-            shadows: solidOn ? null : [Shadow(color: glow, blurRadius: 16)],
-          );
-    final BoxDecoration decoration;
-    switch (power) {
-      case NyxPowerLook.solid:
-        decoration = BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-            colors: on
-                ? [Color.lerp(accent, Colors.white, 0.35)!, accent]
-                : [
-                    Colors.white.withValues(alpha: 0.12),
-                    Colors.white.withValues(alpha: 0.04),
-                  ],
-          ),
-          border: Border.all(
-            color: accent.withValues(alpha: on ? 0.9 : 0.7),
-            width: 2,
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: accent.withValues(alpha: on ? 0.6 : 0.3),
-              blurRadius: on ? 40 : 22,
-              spreadRadius: on ? 2 : 0,
-            ),
-          ],
-        );
-      case NyxPowerLook.corona:
-        decoration = BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.black,
-          border: Border.all(color: glow.withValues(alpha: 0.7), width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: glow.withValues(alpha: on ? 0.85 : 0.55),
-              blurRadius: on ? 60 : 38,
-              spreadRadius: on ? 8 : 3,
-            ),
-          ],
-        );
-      case NyxPowerLook.hex:
-      case NyxPowerLook.orbit:
-        decoration = BoxDecoration(
-          shape: BoxShape.circle,
-          color: const Color(0xFF0A0A0F),
-          border: Border.all(color: glow.withValues(alpha: 0.9), width: 2.5),
-          boxShadow: [
-            BoxShadow(
-              color: glow.withValues(alpha: on ? 0.7 : 0.4),
-              blurRadius: on ? 40 : 24,
-            ),
-          ],
-        );
-    }
-    return Container(
-      width: s,
-      height: s,
-      decoration: decoration,
-      child: power == NyxPowerLook.hex
-          ? CustomPaint(
-              painter: _HexPainter(color: glow),
-              child: Center(child: icon),
-            )
-          : Center(child: icon),
-    );
-  }
-}
-
-/// Obsidian's hexagon inside the power button's ring.
-class _HexPainter extends CustomPainter {
-  _HexPainter({required this.color});
-
-  final Color color;
+  final Animation<double> t;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    final r = size.shortestSide * 0.34;
-    final hex = Path();
-    for (var i = 0; i < 6; i++) {
-      final a = math.pi / 6 + i * math.pi / 3;
-      final p = c + Offset(math.cos(a), math.sin(a)) * r;
-      i == 0 ? hex.moveTo(p.dx, p.dy) : hex.lineTo(p.dx, p.dy);
+    final w = size.width * 0.085;
+    final r = size.width / 2 - w / 2 - 2;
+    final rect = Rect.fromCircle(center: c, radius: r);
+    // The groove.
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..color = Colors.black.withValues(alpha: 0.35),
+    );
+    if (busy) {
+      final start = t.value * 2 * math.pi;
+      canvas.drawArc(
+        rect,
+        start,
+        math.pi * 0.9,
+        false,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w
+          ..strokeCap = StrokeCap.round
+          ..shader = SweepGradient(
+            startAngle: start,
+            endAngle: start + math.pi * 0.9,
+            colors: [accent.withValues(alpha: 0), accent],
+            tileMode: TileMode.clamp,
+          ).createShader(rect),
+      );
+      return;
     }
-    hex.close();
-    canvas.drawPath(
-      hex,
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [const Color(0xFF2A2A33), const Color(0xFF0E0E14)],
-        ).createShader(Rect.fromCircle(center: c, radius: r)),
-    );
-    canvas.drawPath(
-      hex,
+    final bright = Color.lerp(accent, Colors.white, 0.35)!;
+    // A wide faint copy under the ring: its glow, without a blur filter.
+    if (on) {
+      canvas.drawCircle(
+        c,
+        r,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = w * 2.4
+          ..color = accent.withValues(alpha: 0.14),
+      );
+    }
+    canvas.drawCircle(
+      c,
+      r,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.4
-        ..color = color.withValues(alpha: 0.5),
+        ..strokeWidth = w
+        ..shader = SweepGradient(
+          colors: on
+              ? [accent, bright, accent, bright, accent]
+              : [
+                  accent.withValues(alpha: 0.28),
+                  accent.withValues(alpha: 0.45),
+                  accent.withValues(alpha: 0.28),
+                ],
+        ).createShader(rect),
+    );
+    // The bevel: a light line on the ring's upper edge.
+    canvas.drawArc(
+      rect.deflate(w / 2 - 1),
+      math.pi * 1.1,
+      math.pi * 0.8,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = Colors.white.withValues(alpha: on ? 0.45 : 0.15),
     );
   }
 
   @override
-  bool shouldRepaint(_HexPainter old) => old.color != color;
-}
-
-class _OrbitPainter extends CustomPainter {
-  _OrbitPainter({
-    required this.color,
-    required this.accent,
-    required this.t,
-    required this.depth,
-  });
-
-  final Color color;
-  final Color accent;
-  final double t;
-  final bool depth;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final rect = Rect.fromCenter(
-      center: c,
-      width: size.width * 0.98,
-      height: size.height * (depth ? 0.42 : 0.98),
-    );
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(depth ? -0.32 : 0);
-    canvas.translate(-c.dx, -c.dy);
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2
-      ..shader = SweepGradient(
-        transform: GradientRotation(t * 2 * math.pi),
-        colors: [
-          color.withValues(alpha: 0),
-          color.withValues(alpha: 0.9),
-          accent.withValues(alpha: 0.6),
-          color.withValues(alpha: 0),
-        ],
-        stops: const [0, 0.35, 0.6, 1],
-      ).createShader(rect)
-      ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 2.5);
-    canvas.drawOval(rect, ring);
-    canvas.drawOval(
-      rect.deflate(8),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1
-        ..color = color.withValues(alpha: 0.18),
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_OrbitPainter old) =>
-      old.t != t || old.color != color || old.depth != depth;
+  bool shouldRepaint(_PowerRingPainter old) =>
+      old.accent != accent || old.on != on || old.busy != busy;
 }
 
 /// A quota ring: [fraction] used, in a sweep of the accent, [child] inside.

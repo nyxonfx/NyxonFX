@@ -3426,144 +3426,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get nyxIconNX => 'NX (main)';
 
   @override
-  String get nyxSmartActivate => 'Smart Activate';
+  String get nyxShareQr => 'Share as QR';
 
   @override
-  String get nyxSmartStepSaved => 'Testing your good configs…';
+  String get nyxShareQrTooLong => 'This link is too long for a QR code; share or copy it instead.';
 
   @override
-  String get nyxSmartStepPool => 'Picking the fastest public config…';
+  String get nyxShareQrNote => 'Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.';
 
   @override
-  String get nyxSmartStepFirefox => 'Connecting Firefox 50 GB…';
+  String get nyxShareLink => 'Share';
 
   @override
-  String get nyxSmartStepMirrors => 'Fetching fresh configs through mirrors…';
+  String get nyxCopyLink => 'Copy link';
 
   @override
-  String get nyxSmartStepFragment => 'Firefox with TLS fragmentation…';
+  String get nyxLinkCopied => 'Link copied';
 
   @override
-  String get nyxSmartStepSni => 'Firefox with SNI split…';
-
-  @override
-  String get nyxSmartStepRecord => 'Firefox with split TLS records…';
-
-  @override
-  String get nyxSmartDonePublic => 'Connected with the fastest public config';
-
-  @override
-  String get nyxSmartDoneFirefox => 'Connected with Firefox 50 GB';
-
-  @override
-  String get nyxSmartNone => 'Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.';
-
-  @override
-  String get nyxSmartNoneEmergency => 'Nothing connected, even with every anti-filter method. Try again later or on another network.';
-
-  @override
-  String get nyxRotateExit => 'Rotate exit';
-
-  @override
-  String get nyxRotateExitHint => 'While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device\'s fingerprint.';
-
-  @override
-  String get nyxEmergency => 'Iran emergency mode';
-
-  @override
-  String get nyxEmergencyHint => 'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.';
-
-  @override
-  String get nyxServiceTest => 'Test';
-
-  @override
-  String get nyxServiceTestTitle => 'Services through this server';
-
-  @override
-  String get nyxServiceBlocked => 'Blocked here';
-
-  @override
-  String get nyxServiceFail => 'Unreachable';
-
-  @override
-  String get nyxServiceTesting => 'Testing…';
-
-  @override
-  String get nyxServiceAgain => 'Test again';
-
-  @override
-  String get nyxServiceNoEngine => 'The service test runs through the public configs engine (Android).';
-
-  @override
-  String get nyxServiceNote => 'Blocked here: the service answered but refuses this server\'s country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.';
-
-  @override
-  String get nyxSecRouting => 'Routing';
-
-  @override
-  String get nyxReconnectHint => 'Always on: when Wi-Fi or mobile data changes, the VPN reconnects by itself';
-
-  @override
-  String get nyxIranDirect => 'Iranian sites & apps direct';
-
-  @override
-  String get nyxIranDirectHint => 'Iranian sites and apps skip the VPN in both modes, so they stay fast and use domestic data';
-
-  @override
-  String get nyxSecureDns => 'Secure DNS';
-
-  @override
-  String get nyxSecureDnsHint => 'DNS over HTTPS and the servers the VPN asks';
-
-  @override
-  String get nyxDiagnose => 'Diagnose';
-
-  @override
-  String get nyxDiagnoseHint => 'One tap: network, tunnel and server checks, the ping test and an error report';
-
-  @override
-  String get nyxDiagnosePublic => 'Public config (delay through it)';
-
-  @override
-  String get nyxBackupRestore => 'Backup & Restore';
-
-  @override
-  String get nyxBackupRestoreHint => 'Settings, configs, subscriptions and Firefox accounts';
-
-  @override
-  String get nyxSubscriptionBackup => 'Copy subscription links';
-
-  @override
-  String nyxSubscriptionsCopied(int count) {
-    return '$count subscription links copied';
-  }
-
-  @override
-  String get nyxShortcuts => 'Shortcuts';
-
-  @override
-  String get nyxShortcutsHint => 'Quick Settings tile, home-screen widget and Edge panel';
-
-  @override
-  String get nyxHomeWidget => 'Home-screen widget';
-
-  @override
-  String get nyxHomeWidgetHint => 'The VPN\'s state and one-tap connect on your home screen';
-
-  @override
-  String get nyxHomeWidgetManual => 'Long-press your home screen, tap Widgets and drag NyxonFX in.';
-
-  @override
-  String get nyxIpVersion => 'IPv4 / IPv6 & core';
-
-  @override
-  String get nyxIpVersionHint => 'The IP version and the core\'s connection settings';
-
-  @override
-  String get nyxNetworkDashboard => 'Network settings & classic dashboard';
-
-  @override
-  String get nyxNetworkDashboardHint => 'Classic dashboard, Firefox servers, relay, upstream proxy and every network setting';
+  String get nyxConfigMenu => 'More';
 
   @override
   String get nyxFullEffects => 'Full effects';
@@ -3601,4 +3482,159 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get nyxPublicPathFailed =>
       'No public config answered, so Mozilla\'s page opens directly (with TLS fragmentation).';
+
+  @override
+  String get nyxSecRouting => 'Routing';
+
+  @override
+  String get nyxReconnectHint =>
+      'Always on: when Wi-Fi or mobile data changes, the VPN reconnects by itself';
+
+  @override
+  String get nyxIranDirect => 'Iranian sites & apps direct';
+
+  @override
+  String get nyxIranDirectHint =>
+      'Iranian sites and apps skip the VPN in both modes, so they stay fast and use domestic data';
+
+  @override
+  String get nyxSecureDns => 'Secure DNS';
+
+  @override
+  String get nyxSecureDnsHint => 'DNS over HTTPS and the servers the VPN asks';
+
+  @override
+  String get nyxDiagnose => 'Diagnose';
+
+  @override
+  String get nyxDiagnoseHint =>
+      'One tap: network, tunnel and server checks, the ping test and an error report';
+
+  @override
+  String get nyxDiagnosePublic => 'Public config (delay through it)';
+
+  @override
+  String get nyxBackupRestore => 'Backup & Restore';
+
+  @override
+  String get nyxBackupRestoreHint =>
+      'Settings, configs, subscriptions and Firefox accounts';
+
+  @override
+  String get nyxSubscriptionBackup => 'Copy subscription links';
+
+  @override
+  String nyxSubscriptionsCopied(int count) {
+    return '$count subscription links copied';
+  }
+
+  @override
+  String get nyxShortcuts => 'Shortcuts';
+
+  @override
+  String get nyxShortcutsHint =>
+      'Quick Settings tile, home-screen widget and Edge panel';
+
+  @override
+  String get nyxHomeWidget => 'Home-screen widget';
+
+  @override
+  String get nyxHomeWidgetHint =>
+      'The VPN\'s state and one-tap connect on your home screen';
+
+  @override
+  String get nyxHomeWidgetManual =>
+      'Long-press your home screen, tap Widgets and drag NyxonFX in.';
+
+  @override
+  String get nyxIpVersion => 'IPv4 / IPv6 & core';
+
+  @override
+  String get nyxIpVersionHint =>
+      'The IP version and the core\'s connection settings';
+
+  @override
+  String get nyxNetworkDashboard => 'Network settings & classic dashboard';
+
+  @override
+  String get nyxNetworkDashboardHint =>
+      'Classic dashboard, Firefox servers, relay, upstream proxy and every network setting';
+
+  @override
+  String get nyxServiceTest => 'Test';
+
+  @override
+  String get nyxServiceTestTitle => 'Services through this server';
+
+  @override
+  String get nyxServiceBlocked => 'Blocked here';
+
+  @override
+  String get nyxServiceFail => 'Unreachable';
+
+  @override
+  String get nyxServiceTesting => 'Testing…';
+
+  @override
+  String get nyxServiceAgain => 'Test again';
+
+  @override
+  String get nyxServiceNoEngine =>
+      'The service test runs through the public configs engine (Android).';
+
+  @override
+  String get nyxServiceNote =>
+      'Blocked here: the service answered but refuses this server\'s country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.';
+
+  @override
+  String get nyxSmartActivate => 'Smart Activate';
+
+  @override
+  String get nyxSmartStepSaved => 'Testing your good configs…';
+
+  @override
+  String get nyxSmartStepPool => 'Picking the fastest public config…';
+
+  @override
+  String get nyxSmartStepFirefox => 'Connecting Firefox 50 GB…';
+
+  @override
+  String get nyxSmartStepMirrors => 'Fetching fresh configs through mirrors…';
+
+  @override
+  String get nyxSmartStepFragment => 'Firefox with TLS fragmentation…';
+
+  @override
+  String get nyxSmartStepSni => 'Firefox with SNI split…';
+
+  @override
+  String get nyxSmartStepRecord => 'Firefox with split TLS records…';
+
+  @override
+  String get nyxSmartDonePublic => 'Connected with the fastest public config';
+
+  @override
+  String get nyxSmartDoneFirefox => 'Connected with Firefox 50 GB';
+
+  @override
+  String get nyxSmartNone =>
+      'Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.';
+
+  @override
+  String get nyxSmartNoneEmergency =>
+      'Nothing connected, even with every anti-filter method. Try again later or on another network.';
+
+  @override
+  String get nyxRotateExit => 'Rotate exit';
+
+  @override
+  String get nyxRotateExitHint =>
+      'While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device\'s fingerprint.';
+
+  @override
+  String get nyxEmergency => 'Iran emergency mode';
+
+  @override
+  String get nyxEmergencyHint =>
+      'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.';
 }

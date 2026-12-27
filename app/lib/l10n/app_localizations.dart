@@ -6087,146 +6087,104 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Smart Activate'**
-  String get nyxSmartActivate;
+  /// **'Share as QR'**
+  String get nyxShareQr;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Testing your good configs…'**
-  String get nyxSmartStepSaved;
+  /// **'This link is too long for a QR code; share or copy it instead.'**
+  String get nyxShareQrTooLong;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Picking the fastest public config…'**
-  String get nyxSmartStepPool;
+  /// **'Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.'**
+  String get nyxShareQrNote;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Connecting Firefox 50 GB…'**
-  String get nyxSmartStepFirefox;
+  /// **'Share'**
+  String get nyxShareLink;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Fetching fresh configs through mirrors…'**
-  String get nyxSmartStepMirrors;
+  /// **'Copy link'**
+  String get nyxCopyLink;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Firefox with TLS fragmentation…'**
-  String get nyxSmartStepFragment;
+  /// **'Link copied'**
+  String get nyxLinkCopied;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Firefox with SNI split…'**
-  String get nyxSmartStepSni;
+  /// **'More'**
+  String get nyxConfigMenu;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Firefox with split TLS records…'**
-  String get nyxSmartStepRecord;
+  /// **'Full effects'**
+  String get nyxFullEffects;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Connected with the fastest public config'**
-  String get nyxSmartDonePublic;
+  /// **'Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.'**
+  String get nyxFullEffectsHint;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Connected with Firefox 50 GB'**
-  String get nyxSmartDoneFirefox;
+  /// **'Blur and the moving background apply with Full effects on.'**
+  String get nyxEffectsOnlyFull;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.'**
-  String get nyxSmartNone;
+  /// **'Advanced'**
+  String get nyxSecAdvanced;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Nothing connected, even with every anti-filter method. Try again later or on another network.'**
-  String get nyxSmartNoneEmergency;
+  /// **'Sign up / sign in to Firefox, no other VPN needed'**
+  String get nyxNoVpnSignup;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Rotate exit'**
-  String get nyxRotateExit;
+  /// **'Mozilla\'s page opens through a free public config inside the app. You type everything yourself.'**
+  String get nyxNoVpnSignupHint;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device\'s fingerprint.'**
-  String get nyxRotateExitHint;
+  /// **'Opening a path to Mozilla through a public config…'**
+  String get nyxPublicPathStarting;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Iran emergency mode'**
-  String get nyxEmergency;
+  /// **'Finding a working public config (up to two minutes)…'**
+  String get nyxPublicPathFinding;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.'**
-  String get nyxEmergencyHint;
+  /// **'Through a public config: no other VPN needed.'**
+  String get nyxPublicPathOn;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Test'**
-  String get nyxServiceTest;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Services through this server'**
-  String get nyxServiceTestTitle;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Blocked here'**
-  String get nyxServiceBlocked;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Unreachable'**
-  String get nyxServiceFail;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Testing…'**
-  String get nyxServiceTesting;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Test again'**
-  String get nyxServiceAgain;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'The service test runs through the public configs engine (Android).'**
-  String get nyxServiceNoEngine;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Blocked here: the service answered but refuses this server\'s country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.'**
-  String get nyxServiceNote;
+  /// **'No public config answered, so Mozilla\'s page opens directly (with TLS fragmentation).'**
+  String get nyxPublicPathFailed;
 
   /// NyxonFX
   ///
@@ -6363,62 +6321,146 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Full effects'**
-  String get nyxFullEffects;
+  /// **'Test'**
+  String get nyxServiceTest;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.'**
-  String get nyxFullEffectsHint;
+  /// **'Services through this server'**
+  String get nyxServiceTestTitle;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Blur and the moving background apply with Full effects on.'**
-  String get nyxEffectsOnlyFull;
+  /// **'Blocked here'**
+  String get nyxServiceBlocked;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Advanced'**
-  String get nyxSecAdvanced;
+  /// **'Unreachable'**
+  String get nyxServiceFail;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Sign up / sign in to Firefox, no other VPN needed'**
-  String get nyxNoVpnSignup;
+  /// **'Testing…'**
+  String get nyxServiceTesting;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Mozilla\'s page opens through a free public config inside the app. You type everything yourself.'**
-  String get nyxNoVpnSignupHint;
+  /// **'Test again'**
+  String get nyxServiceAgain;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Opening a path to Mozilla through a public config…'**
-  String get nyxPublicPathStarting;
+  /// **'The service test runs through the public configs engine (Android).'**
+  String get nyxServiceNoEngine;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Finding a working public config (up to two minutes)…'**
-  String get nyxPublicPathFinding;
+  /// **'Blocked here: the service answered but refuses this server\'s country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.'**
+  String get nyxServiceNote;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Through a public config: no other VPN needed.'**
-  String get nyxPublicPathOn;
+  /// **'Smart Activate'**
+  String get nyxSmartActivate;
 
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'No public config answered, so Mozilla\'s page opens directly (with TLS fragmentation).'**
-  String get nyxPublicPathFailed;
+  /// **'Testing your good configs…'**
+  String get nyxSmartStepSaved;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Picking the fastest public config…'**
+  String get nyxSmartStepPool;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting Firefox 50 GB…'**
+  String get nyxSmartStepFirefox;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching fresh configs through mirrors…'**
+  String get nyxSmartStepMirrors;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox with TLS fragmentation…'**
+  String get nyxSmartStepFragment;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox with SNI split…'**
+  String get nyxSmartStepSni;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox with split TLS records…'**
+  String get nyxSmartStepRecord;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected with the fastest public config'**
+  String get nyxSmartDonePublic;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected with Firefox 50 GB'**
+  String get nyxSmartDoneFirefox;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.'**
+  String get nyxSmartNone;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing connected, even with every anti-filter method. Try again later or on another network.'**
+  String get nyxSmartNoneEmergency;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate exit'**
+  String get nyxRotateExit;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device\'s fingerprint.'**
+  String get nyxRotateExitHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Iran emergency mode'**
+  String get nyxEmergency;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.'**
+  String get nyxEmergencyHint;
 }
 
 class _AppLocalizationsDelegate

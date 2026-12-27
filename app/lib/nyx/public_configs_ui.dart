@@ -8,6 +8,7 @@ import '../ui/country_names.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart' show CountryFlag, countryName;
 import 'config_badges.dart';
+import 'config_share.dart';
 import 'nyx_accordion.dart';
 import 'nyx_liquid_orb.dart';
 import 'nyx_platform.dart';
@@ -247,13 +248,13 @@ class ConfigTile extends StatelessWidget {
                     ),
             ),
           ),
-          if (onDelete != null)
-            IconButton(
-              tooltip: l.nyxDelete,
-              onPressed: onDelete,
-              icon: const Icon(
-                Icons.delete_outline_rounded,
-                color: NyxColors.muted,
+          if (!locked)
+            SizedBox(
+              width: 34,
+              child: ConfigMenu(
+                uri: c.uri,
+                name: displayConfigName(l, c),
+                onDelete: onDelete,
               ),
             ),
         ],
@@ -809,6 +810,13 @@ class PublicPoolSection extends StatelessWidget {
                     style: TextStyle(
                       color: pingColor(e.delayMs),
                       fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(
+                    width: 34,
+                    child: ConfigMenu(
+                      uri: e.uri,
+                      name: stripConfigBrand(e.name),
                     ),
                   ),
                 ],

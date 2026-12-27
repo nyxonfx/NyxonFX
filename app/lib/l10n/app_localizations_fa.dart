@@ -3414,144 +3414,25 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconNX => 'NX (اصلی)';
 
   @override
-  String get nyxSmartActivate => 'فعال‌سازی هوشمند';
+  String get nyxShareQr => 'اشتراک با QR';
 
   @override
-  String get nyxSmartStepSaved => 'در حال تست کانفیگ‌های خوب شما…';
+  String get nyxShareQrTooLong => 'این لینک برای QR خیلی طولانی است؛ آن را اشتراک یا کپی کنید.';
 
   @override
-  String get nyxSmartStepPool => 'در حال انتخاب سریع‌ترین کانفیگ عمومی…';
+  String get nyxShareQrNote => 'هر کس این لینک را داشته باشد می‌تواند از این کانفیگ عمومی استفاده کند. آن را در NyxonFX یا هر کلاینت v2ray اسکن کنید.';
 
   @override
-  String get nyxSmartStepFirefox => 'در حال اتصال فایرفاکس ۵۰ گیگ…';
+  String get nyxShareLink => 'اشتراک';
 
   @override
-  String get nyxSmartStepMirrors => 'دریافت کانفیگ‌های تازه از آینه‌ها…';
+  String get nyxCopyLink => 'کپی لینک';
 
   @override
-  String get nyxSmartStepFragment => 'فایرفاکس با فرگمنت TLS…';
+  String get nyxLinkCopied => 'لینک کپی شد';
 
   @override
-  String get nyxSmartStepSni => 'فایرفاکس با تقسیم SNI…';
-
-  @override
-  String get nyxSmartStepRecord => 'فایرفاکس با رکوردهای TLS جدا…';
-
-  @override
-  String get nyxSmartDonePublic => 'با سریع‌ترین کانفیگ عمومی وصل شد';
-
-  @override
-  String get nyxSmartDoneFirefox => 'با فایرفاکس ۵۰ گیگ وصل شد';
-
-  @override
-  String get nyxSmartNone => 'اتصالی برقرار نشد. «حالت اضطراری ایران» را در تنظیمات › اتصال روشن کنید تا همه روش‌های ضدفیلتر امتحان شوند.';
-
-  @override
-  String get nyxSmartNoneEmergency => 'حتی با همه روش‌های ضدفیلتر اتصالی برقرار نشد. کمی بعد یا با شبکه دیگری دوباره امتحان کنید.';
-
-  @override
-  String get nyxRotateExit => 'چرخش سرور خروجی';
-
-  @override
-  String get nyxRotateExitHint => 'وقتی کانفیگ عمومی وصل است، هر چند دقیقه به کانفیگ سریع دیگری می‌رود. فقط نشانی خروجی عوض می‌شود، نه اثر انگشت دستگاه شما.';
-
-  @override
-  String get nyxEmergency => 'حالت اضطراری ایران';
-
-  @override
-  String get nyxEmergencyHint => 'وقتی هیچ اتصالی برقرار نشود، فعال‌سازی هوشمند به ترتیب امتحان می‌کند: کانفیگ‌های تازه از آینه‌ها، فایرفاکس با فرگمنت TLS، تقسیم SNI و رکوردهای جدا، و بعد کانفیگ‌های عمومی. روشی که جواب داد تنظیم می‌ماند.';
-
-  @override
-  String get nyxServiceTest => 'تست';
-
-  @override
-  String get nyxServiceTestTitle => 'سرویس‌ها از طریق این سرور';
-
-  @override
-  String get nyxServiceBlocked => 'برای این سرور مسدود';
-
-  @override
-  String get nyxServiceFail => 'در دسترس نیست';
-
-  @override
-  String get nyxServiceTesting => 'در حال تست…';
-
-  @override
-  String get nyxServiceAgain => 'تست دوباره';
-
-  @override
-  String get nyxServiceNoEngine => 'تست سرویس‌ها با موتور کانفیگ‌های عمومی انجام می‌شود (اندروید).';
-
-  @override
-  String get nyxServiceNote => 'برای این سرور مسدود: سرویس پاسخ داد اما کشور این سرور را نمی‌پذیرد (HTTP 403 یا صفحه منطقه). در دسترس نیست: تا ۸ ثانیه پاسخی نیامد.';
-
-  @override
-  String get nyxSecRouting => 'مسیریابی';
-
-  @override
-  String get nyxReconnectHint => 'همیشه فعال: با عوض شدن وای‌فای یا داده همراه، VPN خودش دوباره وصل می‌شود';
-
-  @override
-  String get nyxIranDirect => 'سایت‌ها و برنامه‌های ایرانی مستقیم';
-
-  @override
-  String get nyxIranDirectHint => 'سایت‌ها و برنامه‌های ایرانی در هر دو حالت از VPN عبور نمی‌کنند؛ پس سریع می‌مانند و داده داخلی مصرف می‌کنند';
-
-  @override
-  String get nyxSecureDns => 'DNS امن';
-
-  @override
-  String get nyxSecureDnsHint => 'DNS روی HTTPS و سرورهایی که VPN از آن‌ها می‌پرسد';
-
-  @override
-  String get nyxDiagnose => 'عیب‌یابی';
-
-  @override
-  String get nyxDiagnoseHint => 'با یک لمس: بررسی شبکه، تونل و سرور، تست پینگ و گزارش خطا';
-
-  @override
-  String get nyxDiagnosePublic => 'کانفیگ عمومی (تاخیر از طریق آن)';
-
-  @override
-  String get nyxBackupRestore => 'پشتیبان‌گیری و بازیابی';
-
-  @override
-  String get nyxBackupRestoreHint => 'تنظیمات، کانفیگ‌ها، اشتراک‌ها و حساب‌های فایرفاکس';
-
-  @override
-  String get nyxSubscriptionBackup => 'کپی لینک‌های اشتراک';
-
-  @override
-  String nyxSubscriptionsCopied(int count) {
-    return '$count لینک اشتراک کپی شد';
-  }
-
-  @override
-  String get nyxShortcuts => 'میان‌برها';
-
-  @override
-  String get nyxShortcutsHint => 'کاشی تنظیمات سریع، ویجت صفحه اصلی و پنل Edge';
-
-  @override
-  String get nyxHomeWidget => 'ویجت صفحه اصلی';
-
-  @override
-  String get nyxHomeWidgetHint => 'وضعیت VPN و اتصال با یک لمس روی صفحه اصلی';
-
-  @override
-  String get nyxHomeWidgetManual => 'صفحه اصلی را لمس طولانی کنید، «ویجت‌ها» را بزنید و NyxonFX را به صفحه بکشید.';
-
-  @override
-  String get nyxIpVersion => 'IPv4 / IPv6 و هسته';
-
-  @override
-  String get nyxIpVersionHint => 'نسخه IP و تنظیمات اتصال هسته';
-
-  @override
-  String get nyxNetworkDashboard => 'تنظیمات شبکه و داشبورد کلاسیک';
-
-  @override
-  String get nyxNetworkDashboardHint => 'داشبورد کلاسیک، سرورهای فایرفاکس، رله، پراکسی بالادستی و همه تنظیمات شبکه';
+  String get nyxConfigMenu => 'بیشتر';
 
   @override
   String get nyxFullEffects => 'جلوه‌های کامل';
@@ -3588,4 +3469,157 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nyxPublicPathFailed =>
       'هیچ کانفیگ عمومی جواب نداد، پس صفحه موزیلا مستقیم (با فرگمنت TLS) باز می‌شود.';
+
+  @override
+  String get nyxSecRouting => 'مسیریابی';
+
+  @override
+  String get nyxReconnectHint =>
+      'همیشه فعال: با عوض شدن وای‌فای یا داده همراه، VPN خودش دوباره وصل می‌شود';
+
+  @override
+  String get nyxIranDirect => 'سایت‌ها و برنامه‌های ایرانی مستقیم';
+
+  @override
+  String get nyxIranDirectHint =>
+      'سایت‌ها و برنامه‌های ایرانی در هر دو حالت از VPN عبور نمی‌کنند؛ پس سریع می‌مانند و داده داخلی مصرف می‌کنند';
+
+  @override
+  String get nyxSecureDns => 'DNS امن';
+
+  @override
+  String get nyxSecureDnsHint =>
+      'DNS روی HTTPS و سرورهایی که VPN از آن‌ها می‌پرسد';
+
+  @override
+  String get nyxDiagnose => 'عیب‌یابی';
+
+  @override
+  String get nyxDiagnoseHint =>
+      'با یک لمس: بررسی شبکه، تونل و سرور، تست پینگ و گزارش خطا';
+
+  @override
+  String get nyxDiagnosePublic => 'کانفیگ عمومی (تاخیر از طریق آن)';
+
+  @override
+  String get nyxBackupRestore => 'پشتیبان‌گیری و بازیابی';
+
+  @override
+  String get nyxBackupRestoreHint =>
+      'تنظیمات، کانفیگ‌ها، اشتراک‌ها و حساب‌های فایرفاکس';
+
+  @override
+  String get nyxSubscriptionBackup => 'کپی لینک‌های اشتراک';
+
+  @override
+  String nyxSubscriptionsCopied(int count) {
+    return '$count لینک اشتراک کپی شد';
+  }
+
+  @override
+  String get nyxShortcuts => 'میان‌برها';
+
+  @override
+  String get nyxShortcutsHint => 'کاشی تنظیمات سریع، ویجت صفحه اصلی و پنل Edge';
+
+  @override
+  String get nyxHomeWidget => 'ویجت صفحه اصلی';
+
+  @override
+  String get nyxHomeWidgetHint => 'وضعیت VPN و اتصال با یک لمس روی صفحه اصلی';
+
+  @override
+  String get nyxHomeWidgetManual =>
+      'صفحه اصلی را لمس طولانی کنید، «ویجت‌ها» را بزنید و NyxonFX را به صفحه بکشید.';
+
+  @override
+  String get nyxIpVersion => 'IPv4 / IPv6 و هسته';
+
+  @override
+  String get nyxIpVersionHint => 'نسخه IP و تنظیمات اتصال هسته';
+
+  @override
+  String get nyxNetworkDashboard => 'تنظیمات شبکه و داشبورد کلاسیک';
+
+  @override
+  String get nyxNetworkDashboardHint =>
+      'داشبورد کلاسیک، سرورهای فایرفاکس، رله، پراکسی بالادستی و همه تنظیمات شبکه';
+
+  @override
+  String get nyxServiceTest => 'تست';
+
+  @override
+  String get nyxServiceTestTitle => 'سرویس‌ها از طریق این سرور';
+
+  @override
+  String get nyxServiceBlocked => 'برای این سرور مسدود';
+
+  @override
+  String get nyxServiceFail => 'در دسترس نیست';
+
+  @override
+  String get nyxServiceTesting => 'در حال تست…';
+
+  @override
+  String get nyxServiceAgain => 'تست دوباره';
+
+  @override
+  String get nyxServiceNoEngine =>
+      'تست سرویس‌ها با موتور کانفیگ‌های عمومی انجام می‌شود (اندروید).';
+
+  @override
+  String get nyxServiceNote =>
+      'برای این سرور مسدود: سرویس پاسخ داد اما کشور این سرور را نمی‌پذیرد (HTTP 403 یا صفحه منطقه). در دسترس نیست: تا ۸ ثانیه پاسخی نیامد.';
+
+  @override
+  String get nyxSmartActivate => 'فعال‌سازی هوشمند';
+
+  @override
+  String get nyxSmartStepSaved => 'در حال تست کانفیگ‌های خوب شما…';
+
+  @override
+  String get nyxSmartStepPool => 'در حال انتخاب سریع‌ترین کانفیگ عمومی…';
+
+  @override
+  String get nyxSmartStepFirefox => 'در حال اتصال فایرفاکس ۵۰ گیگ…';
+
+  @override
+  String get nyxSmartStepMirrors => 'دریافت کانفیگ‌های تازه از آینه‌ها…';
+
+  @override
+  String get nyxSmartStepFragment => 'فایرفاکس با فرگمنت TLS…';
+
+  @override
+  String get nyxSmartStepSni => 'فایرفاکس با تقسیم SNI…';
+
+  @override
+  String get nyxSmartStepRecord => 'فایرفاکس با رکوردهای TLS جدا…';
+
+  @override
+  String get nyxSmartDonePublic => 'با سریع‌ترین کانفیگ عمومی وصل شد';
+
+  @override
+  String get nyxSmartDoneFirefox => 'با فایرفاکس ۵۰ گیگ وصل شد';
+
+  @override
+  String get nyxSmartNone =>
+      'اتصالی برقرار نشد. «حالت اضطراری ایران» را در تنظیمات › اتصال روشن کنید تا همه روش‌های ضدفیلتر امتحان شوند.';
+
+  @override
+  String get nyxSmartNoneEmergency =>
+      'حتی با همه روش‌های ضدفیلتر اتصالی برقرار نشد. کمی بعد یا با شبکه دیگری دوباره امتحان کنید.';
+
+  @override
+  String get nyxRotateExit => 'چرخش سرور خروجی';
+
+  @override
+  String get nyxRotateExitHint =>
+      'وقتی کانفیگ عمومی وصل است، هر چند دقیقه به کانفیگ سریع دیگری می‌رود. فقط نشانی خروجی عوض می‌شود، نه اثر انگشت دستگاه شما.';
+
+  @override
+  String get nyxEmergency => 'حالت اضطراری ایران';
+
+  @override
+  String get nyxEmergencyHint =>
+      'وقتی هیچ اتصالی برقرار نشود، فعال‌سازی هوشمند به ترتیب امتحان می‌کند: کانفیگ‌های تازه از آینه‌ها، فایرفاکس با فرگمنت TLS، تقسیم SNI و رکوردهای جدا، و بعد کانفیگ‌های عمومی. روشی که جواب داد تنظیم می‌ماند.';
 }

@@ -6087,6 +6087,66 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'Usage'**
+  String get nyxUsage;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Data today, connected time and Firefox 50 GB left'**
+  String get nyxUsageHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Data today'**
+  String get nyxUsageToday;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected for'**
+  String get nyxUsageConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get nyxUsageNotConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox left'**
+  String get nyxUsageFirefoxLeft;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String nyxUsageOf(String total);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs today'**
+  String get nyxUsagePublicToday;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50 GB today'**
+  String get nyxUsageFirefoxToday;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on this phone. Firefox left is the active account\'s own counter from Mozilla. A public config\'s connected time starts when the app first saw it connected.'**
+  String get nyxUsageNote;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Share as QR'**
   String get nyxShareQr;
 

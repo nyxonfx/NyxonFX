@@ -3449,6 +3449,38 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nyxIconNX => 'NX (main)';
 
   @override
+  String get nyxUsage => 'Usage';
+
+  @override
+  String get nyxUsageHint => 'Data today, connected time and Firefox 50 GB left';
+
+  @override
+  String get nyxUsageToday => 'Data today';
+
+  @override
+  String get nyxUsageConnected => 'Connected for';
+
+  @override
+  String get nyxUsageNotConnected => 'Not connected';
+
+  @override
+  String get nyxUsageFirefoxLeft => 'Firefox left';
+
+  @override
+  String nyxUsageOf(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String get nyxUsagePublicToday => 'Public configs today';
+
+  @override
+  String get nyxUsageFirefoxToday => 'Firefox 50 GB today';
+
+  @override
+  String get nyxUsageNote => 'Counted on this phone. Firefox left is the active account\'s own counter from Mozilla. A public config\'s connected time starts when the app first saw it connected.';
+
+  @override
   String get nyxShareQr => 'Share as QR';
 
   @override

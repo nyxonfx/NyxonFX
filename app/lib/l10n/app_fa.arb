@@ -1056,5 +1056,15 @@
   "nyxShareLink": "اشتراک",
   "nyxCopyLink": "کپی لینک",
   "nyxLinkCopied": "لینک کپی شد",
-  "nyxConfigMenu": "بیشتر"
+  "nyxConfigMenu": "بیشتر",
+  "nyxUsage": "مصرف",
+  "nyxUsageHint": "داده امروز، مدت اتصال و باقی‌مانده فایرفاکس ۵۰ گیگ",
+  "nyxUsageToday": "داده امروز",
+  "nyxUsageConnected": "مدت اتصال",
+  "nyxUsageNotConnected": "وصل نیست",
+  "nyxUsageFirefoxLeft": "باقی‌مانده فایرفاکس",
+  "nyxUsageOf": "از {total}",
+  "nyxUsagePublicToday": "کانفیگ‌های عمومی امروز",
+  "nyxUsageFirefoxToday": "فایرفاکس ۵۰ گیگ امروز",
+  "nyxUsageNote": "روی همین گوشی شمرده می‌شود. باقی‌مانده فایرفاکس شمارنده خود موزیلا برای حساب فعال است. مدت اتصال کانفیگ عمومی از وقتی است که برنامه اتصال را دیده."
 }

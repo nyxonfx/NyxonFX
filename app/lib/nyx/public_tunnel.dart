@@ -305,6 +305,10 @@ class PublicEngine extends ChangeNotifier {
 
   /// A start or stop the user asked for and the engine has not shown yet.
   bool busy = false;
+
+  /// When this app first saw the engine connected (the usage summary's
+  /// connected time); null while it is not.
+  DateTime? connectedSince;
   Timer? _timer;
   int _listeners = 0;
   DateTime? _poolAt;
@@ -340,6 +344,11 @@ class PublicEngine extends ChangeNotifier {
         DateTime.now().difference(_poolAt!) > const Duration(seconds: 20) ||
         s.poolSize != pool.count ||
         (status.refreshing && !s.refreshing);
+    if (!s.connected) {
+      connectedSince = null;
+    } else if (!status.connected || connectedSince == null) {
+      connectedSince = DateTime.now();
+    }
     status = s;
     if (poolDue) {
       pool = await PublicTunnel.pool();

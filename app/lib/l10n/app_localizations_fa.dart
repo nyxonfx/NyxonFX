@@ -3414,6 +3414,38 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconNX => 'NX (اصلی)';
 
   @override
+  String get nyxUsage => 'مصرف';
+
+  @override
+  String get nyxUsageHint => 'داده امروز، مدت اتصال و باقی‌مانده فایرفاکس ۵۰ گیگ';
+
+  @override
+  String get nyxUsageToday => 'داده امروز';
+
+  @override
+  String get nyxUsageConnected => 'مدت اتصال';
+
+  @override
+  String get nyxUsageNotConnected => 'وصل نیست';
+
+  @override
+  String get nyxUsageFirefoxLeft => 'باقی‌مانده فایرفاکس';
+
+  @override
+  String nyxUsageOf(String total) {
+    return 'از $total';
+  }
+
+  @override
+  String get nyxUsagePublicToday => 'کانفیگ‌های عمومی امروز';
+
+  @override
+  String get nyxUsageFirefoxToday => 'فایرفاکس ۵۰ گیگ امروز';
+
+  @override
+  String get nyxUsageNote => 'روی همین گوشی شمرده می‌شود. باقی‌مانده فایرفاکس شمارنده خود موزیلا برای حساب فعال است. مدت اتصال کانفیگ عمومی از وقتی است که برنامه اتصال را دیده.';
+
+  @override
   String get nyxShareQr => 'اشتراک با QR';
 
   @override

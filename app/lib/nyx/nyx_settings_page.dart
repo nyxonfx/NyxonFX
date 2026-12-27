@@ -33,6 +33,7 @@ import 'public_configs.dart';
 import 'public_configs_ui.dart';
 import 'support_page.dart';
 import 'themes_page.dart';
+import 'usage_page.dart';
 
 /// NyxonFX's Settings in five sections that open and close (accordions):
 /// Connection, Routing, Appearance, Tools and Advanced, then About. Each
@@ -663,6 +664,13 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 title: l.nyxDiagnose,
                 subtitle: l.nyxDiagnoseHint,
                 onTap: () => _openDiagnose(l),
+              ),
+              NyxRow(
+                icon: Icons.data_usage_rounded,
+                title: l.nyxUsage,
+                subtitle: l.nyxUsageHint,
+                onTap: () =>
+                    _push(l.nyxUsage, () => UsagePage(core: widget.core)),
               ),
               NyxRow(
                 icon: Icons.settings_backup_restore_rounded,

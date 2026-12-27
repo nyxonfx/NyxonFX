@@ -361,7 +361,7 @@ class PublicVpnService : VpnService() {
         /**
          * Channel nyx/tunnel (app/lib/nyx/public_tunnel.dart): available,
          * start, startAuto, stop, status, pool, settings, setSettings, delay,
-         * test, batchTest, refresh.
+         * test, batchTest, serviceTest, refresh.
          */
         fun bind(context: Context, messenger: BinaryMessenger) {
             val app = context.applicationContext
@@ -414,6 +414,12 @@ class PublicVpnService : VpnService() {
                     "setSettings" -> later { mobile.Mobile.publicSetSettings(call.argument<String>("json") ?: "{}") }
                     "delay" -> later { mobile.Mobile.publicDelay() }
                     "test" -> later { mobile.Mobile.publicTest(call.argument<String>("uri") ?: "") }
+                    "serviceTest" -> later {
+                        mobile.Mobile.publicServiceTest(
+                            call.argument<String>("uri") ?: "",
+                            call.argument<String>("services") ?: "",
+                        )
+                    }
                     "batchTest" -> later { mobile.Mobile.publicBatchTest(call.argument<String>("uris") ?: "[]") }
                     "refresh" -> later {
                         mobile.Mobile.publicRefresh()

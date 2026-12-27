@@ -3427,6 +3427,30 @@ class AppLocalizationsVi extends AppLocalizations {
   String get nyxIconNX => 'NX (main)';
 
   @override
+  String get nyxServiceTest => 'Test';
+
+  @override
+  String get nyxServiceTestTitle => 'Services through this server';
+
+  @override
+  String get nyxServiceBlocked => 'Blocked here';
+
+  @override
+  String get nyxServiceFail => 'Unreachable';
+
+  @override
+  String get nyxServiceTesting => 'Testing…';
+
+  @override
+  String get nyxServiceAgain => 'Test again';
+
+  @override
+  String get nyxServiceNoEngine => 'The service test runs through the public configs engine (Android).';
+
+  @override
+  String get nyxServiceNote => 'Blocked here: the service answered but refuses this server\'s country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.';
+
+  @override
   String get nyxSecRouting => 'Routing';
 
   @override

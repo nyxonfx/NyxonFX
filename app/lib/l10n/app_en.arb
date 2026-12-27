@@ -2020,5 +2020,21 @@
   "nyxNetworkDashboard": "Network settings & classic dashboard",
   "@nyxNetworkDashboard": {"description": "NyxonFX"},
   "nyxNetworkDashboardHint": "Classic dashboard, Firefox servers, relay, upstream proxy and every network setting",
-  "@nyxNetworkDashboardHint": {"description": "NyxonFX"}
+  "@nyxNetworkDashboardHint": {"description": "NyxonFX"},
+  "nyxServiceTest": "Test",
+  "@nyxServiceTest": {"description": "NyxonFX"},
+  "nyxServiceTestTitle": "Services through this server",
+  "@nyxServiceTestTitle": {"description": "NyxonFX"},
+  "nyxServiceBlocked": "Blocked here",
+  "@nyxServiceBlocked": {"description": "NyxonFX"},
+  "nyxServiceFail": "Unreachable",
+  "@nyxServiceFail": {"description": "NyxonFX"},
+  "nyxServiceTesting": "Testing…",
+  "@nyxServiceTesting": {"description": "NyxonFX"},
+  "nyxServiceAgain": "Test again",
+  "@nyxServiceAgain": {"description": "NyxonFX"},
+  "nyxServiceNoEngine": "The service test runs through the public configs engine (Android).",
+  "@nyxServiceNoEngine": {"description": "NyxonFX"},
+  "nyxServiceNote": "Blocked here: the service answered but refuses this server's country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.",
+  "@nyxServiceNote": {"description": "NyxonFX"}
 }

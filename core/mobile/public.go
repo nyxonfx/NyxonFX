@@ -233,6 +233,36 @@ func PublicBatchTest(urisJSON string) (string, error) {
 	return string(b), err
 }
 
+// PublicServiceTest fetches well-known services (Gemini, ChatGPT, Claude,
+// YouTube, Instagram, Telegram, Google; or the JSON list servicesJSON of
+// {"id", "url"}) through the config uri on its own, all at once, each
+// within 8 seconds. Answers a JSON list of {"id", "state": ok|blocked|fail,
+// "delay_ms", "code", "error"} in the same order.
+func PublicServiceTest(uri, servicesJSON string) (string, error) {
+	m, err := publicEngine()
+	if err != nil {
+		return "", err
+	}
+	l, err := publicbox.ParseLink(uri)
+	if err != nil {
+		return "", err
+	}
+	var services []publicbox.Service
+	if strings.TrimSpace(servicesJSON) != "" {
+		if err := json.Unmarshal([]byte(servicesJSON), &services); err != nil {
+			return "", err
+		}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	res := publicbox.ServiceTest(ctx, l, services, serviceTimeout, m.DNS())
+	b, err := json.Marshal(res)
+	return string(b), err
+}
+
+// serviceTimeout bounds each service of PublicServiceTest.
+const serviceTimeout = 8 * time.Second
+
 // PublicPool is the pool as JSON: {"updated_at": ..., "countries":
 // {"DE": [{"uri", "name", "protocol", "country", "delay_ms", ...}]}}.
 func PublicPool() string {

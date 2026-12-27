@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'nyx_tools.dart';
 import 'public_configs.dart';
 import 'remote_config.dart';
+import 'service_test.dart';
 
 /// The engine for public configs: sing-box in the Go core
 /// (core/internal/publicbox, core/mobile/public.go), run by the Android
@@ -116,6 +117,19 @@ abstract final class PublicTunnel {
       for (final r in j)
         r is Map && r['delay_ms'] is num ? (r['delay_ms'] as num).toInt() : -1,
     ];
+  }
+
+  /// Gemini, ChatGPT, Claude, YouTube, Instagram, Telegram and Google
+  /// through [uri] on its own (service_test.dart); null without the engine
+  /// or when the config cannot be read.
+  static Future<List<ServiceResult>?> serviceTest(String uri) async {
+    final s = await _call<String>('serviceTest', {'uri': uri});
+    if (s == null) return null;
+    try {
+      return ServiceResult.parseList(s);
+    } on FormatException {
+      return null;
+    }
   }
 
   /// Fetches the public sources and tests them again, in the background.

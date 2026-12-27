@@ -16,6 +16,7 @@ import 'nyx_tools.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
 import 'public_tunnel.dart';
+import 'service_test.dart';
 
 /// A ping's color: green when quick, amber when slow, red when it failed.
 Color pingColor(int? ms) => ms == null
@@ -210,6 +211,10 @@ class ConfigTile extends StatelessWidget {
               ],
             ),
           ),
+          if (!locked) ...[
+            ServiceTestChip(uri: c.uri, name: displayConfigName(l, c)),
+            const SizedBox(width: 2),
+          ],
           InkWell(
             onTap: onPing,
             borderRadius: BorderRadius.circular(10),
@@ -789,6 +794,8 @@ class PublicPoolSection extends StatelessWidget {
                       ],
                     ),
                   ),
+                  ServiceTestChip(uri: e.uri, name: stripConfigBrand(e.name)),
+                  const SizedBox(width: 8),
                   Text(
                     ltr(l.nyxMs(e.delayMs)),
                     style: TextStyle(

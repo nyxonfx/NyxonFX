@@ -3414,6 +3414,30 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconNX => 'NX (اصلی)';
 
   @override
+  String get nyxServiceTest => 'تست';
+
+  @override
+  String get nyxServiceTestTitle => 'سرویس‌ها از طریق این سرور';
+
+  @override
+  String get nyxServiceBlocked => 'برای این سرور مسدود';
+
+  @override
+  String get nyxServiceFail => 'در دسترس نیست';
+
+  @override
+  String get nyxServiceTesting => 'در حال تست…';
+
+  @override
+  String get nyxServiceAgain => 'تست دوباره';
+
+  @override
+  String get nyxServiceNoEngine => 'تست سرویس‌ها با موتور کانفیگ‌های عمومی انجام می‌شود (اندروید).';
+
+  @override
+  String get nyxServiceNote => 'برای این سرور مسدود: سرویس پاسخ داد اما کشور این سرور را نمی‌پذیرد (HTTP 403 یا صفحه منطقه). در دسترس نیست: تا ۸ ثانیه پاسخی نیامد.';
+
+  @override
   String get nyxSecRouting => 'مسیریابی';
 
   @override

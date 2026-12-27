@@ -1025,5 +1025,13 @@
   "nyxIpVersion": "IPv4 / IPv6 و هسته",
   "nyxIpVersionHint": "نسخه IP و تنظیمات اتصال هسته",
   "nyxNetworkDashboard": "تنظیمات شبکه و داشبورد کلاسیک",
-  "nyxNetworkDashboardHint": "داشبورد کلاسیک، سرورهای فایرفاکس، رله، پراکسی بالادستی و همه تنظیمات شبکه"
+  "nyxNetworkDashboardHint": "داشبورد کلاسیک، سرورهای فایرفاکس، رله، پراکسی بالادستی و همه تنظیمات شبکه",
+  "nyxServiceTest": "تست",
+  "nyxServiceTestTitle": "سرویس‌ها از طریق این سرور",
+  "nyxServiceBlocked": "برای این سرور مسدود",
+  "nyxServiceFail": "در دسترس نیست",
+  "nyxServiceTesting": "در حال تست…",
+  "nyxServiceAgain": "تست دوباره",
+  "nyxServiceNoEngine": "تست سرویس‌ها با موتور کانفیگ‌های عمومی انجام می‌شود (اندروید).",
+  "nyxServiceNote": "برای این سرور مسدود: سرویس پاسخ داد اما کشور این سرور را نمی‌پذیرد (HTTP 403 یا صفحه منطقه). در دسترس نیست: تا ۸ ثانیه پاسخی نیامد."
 }

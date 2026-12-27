@@ -6087,6 +6087,54 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'Test'**
+  String get nyxServiceTest;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Services through this server'**
+  String get nyxServiceTestTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked here'**
+  String get nyxServiceBlocked;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Unreachable'**
+  String get nyxServiceFail;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get nyxServiceTesting;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test again'**
+  String get nyxServiceAgain;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The service test runs through the public configs engine (Android).'**
+  String get nyxServiceNoEngine;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked here: the service answered but refuses this server\'s country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.'**
+  String get nyxServiceNote;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Routing'**
   String get nyxSecRouting;
 

@@ -93,9 +93,14 @@ class NyxGlass extends StatelessWidget {
     this.onTap,
     this.tilt = true,
     this.bevel = 0,
+    this.solid = false,
   });
 
   final Widget child;
+
+  /// A solid fill of [color] (the accent): a filled button or a chosen
+  /// segment, whose content uses [onAccent].
+  final bool solid;
 
   /// A raised, beveled neon rim (0 none, 1 full): a lit outer edge, a
   /// shadowed inner one and a soft sheen at the top, in [color].
@@ -163,7 +168,12 @@ class NyxGlass extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: selected
+          colors: solid
+              ? [
+                  Color.lerp(neon, Colors.white, 0.08)!,
+                  Color.lerp(neon, Colors.black, 0.12)!,
+                ]
+              : selected
               ? [
                   Color.lerp(style.cardTop, neon, 0.22)!,
                   Color.lerp(style.cardBottom, neon, 0.1)!,
@@ -186,7 +196,9 @@ class NyxGlass extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.center,
             colors: [
-              Colors.white.withValues(alpha: amoled ? 0.02 : 0.045),
+              Colors.white.withValues(
+                alpha: solid ? 0.12 : (amoled ? 0.02 : 0.045),
+              ),
               Colors.white.withValues(alpha: 0),
             ],
           ),
@@ -562,6 +574,7 @@ class NyxSegmented extends StatelessWidget {
             child: NyxGlass(
               skew: tall ? -0.14 : -0.12,
               selected: i == index,
+              solid: i == index,
               bevel: tall ? (i == index ? 1 : 0.5) : 0,
               glow: i == index ? 1 : 0.45,
               onTap: () => onChanged(i),
@@ -579,12 +592,11 @@ class NyxSegmented extends StatelessWidget {
                     size: tall ? 40 : 22,
                     color: i == index ? onAccent(accent) : accent,
                     shadows: [
-                      Shadow(
-                        color: (i == index ? Colors.white : accent).withValues(
-                          alpha: 0.5,
+                      if (i != index)
+                        Shadow(
+                          color: accent.withValues(alpha: 0.5),
+                          blurRadius: 12,
                         ),
-                        blurRadius: 12,
-                      ),
                     ],
                   ),
                   SizedBox(width: tall ? 0 : 8, height: tall ? 8 : 0),
@@ -993,6 +1005,7 @@ class NyxButton extends StatelessWidget {
         skew: -0.12,
         tilt: false,
         selected: filled,
+        solid: filled,
         color: neon,
         radius: 16,
         onTap: onPressed,

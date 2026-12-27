@@ -187,4 +187,15 @@ Endpoint = 185.1.2.3:51820
     expect(ConfigBadges.gemini(list[1]), isTrue);
     expect(ConfigBadges.gemini(list[0]), isFalse);
   });
+
+  test('a filled button\'s text is readable on each theme\'s accent', () {
+    for (final st in NyxStyle.values) {
+      final fg = onAccent(st.accent);
+      expect(
+        contrastRatio(fg, st.accent),
+        greaterThanOrEqualTo(4.5),
+        reason: st.name,
+      );
+    }
+  });
 }

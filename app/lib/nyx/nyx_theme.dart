@@ -237,9 +237,23 @@ class NyxScope extends InheritedWidget {
       old.look.toJson().toString() != look.toJson().toString();
 }
 
-/// A readable color on [accent]: dark text on the light neons.
-Color onAccent(Color accent) =>
-    accent.computeLuminance() > 0.45 ? NyxColors.space : Colors.white;
+/// A readable color on [accent]: the charcoal or white with the higher
+/// contrast ratio (WCAG). The three NX accents (teal, gold, violet) all
+/// take the charcoal: each is at least 4.5:1 against it.
+Color onAccent(Color accent) {
+  final l = accent.computeLuminance();
+  final dark = NyxColors.space.computeLuminance();
+  final onDark = (l + 0.05) / (dark + 0.05);
+  final onWhite = 1.05 / (l + 0.05);
+  return onDark >= onWhite ? NyxColors.space : Colors.white;
+}
+
+/// The WCAG contrast ratio of [a] and [b], 1 to 21.
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance(), lb = b.computeLuminance();
+  final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
+  return (hi + 0.05) / (lo + 0.05);
+}
 
 /// The dark glass theme for [accent], with [font] (Vazirmatn for Persian).
 /// With [amoled], pure black behind everything.

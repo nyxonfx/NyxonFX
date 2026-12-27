@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -451,6 +453,12 @@ class PublicHome extends StatelessWidget {
         final st = engine.status;
         final connected = st.connected;
         final busy = engine.busy || st.starting;
+        // A config that connected and answers: a saved good config, tried
+        // first by Smart Activate next time.
+        if (connected && st.delayMs > 0) {
+          // After this frame: the prefs notify their listeners.
+          Future(() => NyxPrefs.instance.rememberGood(st.uri));
+        }
         final running = store.configs.where((c) => c.uri == st.uri).firstOrNull;
         final line = connected
             ? [

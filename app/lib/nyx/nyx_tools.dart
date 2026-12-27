@@ -52,6 +52,19 @@ class NyxPrefs extends ChangeNotifier {
   /// config's defaults leave these alone.
   Set<String> publicKeys = {};
 
+  /// Public configs that connected and answered before (newest first):
+  /// Smart Activate tries them first.
+  List<String> goodConfigs = [];
+
+  /// Rotate exit: minutes between moves to another fast public config
+  /// while connected; 0 is off.
+  int rotateMinutes = 0;
+  static const rotateChoices = [0, 5, 10, 30];
+
+  /// Iran emergency mode: when nothing connects, Smart Activate tries the
+  /// anti-filter methods in turn (smart_portal.dart).
+  bool emergency = false;
+
   Future<void> load(String dataDir) async {
     _file = File('$dataDir${Platform.pathSeparator}nyx-prefs.json');
     try {
@@ -68,6 +81,14 @@ class NyxPrefs extends ChangeNotifier {
         if (j['public_keys'] case final List<Object?> k) {
           publicKeys = k.whereType<String>().toSet();
         }
+        if (j['good_configs'] case final List<Object?> g) {
+          goodConfigs = g.whereType<String>().take(maxGoodConfigs).toList();
+        }
+        if (j['rotate_minutes'] case final int m
+            when rotateChoices.contains(m)) {
+          rotateMinutes = m;
+        }
+        emergency = j['emergency'] == true;
       }
     } on FileSystemException {
       // Defaults.
@@ -84,7 +105,31 @@ class NyxPrefs extends ChangeNotifier {
     if (accountNoticeOk) 'account_notice_ok': true,
     'app_icon': appIcon,
     if (publicKeys.isNotEmpty) 'public_keys': publicKeys.toList()..sort(),
+    if (goodConfigs.isNotEmpty) 'good_configs': goodConfigs,
+    if (rotateMinutes != 0) 'rotate_minutes': rotateMinutes,
+    if (emergency) 'emergency': true,
   };
+
+  static const maxGoodConfigs = 10;
+
+  /// Puts [uri] first among the saved good configs.
+  Future<void> rememberGood(String uri) async {
+    if (uri.isEmpty || (goodConfigs.isNotEmpty && goodConfigs.first == uri)) {
+      return;
+    }
+    goodConfigs = [
+      uri,
+      ...goodConfigs.where((u) => u != uri),
+    ].take(maxGoodConfigs).toList();
+    await update();
+  }
+
+  /// Forgets [uri] (it failed a fresh test).
+  Future<void> forgetGood(String uri) async {
+    if (!goodConfigs.contains(uri)) return;
+    goodConfigs = goodConfigs.where((u) => u != uri).toList();
+    await update();
+  }
 
   void fromJson(Map<String, Object?> j) {
     if (j['test_url'] case final String u when u.isNotEmpty) testUrl = u;
@@ -108,7 +153,11 @@ class NyxPrefs extends ChangeNotifier {
     int? autoUpdateMinutes,
     bool? accountNoticeOk,
     String? appIcon,
+    int? rotateMinutes,
+    bool? emergency,
   }) async {
+    this.rotateMinutes = rotateMinutes ?? this.rotateMinutes;
+    this.emergency = emergency ?? this.emergency;
     this.testUrl = testUrl ?? this.testUrl;
     this.timeoutMs = (timeoutMs ?? this.timeoutMs).clamp(500, 20000);
     this.autoUpdateMinutes = autoUpdateMinutes ?? this.autoUpdateMinutes;

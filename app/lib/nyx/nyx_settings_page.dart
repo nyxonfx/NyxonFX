@@ -247,6 +247,37 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
     if (mounted) setState(() {});
   }
 
+  Future<void> _pickRotate() async {
+    final l = AppLocalizations.of(context);
+    final prefs = NyxPrefs.instance;
+    final picked = await showDialog<int>(
+      context: context,
+      builder: (dialog) => SimpleDialog(
+        title: Text(l.nyxRotateExit),
+        children: [
+          for (final m in NyxPrefs.rotateChoices)
+            ListTile(
+              leading: Icon(
+                m == prefs.rotateMinutes
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_off_rounded,
+              ),
+              title: Text(autoUpdateLabel(l, m)),
+              onTap: () => Navigator.of(dialog).pop(m),
+            ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(24, 4, 24, 8),
+            child: Text(
+              l.nyxRotateExitHint,
+              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (picked != null) await prefs.update(rotateMinutes: picked);
+  }
+
   Future<void> _pickAutoUpdate() async {
     final l = AppLocalizations.of(context);
     final prefs = NyxPrefs.instance;
@@ -485,6 +516,28 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 const PublicEngineSettingsGroup(
                   inline: true,
                   part: PublicEnginePart.switching,
+                ),
+              if (android)
+                ListenableBuilder(
+                  listenable: NyxPrefs.instance,
+                  builder: (context, _) => NyxRow(
+                    icon: Icons.shuffle_rounded,
+                    title: l.nyxRotateExit,
+                    subtitle: l.nyxRotateExitHint,
+                    value: autoUpdateLabel(l, NyxPrefs.instance.rotateMinutes),
+                    onTap: _pickRotate,
+                  ),
+                ),
+              if (android)
+                ListenableBuilder(
+                  listenable: NyxPrefs.instance,
+                  builder: (context, _) => NyxRow(
+                    icon: Icons.emergency_outlined,
+                    title: l.nyxEmergency,
+                    subtitle: l.nyxEmergencyHint,
+                    toggle: NyxPrefs.instance.emergency,
+                    onToggle: (v) => NyxPrefs.instance.update(emergency: v),
+                  ),
                 ),
               if (android)
                 NyxRow(

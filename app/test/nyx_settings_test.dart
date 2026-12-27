@@ -93,6 +93,8 @@ void main() {
     expect(find.text(l.nyxConnectionType), findsOneWidget);
 
     // The credit stays.
+    await tester.drag(find.byType(ListView).first, const Offset(0, -6000));
+    await tester.pumpAndSettle();
     expect(find.textContaining('Ramin'), findsWidgets);
   });
 

@@ -30,6 +30,7 @@ import 'providers.dart';
 import 'tunnel_profiles.dart';
 import 'config_badges.dart';
 import 'nyx_tools.dart';
+import 'smart_portal.dart';
 import 'themes_page.dart';
 
 /// NyxonFX's phone layout: the splash, the first-run screens, then four
@@ -148,6 +149,8 @@ class _NyxShellState extends State<NyxShell> {
     // background when it is old or empty; the user's own configs that
     // were never tested are tested, so the list sorts fastest first.
     unawaited(PublicEngine.instance.warmUp());
+    // Settings › Connection › Rotate exit (off unless chosen).
+    ExitRotator.instance.start();
     if (store.configs.isNotEmpty &&
         store.configs.length <= 300 &&
         store.configs.any((c) => c.pingMs == null)) {
@@ -411,6 +414,28 @@ class _NyxShellState extends State<NyxShell> {
             NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
             const SizedBox(height: 16),
             if (connected == null) ...[
+              ListenableBuilder(
+                listenable: SmartPortal.instance,
+                builder: (context, _) {
+                  final smart = SmartPortal.instance;
+                  return NyxButton(
+                    filled: true,
+                    icon: Icons.auto_awesome_rounded,
+                    label: smartStepLabel(l, smart.step),
+                    onPressed: smart.busy
+                        ? null
+                        : () => runSmartActivate(
+                            context,
+                            core: widget.core,
+                            store: store,
+                            onMode: (m) {
+                              if (mounted) setState(() => _mode = m);
+                            },
+                          ),
+                  );
+                },
+              ),
+              const SizedBox(height: 12),
               NyxModeHub(
                 index: mode,
                 modes: [

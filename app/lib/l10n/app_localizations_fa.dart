@@ -3414,6 +3414,54 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxIconNX => 'NX (اصلی)';
 
   @override
+  String get nyxSmartActivate => 'فعال‌سازی هوشمند';
+
+  @override
+  String get nyxSmartStepSaved => 'در حال تست کانفیگ‌های خوب شما…';
+
+  @override
+  String get nyxSmartStepPool => 'در حال انتخاب سریع‌ترین کانفیگ عمومی…';
+
+  @override
+  String get nyxSmartStepFirefox => 'در حال اتصال فایرفاکس ۵۰ گیگ…';
+
+  @override
+  String get nyxSmartStepMirrors => 'دریافت کانفیگ‌های تازه از آینه‌ها…';
+
+  @override
+  String get nyxSmartStepFragment => 'فایرفاکس با فرگمنت TLS…';
+
+  @override
+  String get nyxSmartStepSni => 'فایرفاکس با تقسیم SNI…';
+
+  @override
+  String get nyxSmartStepRecord => 'فایرفاکس با رکوردهای TLS جدا…';
+
+  @override
+  String get nyxSmartDonePublic => 'با سریع‌ترین کانفیگ عمومی وصل شد';
+
+  @override
+  String get nyxSmartDoneFirefox => 'با فایرفاکس ۵۰ گیگ وصل شد';
+
+  @override
+  String get nyxSmartNone => 'اتصالی برقرار نشد. «حالت اضطراری ایران» را در تنظیمات › اتصال روشن کنید تا همه روش‌های ضدفیلتر امتحان شوند.';
+
+  @override
+  String get nyxSmartNoneEmergency => 'حتی با همه روش‌های ضدفیلتر اتصالی برقرار نشد. کمی بعد یا با شبکه دیگری دوباره امتحان کنید.';
+
+  @override
+  String get nyxRotateExit => 'چرخش سرور خروجی';
+
+  @override
+  String get nyxRotateExitHint => 'وقتی کانفیگ عمومی وصل است، هر چند دقیقه به کانفیگ سریع دیگری می‌رود. فقط نشانی خروجی عوض می‌شود، نه اثر انگشت دستگاه شما.';
+
+  @override
+  String get nyxEmergency => 'حالت اضطراری ایران';
+
+  @override
+  String get nyxEmergencyHint => 'وقتی هیچ اتصالی برقرار نشود، فعال‌سازی هوشمند به ترتیب امتحان می‌کند: کانفیگ‌های تازه از آینه‌ها، فایرفاکس با فرگمنت TLS، تقسیم SNI و رکوردهای جدا، و بعد کانفیگ‌های عمومی. روشی که جواب داد تنظیم می‌ماند.';
+
+  @override
   String get nyxServiceTest => 'تست';
 
   @override

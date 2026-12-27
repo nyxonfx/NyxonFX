@@ -3436,6 +3436,54 @@ class AppLocalizationsAr extends AppLocalizations {
   String get nyxIconNX => 'NX (main)';
 
   @override
+  String get nyxSmartActivate => 'Smart Activate';
+
+  @override
+  String get nyxSmartStepSaved => 'Testing your good configs…';
+
+  @override
+  String get nyxSmartStepPool => 'Picking the fastest public config…';
+
+  @override
+  String get nyxSmartStepFirefox => 'Connecting Firefox 50 GB…';
+
+  @override
+  String get nyxSmartStepMirrors => 'Fetching fresh configs through mirrors…';
+
+  @override
+  String get nyxSmartStepFragment => 'Firefox with TLS fragmentation…';
+
+  @override
+  String get nyxSmartStepSni => 'Firefox with SNI split…';
+
+  @override
+  String get nyxSmartStepRecord => 'Firefox with split TLS records…';
+
+  @override
+  String get nyxSmartDonePublic => 'Connected with the fastest public config';
+
+  @override
+  String get nyxSmartDoneFirefox => 'Connected with Firefox 50 GB';
+
+  @override
+  String get nyxSmartNone => 'Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.';
+
+  @override
+  String get nyxSmartNoneEmergency => 'Nothing connected, even with every anti-filter method. Try again later or on another network.';
+
+  @override
+  String get nyxRotateExit => 'Rotate exit';
+
+  @override
+  String get nyxRotateExitHint => 'While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device\'s fingerprint.';
+
+  @override
+  String get nyxEmergency => 'Iran emergency mode';
+
+  @override
+  String get nyxEmergencyHint => 'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.';
+
+  @override
   String get nyxServiceTest => 'Test';
 
   @override

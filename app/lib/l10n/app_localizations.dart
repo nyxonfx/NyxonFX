@@ -6087,6 +6087,102 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'Smart Activate'**
+  String get nyxSmartActivate;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Testing your good configs…'**
+  String get nyxSmartStepSaved;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Picking the fastest public config…'**
+  String get nyxSmartStepPool;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting Firefox 50 GB…'**
+  String get nyxSmartStepFirefox;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching fresh configs through mirrors…'**
+  String get nyxSmartStepMirrors;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox with TLS fragmentation…'**
+  String get nyxSmartStepFragment;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox with SNI split…'**
+  String get nyxSmartStepSni;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox with split TLS records…'**
+  String get nyxSmartStepRecord;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected with the fastest public config'**
+  String get nyxSmartDonePublic;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected with Firefox 50 GB'**
+  String get nyxSmartDoneFirefox;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.'**
+  String get nyxSmartNone;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing connected, even with every anti-filter method. Try again later or on another network.'**
+  String get nyxSmartNoneEmergency;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate exit'**
+  String get nyxRotateExit;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device\'s fingerprint.'**
+  String get nyxRotateExitHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Iran emergency mode'**
+  String get nyxEmergency;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.'**
+  String get nyxEmergencyHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Test'**
   String get nyxServiceTest;
 

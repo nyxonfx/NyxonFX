@@ -32,8 +32,10 @@ class ConnectWidget : AppWidgetProvider() {
     class Toggle : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action != ACTION_TOGGLE) return
-            // The same steps as QuickTile.onClick.
-            if (CoreService.on) {
+            // A public config's VPN turns off like the Firefox one.
+            if (PublicVpnService.on || PublicVpnService.starting) {
+                PublicVpnService.stop(context)
+            } else if (CoreService.on) {
                 CoreService.turnOff(context)
             } else if (CoreService.usesVpn(context) && VpnService.prepare(context) != null) {
                 // The VPN permission is asked in the app.
@@ -95,10 +97,14 @@ class ConnectWidget : AppWidgetProvider() {
         }
 
         private fun current(context: Context): Shown {
+            // Either engine: Firefox 50 GB (CoreService) or a public
+            // config (PublicVpnService).
+            val publicOn = PublicVpnService.on || PublicVpnService.starting
             val state = when {
-                !CoreService.on -> OFF
-                CoreService.connected -> CONNECTED
-                else -> CONNECTING
+                CoreService.on && CoreService.connected -> CONNECTED
+                PublicVpnService.on && !PublicVpnService.starting -> CONNECTED
+                CoreService.on || publicOn -> CONNECTING
+                else -> OFF
             }
             // Asked only while off: a tap then turns it on.
             val needsApp = state == OFF && CoreService.usesVpn(context) && VpnService.prepare(context) != null
@@ -113,6 +119,24 @@ class ConnectWidget : AppWidgetProvider() {
                     CONNECTED -> R.drawable.widget_button_on
                     CONNECTING -> R.drawable.widget_button_connecting
                     else -> R.drawable.widget_button_off
+                },
+            )
+            views.setTextViewText(
+                R.id.widget_status,
+                context.getString(
+                    when (shown.state) {
+                        CONNECTED -> R.string.widget_status_on
+                        CONNECTING -> R.string.widget_status_connecting
+                        else -> R.string.widget_status_off
+                    },
+                ),
+            )
+            views.setTextColor(
+                R.id.widget_status,
+                when (shown.state) {
+                    CONNECTED -> 0xFF3CFFE6.toInt()
+                    CONNECTING -> 0xFF7FD8CF.toInt()
+                    else -> 0xFF8FA3A0.toInt()
                 },
             )
             views.setContentDescription(

@@ -81,6 +81,7 @@ class PublicVpnService : VpnService() {
         on = true
         lastError = null
         starting = true
+        ConnectWidget.updateAll(this)
         val uri = intent.getStringExtra(EXTRA_URI) ?: ""
         val outbound = intent.getStringExtra(EXTRA_OUTBOUND) ?: ""
         val auto = intent.getBooleanExtra(EXTRA_AUTO, false)
@@ -95,6 +96,7 @@ class PublicVpnService : VpnService() {
             }
             main.post {
                 starting = false
+                ConnectWidget.updateAll(this)
                 if (destroyed) return@post
                 if (error != null) {
                     Log.w(TAG, "the public config did not start: $error")
@@ -221,6 +223,7 @@ class PublicVpnService : VpnService() {
             worker.execute { runCatching { mobile.Mobile.publicStop() } }
         }
         on = false
+        ConnectWidget.updateAll(this)
         super.onDestroy()
     }
 

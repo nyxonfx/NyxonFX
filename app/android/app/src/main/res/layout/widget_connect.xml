@@ -1,17 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The home-screen widget: one round connect/disconnect button. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The home-screen widget: NX teal glass, the connect/disconnect button
+     and the state under it (ConnectWidget sets both). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="0dp">
+    android:background="@drawable/widget_glass"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="6dp">
     <!-- fitCenter keeps the disc round in any cell shape. -->
     <ImageView
         android:id="@+id/widget_button"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_gravity="center"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:contentDescription="@string/widget_connect"
         android:scaleType="fitCenter"
         android:src="@drawable/widget_button_off" />
-</FrameLayout>
+    <TextView
+        android:id="@+id/widget_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="1"
+        android:ellipsize="end"
+        android:text="@string/widget_status_off"
+        android:textColor="#FF8FA3A0"
+        android:textSize="11sp" />
+</LinearLayout>

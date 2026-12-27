@@ -12,4 +12,7 @@
     <string name="widget_description">Tek dokunuşla bağlanın veya bağlantıyı kesin</string>
     <string name="widget_connect">Bağlanmak için dokunun</string>
     <string name="widget_disconnect">Bağlantıyı kesmek için dokunun</string>
+    <string name="widget_status_on">Protected</string>
+    <string name="widget_status_connecting">Connecting…</string>
+    <string name="widget_status_off">Off</string>
 </resources>

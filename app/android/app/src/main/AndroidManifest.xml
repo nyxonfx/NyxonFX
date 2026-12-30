@@ -7,6 +7,13 @@
     <!-- NyxonFX's first-run screen asks to run in the background (the
          system's battery optimization prompt), which a VPN needs. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- NyxonFX Network Lock (Settings › Advanced features, off by default):
+         Android shows the Wi-Fi's name only to apps with the location
+         permission. It is asked only when the user adds trusted Wi-Fi
+         networks; the name never leaves the phone. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- The apps a user can route: also the system's, which have no icon
          (Google Play services, the download manager). The app is not on
          Google Play, whose rules limit this permission. -->

@@ -136,10 +136,19 @@ class PublicVpnService : VpnService() {
                 .addDnsServer("172.19.0.2")
                 .addAddress("fdfe:dcba:9876::1", 126)
                 .addRoute("::", 0)
-                .addDisallowedApplication(packageName)
-            // NyxonFX Data Saver: Iranian apps go around the VPN (off by default).
-            for (pkg in NyxSaver.excludedApps(this)) {
-                runCatching { builder.addDisallowedApplication(pkg) }
+            // NyxonFX Smart Split Tunneling (NyxAdvanced.kt, off by default):
+            // the per-app list's "only these apps" applies here too. Android
+            // takes either an allow list or a deny list, never both.
+            var allowed = 0
+            for (pkg in NyxAdvanced.publicAllowedApps(this)) {
+                if (runCatching { builder.addAllowedApplication(pkg) }.isSuccess) allowed++
+            }
+            if (allowed == 0) {
+                builder.addDisallowedApplication(packageName)
+                // NyxonFX Data Saver: Iranian apps go around the VPN (off by default).
+                for (pkg in NyxSaver.excludedApps(this) + NyxAdvanced.publicBypassApps(this)) {
+                    if (pkg != packageName) runCatching { builder.addDisallowedApplication(pkg) }
+                }
             }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) builder.setMetered(false)
             val tun = builder.establish() ?: return false

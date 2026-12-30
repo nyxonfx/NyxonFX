@@ -144,7 +144,7 @@ class _NyxAccordionState extends State<NyxAccordion>
                   children: [
                     Text(
                       widget.title,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w700,
                         color: NyxColors.text,
@@ -152,10 +152,7 @@ class _NyxAccordionState extends State<NyxAccordion>
                     ),
                     Text(
                       l.nyxSecCount(rows),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: NyxColors.muted,
-                      ),
+                      style: TextStyle(fontSize: 12, color: NyxColors.muted),
                     ),
                   ],
                 ),

@@ -40,12 +40,30 @@ enum NyxAppIcon {
   static String migrate(String saved) =>
       saved == 'auto' || byName(saved) != null ? saved : nx.name;
 
-  /// The icon that follows [look]'s theme (Auto): teal, gold or violet.
+  /// The icon that follows [look]'s theme (Auto): teal, gold or violet for
+  /// those themes, gold for Fire Gold, violet for Light, the NX shield for
+  /// Dark, and for a custom theme the one nearest its accent.
   static NyxAppIcon forLook(NyxLook look) => switch (look.styleValue) {
     NyxStyle.nxTeal => teal,
-    NyxStyle.nxGold => gold,
-    NyxStyle.nxViolet => violet,
+    NyxStyle.nxGold || NyxStyle.nxFireGold => gold,
+    NyxStyle.nxViolet || NyxStyle.nxLight => violet,
+    NyxStyle.nxDark => nx,
+    NyxStyle.custom => _nearest(look.accent),
   };
+
+  static NyxAppIcon _nearest(Color c) {
+    final hue = HSVColor.fromColor(c).hue;
+    double gap(double h) {
+      final d = (h - hue).abs();
+      return d > 180 ? 360 - d : d;
+    }
+
+    // Teal 173°, gold 40°, violet 270°.
+    final options = {teal: 173.0, gold: 40.0, violet: 270.0};
+    return options.entries
+        .reduce((a, b) => gap(a.value) <= gap(b.value) ? a : b)
+        .key;
+  }
 
   String label(AppLocalizations l) => switch (this) {
     nx => l.nyxIconNX,
@@ -129,7 +147,7 @@ class AppIconPage extends StatelessWidget {
             const SizedBox(height: 14),
             Text(
               l.nyxAppIconHint,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
             ),
           ],
         );
@@ -161,7 +179,9 @@ class _IconTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.55),
+            color: Colors.black.withValues(
+              alpha: NyxColors.light ? 0.16 : 0.55,
+            ),
             offset: const Offset(0, 8),
             blurRadius: 14,
             spreadRadius: -4,

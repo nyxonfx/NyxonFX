@@ -95,7 +95,7 @@ Future<void> showConfigShareSheet(
             children: [
               Text(
                 l.nyxShareQr,
-                style: const TextStyle(
+                style: TextStyle(
                   color: NyxColors.text,
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
@@ -127,14 +127,14 @@ Future<void> showConfigShareSheet(
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     l.nyxShareQrTooLong,
-                    style: const TextStyle(color: NyxColors.muted),
+                    style: TextStyle(color: NyxColors.muted),
                   ),
                 ),
               const SizedBox(height: 10),
               Text(
                 l.nyxShareQrNote,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+                style: TextStyle(color: NyxColors.muted, fontSize: 12),
               ),
               const SizedBox(height: 8),
               Row(
@@ -191,7 +191,7 @@ class ConfigMenu extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return PopupMenuButton<String>(
       tooltip: l.nyxConfigMenu,
-      icon: const Icon(Icons.more_vert_rounded, color: NyxColors.muted),
+      icon: Icon(Icons.more_vert_rounded, color: NyxColors.muted),
       padding: EdgeInsets.zero,
       onSelected: (v) => switch (v) {
         'qr' => showConfigShareSheet(context, uri: uri, name: name),

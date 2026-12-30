@@ -245,7 +245,7 @@ class _ServiceSheet extends StatelessWidget {
               children: [
                 Text(
                   l.nyxServiceTestTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontWeight: FontWeight.w700,
                     fontSize: 17,
@@ -263,7 +263,7 @@ class _ServiceSheet extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     child: Text(
                       l.nyxServiceNoEngine,
-                      style: const TextStyle(color: NyxColors.muted),
+                      style: TextStyle(color: NyxColors.muted),
                     ),
                   )
                 else
@@ -272,7 +272,7 @@ class _ServiceSheet extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   l.nyxServiceNote,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.muted,
                     fontSize: 11.5,
                     height: 1.4,
@@ -339,7 +339,7 @@ class _ServiceLine extends StatelessWidget {
         NyxColors.bad,
       ),
       null => (
-        const Icon(
+        Icon(
           Icons.radio_button_unchecked_rounded,
           color: NyxColors.muted,
           size: 20,
@@ -357,7 +357,7 @@ class _ServiceLine extends StatelessWidget {
           Expanded(
             child: Text(
               serviceName(id),
-              style: const TextStyle(color: NyxColors.text, fontSize: 15),
+              style: TextStyle(color: NyxColors.text, fontSize: 15),
             ),
           ),
           if (text.isNotEmpty)

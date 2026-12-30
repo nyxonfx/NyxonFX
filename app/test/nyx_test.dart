@@ -106,16 +106,20 @@ void main() {
     expect(const NyxLook().copyWith(glassOpacity: 5).glassOpacity, 0.95);
   });
 
-  test('exactly three themes; older looks move to NX Teal', () {
+  test('six NX themes and Custom; older looks move to NX Teal', () {
     expect(NyxStyle.values, [
       NyxStyle.nxTeal,
       NyxStyle.nxGold,
       NyxStyle.nxViolet,
+      NyxStyle.nxLight,
+      NyxStyle.nxDark,
+      NyxStyle.nxFireGold,
+      NyxStyle.custom,
     ]);
     expect(NyxLook.fresh.styleValue, NyxStyle.nxTeal);
     expect(NyxLook.fromJson(null).styleValue, NyxStyle.nxTeal);
-    // A look saved with an older style, palette, custom color, wallpaper
-    // color or AMOLED black is NX Teal now.
+    // A look saved with an older style, palette, wallpaper color or
+    // AMOLED black is NX Teal now (a custom color is kept for Custom).
     final old = NyxLook.fromJson({
       'style': 'obsidian',
       'palette': 'obsidianMagenta',
@@ -126,7 +130,6 @@ void main() {
     });
     expect(old.styleValue, NyxStyle.nxTeal);
     expect(old.accent, NyxStyle.nxTeal.accent);
-    expect(old.customAccent, isNull);
     expect(old.amoled, isFalse);
     expect(old.dynamicColor, isFalse);
     // The accent is the theme's; cards stand upright.
@@ -189,7 +192,7 @@ Endpoint = 185.1.2.3:51820
   });
 
   test('a filled button\'s text is readable on each theme\'s accent', () {
-    for (final st in NyxStyle.values) {
+    for (final st in NyxStyle.presets) {
       final fg = onAccent(st.accent);
       expect(
         contrastRatio(fg, st.accent),

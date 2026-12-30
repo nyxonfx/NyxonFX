@@ -207,10 +207,7 @@ class ConfigTile extends StatelessWidget {
                   detail,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: NyxColors.muted,
-                    fontSize: 12.5,
-                  ),
+                  style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
                 ),
               ],
             ),
@@ -313,10 +310,7 @@ Future<void> showAddConfigDialog(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              l.nyxAddConfigHint,
-              style: const TextStyle(color: NyxColors.muted),
-            ),
+            Text(l.nyxAddConfigHint, style: TextStyle(color: NyxColors.muted)),
             const SizedBox(height: 12),
             TextField(
               controller: text,
@@ -565,7 +559,7 @@ class PublicHome extends StatelessWidget {
                     Text(
                       l.nyxConfigsEmpty,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: NyxColors.muted),
+                      style: TextStyle(color: NyxColors.muted),
                     ),
                     const SizedBox(height: 12),
                     NyxButton(
@@ -718,7 +712,7 @@ class PublicPoolSection extends StatelessWidget {
               Expanded(
                 child: Text(
                   l.nyxPublicNotice,
-                  style: const TextStyle(color: NyxColors.text, fontSize: 13),
+                  style: TextStyle(color: NyxColors.text, fontSize: 13),
                 ),
               ),
             ],
@@ -730,7 +724,7 @@ class PublicPoolSection extends StatelessWidget {
             Expanded(
               child: Text(
                 l.nyxPublicServers,
-                style: const TextStyle(
+                style: TextStyle(
                   color: NyxColors.text,
                   fontWeight: FontWeight.w700,
                   fontSize: 17,
@@ -758,7 +752,7 @@ class PublicPoolSection extends StatelessWidget {
               : pool.count == 0
               ? l.nyxPublicNoPool
               : l.nyxPublicServersCount(pool.count, pool.countries.length),
-          style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+          style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
         ),
         const SizedBox(height: 8),
         // Fastest first, whatever the country; filled as the engine tests.
@@ -791,7 +785,7 @@ class PublicPoolSection extends StatelessWidget {
                           ltr(stripConfigBrand(e.name)),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: NyxColors.text,
                             fontWeight: FontWeight.w600,
                           ),
@@ -886,7 +880,7 @@ class ConfigsPage extends StatelessWidget {
                     leading: Icon(Icons.rss_feed_rounded, color: accent),
                     title: Text(
                       s.name.isEmpty ? s.url : s.name,
-                      style: const TextStyle(color: NyxColors.text),
+                      style: TextStyle(color: NyxColors.text),
                     ),
                     subtitle: Text(
                       s.updatedAt == null
@@ -894,7 +888,7 @@ class ConfigsPage extends StatelessWidget {
                           : l.nyxUpdatedAgo(formatAgo(l, s.updatedAt!)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(color: NyxColors.muted),
+                      style: TextStyle(color: NyxColors.muted),
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
@@ -950,7 +944,7 @@ class ConfigsPage extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
             child: Text(
               l.nyxConfigsCount(store.configs.length),
-              style: const TextStyle(
+              style: TextStyle(
                 color: NyxColors.text,
                 fontWeight: FontWeight.w700,
                 fontSize: 17,
@@ -958,10 +952,7 @@ class ConfigsPage extends StatelessWidget {
             ),
           ),
           if (store.configs.isEmpty)
-            Text(
-              l.nyxConfigsEmpty,
-              style: const TextStyle(color: NyxColors.muted),
-            ),
+            Text(l.nyxConfigsEmpty, style: TextStyle(color: NyxColors.muted)),
         ];
         final configs = store.configs;
         final after = <Widget>[
@@ -977,10 +968,7 @@ class ConfigsPage extends StatelessWidget {
                 Expanded(
                   child: Text(
                     l.nyxEngineNote,
-                    style: const TextStyle(
-                      color: NyxColors.muted,
-                      fontSize: 13,
-                    ),
+                    style: TextStyle(color: NyxColors.muted, fontSize: 13),
                   ),
                 ),
               ],
@@ -1291,7 +1279,7 @@ class _StatusLine extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text(
                   ltr(ping!),
-                  style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+                  style: TextStyle(color: NyxColors.muted, fontSize: 13),
                 ),
               ],
             ),

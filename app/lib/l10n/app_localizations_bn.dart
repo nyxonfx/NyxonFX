@@ -3681,7 +3681,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nyxThemesHint =>
-      'Three looks, all light on the phone: matte cards, soft shadows, no live blur.';
+      'Six looks and your own, all light on the phone: matte cards, soft shadows, no live blur.';
 
   @override
   String get nyxSignupLoading => 'Loading the page through the proxy…';
@@ -4221,4 +4221,116 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nyxIconSilver => 'NX Silver';
+
+  @override
+  String get nyxThemeLight => 'NX Light';
+
+  @override
+  String get nyxThemeLightHint =>
+      'Off-white and light grey with dark text and a deep violet accent. Easy to read in daylight.';
+
+  @override
+  String get nyxThemeDark => 'NX Dark';
+
+  @override
+  String get nyxThemeDarkHint =>
+      'True black and neutral cards with ice blue. Saves battery on OLED screens.';
+
+  @override
+  String get nyxThemeFireGold => 'NX Fire Gold';
+
+  @override
+  String get nyxThemeFireGoldHint =>
+      'Black with fiery gold and a warm orange ember glow.';
+
+  @override
+  String get nyxThemeCustom => 'Custom';
+
+  @override
+  String get nyxThemeCustomHint =>
+      'Your own: pick the color, light or dark, depth, corners and glow.';
+
+  @override
+  String get nyxCustomTheme => 'Custom theme';
+
+  @override
+  String get nyxCustomAccent => 'Accent color';
+
+  @override
+  String get nyxCustomMoreColors => 'More colors';
+
+  @override
+  String get nyxCustomDark => 'Dark';
+
+  @override
+  String get nyxCustomLight => 'Light';
+
+  @override
+  String get nyxCustomDepthDark => 'Background: soft charcoal to pure black';
+
+  @override
+  String get nyxCustomDepthLight => 'Background: soft grey to white';
+
+  @override
+  String get nyxCustomCards => 'Card opacity';
+
+  @override
+  String get nyxCustomCorners => 'Corner radius';
+
+  @override
+  String get nyxCustomGlow => 'Glow';
+
+  @override
+  String get nyxCustomReset => 'Reset custom theme';
+
+  @override
+  String nyxCustomAdjusted(String direction) {
+    return 'The color was made a little $direction so icons and outlines stay readable (3:1).';
+  }
+
+  @override
+  String get nyxCustomDarker => 'darker';
+
+  @override
+  String get nyxCustomLighter => 'lighter';
+
+  @override
+  String get nyxCustomPreviewTitle => 'Connected';
+
+  @override
+  String get nyxCustomPreviewBody => 'This is how text and cards look.';
+
+  @override
+  String get nyxCustomPreviewButton => 'Connect';
+
+  @override
+  String get nyxTextSize => 'Text size';
+
+  @override
+  String get nyxTextSizeHint =>
+      'Bigger or smaller text across the app, on top of the phone\'s own setting.';
+
+  @override
+  String get nyxTextSizeReset => 'Default size';
+
+  @override
+  String get nyxPaletteGrid => 'Grid';
+
+  @override
+  String get nyxPaletteSpectrum => 'Spectrum';
+
+  @override
+  String get nyxPaletteSliders => 'Sliders';
+
+  @override
+  String get nyxPaletteHue => 'Hue';
+
+  @override
+  String get nyxPaletteSaturation => 'Saturation';
+
+  @override
+  String get nyxPaletteBrightness => 'Brightness';
+
+  @override
+  String get nyxPaletteUse => 'Use this color';
 }

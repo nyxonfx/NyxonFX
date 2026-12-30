@@ -334,10 +334,7 @@ class _CleanIpPageState extends State<CleanIpPage> {
       builder: (context, _) => ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
         children: [
-          Text(
-            l.nyxCleanIpHint,
-            style: const TextStyle(color: NyxColors.muted),
-          ),
+          Text(l.nyxCleanIpHint, style: TextStyle(color: NyxColors.muted)),
           const SizedBox(height: 14),
           NyxButton(
             filled: !_scan.running,
@@ -356,7 +353,7 @@ class _CleanIpPageState extends State<CleanIpPage> {
             Text(
               ltr('${_scan.tried} / ${_scan.total}'),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+              style: TextStyle(color: NyxColors.muted, fontSize: 12),
             ),
           ],
           const SizedBox(height: 12),
@@ -374,7 +371,7 @@ class _CleanIpPageState extends State<CleanIpPage> {
                       child: Text(
                         ip,
                         textDirection: TextDirection.ltr,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: NyxColors.text,
                           fontWeight: FontWeight.w600,
                           fontFamily: 'Inter',

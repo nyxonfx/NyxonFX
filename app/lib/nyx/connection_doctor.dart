@@ -349,7 +349,7 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
       children: [
         Text(
           l.nyxDoctorHint,
-          style: const TextStyle(color: NyxColors.muted, height: 1.4),
+          style: TextStyle(color: NyxColors.muted, height: 1.4),
         ),
         const SizedBox(height: 14),
         NyxButton(
@@ -372,13 +372,13 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
                   ),
                   title: Text(
                     _label(l, id),
-                    style: const TextStyle(color: NyxColors.text, fontSize: 15),
+                    style: TextStyle(color: NyxColors.text, fontSize: 15),
                   ),
                   subtitle: (_detail[id] ?? '').isEmpty
                       ? null
                       : Text(
                           _detail[id]!,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: NyxColors.muted,
                             fontSize: 12.5,
                           ),
@@ -397,7 +397,7 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
               children: [
                 Text(
                   l.nyxDoctorVerdict,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
@@ -406,7 +406,7 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
                 const SizedBox(height: 6),
                 Text(
                   _verdict(l, cause).$1,
-                  style: const TextStyle(color: NyxColors.text, height: 1.5),
+                  style: TextStyle(color: NyxColors.text, height: 1.5),
                 ),
                 if (_verdict(l, cause).$2 case final fix?)
                   Align(
@@ -423,7 +423,7 @@ class _ConnectionDoctorPageState extends State<ConnectionDoctorPage> {
           const SizedBox(height: 12),
           Text(
             l.nyxDoctorIpv6Note,
-            style: const TextStyle(
+            style: TextStyle(
               color: NyxColors.muted,
               fontSize: 12.5,
               height: 1.4,
@@ -456,11 +456,11 @@ class _StateIcon extends StatelessWidget {
       color: NyxColors.good,
     ),
     CheckState.failed => const Icon(Icons.cancel_rounded, color: NyxColors.bad),
-    CheckState.skipped => const Icon(
+    CheckState.skipped => Icon(
       Icons.remove_circle_outline_rounded,
       color: NyxColors.muted,
     ),
-    CheckState.waiting => const Icon(
+    CheckState.waiting => Icon(
       Icons.radio_button_unchecked_rounded,
       color: NyxColors.muted,
     ),

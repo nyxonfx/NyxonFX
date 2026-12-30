@@ -443,7 +443,7 @@ Future<void> showRemoteNotice(BuildContext context) async {
                           Text(
                             title,
                             textAlign: TextAlign.center,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: NyxColors.text,
                               fontSize: 19,
                               fontWeight: FontWeight.w700,
@@ -455,7 +455,7 @@ Future<void> showRemoteNotice(BuildContext context) async {
                               child: SingleChildScrollView(
                                 child: Text(
                                   n.body(lang),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     color: NyxColors.muted,
                                     height: 1.5,
                                   ),

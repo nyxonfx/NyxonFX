@@ -175,7 +175,7 @@ class _UsagePageState extends State<UsagePage> {
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: Text(
             l.nyxUsageNote,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+            style: TextStyle(color: NyxColors.muted, fontSize: 12),
           ),
         ),
       ],
@@ -202,13 +202,10 @@ class UsageSummaryCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 12),
-          ),
+          Text(label, style: TextStyle(color: NyxColors.muted, fontSize: 12)),
           Text(
             ltr(value),
-            style: const TextStyle(
+            style: TextStyle(
               color: NyxColors.text,
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -232,7 +229,7 @@ class UsageSummaryCard extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text(
+                    Text(
                       'Firefox',
                       style: TextStyle(color: NyxColors.muted, fontSize: 11),
                     ),
@@ -242,7 +239,7 @@ class UsageSummaryCard extends StatelessWidget {
                             ? '—'
                             : saverBytes(f.firefoxLeft!),
                       ),
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: NyxColors.text,
                         fontWeight: FontWeight.w700,
                         fontSize: 15,
@@ -251,7 +248,7 @@ class UsageSummaryCard extends StatelessWidget {
                     if (f.firefoxLimit != null)
                       Text(
                         l.nyxUsageOf(ltr(saverBytes(f.firefoxLimit!))),
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: NyxColors.muted,
                           fontSize: 10.5,
                         ),

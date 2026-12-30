@@ -74,7 +74,7 @@ class EmailRequestCard extends StatelessWidget {
                 children: [
                   Text(
                     l.nyxEmailAutoTitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: nyxDisplayFont,
                       fontSize: 19,
                       color: NyxColors.text,
@@ -83,15 +83,12 @@ class EmailRequestCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     l.nyxEmailAutoCardHint,
-                    style: const TextStyle(
-                      color: NyxColors.muted,
-                      fontSize: 12.5,
-                    ),
+                    style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
                   ),
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right_rounded, color: NyxColors.muted),
+            Icon(Icons.chevron_right_rounded, color: NyxColors.muted),
           ],
         ),
       ),
@@ -200,7 +197,7 @@ class _IntroDialog extends StatelessWidget {
                   Text(
                     l.nyxEmailAutoIntro,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: nyxDisplayFont,
                       fontSize: 18,
                       height: 1.7,
@@ -386,7 +383,7 @@ class _EmailRequestPageState extends State<EmailRequestPage> {
         Text(
           l.nyxEmailFormTitle,
           textAlign: TextAlign.center,
-          style: const TextStyle(
+          style: TextStyle(
             fontFamily: nyxDisplayFont,
             fontSize: 24,
             color: NyxColors.text,
@@ -473,7 +470,7 @@ class _EmailRequestPageState extends State<EmailRequestPage> {
                   padding: const EdgeInsets.only(top: 8),
                   child: Row(
                     children: [
-                      const Icon(
+                      Icon(
                         Icons.lock_outline_rounded,
                         size: 16,
                         color: NyxColors.muted,
@@ -482,7 +479,7 @@ class _EmailRequestPageState extends State<EmailRequestPage> {
                       Expanded(
                         child: Text(
                           l.nyxEmailNoPassword,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: NyxColors.muted,
                             fontSize: 12,
                           ),
@@ -513,7 +510,7 @@ class _EmailRequestPageState extends State<EmailRequestPage> {
                   const SizedBox(height: 6),
                   Text(
                     l.nyxEmailSending,
-                    style: const TextStyle(color: NyxColors.muted),
+                    style: TextStyle(color: NyxColors.muted),
                   ),
                 ],
               ),
@@ -612,7 +609,7 @@ class _Field extends StatelessWidget {
         FilteringTextInputFormatter.deny(RegExp(r'\s')),
         LengthLimitingTextInputFormatter(prefix == null ? 254 : 33),
       ],
-      style: const TextStyle(color: NyxColors.text),
+      style: TextStyle(color: NyxColors.text),
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,
@@ -658,7 +655,7 @@ class _SentCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             l.nyxEmailSentTitle,
-            style: const TextStyle(
+            style: TextStyle(
               fontFamily: nyxDisplayFont,
               fontSize: 24,
               color: NyxColors.text,
@@ -668,7 +665,7 @@ class _SentCard extends StatelessWidget {
           Text(
             l.nyxEmailSentBody,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: NyxColors.text, height: 1.5),
+            style: TextStyle(color: NyxColors.text, height: 1.5),
           ),
           const SizedBox(height: 10),
           SelectableText(
@@ -722,7 +719,7 @@ class _FailedCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   l.nyxEmailFailedTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontWeight: FontWeight.w700,
                   ),
@@ -731,7 +728,7 @@ class _FailedCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 6),
-          Text(message, style: const TextStyle(color: NyxColors.text)),
+          Text(message, style: TextStyle(color: NyxColors.text)),
           const SizedBox(height: 10),
           if (result.reason != EmailRequestFailure.notConfigured)
             OutlinedButton.icon(
@@ -852,7 +849,7 @@ class _LetterPuzzleViewState extends State<LetterPuzzleView>
               Expanded(
                 child: Text(
                   l.nyxPuzzleTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontWeight: FontWeight.w700,
                   ),
@@ -1006,10 +1003,10 @@ class _LetterPuzzleViewState extends State<LetterPuzzleView>
 }
 
 class _LetterText extends StatelessWidget {
-  const _LetterText(this.letter, {this.color = NyxColors.text});
+  const _LetterText(this.letter, {this.color});
 
   final String letter;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => Text(
@@ -1018,7 +1015,7 @@ class _LetterText extends StatelessWidget {
       fontFamily: 'Orbitron',
       fontSize: 26,
       fontWeight: FontWeight.w800,
-      color: color,
+      color: color ?? NyxColors.text,
     ),
   );
 }

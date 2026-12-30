@@ -186,7 +186,7 @@ class _GuidePanel extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             l.nyxGuideNoAutofill,
-                            style: const TextStyle(
+                            style: TextStyle(
                               color: NyxColors.muted,
                               fontSize: 12,
                             ),
@@ -262,7 +262,7 @@ class _Step extends StatelessWidget {
             children: [
               Text(
                 text,
-                style: const TextStyle(
+                style: TextStyle(
                   color: NyxColors.text,
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -272,7 +272,7 @@ class _Step extends StatelessWidget {
                 Text(
                   english!,
                   textDirection: TextDirection.ltr,
-                  style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+                  style: TextStyle(color: NyxColors.muted, fontSize: 12),
                 ),
             ],
           ),

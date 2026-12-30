@@ -56,10 +56,10 @@ enum NyxBackdrop { matte }
 /// How a theme draws the power button: a glowing ring.
 enum NyxPowerLook { ring }
 
-/// The three NyxonFX themes. Each is a whole look: the matte charcoal
-/// base and cards, the accent and its partner. Every page draws through
-/// NyxGlass, NyxBackground and NyxPowerButton, which read the chosen
-/// theme, so no page has its own.
+/// The NyxonFX themes. Each is a whole look: the base and cards, the
+/// accent and its partner, and whether it is light. Every page draws
+/// through NyxGlass, NyxBackground and NyxPowerButton, which read the
+/// chosen theme's [NyxSpec] (NyxLook.spec), so no page has its own.
 enum NyxStyle {
   /// Charcoal matte with electric teal-cyan (the default).
   nxTeal(
@@ -89,6 +89,50 @@ enum NyxStyle {
     baseBottom: Color(0xFF08070C),
     cardTop: Color(0xFF221D2C),
     cardBottom: Color(0xFF15121B),
+  ),
+
+  /// Light: off-white and very light grey, dark text, a deep violet
+  /// accent (white text on it) with teal as its partner.
+  nxLight(
+    accent: Color(0xFF6236E0),
+    partner: Color(0xFF0E8F87),
+    baseTop: Color(0xFFF6F7FA),
+    baseBottom: Color(0xFFE7EAF0),
+    cardTop: Color(0xFFFFFFFF),
+    cardBottom: Color(0xFFF1F3F7),
+    light: true,
+  ),
+
+  /// Neutral dark for OLED: true black behind, near-black cards, a cool
+  /// ice-blue accent.
+  nxDark(
+    accent: Color(0xFF7CC8FF),
+    partner: Color(0xFF8A93A3),
+    baseTop: Color(0xFF0B0C0E),
+    baseBottom: Color(0xFF000000),
+    cardTop: Color(0xFF16171A),
+    cardBottom: Color(0xFF0B0C0E),
+  ),
+
+  /// Black with fiery gold and an orange ember glow.
+  nxFireGold(
+    accent: Color(0xFFFFB627),
+    partner: Color(0xFFFF5A1F),
+    baseTop: Color(0xFF1C1209),
+    baseBottom: Color(0xFF060403),
+    cardTop: Color(0xFF2A1C10),
+    cardBottom: Color(0xFF160E07),
+  ),
+
+  /// The user's own (Themes › Custom): its colors come from the look
+  /// (NyxLook.spec); these are NX Teal's, for a fallback.
+  custom(
+    accent: Color(0xFF22E5CF),
+    partner: Color(0xFF0E9E95),
+    baseTop: Color(0xFF1B2225),
+    baseBottom: Color(0xFF0C1012),
+    cardTop: Color(0xFF283033),
+    cardBottom: Color(0xFF1A2023),
   );
 
   const NyxStyle({
@@ -98,6 +142,7 @@ enum NyxStyle {
     required this.baseBottom,
     required this.cardTop,
     required this.cardBottom,
+    this.light = false,
   });
 
   /// The theme's accent: rings, icons, the chosen card's rim.
@@ -114,6 +159,9 @@ enum NyxStyle {
   final Color cardTop;
   final Color cardBottom;
 
+  /// A light theme: dark text on light surfaces.
+  final bool light;
+
   NyxBackdrop get backdrop => NyxBackdrop.matte;
   NyxPowerLook get power => NyxPowerLook.ring;
 
@@ -121,11 +169,108 @@ enum NyxStyle {
   bool get skewed => false;
   double get radiusScale => 0.9;
   double get border => 1.0;
-  double get glow => 0.55;
+  double get glow => this == nxFireGold ? 0.75 : (light ? 0.35 : 0.55);
+
+  /// The preset themes of the Themes page, in order.
+  static const presets = [
+    nxTeal,
+    nxGold,
+    nxViolet,
+    nxLight,
+    nxDark,
+    nxFireGold,
+  ];
+
+  /// The whole look of a preset (custom: NX Teal's; see NyxLook.spec).
+  NyxSpec get spec => NyxSpec(
+    accent: accent,
+    partner: partner,
+    baseTop: baseTop,
+    baseBottom: baseBottom,
+    cardTop: cardTop,
+    cardBottom: cardBottom,
+    light: light,
+    radiusScale: radiusScale,
+    glow: glow,
+  );
 
   /// Any other saved name (the older styles) is NX Teal.
   static NyxStyle byName(String name) =>
       NyxStyle.values.asNameMap()[name] ?? NyxStyle.nxTeal;
+}
+
+/// A theme's colors and shape, whether a preset's (NyxStyle.spec) or the
+/// user's custom one (NyxLook.spec).
+@immutable
+class NyxSpec {
+  const NyxSpec({
+    required this.accent,
+    required this.partner,
+    required this.baseTop,
+    required this.baseBottom,
+    required this.cardTop,
+    required this.cardBottom,
+    this.light = false,
+    this.radiusScale = 0.9,
+    this.glow = 0.55,
+    this.border = 1.0,
+  });
+
+  final Color accent;
+  final Color partner;
+  final Color baseTop;
+  final Color baseBottom;
+  final Color cardTop;
+  final Color cardBottom;
+  final bool light;
+
+  /// Corner radius, times the card's own (0.4 sharp to 1.6 round).
+  final double radiusScale;
+
+  /// Neon glow strength (0 none to 1.5 strong).
+  final double glow;
+  final double border;
+
+  NyxBackdrop get backdrop => NyxBackdrop.matte;
+  NyxPowerLook get power => NyxPowerLook.ring;
+  bool get skewed => false;
+
+  /// Body text and secondary text on this theme's cards.
+  Color get text => light ? NyxColors.inkText : NyxColors.darkText;
+  Color get muted => light ? NyxColors.inkMuted : NyxColors.darkMuted;
+
+  /// A hairline: white on dark cards, ink on light ones.
+  Color get hairline => light
+      ? const Color(0xFF1A2030).withValues(alpha: 0.12)
+      : Colors.white.withValues(alpha: 0.07);
+
+  @override
+  bool operator ==(Object other) =>
+      other is NyxSpec &&
+      other.accent == accent &&
+      other.partner == partner &&
+      other.baseTop == baseTop &&
+      other.baseBottom == baseBottom &&
+      other.cardTop == cardTop &&
+      other.cardBottom == cardBottom &&
+      other.light == light &&
+      other.radiusScale == radiusScale &&
+      other.glow == glow &&
+      other.border == border;
+
+  @override
+  int get hashCode => Object.hash(
+    accent,
+    partner,
+    baseTop,
+    baseBottom,
+    cardTop,
+    cardBottom,
+    light,
+    radiusScale,
+    glow,
+    border,
+  );
 }
 
 /// The phone's wallpaper color (Material You), read once at start on
@@ -147,13 +292,36 @@ abstract final class NyxDynamic {
   }
 }
 
-/// The deep space behind every page.
+/// The deep space behind every page, and the text colors. [text] and
+/// [muted] follow the current theme: light ink on dark themes, dark ink
+/// on light ones (set by the app as it builds the theme, [useLight]).
 abstract final class NyxColors {
   static const space = Color(0xFF0B0E10);
   static const navy = Color(0xFF14191C);
   static const deep = Color(0xFF1D2427);
-  static const text = Color(0xFFECF3F3);
-  static const muted = Color(0xFF93A2A5);
+  static const darkText = Color(0xFFECF3F3);
+  static const darkMuted = Color(0xFF93A2A5);
+
+  /// Dark ink for light themes: 15:1 and 5.6:1 on white, 13.6:1 and
+  /// 4.9:1 on NX Light's darkest card.
+  static const inkText = Color(0xFF151A22);
+  static const inkMuted = Color(0xFF545E6C);
+
+  static bool _light = false;
+
+  /// Whether the current theme is light.
+  static bool get light => _light;
+
+  /// Switches [text] and [muted] to a light (or dark) theme's. Returns
+  /// whether they changed.
+  static bool useLight(bool light) {
+    if (light == _light) return false;
+    _light = light;
+    return true;
+  }
+
+  static Color get text => _light ? inkText : darkText;
+  static Color get muted => _light ? inkMuted : darkMuted;
   static const good = Color(0xFF39FF88);
   static const warn = Color(0xFFFFB547);
   static const bad = Color(0xFFFF4D6D);
@@ -191,23 +359,94 @@ extension NyxLookColors on NyxLook {
 
   NyxStyle get styleValue => NyxStyle.byName(style);
 
-  /// Cards never lean in the three NX themes.
+  /// The chosen theme's whole look: a preset's, or the custom one built
+  /// from the look's own settings.
+  NyxSpec get spec =>
+      styleValue == NyxStyle.custom ? customSpec(this) : styleValue.spec;
+
+  /// Whether the chosen theme is light.
+  bool get isLight => spec.light;
+
+  /// Cards never lean in the NX themes.
   bool get is3d => false;
 
   /// The accent the whole UI follows: the theme's own.
-  Color get accent => styleValue.accent;
+  Color get accent => spec.accent;
 
   /// The launcher icon's preset when the icon follows the theme: the
   /// nearest to the theme's accent.
   NyxPreset get iconPreset => NyxPreset.nearest(accent);
 
-  /// [s], with nothing of an older look left over.
-  NyxLook withStyle(NyxStyle s) => copyWith(
-    style: s.name,
-    clearCustom: true,
-    amoled: false,
-    dynamicColor: false,
+  /// [s], with nothing of an older look left over. The custom theme's
+  /// settings stay, so choosing Custom again brings them back.
+  NyxLook withStyle(NyxStyle s) =>
+      copyWith(style: s.name, amoled: false, dynamicColor: false);
+}
+
+/// The custom theme of [look]: its accent (kept readable: at least 3:1
+/// against its cards, WCAG for icons and rims), light or dark, how deep
+/// the background is, the corner radius and the glow.
+NyxSpec customSpec(NyxLook look) {
+  final picked = Color(look.customAccent ?? NyxLook.defaultCustomAccent);
+  final t = look.customShade.clamp(0.0, 1.0);
+  final light = look.customLight;
+  Color tint(Color c, double k) => Color.lerp(c, picked, k)!;
+  final Color baseTop, baseBottom, cardTop, cardBottom;
+  if (light) {
+    // 0: soft grey, 1: bright white.
+    baseTop = tint(Color.lerp(const Color(0xFFE6E9EE), Colors.white, t)!, 0.03);
+    baseBottom = tint(
+      Color.lerp(const Color(0xFFD9DDE4), const Color(0xFFF1F3F6), t)!,
+      0.04,
+    );
+    cardTop = Colors.white;
+    cardBottom = tint(
+      Color.lerp(const Color(0xFFECEFF3), const Color(0xFFF7F8FA), t)!,
+      0.02,
+    );
+  } else {
+    // 0: soft charcoal, 1: pure black (OLED).
+    baseTop = tint(
+      Color.lerp(const Color(0xFF262B31), const Color(0xFF070708), t)!,
+      0.04 * (1 - t),
+    );
+    baseBottom = Color.lerp(const Color(0xFF14171A), Colors.black, t)!;
+    cardTop = tint(
+      Color.lerp(const Color(0xFF30363C), const Color(0xFF141517), t)!,
+      0.03,
+    );
+    cardBottom = Color.lerp(
+      const Color(0xFF20252A),
+      const Color(0xFF0A0B0C),
+      t,
+    )!;
+  }
+  final accent = readableAccent(picked, cardBottom);
+  final hsl = HSLColor.fromColor(accent);
+  return NyxSpec(
+    accent: accent,
+    partner: hsl.withHue((hsl.hue + 35) % 360).toColor(),
+    baseTop: baseTop,
+    baseBottom: baseBottom,
+    cardTop: cardTop,
+    cardBottom: cardBottom,
+    light: light,
+    radiusScale: look.customRadius,
+    glow: look.customGlow,
   );
+}
+
+/// [accent], darkened (on a light [card]) or lightened (on a dark one)
+/// just enough to stand 3:1 against [card].
+Color readableAccent(Color accent, Color card) {
+  if (contrastRatio(accent, card) >= 3) return accent;
+  final lightCard = card.computeLuminance() > 0.4;
+  var hsl = HSLColor.fromColor(accent);
+  for (var i = 0; i < 40 && contrastRatio(hsl.toColor(), card) < 3; i++) {
+    final l = hsl.lightness + (lightCard ? -0.025 : 0.025);
+    hsl = hsl.withLightness(l.clamp(0.0, 1.0));
+  }
+  return hsl.toColor();
 }
 
 /// The look and its accent for the widgets below it.
@@ -238,8 +477,9 @@ class NyxScope extends InheritedWidget {
 }
 
 /// A readable color on [accent]: the charcoal or white with the higher
-/// contrast ratio (WCAG). The three NX accents (teal, gold, violet) all
-/// take the charcoal: each is at least 4.5:1 against it.
+/// contrast ratio (WCAG). The dark themes' accents (teal, gold, violet,
+/// ice blue, fire gold) take the charcoal, each at least 4.5:1 against
+/// it; NX Light's deep violet takes white.
 Color onAccent(Color accent) {
   final l = accent.computeLuminance();
   final dark = NyxColors.space.computeLuminance();
@@ -255,62 +495,72 @@ double contrastRatio(Color a, Color b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/// The dark glass theme for [accent], with [font] (Vazirmatn for Persian).
-/// With [amoled], pure black behind everything.
+/// The NX glass theme for [accent], with [font] (Vazirmatn for Persian),
+/// in [spec]'s colors: dark, or light with dark text.
 ThemeData nyxThemeData(
   Color accent, {
   String? font,
   bool amoled = false,
-  NyxStyle style = NyxStyle.nxTeal,
+  NyxSpec? spec,
 }) {
+  final st = spec ?? NyxStyle.nxTeal.spec;
+  final light = st.light;
+  final text = st.text;
+  final muted = st.muted;
+  final line = light
+      ? const Color(0xFF1A2030).withValues(alpha: 0.16)
+      : Colors.white.withValues(alpha: 0.15);
+  final fill = light
+      ? Colors.white.withValues(alpha: 0.7)
+      : Colors.white.withValues(alpha: 0.05);
   final scheme =
       ColorScheme.fromSeed(
         seedColor: accent,
-        brightness: Brightness.dark,
+        brightness: light ? Brightness.light : Brightness.dark,
       ).copyWith(
         primary: accent,
         onPrimary: onAccent(accent),
         secondary: accent,
-        surface: amoled ? Colors.black : style.cardBottom,
-        onSurface: NyxColors.text,
-        onSurfaceVariant: NyxColors.muted,
-        surfaceContainerLowest: amoled ? Colors.black : NyxColors.space,
-        surfaceContainerLow: amoled
-            ? const Color(0xFF050608)
-            : style.baseBottom,
-        surfaceContainer: amoled ? const Color(0xFF08090C) : style.cardBottom,
+        surface: amoled ? Colors.black : st.cardBottom,
+        onSurface: text,
+        onSurfaceVariant: muted,
+        surfaceContainerLowest: amoled
+            ? Colors.black
+            : (light ? Colors.white : NyxColors.space),
+        surfaceContainerLow: amoled ? const Color(0xFF050608) : st.baseBottom,
+        surfaceContainer: amoled ? const Color(0xFF08090C) : st.cardBottom,
         surfaceContainerHigh: amoled
             ? const Color(0xFF0C0E12)
-            : Color.lerp(style.cardBottom, style.cardTop, 0.5)!,
-        surfaceContainerHighest: amoled
-            ? const Color(0xFF111318)
-            : style.cardTop,
+            : Color.lerp(st.cardBottom, st.cardTop, 0.5)!,
+        surfaceContainerHighest: amoled ? const Color(0xFF111318) : st.cardTop,
         outline: accent.withValues(alpha: 0.55),
-        outlineVariant: Colors.white.withValues(alpha: 0.12),
+        outlineVariant: light
+            ? const Color(0xFF1A2030).withValues(alpha: 0.12)
+            : Colors.white.withValues(alpha: 0.12),
       );
   final base = ThemeData(
     colorScheme: scheme,
-    brightness: Brightness.dark,
+    brightness: light ? Brightness.light : Brightness.dark,
     fontFamily: font,
-    scaffoldBackgroundColor: amoled ? Colors.black : style.baseBottom,
+    scaffoldBackgroundColor: amoled ? Colors.black : st.baseBottom,
   );
   return base.copyWith(
     cardTheme: CardThemeData(
       elevation: 0,
-      color: Colors.white.withValues(alpha: 0.05),
+      color: fill,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(color: accent.withValues(alpha: 0.35)),
       ),
     ),
-    appBarTheme: const AppBarTheme(
+    appBarTheme: AppBarTheme(
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
       elevation: 0,
-      foregroundColor: NyxColors.text,
+      foregroundColor: text,
     ),
     dialogTheme: DialogThemeData(
-      backgroundColor: amoled ? const Color(0xFF07080B) : style.cardBottom,
+      backgroundColor: amoled ? const Color(0xFF07080B) : st.cardBottom,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(22),
         side: BorderSide(color: accent.withValues(alpha: 0.5)),
@@ -327,12 +577,12 @@ ThemeData nyxThemeData(
     sliderTheme: SliderThemeData(
       activeTrackColor: accent,
       thumbColor: accent,
-      inactiveTrackColor: Colors.white.withValues(alpha: 0.15),
+      inactiveTrackColor: line,
       overlayColor: accent.withValues(alpha: 0.2),
     ),
     snackBarTheme: SnackBarThemeData(
-      backgroundColor: amoled ? const Color(0xFF0C0E12) : style.cardTop,
-      contentTextStyle: const TextStyle(color: NyxColors.text),
+      backgroundColor: amoled ? const Color(0xFF0C0E12) : st.cardTop,
+      contentTextStyle: TextStyle(color: text),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
@@ -341,14 +591,14 @@ ThemeData nyxThemeData(
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Colors.white.withValues(alpha: 0.05),
+      fillColor: fill,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+        borderSide: BorderSide(color: line),
       ),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+        borderSide: BorderSide(color: line),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),

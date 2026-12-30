@@ -73,10 +73,7 @@ class FirefoxHome extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 6, top: 14),
             child: Row(
               children: [
-                Text(
-                  l.nyxSignedIn,
-                  style: const TextStyle(color: NyxColors.text),
-                ),
+                Text(l.nyxSignedIn, style: TextStyle(color: NyxColors.text)),
                 const SizedBox(width: 8),
                 Container(
                   width: 9,
@@ -114,7 +111,7 @@ class FirefoxHome extends StatelessWidget {
             child: Text(
               l.nyxNoVpnSignupHint,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
             ),
           ),
         ],
@@ -156,7 +153,7 @@ class FirefoxHome extends StatelessWidget {
               child: Text(
                 l.nyxOpensInAppBrowser,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+                style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
               ),
             ),
           const SizedBox(height: 10),
@@ -214,7 +211,7 @@ class FirefoxHome extends StatelessWidget {
                   child: Text(
                     look.hint,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: NyxColors.muted),
+                    style: TextStyle(color: NyxColors.muted),
                   ),
                 ),
               const SizedBox(height: 10),
@@ -237,7 +234,7 @@ class FirefoxHome extends StatelessWidget {
                 Text(
                   ltr(_clock(DateTime.now().difference(since))),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.w600,
                     color: NyxColors.text,
@@ -257,7 +254,7 @@ class FirefoxHome extends StatelessWidget {
                 Text(
                   l.nyxStageIp(ltr(exit.ipv4)),
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+                  style: TextStyle(color: NyxColors.muted, fontSize: 13),
                 ),
             ],
           ),
@@ -354,7 +351,7 @@ class _QuotaCard extends StatelessWidget {
               Flexible(
                 child: Text(
                   l.nyxFreePlan(formatBytes(limit).replaceAll('.0 ', ' ')),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 21,
                     fontWeight: FontWeight.w700,
                     color: NyxColors.text,
@@ -374,7 +371,7 @@ class _QuotaCard extends StatelessWidget {
                     child: Text(
                       l.nyxNoFirefoxAccount,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(color: NyxColors.muted),
+                      style: TextStyle(color: NyxColors.muted),
                     ),
                   )
                 : Column(
@@ -382,7 +379,7 @@ class _QuotaCard extends StatelessWidget {
                     children: [
                       Text(
                         ltr(formatBytes(used)),
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 26,
                           fontWeight: FontWeight.w800,
                           color: NyxColors.text,
@@ -390,17 +387,17 @@ class _QuotaCard extends StatelessWidget {
                       ),
                       Text(
                         l.nyxUsedOf(formatBytes(limit)),
-                        style: const TextStyle(color: NyxColors.muted),
+                        style: TextStyle(color: NyxColors.muted),
                       ),
                       const SizedBox(height: 6),
                       Text(
                         l.nyxLeft(formatBytes(left < 0 ? 0 : left)),
-                        style: const TextStyle(color: NyxColors.text),
+                        style: TextStyle(color: NyxColors.text),
                       ),
                       if (days != null && days >= 0)
                         Text(
                           l.nyxRenewsInDays(days.ceil()),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: NyxColors.muted,
                             fontSize: 12.5,
                           ),
@@ -415,7 +412,7 @@ class _QuotaCard extends StatelessWidget {
               children: [
                 Text(
                   ltr(maskEmail(account!.email)),
-                  style: const TextStyle(color: NyxColors.muted),
+                  style: TextStyle(color: NyxColors.muted),
                 ),
                 const SizedBox(width: 8),
                 Container(
@@ -497,7 +494,7 @@ class _AccountsCard extends StatelessWidget {
                     children: [
                       Text(
                         l.navAccounts,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.w700,
                           color: NyxColors.text,
@@ -528,7 +525,7 @@ class _AccountsCard extends StatelessWidget {
                 child: Text(
                   l.nyxAutoSwitch,
                   textAlign: TextAlign.end,
-                  style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+                  style: TextStyle(color: NyxColors.muted, fontSize: 13),
                 ),
               ),
               Switch(value: auto, onChanged: (v) => _setAuto(context, v)),

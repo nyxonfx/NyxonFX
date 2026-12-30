@@ -186,7 +186,7 @@ class _ProtonHomeState extends State<ProtonHome> {
                       child: Text(
                         l.nyxWgNotInBuild,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: NyxColors.muted,
                           fontSize: 12.5,
                         ),
@@ -226,7 +226,7 @@ class _ProtonHomeState extends State<ProtonHome> {
                               p.name,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w700,
                                 color: NyxColors.text,
                               ),
@@ -235,7 +235,7 @@ class _ProtonHomeState extends State<ProtonHome> {
                               ltr('WireGuard · ${p.host}:${p.port}'),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 color: NyxColors.muted,
                                 fontSize: 12.5,
                               ),
@@ -246,7 +246,7 @@ class _ProtonHomeState extends State<ProtonHome> {
                       IconButton(
                         tooltip: MaterialLocalizations.of(context)
                             .deleteButtonTooltip,
-                        icon: const Icon(
+                        icon: Icon(
                           Icons.delete_outline_rounded,
                           color: NyxColors.muted,
                         ),
@@ -284,7 +284,7 @@ class _ProtonHomeState extends State<ProtonHome> {
               child: Text(
                 l.nyxWgOpensInApp,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+                style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
               ),
             ),
           ],
@@ -326,7 +326,7 @@ class _SignupRow extends StatelessWidget {
           Expanded(
             child: Text(
               name,
-              style: const TextStyle(
+              style: TextStyle(
                 fontWeight: FontWeight.w700,
                 color: NyxColors.text,
               ),

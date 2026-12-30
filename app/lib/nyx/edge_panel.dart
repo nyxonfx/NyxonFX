@@ -57,7 +57,7 @@ class EdgePanelCard extends StatelessWidget {
               Expanded(
                 child: Text(
                   l.nyxEdgeTitle,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 16.5,
                     color: NyxColors.text,
@@ -96,10 +96,7 @@ class EdgePanelCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text(
-                      step,
-                      style: const TextStyle(color: NyxColors.muted),
-                    ),
+                    child: Text(step, style: TextStyle(color: NyxColors.muted)),
                   ),
                 ],
               ),
@@ -120,7 +117,7 @@ class EdgePanelCard extends StatelessWidget {
             activeColor: magenta,
             title: Text(
               l.nyxEdgeConfirm,
-              style: const TextStyle(color: NyxColors.text),
+              style: TextStyle(color: NyxColors.text),
             ),
           ),
         ],
@@ -155,9 +152,9 @@ class _EdgeIllustration extends StatelessWidget {
           children: [
             Text(
               l.nyxEdgePanel,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+              style: TextStyle(color: NyxColors.muted, fontSize: 12),
             ),
-            const Icon(Icons.arrow_forward_rounded, color: NyxColors.muted),
+            Icon(Icons.arrow_forward_rounded, color: NyxColors.muted),
           ],
         ),
         const SizedBox(width: 10),

@@ -50,7 +50,7 @@ class _NyxBackgroundState extends State<NyxBackground>
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
     final accent = scope.accent;
-    final style = scope.look.styleValue;
+    final style = scope.look.spec;
     final amoled = scope.look.amoled;
     return Stack(
       fit: StackFit.expand,
@@ -129,7 +129,7 @@ class NyxGlass extends StatelessWidget {
     final scope = NyxScope.of(context);
     final look = scope.look;
     final neon = color ?? scope.accent;
-    final style = look.styleValue;
+    final style = look.spec;
     final depth = look.is3d;
     final lean = depth ? skew : 0.0;
     final shape = BorderRadius.circular(radius * style.radiusScale);
@@ -158,7 +158,7 @@ class NyxGlass extends StatelessWidget {
     final rim = selected
         ? neon.withValues(alpha: 0.9)
         : Color.lerp(
-            Colors.white.withValues(alpha: 0.07),
+            style.hairline,
             neon.withValues(alpha: 0.5),
             (glow * (color != null ? 1.2 : 0.35)).clamp(0.0, 1.0),
           )!;
@@ -210,9 +210,12 @@ class NyxGlass extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: shape,
         boxShadow: [
-          const BoxShadow(
-            color: Color(0x80000000),
-            offset: Offset(0, 8),
+          BoxShadow(
+            // A light theme's cards cast a soft grey shadow.
+            color: style.light
+                ? const Color(0x1F1A2030)
+                : const Color(0x80000000),
+            offset: const Offset(0, 8),
             blurRadius: 18,
             spreadRadius: -4,
           ),
@@ -553,11 +556,16 @@ class NyxSegmented extends StatelessWidget {
     required this.index,
     required this.items,
     required this.onChanged,
+    this.icons = true,
   });
 
   final int index;
   final List<(IconData, String)> items;
   final ValueChanged<int> onChanged;
+
+  /// Whether each segment shows its icon beside its name (off where the
+  /// names need the room).
+  final bool icons;
 
   @override
   Widget build(BuildContext context) {
@@ -587,19 +595,21 @@ class NyxSegmented extends StatelessWidget {
                 mainAxisSize: tall ? MainAxisSize.min : MainAxisSize.max,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    items[i].$1,
-                    size: tall ? 40 : 22,
-                    color: i == index ? onAccent(accent) : accent,
-                    shadows: [
-                      if (i != index)
-                        Shadow(
-                          color: accent.withValues(alpha: 0.5),
-                          blurRadius: 12,
-                        ),
-                    ],
-                  ),
-                  SizedBox(width: tall ? 0 : 8, height: tall ? 8 : 0),
+                  if (icons) ...[
+                    Icon(
+                      items[i].$1,
+                      size: tall ? 40 : 22,
+                      color: i == index ? onAccent(accent) : accent,
+                      shadows: [
+                        if (i != index)
+                          Shadow(
+                            color: accent.withValues(alpha: 0.5),
+                            blurRadius: 12,
+                          ),
+                      ],
+                    ),
+                    SizedBox(width: tall ? 0 : 8, height: tall ? 8 : 0),
+                  ],
                   Flexible(
                     child: Text(
                       items[i].$2,
@@ -687,7 +697,7 @@ class _NyxPowerButtonState extends State<NyxPowerButton>
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
     final accent = scope.accent;
-    final style = scope.look.styleValue;
+    final style = scope.look.spec;
     final s = widget.size;
     final lit = widget.on || widget.busy;
     final ring = CustomPaint(
@@ -1062,7 +1072,7 @@ class NyxGroup extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 12, bottom: 4),
             child: Text(
               title,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
                 color: NyxColors.text,
@@ -1106,11 +1116,11 @@ class NyxRow extends StatelessWidget {
       leading: Icon(icon, color: accent),
       title: Text(
         title,
-        style: const TextStyle(fontSize: 15.5, color: NyxColors.text),
+        style: TextStyle(fontSize: 15.5, color: NyxColors.text),
       ),
       subtitle: subtitle == null
           ? null
-          : Text(subtitle!, style: const TextStyle(color: NyxColors.muted)),
+          : Text(subtitle!, style: TextStyle(color: NyxColors.muted)),
       onTap: onTap ?? (onToggle == null ? null : () => onToggle!(!toggle!)),
       trailing: toggle != null
           ? Switch(value: toggle!, onChanged: onToggle)
@@ -1131,10 +1141,7 @@ class NyxRow extends StatelessWidget {
                     ),
                   ),
                 if (onTap != null)
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    color: NyxColors.muted,
-                  ),
+                  Icon(Icons.chevron_right_rounded, color: NyxColors.muted),
               ],
             ),
     );

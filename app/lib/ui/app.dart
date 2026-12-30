@@ -116,16 +116,33 @@ class VpnApp extends StatelessWidget {
           ThemeMode.system =>
             MediaQuery.platformBrightnessOf(context) == Brightness.dark,
         };
-        // NyxonFX on Android: the dark neon glass theme in the look's
-        // accent, whatever the system's brightness.
+        // NyxonFX on Android: the NX glass theme the user chose (dark or
+        // light, whatever the system's brightness), in its accent.
+        final spec = settings.look.spec;
         final theme = Platform.isAndroid
             ? nyxThemeData(
                 settings.look.accent,
                 font: languageFont(locale.languageCode),
                 amoled: settings.look.amoled,
-                style: settings.look.styleValue,
+                spec: spec,
               )
             : _theme(dark ? Brightness.dark : Brightness.light, locale);
+        // The NX text colors follow a light theme. Switching between a
+        // light and a dark theme rebuilds every page once, so text built
+        // before the switch takes the new ink too.
+        if (NyxColors.useLight(Platform.isAndroid && spec.light)) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => rebuildAll());
+        }
+        final mq = MediaQuery.of(context);
+        final k = Platform.isAndroid ? settings.look.textScale : 1.0;
+        if (k != 1.0) {
+          child = MediaQuery(
+            data: mq.copyWith(
+              textScaler: TextScaler.linear(mq.textScaler.scale(1) * k),
+            ),
+            child: child!,
+          );
+        }
         return NyxScope(
           look: settings.look,
           child: Theme(
@@ -145,6 +162,17 @@ class VpnApp extends StatelessWidget {
       home: Shell(core: core, settings: settings),
     ),
   );
+}
+
+/// Marks every widget for a rebuild (as a hot reload does): after the
+/// text colors switched between a light and a dark theme.
+void rebuildAll() {
+  void mark(Element e) {
+    e.markNeedsBuild();
+    e.visitChildren(mark);
+  }
+
+  WidgetsBinding.instance.rootElement?.visitChildren(mark);
 }
 
 /// On a TV the remote's up and down leave a text field too. Flutter keeps

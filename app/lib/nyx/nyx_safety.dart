@@ -148,7 +148,7 @@ Future<void> showErrorReport(BuildContext context, CoreController core) async {
           children: [
             Text(
               l.nyxErrorReportConsent,
-              style: const TextStyle(color: NyxColors.muted),
+              style: TextStyle(color: NyxColors.muted),
             ),
             const SizedBox(height: 10),
             Flexible(
@@ -162,7 +162,7 @@ Future<void> showErrorReport(BuildContext context, CoreController core) async {
                   child: SelectableText(
                     report,
                     textDirection: TextDirection.ltr,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontFamily: 'monospace',
                       fontSize: 11,
                       color: NyxColors.text,
@@ -174,7 +174,7 @@ Future<void> showErrorReport(BuildContext context, CoreController core) async {
             const SizedBox(height: 12),
             Text(
               l.nyxReportSendTo,
-              style: const TextStyle(
+              style: TextStyle(
                 color: NyxColors.text,
                 fontWeight: FontWeight.w600,
               ),
@@ -315,7 +315,7 @@ class TrustPage extends StatelessWidget {
                     Expanded(
                       child: Text(
                         title,
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: NyxColors.text,
                           fontWeight: FontWeight.w700,
                           fontSize: 16,
@@ -327,7 +327,7 @@ class TrustPage extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   body,
-                  style: const TextStyle(color: NyxColors.muted, height: 1.5),
+                  style: TextStyle(color: NyxColors.muted, height: 1.5),
                 ),
                 ?extra,
               ],

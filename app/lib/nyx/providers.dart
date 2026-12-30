@@ -377,7 +377,7 @@ Future<void> showImportProfile(
           children: [
             Text(
               l.nyxImportProfileHint,
-              style: const TextStyle(color: NyxColors.muted),
+              style: TextStyle(color: NyxColors.muted),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -458,7 +458,7 @@ class ProvidersSection extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
             child: Text(
               l.nyxFreeSources,
-              style: const TextStyle(
+              style: TextStyle(
                 color: NyxColors.text,
                 fontWeight: FontWeight.w700,
                 fontSize: 17,
@@ -527,7 +527,7 @@ class _ProviderCard extends StatelessWidget {
               provider.name,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
+              style: TextStyle(
                 color: NyxColors.text,
                 fontWeight: FontWeight.w700,
               ),
@@ -536,7 +536,7 @@ class _ProviderCard extends StatelessWidget {
               provider.description(l),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
             ),
             const Spacer(),
             Text(

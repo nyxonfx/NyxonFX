@@ -199,7 +199,7 @@ class _FrontHopRowState extends State<FrontHopRow> {
             padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
             child: Text(
               l.nyxFrontHopHint,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+              style: TextStyle(color: NyxColors.muted, fontSize: 13),
             ),
           ),
           for (final (m, hint) in [
@@ -305,7 +305,7 @@ class _DataSaverCardState extends State<DataSaverCard> {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+            style: TextStyle(color: NyxColors.muted, fontSize: 12),
           ),
         ],
       ),
@@ -328,7 +328,7 @@ class _DataSaverCardState extends State<DataSaverCard> {
                 Expanded(
                   child: Text(
                     l.nyxUsageMonth,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
                       color: NyxColors.text,
                     ),
@@ -358,7 +358,7 @@ class _DataSaverCardState extends State<DataSaverCard> {
             const SizedBox(height: 8),
             Text(
               l.nyxUsageCaveat,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
             ),
           ],
         ),

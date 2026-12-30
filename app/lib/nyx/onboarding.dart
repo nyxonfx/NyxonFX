@@ -657,7 +657,7 @@ class _NyxRulesPageState extends State<NyxRulesPage>
                         controlAffinity: ListTileControlAffinity.leading,
                         title: Text(
                           l.nyxAcceptTerms,
-                          style: const TextStyle(color: NyxColors.text),
+                          style: TextStyle(color: NyxColors.text),
                         ),
                       ),
                     ],
@@ -722,10 +722,7 @@ class _NyxRulesPageState extends State<NyxRulesPage>
                     child: Text(
                       _accepted ? l.nyxEdgeNeeded : l.nyxAcceptNeeded,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: NyxColors.muted,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: NyxColors.muted, fontSize: 13),
                     ),
                   ),
               ],
@@ -740,7 +737,7 @@ class _NyxRulesPageState extends State<NyxRulesPage>
     padding: const EdgeInsets.only(bottom: 8),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w700,
         color: NyxColors.text,
@@ -771,7 +768,7 @@ class _Rule extends StatelessWidget {
           children: [
             Text(
               '$number.',
-              style: const TextStyle(
+              style: TextStyle(
                 color: NyxColors.muted,
                 fontWeight: FontWeight.w700,
               ),
@@ -780,7 +777,7 @@ class _Rule extends StatelessWidget {
             Icon(Icons.check_circle_rounded, color: accent, size: 20),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(text, style: const TextStyle(color: NyxColors.text)),
+              child: Text(text, style: TextStyle(color: NyxColors.text)),
             ),
           ],
         ),
@@ -810,7 +807,7 @@ class _Permission extends StatelessWidget {
       dense: true,
       contentPadding: EdgeInsets.zero,
       leading: Icon(icon, color: accent),
-      title: Text(title, style: const TextStyle(color: NyxColors.text)),
+      title: Text(title, style: TextStyle(color: NyxColors.text)),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [

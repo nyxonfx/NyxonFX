@@ -204,17 +204,14 @@ class _VipSheetState extends State<_VipSheet> {
               const SizedBox(height: 10),
               Text(
                 l.nyxVipTitle,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w700,
                   color: NyxColors.text,
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
-                l.nyxVipText,
-                style: const TextStyle(color: NyxColors.muted),
-              ),
+              Text(l.nyxVipText, style: TextStyle(color: NyxColors.muted)),
               const SizedBox(height: 16),
               NyxButton(
                 filled: true,

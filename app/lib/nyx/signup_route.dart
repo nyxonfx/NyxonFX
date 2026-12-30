@@ -166,7 +166,7 @@ class SignupLoadFallback extends StatelessWidget {
                 Text(
                   l.nyxSignupLoadFailedTitle,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                     color: NyxColors.text,
@@ -176,7 +176,7 @@ class SignupLoadFallback extends StatelessWidget {
                 Text(
                   l.nyxSignupLoadFailedBody,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: NyxColors.muted),
+                  style: TextStyle(color: NyxColors.muted),
                 ),
                 if (detail.isNotEmpty) ...[
                   const SizedBox(height: 6),
@@ -186,10 +186,7 @@ class SignupLoadFallback extends StatelessWidget {
                     textDirection: TextDirection.ltr,
                     maxLines: 3,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: NyxColors.muted,
-                      fontSize: 11.5,
-                    ),
+                    style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
                   ),
                 ],
                 const SizedBox(height: 14),
@@ -201,7 +198,7 @@ class SignupLoadFallback extends StatelessWidget {
                       Text(
                         busy!,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: NyxColors.text),
+                        style: TextStyle(color: NyxColors.text),
                       ),
                     ],
                   )
@@ -230,7 +227,7 @@ class SignupLoadFallback extends StatelessWidget {
                   const SizedBox(height: 12),
                   Text(
                     l.nyxSignupAltLinks,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: NyxColors.text,
                       fontWeight: FontWeight.w600,
                     ),

@@ -270,7 +270,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
             padding: const EdgeInsets.fromLTRB(24, 4, 24, 8),
             child: Text(
               l.nyxRotateExitHint,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
             ),
           ),
         ],
@@ -301,7 +301,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
             padding: const EdgeInsets.fromLTRB(24, 4, 24, 8),
             child: Text(
               l.nyxAutoUpdateHint,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
             ),
           ),
         ],
@@ -388,7 +388,7 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
     leading: Icon(Icons.translate_rounded, color: NyxScope.of(context).accent),
     title: Text(
       l.language,
-      style: const TextStyle(fontSize: 15.5, color: NyxColors.text),
+      style: TextStyle(fontSize: 15.5, color: NyxColors.text),
     ),
     trailing: NyxLanguageSwitch(settings: widget.settings),
   );

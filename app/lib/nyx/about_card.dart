@@ -35,13 +35,13 @@ class NyxAboutCard extends StatelessWidget {
           Text(
             l.nyxUnofficial,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: NyxColors.text),
+            style: TextStyle(color: NyxColors.text),
           ),
           const SizedBox(height: 6),
           Text(
             l.nyxCredits,
             textAlign: TextAlign.center,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+            style: TextStyle(color: NyxColors.muted, fontSize: 13),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -118,7 +118,7 @@ class NyxCredit extends StatelessWidget {
           Text(
             l.nyxVersionLine(appVersion),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+            style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
           ),
           // The code is GPL-3.0; the name, marks and artwork are not.
           TextButton(

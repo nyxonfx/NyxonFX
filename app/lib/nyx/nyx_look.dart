@@ -2,8 +2,16 @@
 /// glow), the neon preset, a curated palette or a custom accent, and the
 /// glass settings of the Themes page. Kept in app-settings.json (AppSettings,
 /// key "nyx_look") beside the app's other preferences.
-/// The saved names of the three NX themes (NyxStyle).
-const nxThemeNames = {'nxTeal', 'nxGold', 'nxViolet'};
+/// The saved names of the NX themes (NyxStyle), Custom included.
+const nxThemeNames = {
+  'nxTeal',
+  'nxGold',
+  'nxViolet',
+  'nxLight',
+  'nxDark',
+  'nxFireGold',
+  'custom',
+};
 
 class NyxLook {
   const NyxLook({
@@ -18,7 +26,35 @@ class NyxLook {
     this.amoled = false,
     this.dynamicColor = false,
     this.fullEffects = false,
+    this.customLight = false,
+    this.customShade = 0.5,
+    this.customRadius = 0.9,
+    this.customGlow = 0.55,
+    this.textScale = 1.0,
   });
+
+  /// The custom theme's first accent: NX teal.
+  static const defaultCustomAccent = 0xFF22E5CF;
+
+  /// Custom theme: light (dark text on light surfaces) or dark.
+  final bool customLight;
+
+  /// Custom theme: how deep the background is, 0 to 1: a soft charcoal
+  /// to pure black when dark, a soft grey to white when light.
+  final double customShade;
+
+  /// Custom theme: the corners, times the cards' own radius.
+  final double customRadius;
+
+  /// Custom theme: the neon glow's strength.
+  final double customGlow;
+
+  /// The text size, times the system's (every theme).
+  final double textScale;
+
+  static const minRadius = 0.4, maxRadius = 1.6;
+  static const maxGlow = 1.5;
+  static const minTextScale = 0.85, maxTextScale = 1.3;
 
   /// Full effects: live glass blur and the drifting background. Off (the
   /// Lite look, the default) the glass is a cheap gradient and the sky
@@ -83,6 +119,11 @@ class NyxLook {
     bool? amoled,
     bool? dynamicColor,
     bool? fullEffects,
+    bool? customLight,
+    double? customShade,
+    double? customRadius,
+    double? customGlow,
+    double? textScale,
   }) => NyxLook(
     preset: preset ?? this.preset,
     customAccent: clearCustom ? null : (customAccent ?? this.customAccent),
@@ -99,6 +140,14 @@ class NyxLook {
     amoled: amoled ?? this.amoled,
     dynamicColor: dynamicColor ?? this.dynamicColor,
     fullEffects: fullEffects ?? this.fullEffects,
+    customLight: customLight ?? this.customLight,
+    customShade: (customShade ?? this.customShade).clamp(0.0, 1.0),
+    customRadius: (customRadius ?? this.customRadius).clamp(
+      minRadius,
+      maxRadius,
+    ),
+    customGlow: (customGlow ?? this.customGlow).clamp(0.0, maxGlow),
+    textScale: (textScale ?? this.textScale).clamp(minTextScale, maxTextScale),
   );
 
   Map<String, Object?> toJson() => {
@@ -113,16 +162,29 @@ class NyxLook {
     'amoled': amoled,
     'dynamic_color': dynamicColor,
     'full_effects': fullEffects,
+    'custom_light': customLight,
+    'custom_shade': customShade,
+    'custom_radius': customRadius,
+    'custom_glow': customGlow,
+    'text_scale': textScale,
   };
 
   static NyxLook fromJson(Object? j) {
     if (j is! Map<String, Object?>) return fresh;
     double number(Object? v, double fallback) =>
         v is num ? v.toDouble() : fallback;
-    // The three NX themes only: an older style, palette, custom color,
-    // wallpaper color or AMOLED black becomes NX Teal.
+    // The NX themes only: an older style, palette, wallpaper color or
+    // AMOLED black becomes NX Teal. The custom theme's color and settings
+    // are kept whichever theme is chosen.
     final style = j['style'];
+    final custom = j['custom_accent'];
     return const NyxLook().copyWith(
+      customAccent: custom is int ? custom : null,
+      customLight: j['custom_light'] == true,
+      customShade: number(j['custom_shade'], 0.5),
+      customRadius: number(j['custom_radius'], 0.9),
+      customGlow: number(j['custom_glow'], 0.55),
+      textScale: number(j['text_scale'], 1.0),
       preset: j['preset'] is String ? j['preset']! as String : null,
       glassOpacity: number(j['glass_opacity'], 0.65),
       blur: number(j['blur'], 24),

@@ -202,7 +202,7 @@ class CompatMatrixCard extends StatelessWidget {
                     child: Text(
                       l.nyxCompatMatrix,
                       maxLines: 2,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: NyxColors.text,
                         fontWeight: FontWeight.w800,
                         fontSize: 13.5,
@@ -224,10 +224,7 @@ class CompatMatrixCard extends StatelessWidget {
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Text(
                     compatStepText(l, t),
-                    style: const TextStyle(
-                      color: NyxColors.muted,
-                      fontSize: 12,
-                    ),
+                    style: TextStyle(color: NyxColors.muted, fontSize: 12),
                   ),
                 ),
               Row(
@@ -351,7 +348,7 @@ class _ConfigTestButton extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 l.nyxCompatButton,
-                style: const TextStyle(
+                style: TextStyle(
                   color: NyxColors.text,
                   fontWeight: FontWeight.w800,
                   fontSize: 12.5,
@@ -377,7 +374,7 @@ class _MatrixColumn extends StatelessWidget {
     children: [
       Text(
         title,
-        style: const TextStyle(
+        style: TextStyle(
           color: NyxColors.muted,
           fontSize: 11,
           fontWeight: FontWeight.w700,
@@ -426,10 +423,7 @@ class _MatrixRow extends StatelessWidget {
                   child: Text(
                     title,
                     maxLines: 1,
-                    style: const TextStyle(
-                      color: NyxColors.text,
-                      fontSize: 12.5,
-                    ),
+                    style: TextStyle(color: NyxColors.text, fontSize: 12.5),
                   ),
                 )
               : Text(
@@ -452,7 +446,7 @@ class _MatrixRow extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.end,
               textDirection: TextDirection.ltr,
-              style: const TextStyle(color: NyxColors.muted, fontSize: 10.5),
+              style: TextStyle(color: NyxColors.muted, fontSize: 10.5),
             ),
           ),
         ],
@@ -557,7 +551,7 @@ class _CompatPanelState extends State<CompatPanel> {
                   const SizedBox(height: 6),
                   Text(
                     compatStepText(l, t),
-                    style: const TextStyle(color: NyxColors.text),
+                    style: TextStyle(color: NyxColors.text),
                   ),
                   const SizedBox(height: 8),
                 ],
@@ -650,7 +644,7 @@ class _Header extends StatelessWidget {
             Expanded(
               child: Text(
                 l.nyxCompatTitle,
-                style: const TextStyle(
+                style: TextStyle(
                   color: NyxColors.text,
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -716,7 +710,7 @@ class _Header extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           l.nyxCompatDisclaimer,
-          style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
+          style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
         ),
       ],
     );
@@ -747,7 +741,7 @@ class _Chip extends StatelessWidget {
           child: Text(
             text,
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(color: NyxColors.text, fontSize: 12.5),
+            style: TextStyle(color: NyxColors.text, fontSize: 12.5),
           ),
         ),
       ],
@@ -785,7 +779,7 @@ class _Banner extends StatelessWidget {
           Icon(icon, color: color, size: 20),
           const SizedBox(width: 8),
           Expanded(
-            child: Text(text, style: const TextStyle(color: NyxColors.text)),
+            child: Text(text, style: TextStyle(color: NyxColors.text)),
           ),
           if (action != null)
             TextButton(onPressed: onAction, child: Text(action!)),
@@ -805,7 +799,7 @@ class _SectionTitle extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 8),
     child: Text(
       text,
-      style: const TextStyle(
+      style: TextStyle(
         color: NyxColors.text,
         fontSize: 16.5,
         fontWeight: FontWeight.w800,
@@ -840,7 +834,7 @@ class _ServicesSection extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 6, bottom: 2),
                 child: Text(
                   compatGroupText(l, g),
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.muted,
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
@@ -890,7 +884,7 @@ class _ServiceRow extends StatelessWidget {
               Expanded(
                 child: Text(
                   service.name,
-                  style: const TextStyle(color: NyxColors.text, fontSize: 13),
+                  style: TextStyle(color: NyxColors.text, fontSize: 13),
                 ),
               ),
               CompatStatusLabel(status),
@@ -900,7 +894,7 @@ class _ServiceRow extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   '· ${l.nyxCompatMs(delayMs)}',
-                  style: const TextStyle(color: NyxColors.muted, fontSize: 12),
+                  style: TextStyle(color: NyxColors.muted, fontSize: 12),
                 ),
               ],
             ],
@@ -910,7 +904,7 @@ class _ServiceRow extends StatelessWidget {
               padding: const EdgeInsetsDirectional.only(start: 26, top: 1),
               child: Text(
                 why,
-                style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+                style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
               ),
             ),
         ],
@@ -965,8 +959,8 @@ class _BestRouteTile extends StatelessWidget {
     final t = CompatTester.instance;
     final suitable = t.suitableRoutesFor(service.id);
     final best = suitable.firstOrNull;
-    TextStyle k = const TextStyle(color: NyxColors.muted, fontSize: 12);
-    TextStyle v = const TextStyle(color: NyxColors.text, fontSize: 12.5);
+    TextStyle k = TextStyle(color: NyxColors.muted, fontSize: 12);
+    TextStyle v = TextStyle(color: NyxColors.text, fontSize: 12.5);
     return Container(
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 4),
@@ -1102,8 +1096,8 @@ class _DetailsState extends State<_Details> {
     final l = AppLocalizations.of(context);
     final r = widget.route;
     final o = widget.serviceId == null ? null : r.services[widget.serviceId];
-    const k = TextStyle(color: NyxColors.muted);
-    const v = TextStyle(color: NyxColors.text, fontWeight: FontWeight.w600);
+    final k = TextStyle(color: NyxColors.muted);
+    final v = TextStyle(color: NyxColors.text, fontWeight: FontWeight.w600);
     Widget row(String a, String b) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 3),
       child: Row(
@@ -1122,7 +1116,7 @@ class _DetailsState extends State<_Details> {
           children: [
             Text(
               '${l.nyxCompatRouteN(r.index)} · ${r.label}',
-              style: const TextStyle(
+              style: TextStyle(
                 color: NyxColors.text,
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -1158,7 +1152,7 @@ class _DetailsState extends State<_Details> {
                             if (d.code > 0) 'HTTP ${d.code}',
                           ].join(' · '),
                           textDirection: TextDirection.ltr,
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: NyxColors.text,
                             fontSize: 12.5,
                           ),
@@ -1171,7 +1165,7 @@ class _DetailsState extends State<_Details> {
                             'poisoned' => l.nyxCompatDnsPoisoned,
                             _ => l.nyxCompatDnsFail,
                           }),
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: NyxColors.muted,
                             fontSize: 11.5,
                           ),
@@ -1204,7 +1198,7 @@ class _DetailsState extends State<_Details> {
               SelectableText(
                 r.uri,
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(
+                style: TextStyle(
                   fontFamily: 'monospace',
                   fontSize: 11,
                   color: NyxColors.text,
@@ -1286,7 +1280,7 @@ class _HistoryCard extends StatelessWidget {
                 ? Center(
                     child: Text(
                       l.nyxCompatHistoryEmpty,
-                      style: const TextStyle(color: NyxColors.muted),
+                      style: TextStyle(color: NyxColors.muted),
                     ),
                   )
                 : Semantics(
@@ -1305,7 +1299,7 @@ class _HistoryCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             l.nyxCompatHistoryLegend,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+            style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
           ),
         ],
       ),
@@ -1410,15 +1404,12 @@ class _Actions extends StatelessWidget {
           padding: const EdgeInsets.only(top: 4, bottom: 8),
           child: Text(
             l.nyxCompatShareHint,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 11.5),
+            style: TextStyle(color: NyxColors.muted, fontSize: 11.5),
           ),
         ),
         Text(
           l.nyxCompatSettings,
-          style: const TextStyle(
-            color: NyxColors.text,
-            fontWeight: FontWeight.w700,
-          ),
+          style: TextStyle(color: NyxColors.text, fontWeight: FontWeight.w700),
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
@@ -1516,7 +1507,7 @@ class _EditorState extends State<_Editor> {
               children: [
                 Text(
                   l.nyxCompatEditServices,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -1528,7 +1519,7 @@ class _EditorState extends State<_Editor> {
                       padding: const EdgeInsets.only(top: 10),
                       child: Text(
                         compatGroupText(l, g),
-                        style: const TextStyle(color: NyxColors.muted),
+                        style: TextStyle(color: NyxColors.muted),
                       ),
                     ),
                   for (final s in t.allServices.where((s) => s.group == g))
@@ -1558,7 +1549,7 @@ class _EditorState extends State<_Editor> {
                 const SizedBox(height: 12),
                 Text(
                   l.nyxCompatAddService,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontWeight: FontWeight.w700,
                   ),

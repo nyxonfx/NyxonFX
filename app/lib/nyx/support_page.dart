@@ -73,7 +73,7 @@ class SupportPage extends StatelessWidget {
         Center(
           child: Text(
             l.nyxResponseTime,
-            style: const TextStyle(color: NyxColors.muted, fontSize: 13),
+            style: TextStyle(color: NyxColors.muted, fontSize: 13),
           ),
         ),
       ],
@@ -117,7 +117,7 @@ class _ContactCard extends StatelessWidget {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w700,
                   color: NyxColors.text,
@@ -126,12 +126,12 @@ class _ContactCard extends StatelessWidget {
               Text(
                 value,
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(color: NyxColors.muted, fontSize: 15),
+                style: TextStyle(color: NyxColors.muted, fontSize: 15),
               ),
             ],
           ),
         ),
-        const Icon(Icons.chevron_right_rounded, color: NyxColors.muted),
+        Icon(Icons.chevron_right_rounded, color: NyxColors.muted),
       ],
     ),
   );
@@ -147,14 +147,14 @@ class _Faq extends StatelessWidget {
   Widget build(BuildContext context) => Theme(
     data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
     child: ExpansionTile(
-      title: Text(question, style: const TextStyle(color: NyxColors.text)),
+      title: Text(question, style: TextStyle(color: NyxColors.text)),
       iconColor: NyxScope.of(context).accent,
       collapsedIconColor: NyxColors.muted,
       childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
       children: [
         Align(
           alignment: AlignmentDirectional.centerStart,
-          child: Text(answer, style: const TextStyle(color: NyxColors.muted)),
+          child: Text(answer, style: TextStyle(color: NyxColors.muted)),
         ),
       ],
     ),

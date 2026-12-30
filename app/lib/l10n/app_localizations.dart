@@ -6543,7 +6543,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Three looks, all light on the phone: matte cards, soft shadows, no live blur.'**
+  /// **'Six looks and your own, all light on the phone: matte cards, soft shadows, no live blur.'**
   String get nyxThemesHint;
 
   /// NyxonFX
@@ -7499,6 +7499,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NX Silver'**
   String get nyxIconSilver;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Light'**
+  String get nyxThemeLight;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Off-white and light grey with dark text and a deep violet accent. Easy to read in daylight.'**
+  String get nyxThemeLightHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Dark'**
+  String get nyxThemeDark;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'True black and neutral cards with ice blue. Saves battery on OLED screens.'**
+  String get nyxThemeDarkHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Fire Gold'**
+  String get nyxThemeFireGold;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Black with fiery gold and a warm orange ember glow.'**
+  String get nyxThemeFireGoldHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get nyxThemeCustom;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your own: pick the color, light or dark, depth, corners and glow.'**
+  String get nyxThemeCustomHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Custom theme'**
+  String get nyxCustomTheme;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Accent color'**
+  String get nyxCustomAccent;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'More colors'**
+  String get nyxCustomMoreColors;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get nyxCustomDark;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get nyxCustomLight;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Background: soft charcoal to pure black'**
+  String get nyxCustomDepthDark;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Background: soft grey to white'**
+  String get nyxCustomDepthLight;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Card opacity'**
+  String get nyxCustomCards;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Corner radius'**
+  String get nyxCustomCorners;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Glow'**
+  String get nyxCustomGlow;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Reset custom theme'**
+  String get nyxCustomReset;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The color was made a little {direction} so icons and outlines stay readable (3:1).'**
+  String nyxCustomAdjusted(String direction);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'darker'**
+  String get nyxCustomDarker;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'lighter'**
+  String get nyxCustomLighter;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get nyxCustomPreviewTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'This is how text and cards look.'**
+  String get nyxCustomPreviewBody;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get nyxCustomPreviewButton;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get nyxTextSize;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Bigger or smaller text across the app, on top of the phone\'s own setting.'**
+  String get nyxTextSizeHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Default size'**
+  String get nyxTextSizeReset;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get nyxPaletteGrid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Spectrum'**
+  String get nyxPaletteSpectrum;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Sliders'**
+  String get nyxPaletteSliders;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Hue'**
+  String get nyxPaletteHue;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Saturation'**
+  String get nyxPaletteSaturation;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Brightness'**
+  String get nyxPaletteBrightness;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Use this color'**
+  String get nyxPaletteUse;
 }
 
 class _AppLocalizationsDelegate

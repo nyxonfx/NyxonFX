@@ -21,7 +21,7 @@ class NyxStage extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
     final look = scope.look;
-    final style = look.styleValue;
+    final style = look.spec;
     final accent = glow ?? scope.accent;
     final radius = BorderRadius.circular(30 * style.radiusScale);
     final o = look.glassOpacity;
@@ -43,7 +43,9 @@ class NyxStage extends StatelessWidget {
         borderRadius: radius,
         color: Colors.white.withValues(alpha: amoled ? 0.04 : 0.07 * o + 0.02),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.12),
+          color: style.light
+              ? style.hairline
+              : Colors.white.withValues(alpha: 0.12),
           width: style.border,
         ),
       ),
@@ -206,7 +208,7 @@ class NyxStatPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
     final accent = scope.accent;
-    final style = scope.look.styleValue;
+    final style = scope.look.spec;
     final radius = BorderRadius.circular(16 * style.radiusScale);
     final content = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
@@ -225,7 +227,7 @@ class NyxStatPill extends StatelessWidget {
                     label!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       color: NyxColors.muted,
                       fontSize: 10.5,
                       height: 1.1,
@@ -235,7 +237,7 @@ class NyxStatPill extends StatelessWidget {
                   value,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     color: NyxColors.text,
                     fontSize: 13.5,
                     fontWeight: FontWeight.w600,
@@ -271,7 +273,9 @@ class NyxStatPill extends StatelessWidget {
           ],
         ),
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.16),
+          color: style.light
+              ? style.hairline
+              : Colors.white.withValues(alpha: 0.16),
           width: style.border,
         ),
       ),
@@ -320,12 +324,12 @@ class NyxLocationLine extends StatelessWidget {
                   text,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: NyxColors.text, fontSize: 15),
+                  style: TextStyle(color: NyxColors.text, fontSize: 15),
                 ),
               ),
               if (onTap != null) ...[
                 const SizedBox(width: 4),
-                const Icon(
+                Icon(
                   Icons.chevron_right_rounded,
                   size: 18,
                   color: NyxColors.muted,

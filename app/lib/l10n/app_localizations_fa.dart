@@ -3668,7 +3668,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxThemesHint =>
-      'سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.';
+      'شش ظاهر و ظاهر دلخواه شما، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.';
 
   @override
   String get nyxSignupLoading => 'در حال بارگذاری صفحه از راه پراکسی…';
@@ -4204,4 +4204,115 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxIconSilver => 'نقره ای NX';
+
+  @override
+  String get nyxThemeLight => 'NX روشن';
+
+  @override
+  String get nyxThemeLightHint =>
+      'سفید مایل به خاکستری با متن تیره و رنگ بنفش عمیق. در نور روز خوانا.';
+
+  @override
+  String get nyxThemeDark => 'NX تاریک';
+
+  @override
+  String get nyxThemeDarkHint =>
+      'مشکی واقعی و کارت‌های خنثی با آبی یخی. روی صفحه‌های OLED باتری کمتری مصرف می‌کند.';
+
+  @override
+  String get nyxThemeFireGold => 'NX طلای آتشین';
+
+  @override
+  String get nyxThemeFireGoldHint => 'مشکی با طلایی آتشین و درخشش نارنجی گرم.';
+
+  @override
+  String get nyxThemeCustom => 'دلخواه';
+
+  @override
+  String get nyxThemeCustomHint =>
+      'ساخت خودتان: رنگ، روشن یا تیره، عمق، گوشه‌ها و درخشش را انتخاب کنید.';
+
+  @override
+  String get nyxCustomTheme => 'پوسته دلخواه';
+
+  @override
+  String get nyxCustomAccent => 'رنگ اصلی';
+
+  @override
+  String get nyxCustomMoreColors => 'رنگ‌های بیشتر';
+
+  @override
+  String get nyxCustomDark => 'تیره';
+
+  @override
+  String get nyxCustomLight => 'روشن';
+
+  @override
+  String get nyxCustomDepthDark => 'پس‌زمینه: زغالی ملایم تا مشکی کامل';
+
+  @override
+  String get nyxCustomDepthLight => 'پس‌زمینه: خاکستری ملایم تا سفید';
+
+  @override
+  String get nyxCustomCards => 'شفافیت کارت‌ها';
+
+  @override
+  String get nyxCustomCorners => 'گردی گوشه‌ها';
+
+  @override
+  String get nyxCustomGlow => 'درخشش';
+
+  @override
+  String get nyxCustomReset => 'بازنشانی پوسته دلخواه';
+
+  @override
+  String nyxCustomAdjusted(String direction) {
+    return 'رنگ کمی $direction شد تا آیکون‌ها و خطوط خوانا بمانند (۳ به ۱).';
+  }
+
+  @override
+  String get nyxCustomDarker => 'تیره‌تر';
+
+  @override
+  String get nyxCustomLighter => 'روشن‌تر';
+
+  @override
+  String get nyxCustomPreviewTitle => 'متصل';
+
+  @override
+  String get nyxCustomPreviewBody => 'متن و کارت‌ها این‌طور دیده می‌شوند.';
+
+  @override
+  String get nyxCustomPreviewButton => 'اتصال';
+
+  @override
+  String get nyxTextSize => 'اندازه متن';
+
+  @override
+  String get nyxTextSizeHint =>
+      'متن بزرگ‌تر یا کوچک‌تر در کل برنامه، علاوه بر تنظیم خود گوشی.';
+
+  @override
+  String get nyxTextSizeReset => 'اندازه پیش‌فرض';
+
+  @override
+  String get nyxPaletteGrid => 'شبکه';
+
+  @override
+  String get nyxPaletteSpectrum => 'طیف';
+
+  @override
+  String get nyxPaletteSliders => 'اسلایدر';
+
+  @override
+  String get nyxPaletteHue => 'فام';
+
+  @override
+  String get nyxPaletteSaturation => 'اشباع';
+
+  @override
+  String get nyxPaletteBrightness => 'روشنایی';
+
+  @override
+  String get nyxPaletteUse => 'استفاده از این رنگ';
 }

@@ -3812,6 +3812,36 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get nyxVerifyTitle => 'Verify to connect';
+
+  @override
+  String get nyxVerifyHint => 'Slide the right piece into the gap';
+
+  @override
+  String get nyxVerifySub => 'To start your secure connection';
+
+  @override
+  String get nyxVerifyWrong => 'Not that piece. Here is a new puzzle';
+
+  @override
+  String get nyxVerifySolved => 'Verified. Connecting…';
+
+  @override
+  String get nyxVerifyGap => 'The missing letter\'s gap';
+
+  @override
+  String nyxVerifyPiece(String letter) {
+    return 'Piece $letter, drag it into the gap';
+  }
+
+  @override
+  String get nyxVerifySetting => 'Verify before connecting';
+
+  @override
+  String get nyxVerifySettingHint =>
+      'A quick letter puzzle before each connect you start; reconnects and automatic switches skip it';
+
+  @override
   String get nyxEmailSubmit => 'Send request';
 
   @override

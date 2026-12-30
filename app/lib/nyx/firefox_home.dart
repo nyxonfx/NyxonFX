@@ -17,6 +17,8 @@ import 'nyx_signup_guide.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
+import 'verify_puzzle/verify_puzzle.dart';
+import 'verify_puzzle/verify_puzzle_sheet.dart';
 
 /// The Firefox 50GB half of the home page: Arman VPN's own engine. The
 /// power button, the active account's quota as a ring, the accounts with
@@ -226,7 +228,22 @@ class FirefoxHome extends StatelessWidget {
                   semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
                   onTap: busy
                       ? null
-                      : () => runShowingErrors(context, () => core.setOn(!on)),
+                      : () async {
+                          // Verify to connect: a connect the user starts.
+                          if (!on &&
+                              (!await verifyBeforeConnect(
+                                    context,
+                                    target: VerifyTarget(label: l.nyxFirefox50),
+                                    enabled: settings.verifyBeforeConnect,
+                                  ) ||
+                                  !context.mounted)) {
+                            return;
+                          }
+                          await runShowingErrors(
+                            context,
+                            () => core.setOn(!on),
+                          );
+                        },
                 ),
               ),
               if (connected && since != null) ...[

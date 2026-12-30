@@ -3786,6 +3786,36 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get nyxVerifyTitle => 'تایید برای اتصال';
+
+  @override
+  String get nyxVerifyHint => 'قطعه درست را در جای خالی بگذارید';
+
+  @override
+  String get nyxVerifySub => 'تا اتصال امن شما آغاز شود';
+
+  @override
+  String get nyxVerifyWrong => 'این قطعه نبود. یک پازل تازه';
+
+  @override
+  String get nyxVerifySolved => 'تایید شد. در حال اتصال…';
+
+  @override
+  String get nyxVerifyGap => 'جای حرف جاافتاده';
+
+  @override
+  String nyxVerifyPiece(String letter) {
+    return 'قطعه $letter، آن را به جای خالی بکشید';
+  }
+
+  @override
+  String get nyxVerifySetting => 'پازل امنیتی قبل از اتصال';
+
+  @override
+  String get nyxVerifySettingHint =>
+      'پیش از هر اتصالی که خودتان شروع می‌کنید یک پازل کوتاه حروف؛ اتصال دوباره و جابه‌جایی خودکار آن را رد می‌کنند';
+
+  @override
   String get nyxEmailSubmit => 'ارسال درخواست';
 
   @override

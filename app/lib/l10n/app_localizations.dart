@@ -6753,6 +6753,60 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
+  /// **'Verify to connect'**
+  String get nyxVerifyTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Slide the right piece into the gap'**
+  String get nyxVerifyHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'To start your secure connection'**
+  String get nyxVerifySub;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not that piece. Here is a new puzzle'**
+  String get nyxVerifyWrong;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Verified. Connecting…'**
+  String get nyxVerifySolved;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The missing letter\'s gap'**
+  String get nyxVerifyGap;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Piece {letter}, drag it into the gap'**
+  String nyxVerifyPiece(String letter);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Verify before connecting'**
+  String get nyxVerifySetting;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'A quick letter puzzle before each connect you start; reconnects and automatic switches skip it'**
+  String get nyxVerifySettingHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
   /// **'Send request'**
   String get nyxEmailSubmit;
 

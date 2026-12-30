@@ -112,6 +112,15 @@ class AppSettings extends ChangeNotifier {
   /// (UDP); on unless the user turned it off.
   bool udpNotice = true;
 
+  /// NyxonFX: "Verify to connect", a letter puzzle before a connect the
+  /// user starts in the app (verify_puzzle_sheet.dart); on unless the user
+  /// turned it off.
+  bool verifyBeforeConnect = true;
+
+  /// The settings [load] read last, for the connect buttons that have no
+  /// settings of their own (verifyBeforeConnect).
+  static AppSettings? current;
+
   /// The columns the Logs page's Connections tab hides (ConnectionsView):
   /// at first all but the time, the destination, the rule, and the
   /// protocol. Kept in this file.
@@ -224,6 +233,7 @@ class AppSettings extends ChangeNotifier {
     final s = AppSettings(
       file: File('$dataDir${Platform.pathSeparator}app-settings.json'),
     );
+    current = s;
     final String raw;
     try {
       raw = await s.file!.readAsString();
@@ -287,6 +297,7 @@ class AppSettings extends ChangeNotifier {
         s.autostartShowsWindow = j['autostart_shows_window'] == true;
         s.autoConnect = j['auto_connect'] == true;
         s.udpNotice = j['udp_notice'] != false;
+        s.verifyBeforeConnect = j['verify_before_connect'] != false;
         if (j['hidden_connection_columns'] case final List<Object?> v) {
           s.hiddenConnectionColumns = {...v.whereType<String>()};
         }
@@ -328,8 +339,10 @@ class AppSettings extends ChangeNotifier {
     bool? autostartShowsWindow,
     bool? autoConnect,
     bool? udpNotice,
+    bool? verifyBeforeConnect,
     Set<String>? hiddenConnectionColumns,
   }) {
+    this.verifyBeforeConnect = verifyBeforeConnect ?? this.verifyBeforeConnect;
     this.hiddenConnectionColumns =
         hiddenConnectionColumns ?? this.hiddenConnectionColumns;
     this.udpNotice = udpNotice ?? this.udpNotice;
@@ -414,6 +427,7 @@ class AppSettings extends ChangeNotifier {
         'autostart_shows_window': autostartShowsWindow,
         'auto_connect': autoConnect,
         'udp_notice': udpNotice,
+        'verify_before_connect': verifyBeforeConnect,
         'hidden_connection_columns': hiddenConnectionColumns.toList(),
       });
       // Write beside the file, then rename over it: a crash mid-write

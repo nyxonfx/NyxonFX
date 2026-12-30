@@ -21,6 +21,9 @@ import 'nyx_widgets.dart';
 import 'public_configs.dart';
 import 'public_tunnel.dart';
 import 'service_test.dart';
+import 'verify_puzzle/verify_puzzle.dart';
+import 'verify_puzzle/verify_puzzle_sheet.dart';
+import 'verify_puzzle/verify_targets.dart';
 
 /// A ping's color: green when quick, amber when slow, red when it failed.
 Color pingColor(int? ms) => ms == null
@@ -407,13 +410,23 @@ class PublicHome extends StatelessWidget {
     final chosen = store.selected;
     if (chosen == null) {
       if (engine.available) {
-        await runPublicConnect(context, engine.connectAuto);
+        await runPublicConnect(
+          context,
+          engine.connectAuto,
+          verify: VerifyTarget(
+            label: AppLocalizations.of(context).nyxPublicAuto,
+          ),
+        );
       } else {
         await showAddConfigDialog(context, store);
       }
       return;
     }
-    await runPublicConnect(context, () => engine.connect(chosen));
+    await runPublicConnect(
+      context,
+      () => engine.connect(chosen),
+      verify: verifyTargetOf(chosen),
+    );
   }
 
   Future<void> _choose(BuildContext context, PublicConfig c) async {
@@ -421,7 +434,11 @@ class PublicHome extends StatelessWidget {
     final engine = PublicEngine.instance;
     // Connected: the chosen config takes over at once (the VPN stays up).
     if (engine.status.connected && context.mounted) {
-      await runPublicConnect(context, () => engine.connect(c));
+      await runPublicConnect(
+        context,
+        () => engine.connect(c),
+        verify: verifyTargetOf(c),
+      );
     }
   }
 
@@ -545,7 +562,11 @@ class PublicHome extends StatelessWidget {
                 filled: connected && st.auto,
                 onPressed: busy
                     ? null
-                    : () => runPublicConnect(context, engine.connectAuto),
+                    : () => runPublicConnect(
+                        context,
+                        engine.connectAuto,
+                        verify: VerifyTarget(label: l.nyxPublicAuto),
+                      ),
               ),
               const SizedBox(height: 10),
             ],
@@ -653,8 +674,14 @@ class PublicHome extends StatelessWidget {
 /// there is no engine.
 Future<void> runPublicConnect(
   BuildContext context,
-  Future<bool> Function() connect,
-) async {
+  Future<bool> Function() connect, {
+  VerifyTarget verify = const VerifyTarget(),
+}) async {
+  // Verify to connect (Settings, on by default): only connects the user
+  // starts here, never the automatic ones.
+  if (!await verifyBeforeConnect(context, target: verify) || !context.mounted) {
+    return;
+  }
   final l = AppLocalizations.of(context);
   final messenger = ScaffoldMessenger.of(context);
   Future<bool> attempt() async {
@@ -768,6 +795,11 @@ class PublicPoolSection extends StatelessWidget {
                   : () => runPublicConnect(
                       context,
                       () => engine.connectUri(e.uri),
+                      verify: VerifyTarget(
+                        country: e.country,
+                        protocol: e.protocol,
+                        pingMs: e.delayMs,
+                      ),
                     ),
               padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               child: Row(

@@ -985,7 +985,7 @@ class _StatTileState extends State<_StatTile> {
     final pulse = spec.layout == NyxLayout.amoledPulse;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     // One reading draws a short rise, so a fresh figure is not a flat line.
-    final values = _history.length == 1
+    final values = _history.length == 1 && !pulse
         ? [_history.first * 0.4, _history.first * 0.7, _history.first]
         : _history;
     final spark = SizedBox(

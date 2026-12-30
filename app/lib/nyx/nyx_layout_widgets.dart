@@ -43,7 +43,7 @@ Gradient layoutSolidFill(NyxSpec spec, Color neon) {
       return LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [neon.withValues(alpha: 0.2), neon.withValues(alpha: 0.07)],
+        colors: [neon.withValues(alpha: 0.13), neon.withValues(alpha: 0.03)],
       );
     case NyxLayout.dynamicAurora:
       return LinearGradient(

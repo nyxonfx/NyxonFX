@@ -806,7 +806,7 @@ class NyxPulseHudPainter extends CustomPainter {
           rr,
           n,
           len,
-          (_) => partner.withValues(alpha: 0.10),
+          (_) => partner.withValues(alpha: 0.16),
           1.4,
         );
       }
@@ -877,9 +877,9 @@ class NyxPulseHudPainter extends CustomPainter {
         false,
         Paint()
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = partner
-          ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 3),
+          ..strokeWidth = 1.2
+          ..color = partner.withValues(alpha: 0.75)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.solid, 2),
       );
     }
   }
@@ -1128,7 +1128,7 @@ class NyxSparklinePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
     final peak = values.fold<double>(0, math.max);
-    if (values.length < 2 || peak <= 0) {
+    if ((bars ? values.isEmpty : values.length < 2) || peak <= 0) {
       final dots = <Offset>[
         for (var x = 1.0; x < size.width; x += 4) Offset(x, size.height - 1.5),
       ];
@@ -1143,18 +1143,28 @@ class NyxSparklinePainter extends CustomPainter {
       return;
     }
     if (bars) {
-      final n = values.length;
+      // A segmented meter: a fixed row of thin bars, the newest at the
+      // end; slots without a reading yet stay as dim stubs.
+      const n = 18;
       final w = size.width / n;
+      final start = n - values.length.clamp(0, n);
+      final shown = values.length > n
+          ? values.sublist(values.length - n)
+          : values;
       for (var i = 0; i < n; i++) {
-        final h = math.max(1.5, values[i] / peak * size.height);
+        final k = i - start;
+        final v = k >= 0 ? shown[k] / peak : 0.0;
+        final h = math.max(1.5, v * size.height);
         canvas.drawRect(
-          Rect.fromLTWH(i * w + w * 0.18, size.height - h, w * 0.64, h),
+          Rect.fromLTWH(i * w + w * 0.2, size.height - h, w * 0.6, h),
           Paint()
-            ..color = Color.lerp(
-              color,
-              partner ?? color,
-              i / n,
-            )!.withValues(alpha: 0.45 + 0.55 * i / n),
+            ..color = k >= 0
+                ? Color.lerp(
+                    color,
+                    partner ?? color,
+                    i / n,
+                  )!.withValues(alpha: 0.5 + 0.5 * i / n)
+                : color.withValues(alpha: 0.18),
         );
       }
       return;

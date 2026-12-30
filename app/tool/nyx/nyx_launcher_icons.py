@@ -236,7 +236,7 @@ def trim(rgba, thresh=6, pad=4):
 # name: (alias, extractor, enclosing-circle diameter in dp, background
 # gradient (start, center, end, centerY), monochrome brightness ramp)
 ICONS = {
-    "nx": ("IconNX", shield, 58, ("#FF30343A", "#FF22252A", "#FF131518", 0.4), (55, 140)),
+    "nx": ("IconNX", shield, 64, ("#FF30343A", "#FF22252A", "#FF131518", 0.4), (55, 140)),
     "hex": ("IconHex", hexagon, 60, ("#FF16286A", "#FF0B1745", "#FF040922", 0.45), (70, 170)),
     "neon": ("IconNeon", neon, 54, ("#FF383B41", "#FF26282D", "#FF151618", 0.42), (70, 160)),
     "halo": ("IconHalo", halo, 62, ("#FF2B2F34", "#FF1D2024", "#FF0F1114", 0.45), (70, 170)),

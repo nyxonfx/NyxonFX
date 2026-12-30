@@ -410,6 +410,10 @@ class PublicVpnService : VpnService() {
                             .put("vpn", on)
                             .put("starting", starting)
                             .put("service_error", lastError ?: "")
+                            // The app's traffic (the tunnel's), for the
+                            // home's speed; -1 where Android has none.
+                            .put("rx_bytes", android.net.TrafficStats.getUidRxBytes(android.os.Process.myUid()))
+                            .put("tx_bytes", android.net.TrafficStats.getUidTxBytes(android.os.Process.myUid()))
                             .toString()
                     }
                     "pool" -> later { mobile.Mobile.publicPool() }

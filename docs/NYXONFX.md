@@ -22,6 +22,7 @@ NyxonFX is an unofficial fork of [Arman VPN](https://github.com/armanlife/arman-
 | `app/lib/nyx/nyx_settings_page.dart`, `nyx_accordion.dart` | Settings: color-coded accordion sections with sub-headings |
 | `app/lib/nyx/nyx_app_icon.dart` | Settings › Appearance › App icon: Auto (follows the theme) and the eight 3D icons |
 | `app/lib/nyx/remote_config.dart` | `remote/config.json`: silent values and one-time notices |
+| `app/lib/nyx/advanced/` | Settings › Advanced features: seven opt-in modules, one folder each (below) |
 | `app/tool/nyx/nyx_icons_3d.py` | Makes the 3D launcher icons (adaptive + legacy mipmaps, `assets/nyx/icon_*.webp`) |
 | `app/tool/nyx/nyx_icons.py` | The older flat neon icons from `mark_source.png` (overwrites the 3D ones if run) |
 
@@ -239,6 +240,34 @@ go test -tags "publicbox_live with_quic with_utls" -run Live -v ./internal/publi
 Still to come: WireGuard (sing-box's endpoint) and OpenVPN for the free
 VPN sources, and the Gemini badge's real test through a config.
 
+## Advanced features (opt-in modules)
+
+Settings › **Advanced features** (قابلیت‌های پیشرفته), between Tools and
+Advanced. Seven modules, each with its own switch and **all off by
+default**; the switches and the modules' settings are in
+`nyx-advanced.json` (`AdvancedPrefs`). A module that is off starts
+nothing: no timer, no native call, its page is never built.
+`AdvancedFeatures.boot` (from `nyx_shell.dart`) reads the file and starts
+only what is on. Native side: channel `nyx/advanced` (`NyxAdvanced.kt`)
+and three calls added to `nyx/tunnel` (`probe`, `speedTest`, `chainLink`;
+`core/mobile/advanced.go`). Strings: `tool/nyx/advanced_strings.py`
+(English and Persian; other languages fall back to English). Tests:
+`app/test/advanced_test.dart`, `core/internal/publicbox/{chain,speed,stealth}_test.go`.
+
+| Module | Folder | Real now | Limits / pending |
+| --- | --- | --- | --- |
+| Smart Kill Switch & Network Lock | `killswitch/` | Always-on + lockdown steps and a button to Android's VPN settings (the only system-level kill switch). Auto-reconnect: a public tunnel that dropped by itself (VPN up with no config, or down with an error) is started again (15 s, then backing off to 5 min); a clean stop by the user is respected; a Firefox engine in error gets `retryNow`. Network Lock: trusted Wi-Fi names and/or mobile data; on an untrusted network with no VPN it warns (notification) or connects the engine last used. | Runs only while the app's process lives (open, or kept by a connected VPN). The Wi-Fi name needs the location permission (requested only from "Trust the current Wi-Fi"; manifest now lists `ACCESS_FINE/COARSE_LOCATION`, `ACCESS_WIFI_STATE`). |
+| Speed test & smart select | `speedtest/` | Download test (up to 10 MB from `speed.cloudflare.com/__down`, 15 s cap) through the connected or chosen public config, in sing-box (`publicbox.SpeedTest`). Smart select: the 12 most promising own configs, each probed 5× (`publicbox.Probe`: median, jitter, loss; score = median + 2×jitter + 15 ms per lost %), "Connect to best", and Auto select (best becomes the chosen config at start). TCP pings stand in off Android. | Firefox 50GB is not speed-tested (the app is outside its VPN; Connection Doctor covers it). |
+| One-click profiles | `profiles/` | Max privacy, High speed, Streaming, Gaming: each writes existing settings only (DNS servers, `network.hello_split`, WARP fallback, Iranian sites direct + Data Saver, public engine switching thresholds; Max privacy also sets whole-device). The active one is shown, or "changed since" when the settings no longer match. | The Firefox engine applies core settings at its next connect. |
+| Smart split tunneling | `split/` | Builds on upstream's per-app list: Gaming / Streaming presets (Android's app category, then known packages), group filters, search, per-app switches, mode (bypass / only). New: "Apply to public configs too" (off by default) makes `PublicVpnService` use the same list. | Apps without a category and not in the known lists fall under Other. |
+| Stealth mode | `stealth/` | One switch. Firefox 50GB: `hello_split: sni` and WARP as automatic fallback (previous values kept and restored on off). Public configs: `publicbox` Settings `stealth` sets sing-box `tls.fragment` + `record_fragment` on the running TLS config (not Reality, QUIC or WireGuard; a chain's entry too) from the next connect. | ECH is automatic in the core where the relay's name publishes a key; it is described, not forced. |
+| Multi-Hop | `multihop/` | Real: `nyxchain://?entry=<b64url>&exit=<b64url>#name` (`publicbox/chain.go`) runs the exit with `detour` = entry in one sing-box; connect and test from the page; the auto switch never swaps a chain for a pool config. The Firefox front hop (public config → Mozilla) is shown beside it. | A Hysteria2/TUIC exit needs an entry that carries UDP. Chains use the configs in the Configs tab (not WireGuard profiles yet). |
+| Privacy report | `privacy/` | Today / month through the tunnel and direct (Data Saver's meter), Firefox 50GB today and 7 days (core counter), session time, who carries the traffic now, and plain statements (no analytics/ads/accounts/servers; logs on the phone; what the app downloads). Built on the phone; sends nothing. | Per-session byte counts are not kept by the engines; session is shown as time. |
+
+Nothing in these modules is marked "pending sing-box": the engine is
+integrated, and every tunnel feature above runs on it. What needs a phone
+to confirm is listed under Untested.
+
 ## Building the Android app
 
 Same as upstream (`app/README.md`, `core/doc/DEVELOPMENT.md`): Go, Flutter
@@ -397,6 +426,12 @@ and the compatibility test. Nothing of it is released or merged yet.
   that went through the tunnel; `Summary.leaks`).
 
 ### Untested on a phone
+
+- Advanced features (`nyxonfx-advanced`): the Kotlin side (`NyxAdvanced.kt`,
+  the per-app list in `PublicVpnService`) was not compiled here (no
+  Android SDK); Network Lock's Wi-Fi name with the location permission;
+  Stealth's sing-box fragmentation against a real filter; a chain through
+  two real servers; the speed test's numbers against a known line.
 
 - WireGuard handshake and traffic through Proton / WARP files (only config
   conversion and endpoint start are tested).

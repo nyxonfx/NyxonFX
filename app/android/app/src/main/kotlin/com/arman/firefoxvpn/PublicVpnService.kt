@@ -431,6 +431,26 @@ class PublicVpnService : VpnService() {
                         )
                     }
                     "batchTest" -> later { mobile.Mobile.publicBatchTest(call.argument<String>("uris") ?: "[]") }
+                    // NyxonFX Advanced features (core/mobile/advanced.go).
+                    "probe" -> later {
+                        mobile.Mobile.publicProbe(
+                            call.argument<String>("uri") ?: "",
+                            (call.argument<Number>("samples") ?: 5).toInt(),
+                        )
+                    }
+                    "speedTest" -> later {
+                        mobile.Mobile.publicSpeedTest(
+                            call.argument<String>("uri") ?: "",
+                            (call.argument<Number>("bytes") ?: 0).toLong(),
+                        )
+                    }
+                    "chainLink" -> later {
+                        mobile.Mobile.publicChainLink(
+                            call.argument<String>("entry") ?: "",
+                            call.argument<String>("exit") ?: "",
+                            call.argument<String>("name") ?: "",
+                        )
+                    }
                     "refresh" -> later {
                         mobile.Mobile.publicRefresh()
                         true

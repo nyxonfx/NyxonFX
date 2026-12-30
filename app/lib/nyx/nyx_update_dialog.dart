@@ -469,7 +469,7 @@ class _CardPainter extends CustomPainter {
   bool shouldRepaint(_CardPainter old) => false;
 }
 
-/// The NFX logo inside a glowing neon ring.
+/// The NX shield inside a glowing neon ring.
 class _GlowLogo extends StatelessWidget {
   const _GlowLogo({required this.size});
 
@@ -496,7 +496,7 @@ class _GlowLogo extends StatelessWidget {
           child: ClipRRect(
             borderRadius: BorderRadius.circular(size * 0.26),
             child: Image.asset(
-              'assets/nyx/logo_violet.webp',
+              'assets/nyx/icon_nx.webp',
               fit: BoxFit.cover,
               filterQuality: FilterQuality.medium,
               errorBuilder: (_, _, _) => const ColoredBox(

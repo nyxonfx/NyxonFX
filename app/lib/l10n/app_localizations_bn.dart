@@ -4333,4 +4333,61 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'Use this color';
+
+  @override
+  String get nyxGlobeOpen => 'Servers by location';
+
+  @override
+  String get nyxGlobeOpenHint => 'Your configs on a globe, country by country';
+
+  @override
+  String get nyxGlobeServers => 'Servers';
+
+  @override
+  String get nyxGlobeDownload => 'Download';
+
+  @override
+  String get nyxGlobeUpload => 'Upload';
+
+  @override
+  String get nyxGlobePing => 'Ping';
+
+  @override
+  String nyxGlobeConfigCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Configs',
+      one: '1 Config',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nyxGlobeBestPing => 'Best ping';
+
+  @override
+  String get nyxGlobePacketLoss => 'Packet loss';
+
+  @override
+  String get nyxGlobeConnect => 'Connect';
+
+  @override
+  String get nyxGlobeConnected => 'Connected';
+
+  @override
+  String get nyxGlobeOther => 'Unknown location';
+
+  @override
+  String get nyxGlobeEmpty =>
+      'No configs yet. Add some in Configs, or wait while the public servers are found.';
+
+  @override
+  String get nyxGlobeList => 'Configs list';
+
+  @override
+  String get nyxGlobeRefresh => 'Refresh servers';
+
+  @override
+  String get nyxGlobeConnectedTime => 'Connected time';
 }

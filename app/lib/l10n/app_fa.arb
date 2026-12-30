@@ -1264,5 +1264,21 @@
   "nyxPaletteHue": "فام",
   "nyxPaletteSaturation": "اشباع",
   "nyxPaletteBrightness": "روشنایی",
-  "nyxPaletteUse": "استفاده از این رنگ"
+  "nyxPaletteUse": "استفاده از این رنگ",
+  "nyxGlobeOpen": "سرورها بر اساس کشور",
+  "nyxGlobeOpenHint": "کانفیگ‌های شما روی کره زمین، کشور به کشور",
+  "nyxGlobeServers": "سرورها",
+  "nyxGlobeDownload": "دانلود",
+  "nyxGlobeUpload": "آپلود",
+  "nyxGlobePing": "پینگ",
+  "nyxGlobeConfigCount": "{count} کانفیگ",
+  "nyxGlobeBestPing": "بهترین پینگ",
+  "nyxGlobePacketLoss": "افت بسته",
+  "nyxGlobeConnect": "اتصال",
+  "nyxGlobeConnected": "وصل",
+  "nyxGlobeOther": "مکان نامشخص",
+  "nyxGlobeEmpty": "هنوز کانفیگی نیست. از بخش کانفیگ‌ها اضافه کنید یا صبر کنید تا سرورهای عمومی پیدا شوند.",
+  "nyxGlobeList": "فهرست کانفیگ‌ها",
+  "nyxGlobeRefresh": "به‌روزرسانی سرورها",
+  "nyxGlobeConnectedTime": "مدت اتصال"
 }

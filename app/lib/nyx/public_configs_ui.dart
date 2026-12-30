@@ -21,6 +21,7 @@ import 'nyx_widgets.dart';
 import 'public_configs.dart';
 import 'public_tunnel.dart';
 import 'service_test.dart';
+import 'servers_globe/servers_globe_page.dart' show ServersGlobeEntry;
 
 /// A ping's color: green when quick, amber when slow, red when it failed.
 Color pingColor(int? ms) => ms == null
@@ -848,6 +849,7 @@ class ConfigsPage extends StatelessWidget {
         // Built as it scrolls: a subscription can bring thousands.
         final before = <Widget>[
           ?header,
+          ServersGlobeEntry(store: store),
           Row(
             children: [
               Expanded(

@@ -971,9 +971,13 @@ class _LetterPuzzleViewState extends State<LetterPuzzleView>
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    color: solved
-                        ? NyxColors.good.withValues(alpha: 0.16)
-                        : color.withValues(alpha: _hover ? 0.22 : 0.06),
+                    // A dark well: the glow stays around the outline.
+                    color: Color.alphaBlend(
+                      (solved ? NyxColors.good : color).withValues(
+                        alpha: solved ? 0.16 : (_hover ? 0.22 : 0.05),
+                      ),
+                      NyxColors.space,
+                    ),
                     border: Border.all(
                       color: color.withValues(alpha: _hover ? 1 : 0.85),
                       width: _hover ? 2.6 : 1.8,

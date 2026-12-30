@@ -97,6 +97,7 @@ void main() {
         expect(p.tiles.toSet(), hasLength(3));
         for (final t in p.tiles) {
           expect(RegExp(r'^[A-Z]$').hasMatch(t), isTrue);
+          if (t != 'O') expect('OQD'.contains(t), isFalse);
         }
       }
     });

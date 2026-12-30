@@ -242,6 +242,7 @@ class CompatMatrixCard extends StatelessWidget {
                       rows: [
                         for (final r in routes)
                           _MatrixRow(
+                            fit: true,
                             title: r.label,
                             trailing: r.delayMs > 0
                                 ? '• ${ltr('${r.delayMs} ms')}'
@@ -396,8 +397,11 @@ class _MatrixRow extends StatelessWidget {
     this.trailing = '',
     this.icon,
     this.muted = false,
+    this.fit = false,
   });
 
+  /// The title shrinks to fit instead of being cut (route names).
+  final bool fit;
   final String title;
   final String trailing;
   final CompatStatus status;
@@ -415,15 +419,28 @@ class _MatrixRow extends StatelessWidget {
         ],
         Flexible(
           flex: 5,
-          child: Text(
-            title,
-            maxLines: muted ? 3 : 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              color: muted ? NyxColors.muted : NyxColors.text,
-              fontSize: 12.5,
-            ),
-          ),
+          child: fit
+              ? FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      color: NyxColors.text,
+                      fontSize: 12.5,
+                    ),
+                  ),
+                )
+              : Text(
+                  title,
+                  maxLines: muted ? 3 : 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: muted ? NyxColors.muted : NyxColors.text,
+                    fontSize: 12.5,
+                  ),
+                ),
         ),
         if (trailing.isNotEmpty) ...[
           const SizedBox(width: 4),
@@ -877,7 +894,9 @@ class _ServiceRow extends StatelessWidget {
                 ),
               ),
               CompatStatusLabel(status),
-              if (delayMs > 0 && status != CompatStatus.testing) ...[
+              if (delayMs > 0 &&
+                  (status == CompatStatus.ok ||
+                      status == CompatStatus.slow)) ...[
                 const SizedBox(width: 6),
                 Text(
                   '· ${l.nyxCompatMs(delayMs)}',

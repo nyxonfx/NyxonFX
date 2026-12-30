@@ -94,7 +94,7 @@ bool emailRequestFormValid({
 // ---------------------------------------------------------------- puzzle
 
 /// The security puzzle: NYX_NFX with the O missing, and three letter tiles
-/// (the O and two decoys from A–Z without O) in random order. Dropping the
+/// (the O and two decoys from A–Z without O, Q and D) in random order. Dropping the
 /// O in the slot solves it; a wrong tile reshuffles with new decoys.
 class LetterPuzzle extends ChangeNotifier {
   LetterPuzzle({math.Random? random}) : _random = random ?? math.Random() {
@@ -120,7 +120,9 @@ class LetterPuzzle extends ChangeNotifier {
   int get misses => _misses;
 
   void _deal() {
-    const letters = 'ABCDEFGHIJKLMNPQRSTUVWXYZ'; // A–Z without O
+    // A–Z without O, and without Q and D, which look like an O in the
+    // puzzle's typeface.
+    const letters = 'ABCEFGHIJKLMNPRSTUVWXYZ';
     final decoys = <String>{};
     while (decoys.length < 2) {
       decoys.add(letters[_random.nextInt(letters.length)]);

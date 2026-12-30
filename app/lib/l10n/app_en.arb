@@ -4231,5 +4231,46 @@
   "nyxGlobeConnectedTime": "Connected time",
   "@nyxGlobeConnectedTime": {
     "description": "NyxonFX servers globe"
+  },
+  "nyxVerifyTitle": "Verify to connect",
+  "@nyxVerifyTitle": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifyHint": "Slide the right piece into the gap",
+  "@nyxVerifyHint": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifySub": "To start your secure connection",
+  "@nyxVerifySub": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifyWrong": "Not that piece. Here is a new puzzle",
+  "@nyxVerifyWrong": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifySolved": "Verified. Connecting…",
+  "@nyxVerifySolved": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifyGap": "The missing letter's gap",
+  "@nyxVerifyGap": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifyPiece": "Piece {letter}, drag it into the gap",
+  "@nyxVerifyPiece": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
+  "nyxVerifySetting": "Verify before connecting",
+  "@nyxVerifySetting": {
+    "description": "NyxonFX"
+  },
+  "nyxVerifySettingHint": "A quick letter puzzle before each connect you start; reconnects and automatic switches skip it",
+  "@nyxVerifySettingHint": {
+    "description": "NyxonFX"
   }
 }

@@ -511,6 +511,13 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 toggle: settings.autoConnect,
                 onToggle: (v) => settings.update(autoConnect: v),
               ),
+              NyxRow(
+                icon: Icons.extension_rounded,
+                title: l.nyxVerifySetting,
+                subtitle: l.nyxVerifySettingHint,
+                toggle: settings.verifyBeforeConnect,
+                onToggle: (v) => settings.update(verifyBeforeConnect: v),
+              ),
               // Public configs: switch when slow, and its threshold.
               if (android)
                 const PublicEngineSettingsGroup(

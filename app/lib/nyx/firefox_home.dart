@@ -9,6 +9,8 @@ import '../l10n/app_localizations.dart';
 import '../ui/browser_signin.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart';
+import 'email_request.dart';
+import 'email_request_ui.dart';
 import 'nyx_warp_portal.dart';
 import 'nyx_signup_guide.dart';
 import 'nyx_stage.dart';
@@ -156,6 +158,12 @@ class FirefoxHome extends StatelessWidget {
                 style: const TextStyle(color: NyxColors.muted, fontSize: 12.5),
               ),
             ),
+          const SizedBox(height: 10),
+          // Support makes the email when the page cannot be reached.
+          const EmailRequestCard(
+            service: EmailRequestService.firefox,
+            color: NyxColors.firefoxViolet,
+          ),
         ],
         const SizedBox(height: 12),
         _AccountsCard(

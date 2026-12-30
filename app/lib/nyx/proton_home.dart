@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/app_localizations.dart';
 import '../ui/format.dart';
+import 'email_request.dart';
+import 'email_request_ui.dart';
 import 'nyx_warp_portal.dart';
 import 'nyx_saver.dart';
 import 'nyx_signup_guide.dart';
@@ -269,6 +271,13 @@ class _ProtonHomeState extends State<ProtonHome> {
               guide: SignupGuide.proton,
               signup: protonSignupUrl,
               config: protonDownloadsUrl,
+            ),
+            const SizedBox(height: 10),
+            // Support makes the account's email when Proton's page cannot
+            // be reached.
+            const EmailRequestCard(
+              service: EmailRequestService.proton,
+              color: NyxModeColors.proton,
             ),
             Padding(
               padding: const EdgeInsets.only(top: 8),

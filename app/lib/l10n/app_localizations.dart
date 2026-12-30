@@ -6611,6 +6611,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open with TLS fragmentation (no config)'**
   String get nyxSignupFragment;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic email creation'**
+  String get nyxEmailAutoTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the sign-up page, or don\'t know how to make an email? Support makes one for you.'**
+  String get nyxEmailAutoCardHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, dear user. If you could not reach the site to sign up, or you don\'t know how to make an email address, fill in the request form and be a little patient: support will create the email and send it to you.'**
+  String get nyxEmailAutoIntro;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get nyxEmailContinue;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Email creation request form'**
+  String get nyxEmailFormTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'For: an email for a Firefox account'**
+  String get nyxEmailForFirefox;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'For: a Proton account'**
+  String get nyxEmailForProton;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Telegram ID'**
+  String get nyxEmailTelegram;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Rubika ID'**
+  String get nyxEmailRubika;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get nyxEmailEmail;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your current email, for support\'s answer'**
+  String get nyxEmailEmailHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in Telegram or Rubika (at least one).'**
+  String get nyxEmailContactRule;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'5–32 letters, digits or _, starting with a letter'**
+  String get nyxEmailTelegramInvalid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'3–32 letters, digits, _ or ., starting with a letter'**
+  String get nyxEmailRubikaInvalid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email, like name@gmail.com'**
+  String get nyxEmailEmailInvalid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Required'**
+  String get nyxEmailRequired;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Never send a password: support only needs your ID and email.'**
+  String get nyxEmailNoPassword;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Security check'**
+  String get nyxPuzzleTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Press and drag the missing letter into the glowing slot.'**
+  String get nyxPuzzleHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not that one. The letters were shuffled; try again.'**
+  String get nyxPuzzleWrong;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get nyxPuzzleSolved;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Empty slot in the word'**
+  String get nyxPuzzleSlot;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Letter {letter}, drag it to the slot'**
+  String nyxPuzzleTile(String letter);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get nyxEmailSubmit;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Sending, through a config where needed…'**
+  String get nyxEmailSending;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get nyxEmailSentTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Support will contact you soon via Telegram/Rubika.'**
+  String get nyxEmailSentBody;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Request ID: {id}'**
+  String nyxEmailRequestId(String id);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not sent'**
+  String get nyxEmailFailedTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Support\'s server could not be reached, directly or through a config.'**
+  String get nyxEmailFailNetwork;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests from this network. Please try again in an hour.'**
+  String get nyxEmailFailRate;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Support\'s server did not accept the form ({detail}).'**
+  String nyxEmailFailRejected(String detail);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Requests are not open in this version yet. Send it on Telegram instead.'**
+  String get nyxEmailFailNotConfigured;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the request and send it on Telegram @nyxonfx'**
+  String get nyxEmailViaTelegram;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Request copied. Paste it in the chat.'**
+  String get nyxEmailCopied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get nyxEmailDone;
 }
 
 class _AppLocalizationsDelegate

@@ -26,5 +26,6 @@
     "refresh_min": 45,
     "per_country": 8
   },
-  "maintenance": null
+  "maintenance": null,
+  "emailRequestUrl": ""
 }

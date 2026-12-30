@@ -3704,4 +3704,131 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxSignupFragment => 'باز کردن با فرگمنت TLS (بدون کانفیگ)';
+
+  @override
+  String get nyxEmailAutoTitle => 'ساخت ایمیل خودکار';
+
+  @override
+  String get nyxEmailAutoCardHint =>
+      'به صفحه ثبت‌نام نمی‌رسید یا ساخت ایمیل را بلد نیستید؟ پشتیبانی برایتان می‌سازد.';
+
+  @override
+  String get nyxEmailAutoIntro =>
+      'سلام کاربر محترم، در صورت موفق نشدن اتصال به سایت برای ثبت‌نام و یا بلد نبودن ساخت ایمیل، با پر کردن فرم درخواست و کمی شکیبایی، ایمیل از طرف پشتیبانی برای شما ساخته و ارسال می‌گردد.';
+
+  @override
+  String get nyxEmailContinue => 'ادامه';
+
+  @override
+  String get nyxEmailFormTitle => 'فرم درخواست ساخت ایمیل';
+
+  @override
+  String get nyxEmailForFirefox => 'برای: ایمیل حساب فایرفاکس';
+
+  @override
+  String get nyxEmailForProton => 'برای: حساب Proton';
+
+  @override
+  String get nyxEmailTelegram => 'آیدی تلگرام';
+
+  @override
+  String get nyxEmailRubika => 'آیدی روبیکا';
+
+  @override
+  String get nyxEmailEmail => 'ایمیل';
+
+  @override
+  String get nyxEmailEmailHint => 'ایمیل فعلی شما، برای پاسخ پشتیبانی';
+
+  @override
+  String get nyxEmailContactRule =>
+      'آیدی تلگرام یا روبیکا را پر کنید (دست‌کم یکی).';
+
+  @override
+  String get nyxEmailTelegramInvalid =>
+      '۵ تا ۳۲ حرف انگلیسی، عدد یا _، که با حرف شروع شود';
+
+  @override
+  String get nyxEmailRubikaInvalid =>
+      '۳ تا ۳۲ حرف انگلیسی، عدد، _ یا نقطه، که با حرف شروع شود';
+
+  @override
+  String get nyxEmailEmailInvalid =>
+      'یک ایمیل درست وارد کنید، مثل name@gmail.com';
+
+  @override
+  String get nyxEmailRequired => 'این بخش لازم است';
+
+  @override
+  String get nyxEmailNoPassword =>
+      'هرگز رمز عبور نفرستید؛ پشتیبانی فقط آیدی و ایمیل شما را لازم دارد.';
+
+  @override
+  String get nyxPuzzleTitle => 'بررسی امنیتی';
+
+  @override
+  String get nyxPuzzleHint =>
+      'حرف جاافتاده را نگه دارید و به خانهٔ درخشان بکشید.';
+
+  @override
+  String get nyxPuzzleWrong =>
+      'این نبود. حروف جابه‌جا شدند؛ دوباره امتحان کنید.';
+
+  @override
+  String get nyxPuzzleSolved => 'تأیید شد';
+
+  @override
+  String get nyxPuzzleSlot => 'خانهٔ خالی در کلمه';
+
+  @override
+  String nyxPuzzleTile(String letter) {
+    return 'حرف $letter، آن را به خانهٔ خالی بکشید';
+  }
+
+  @override
+  String get nyxEmailSubmit => 'ارسال درخواست';
+
+  @override
+  String get nyxEmailSending => 'در حال ارسال، در صورت نیاز از راه کانفیگ…';
+
+  @override
+  String get nyxEmailSentTitle => 'درخواست ارسال شد';
+
+  @override
+  String get nyxEmailSentBody =>
+      'پشتیبانی به‌زودی از طریق تلگرام/روبیکا با شما تماس می‌گیرد.';
+
+  @override
+  String nyxEmailRequestId(String id) {
+    return 'شناسهٔ درخواست: $id';
+  }
+
+  @override
+  String get nyxEmailFailedTitle => 'درخواست ارسال نشد';
+
+  @override
+  String get nyxEmailFailNetwork =>
+      'سرور پشتیبانی نه مستقیم و نه از راه کانفیگ در دسترس نبود.';
+
+  @override
+  String get nyxEmailFailRate =>
+      'از این شبکه درخواست زیادی رسیده است. لطفاً یک ساعت دیگر دوباره امتحان کنید.';
+
+  @override
+  String nyxEmailFailRejected(String detail) {
+    return 'سرور پشتیبانی فرم را نپذیرفت ($detail).';
+  }
+
+  @override
+  String get nyxEmailFailNotConfigured =>
+      'ارسال خودکار در این نسخه هنوز فعال نیست. درخواست را در تلگرام بفرستید.';
+
+  @override
+  String get nyxEmailViaTelegram => 'کپی درخواست و ارسال در تلگرام ‎@nyxonfx';
+
+  @override
+  String get nyxEmailCopied => 'درخواست کپی شد؛ آن را در گفتگو بچسبانید.';
+
+  @override
+  String get nyxEmailDone => 'تمام';
 }

@@ -22,6 +22,26 @@ const remoteConfigMirror = String.fromEnvironment(
       'https://cdn.jsdelivr.net/gh/nyxonfx/NyxonFX@main/remote/config.json',
 );
 
+/// The email-request relay (docs/relay/email-request-worker) built into
+/// the app, used until `emailRequestUrl` in the remote config names the
+/// deployed one. The placeholder host means "not deployed yet": the form
+/// then offers Telegram instead of sending.
+const emailRequestDefaultUrl = String.fromEnvironment(
+  'EMAIL_REQUEST_URL',
+  defaultValue:
+      'https://nyxonfx-email-request.YOUR-SUBDOMAIN.workers.dev/request',
+);
+
+/// Whether [url] is a relay address the app may post to: https, not the
+/// placeholder.
+bool emailRequestUrlUsable(String url) {
+  final u = Uri.tryParse(url);
+  return u != null &&
+      u.isScheme('https') &&
+      u.host.isNotEmpty &&
+      !url.contains('YOUR-SUBDOMAIN');
+}
+
 /// The schema this app reads; a file with another one is ignored.
 const remoteConfigSchema = 1;
 
@@ -249,6 +269,15 @@ class RemoteConfig extends ChangeNotifier {
 
   /// The public-config engine's values (defaults until a good copy came).
   RemotePublic get public => _public;
+
+  /// The email-request relay: `emailRequestUrl` of the remote config when
+  /// it is a usable https address, else the built-in one.
+  String get emailRequestUrl {
+    final v = _config['emailRequestUrl'];
+    return v is String && emailRequestUrlUsable(v.trim())
+        ? v.trim()
+        : emailRequestDefaultUrl;
+  }
 
   /// The whole checked file, for values this build does not know yet.
   Map<String, Object?> get raw => _config;

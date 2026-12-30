@@ -3731,4 +3731,131 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nyxSignupFragment => 'Open with TLS fragmentation (no config)';
+
+  @override
+  String get nyxEmailAutoTitle => 'Automatic email creation';
+
+  @override
+  String get nyxEmailAutoCardHint =>
+      'Can\'t reach the sign-up page, or don\'t know how to make an email? Support makes one for you.';
+
+  @override
+  String get nyxEmailAutoIntro =>
+      'Hello, dear user. If you could not reach the site to sign up, or you don\'t know how to make an email address, fill in the request form and be a little patient: support will create the email and send it to you.';
+
+  @override
+  String get nyxEmailContinue => 'Continue';
+
+  @override
+  String get nyxEmailFormTitle => 'Email creation request form';
+
+  @override
+  String get nyxEmailForFirefox => 'For: an email for a Firefox account';
+
+  @override
+  String get nyxEmailForProton => 'For: a Proton account';
+
+  @override
+  String get nyxEmailTelegram => 'Telegram ID';
+
+  @override
+  String get nyxEmailRubika => 'Rubika ID';
+
+  @override
+  String get nyxEmailEmail => 'Email';
+
+  @override
+  String get nyxEmailEmailHint => 'Your current email, for support\'s answer';
+
+  @override
+  String get nyxEmailContactRule =>
+      'Fill in Telegram or Rubika (at least one).';
+
+  @override
+  String get nyxEmailTelegramInvalid =>
+      '5–32 letters, digits or _, starting with a letter';
+
+  @override
+  String get nyxEmailRubikaInvalid =>
+      '3–32 letters, digits, _ or ., starting with a letter';
+
+  @override
+  String get nyxEmailEmailInvalid => 'Enter a valid email, like name@gmail.com';
+
+  @override
+  String get nyxEmailRequired => 'Required';
+
+  @override
+  String get nyxEmailNoPassword =>
+      'Never send a password: support only needs your ID and email.';
+
+  @override
+  String get nyxPuzzleTitle => 'Security check';
+
+  @override
+  String get nyxPuzzleHint =>
+      'Press and drag the missing letter into the glowing slot.';
+
+  @override
+  String get nyxPuzzleWrong =>
+      'Not that one. The letters were shuffled; try again.';
+
+  @override
+  String get nyxPuzzleSolved => 'Verified';
+
+  @override
+  String get nyxPuzzleSlot => 'Empty slot in the word';
+
+  @override
+  String nyxPuzzleTile(String letter) {
+    return 'Letter $letter, drag it to the slot';
+  }
+
+  @override
+  String get nyxEmailSubmit => 'Send request';
+
+  @override
+  String get nyxEmailSending => 'Sending, through a config where needed…';
+
+  @override
+  String get nyxEmailSentTitle => 'Request sent';
+
+  @override
+  String get nyxEmailSentBody =>
+      'Support will contact you soon via Telegram/Rubika.';
+
+  @override
+  String nyxEmailRequestId(String id) {
+    return 'Request ID: $id';
+  }
+
+  @override
+  String get nyxEmailFailedTitle => 'The request was not sent';
+
+  @override
+  String get nyxEmailFailNetwork =>
+      'Support\'s server could not be reached, directly or through a config.';
+
+  @override
+  String get nyxEmailFailRate =>
+      'Too many requests from this network. Please try again in an hour.';
+
+  @override
+  String nyxEmailFailRejected(String detail) {
+    return 'Support\'s server did not accept the form ($detail).';
+  }
+
+  @override
+  String get nyxEmailFailNotConfigured =>
+      'Requests are not open in this version yet. Send it on Telegram instead.';
+
+  @override
+  String get nyxEmailViaTelegram =>
+      'Copy the request and send it on Telegram @nyxonfx';
+
+  @override
+  String get nyxEmailCopied => 'Request copied. Paste it in the chat.';
+
+  @override
+  String get nyxEmailDone => 'Done';
 }

@@ -44,6 +44,7 @@ flutter:
     - assets/brand/cloudflare.svg
     - assets/fonts/Inter/OFL.txt
     - assets/fonts/Orbitron/OFL.txt
+    - assets/fonts/Lalezar/OFL.txt
 
   fonts:
     - family: Inter
@@ -60,6 +61,11 @@ flutter:
     - family: Orbitron
       fonts:
         - asset: assets/fonts/Orbitron/Orbitron.ttf
+    # Lalezar (SIL Open Font License 1.1, assets/fonts/Lalezar/OFL.txt), a
+    # Persian display face, for the email-request dialog and form.
+    - family: Lalezar
+      fonts:
+        - asset: assets/fonts/Lalezar/Lalezar-Regular.ttf
     # Vazirmatn (SIL Open Font License 1.1, assets/fonts/OFL.txt) for Persian.
     - family: Vazirmatn
       fonts:

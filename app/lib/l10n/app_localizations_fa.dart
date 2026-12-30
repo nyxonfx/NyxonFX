@@ -3400,7 +3400,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'نام، لوگو و طرح‌های NyxonFX علامت تجاری هستند و زیر GPL نیستند (TRADEMARKS.md)';
 
   @override
-  String get nyxIconNX => 'NX (اصلی)';
+  String get nyxIconNX => 'سپر NX (اصلی)';
 
   @override
   String get nyxFullEffects => 'جلوه‌های کامل';
@@ -4192,4 +4192,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxCompatReportCopied => 'گزارش کپی شد.';
+
+  @override
+  String get nyxIconHex => 'شش ضلعی NX';
+
+  @override
+  String get nyxIconNeon => 'نئون NX';
+
+  @override
+  String get nyxIconHalo => 'هاله NX';
+
+  @override
+  String get nyxIconSilver => 'نقره ای NX';
 }

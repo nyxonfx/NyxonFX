@@ -3423,7 +3423,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)';
 
   @override
-  String get nyxIconNX => 'NX (main)';
+  String get nyxIconNX => 'NX Shield (main)';
 
   @override
   String get nyxFullEffects => 'Full effects';
@@ -4223,4 +4223,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nyxCompatReportCopied => 'Report copied.';
+
+  @override
+  String get nyxIconHex => 'NX Hexagon';
+
+  @override
+  String get nyxIconNeon => 'NX Neon';
+
+  @override
+  String get nyxIconHalo => 'NX Halo';
+
+  @override
+  String get nyxIconSilver => 'NX Silver';
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NyxonFX's launcher icon: NX halo (tool/nyx/nyx_launcher_icons.py). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/nyx_icon_bg_halo" />
+    <foreground android:drawable="@mipmap/ic_launcher_halo_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_halo_monochrome" />
+</adaptive-icon>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The background layer of NX neon launcher icon: the dark colours of
+     its artwork (tool/nyx/nyx_launcher_icons.py). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="64dp"
+        android:centerX="0.5"
+        android:centerY="0.42"
+        android:startColor="#FF383B41"
+        android:centerColor="#FF26282D"
+        android:endColor="#FF151618" />
+</shape>

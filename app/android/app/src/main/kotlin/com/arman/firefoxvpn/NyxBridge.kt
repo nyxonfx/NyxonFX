@@ -291,10 +291,15 @@ class NyxBridge(private val activity: Activity, messenger: BinaryMessenger) {
             "$EDGE_PACKAGE.settings.EdgePanels",
         )
 
-        /** The launcher aliases in AndroidManifest.xml, one per preset. */
+        /**
+         * The launcher aliases in AndroidManifest.xml. The picker's (the NX
+         * shield, the four NX artworks, and teal, gold and violet for Auto)
+         * and the retired ones, still disabled here when another is chosen.
+         */
         val ALIASES = listOf(
-            "IconNX", "IconCyan", "IconViolet", "IconGreen", "IconMagenta", "IconGold", "IconIce",
-            "IconTeal", "IconObsidian",
+            "IconNX", "IconHex", "IconNeon", "IconHalo", "IconSilver",
+            "IconTeal", "IconGold", "IconViolet",
+            "IconCyan", "IconGreen", "IconMagenta", "IconIce", "IconObsidian",
         )
         const val DEFAULT_ALIAS = "IconNX"
     }

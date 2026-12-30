@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NyxonFX's launcher icon: the NX shield (main) (tool/nyx/nyx_launcher_icons.py). -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/nyx_icon_bg_nx" />
+    <foreground android:drawable="@mipmap/ic_launcher_nx_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_nx_monochrome" />
+</adaptive-icon>

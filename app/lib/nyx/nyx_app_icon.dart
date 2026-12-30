@@ -8,18 +8,19 @@ import 'nyx_theme.dart';
 import 'nyx_tools.dart';
 import 'nyx_widgets.dart';
 
-/// The launcher icons: the 3D NFX tiles (tool/nyx/nyx_icons_3d.py), each
-/// an activity-alias in AndroidManifest.xml.
+/// The launcher icons, each an activity-alias in AndroidManifest.xml: the
+/// NX shield (the main icon), four NX artworks (tool/nyx/
+/// nyx_launcher_icons.py) and the teal, gold and violet 3D tiles that Auto
+/// picks for a theme (tool/nyx/nyx_icons_3d.py).
 enum NyxAppIcon {
   nx('IconNX'),
-  cyan('IconCyan'),
+  hex('IconHex'),
+  neon('IconNeon'),
+  halo('IconHalo'),
+  silver('IconSilver'),
   teal('IconTeal'),
-  violet('IconViolet'),
-  green('IconGreen'),
-  magenta('IconMagenta'),
   gold('IconGold'),
-  ice('IconIce'),
-  obsidian('IconObsidian');
+  violet('IconViolet');
 
   const NyxAppIcon(this.alias);
 
@@ -29,7 +30,17 @@ enum NyxAppIcon {
 
   static NyxAppIcon? byName(String name) => NyxAppIcon.values.asNameMap()[name];
 
-  /// The icon that follows [look]'s theme: teal, gold or violet.
+  /// Icons that left the picker (cyan, green, magenta, ice, obsidian):
+  /// their aliases stay in the manifest, so the launcher keeps them until
+  /// [migrate] moves the choice to the NX shield.
+  static const retired = {'cyan', 'green', 'magenta', 'ice', 'obsidian'};
+
+  /// A saved choice as it is now: 'auto' or one of the icons; a retired
+  /// or unknown name is the NX shield.
+  static String migrate(String saved) =>
+      saved == 'auto' || byName(saved) != null ? saved : nx.name;
+
+  /// The icon that follows [look]'s theme (Auto): teal, gold or violet.
   static NyxAppIcon forLook(NyxLook look) => switch (look.styleValue) {
     NyxStyle.nxTeal => teal,
     NyxStyle.nxGold => gold,
@@ -38,15 +49,24 @@ enum NyxAppIcon {
 
   String label(AppLocalizations l) => switch (this) {
     nx => l.nyxIconNX,
-    cyan => l.nyxPresetCyberCyan,
+    hex => l.nyxIconHex,
+    neon => l.nyxIconNeon,
+    halo => l.nyxIconHalo,
+    silver => l.nyxIconSilver,
     teal => l.nyxIconTeal,
-    violet => l.nyxPresetNeonViolet,
-    green => l.nyxPresetToxicGreen,
-    magenta => l.nyxPresetHotMagenta,
     gold => l.nyxPresetSolarGold,
-    ice => l.nyxPresetIceBlue,
-    obsidian => l.nyxIconObsidian,
+    violet => l.nyxPresetNeonViolet,
   };
+}
+
+/// Moves a retired icon choice to the NX shield, once, at start: the
+/// saved choice and the launcher's alias.
+Future<void> migrateAppIcon() async {
+  final saved = NyxPrefs.instance.appIcon;
+  final now = NyxAppIcon.migrate(saved);
+  if (now == saved) return;
+  await NyxPrefs.instance.update(appIcon: now);
+  await NyxPlatform.setIconAlias(NyxAppIcon.nx.alias);
 }
 
 /// The icon the launcher shows now: the chosen one, or the theme's.
@@ -58,7 +78,7 @@ String appIconLabel(AppLocalizations l) =>
     NyxAppIcon.byName(NyxPrefs.instance.appIcon)?.label(l) ?? l.nyxAppIconAuto;
 
 /// Settings › Appearance › App icon: Auto (follows the theme) and the
-/// eight 3D icons as tiles.
+/// icons as tiles, the NX shield first.
 class AppIconPage extends StatelessWidget {
   const AppIconPage({super.key, required this.settings});
 

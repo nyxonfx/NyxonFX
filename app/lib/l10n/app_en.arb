@@ -1952,7 +1952,7 @@
   "nyxGroupData": "Data",
   "nyxAutoSwitchFull": "Auto-switch when full",
   "nyxTrademarks": "The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)",
-  "nyxIconNX": "NX (main)",
+  "nyxIconNX": "NX Shield (main)",
   "@nyxIconNX": {"description": "NyxonFX"},
   "nyxFullEffects": "Full effects",
   "@nyxFullEffects": {"description": "NyxonFX"},
@@ -2423,5 +2423,13 @@
   "nyxCompatSettings": "Test settings",
   "@nyxCompatSettings": {"description": "NyxonFX"},
   "nyxCompatReportCopied": "Report copied.",
-  "@nyxCompatReportCopied": {"description": "NyxonFX"}
+  "@nyxCompatReportCopied": {"description": "NyxonFX"},
+  "nyxIconHex": "NX Hexagon",
+  "@nyxIconHex": {"description": "NyxonFX"},
+  "nyxIconNeon": "NX Neon",
+  "@nyxIconNeon": {"description": "NyxonFX"},
+  "nyxIconHalo": "NX Halo",
+  "@nyxIconHalo": {"description": "NyxonFX"},
+  "nyxIconSilver": "NX Silver",
+  "@nyxIconSilver": {"description": "NyxonFX"}
 }

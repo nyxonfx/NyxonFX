@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The background layer of NX hexagon launcher icon: the dark colours of
+     its artwork (tool/nyx/nyx_launcher_icons.py). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="64dp"
+        android:centerX="0.5"
+        android:centerY="0.45"
+        android:startColor="#FF16286A"
+        android:centerColor="#FF0B1745"
+        android:endColor="#FF040922" />
+</shape>

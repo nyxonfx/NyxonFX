@@ -15,6 +15,7 @@ import '../ui/servers_page.dart';
 import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
 import 'firefox_home.dart';
+import 'nyx_app_icon.dart';
 import 'nyx_settings_page.dart';
 import 'nyx_marks.dart';
 import 'nyx_mode_hub.dart';
@@ -139,6 +140,8 @@ class _NyxShellState extends State<NyxShell> {
       NyxPrefs.instance.load(dir),
       CompatTester.instance.load(dir),
     ).wait;
+    // A launcher icon that left the picker becomes the NX shield.
+    unawaited(migrateAppIcon());
     // The compatibility test's automatic runs (off unless chosen).
     CompatTester.instance.start();
     // The remote config: values apply silently; a notice shows once. It

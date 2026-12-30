@@ -6063,7 +6063,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'NX (main)'**
+  /// **'NX Shield (main)'**
   String get nyxIconNX;
 
   /// NyxonFX
@@ -7475,6 +7475,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Report copied.'**
   String get nyxCompatReportCopied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Hexagon'**
+  String get nyxIconHex;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Neon'**
+  String get nyxIconNeon;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Halo'**
+  String get nyxIconHalo;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Silver'**
+  String get nyxIconSilver;
 }
 
 class _AppLocalizationsDelegate

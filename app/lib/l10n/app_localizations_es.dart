@@ -4356,4 +4356,468 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'Use this color';
+
+  @override
+  String get nyxAdvSection => 'Advanced features';
+
+  @override
+  String get nyxAdvSectionHint =>
+      'Optional modules, all off until you turn them on. A module that is off does nothing.';
+
+  @override
+  String get nyxAdvRemove => 'Remove';
+
+  @override
+  String get nyxAdvTest => 'Test';
+
+  @override
+  String get nyxAdvTesting => 'Testing…';
+
+  @override
+  String get nyxAdvConnect => 'Connect';
+
+  @override
+  String get nyxAdvNeedsEngine =>
+      'Needs the public configs engine (Android app).';
+
+  @override
+  String get nyxAdvAndroidOnly => 'Available on Android only.';
+
+  @override
+  String get nyxAdvNoConfigs =>
+      'Add your own configs in the Configs tab first.';
+
+  @override
+  String get nyxAdvKill => 'Smart Kill Switch & Network Lock';
+
+  @override
+  String get nyxAdvKillHint =>
+      'Always-on guidance, auto-reconnect, trusted networks';
+
+  @override
+  String get nyxAdvKillTitle => 'Kill switch';
+
+  @override
+  String get nyxAdvKillSteps =>
+      'Android blocks traffic outside a VPN only through its own setting; no app can do it alone. Open the VPN settings, tap the gear beside NyxonFX, then turn on 1) Always-on VPN and 2) Block connections without VPN (lockdown). Lockdown also blocks the internet while NyxonFX switches servers or is off.';
+
+  @override
+  String get nyxAdvKillOpen => 'Open Android\'s VPN settings';
+
+  @override
+  String get nyxAdvReconnect => 'Auto-reconnect';
+
+  @override
+  String get nyxAdvReconnectHint =>
+      'When the tunnel drops by itself (not when you turn it off), connect again: after 15 s, then less often.';
+
+  @override
+  String get nyxAdvLockTitle => 'Network Lock';
+
+  @override
+  String get nyxAdvLock => 'Network Lock';
+
+  @override
+  String get nyxAdvLockHint =>
+      'On a network that is not trusted, with the VPN off: warn or connect';
+
+  @override
+  String get nyxAdvLockNow => 'Current network';
+
+  @override
+  String get nyxAdvLockTrusted => 'Trusted';
+
+  @override
+  String get nyxAdvLockUntrusted => 'Not trusted';
+
+  @override
+  String get nyxAdvLockWarn => 'Warn me (notification)';
+
+  @override
+  String get nyxAdvLockConnect => 'Connect the VPN by itself';
+
+  @override
+  String get nyxAdvLockTrustMobile => 'Trust mobile data';
+
+  @override
+  String get nyxAdvLockAddWifi => 'Trust the current Wi-Fi';
+
+  @override
+  String get nyxAdvLockLocationHint =>
+      'Android shows the Wi-Fi\'s name only with the location permission. It stays on this phone.';
+
+  @override
+  String get nyxAdvLockNoSsid =>
+      'No Wi-Fi name: connect to Wi-Fi, allow location and turn location on.';
+
+  @override
+  String get nyxAdvLockNote =>
+      'Network Lock and auto-reconnect run while NyxonFX is open or connected (Android may stop a closed app). For full protection use Always-on VPN with lockdown above.';
+
+  @override
+  String get nyxAdvLockWarnTitle => 'Untrusted network';
+
+  @override
+  String nyxAdvLockWarnBody(String network) {
+    return '$network is not on your trusted list and the VPN is off.';
+  }
+
+  @override
+  String get nyxAdvNetWifiHidden => 'Wi-Fi (name hidden)';
+
+  @override
+  String get nyxAdvNetMobile => 'Mobile data';
+
+  @override
+  String get nyxAdvNetNone => 'Offline';
+
+  @override
+  String get nyxAdvSpeed => 'Speed test & smart select';
+
+  @override
+  String get nyxAdvSpeedRowHint =>
+      'Real download test; rank configs by latency, jitter and loss';
+
+  @override
+  String get nyxAdvSpeedTitle => 'Speed test';
+
+  @override
+  String get nyxAdvSpeedHint =>
+      'Downloads up to 10 MB from Cloudflare\'s speed test through the connected public config (or the chosen one) and times it.';
+
+  @override
+  String get nyxAdvSpeedRun => 'Run speed test';
+
+  @override
+  String get nyxAdvSpeedLatency => 'Latency';
+
+  @override
+  String nyxAdvSpeedFailed(String error) {
+    return 'The test did not finish: $error';
+  }
+
+  @override
+  String get nyxAdvSpeedNothing => 'No public config connected or chosen';
+
+  @override
+  String get nyxAdvSpeedNote =>
+      'A speed test uses data (up to 10 MB). Firefox 50GB is not measured here; use Connection Doctor. Scores: median + 2 × jitter + 15 ms per lost percent; lower is better.';
+
+  @override
+  String get nyxAdvSelectTitle => 'Smart select';
+
+  @override
+  String get nyxAdvSelectHint =>
+      'Each of your configs (the 12 most promising) is tested several times; the score weighs latency, jitter and packet loss.';
+
+  @override
+  String get nyxAdvSelectRun => 'Score my configs';
+
+  @override
+  String get nyxAdvSelectConnect => 'Connect to best';
+
+  @override
+  String get nyxAdvSelectNone => 'No config answered.';
+
+  @override
+  String nyxAdvSelectDone(String name) {
+    return 'Chosen: $name';
+  }
+
+  @override
+  String get nyxAdvAutoSelect => 'Auto select';
+
+  @override
+  String get nyxAdvAutoSelectHint =>
+      'When the app starts, the best-scoring config becomes the chosen one';
+
+  @override
+  String nyxAdvProbeLine(int median, int jitter, int loss) {
+    return '$median ms · jitter $jitter ms · loss $loss%';
+  }
+
+  @override
+  String get nyxAdvProbeDead => 'No answer';
+
+  @override
+  String get nyxAdvProfiles => 'One-click profiles';
+
+  @override
+  String get nyxAdvProfilesHint => 'Max privacy, High speed, Streaming, Gaming';
+
+  @override
+  String get nyxAdvProfilePrivacy => 'Max privacy';
+
+  @override
+  String get nyxAdvProfilePrivacyHint =>
+      'Quad9 encrypted DNS, everything through the tunnel (Iranian sites too), whole device, no WARP';
+
+  @override
+  String get nyxAdvProfileSpeed => 'High speed';
+
+  @override
+  String get nyxAdvProfileSpeedHint =>
+      'Cloudflare DNS, Iranian sites direct, WARP fallback, switch away from configs over 200 ms';
+
+  @override
+  String get nyxAdvProfileStreaming => 'Streaming';
+
+  @override
+  String get nyxAdvProfileStreamingHint =>
+      'Steady over fast: a config is kept through short slow spells (up to 600 ms) so videos do not stall';
+
+  @override
+  String get nyxAdvProfileGaming => 'Gaming';
+
+  @override
+  String get nyxAdvProfileGamingHint =>
+      'Low delay first: configs over 150 ms are left quickly; Iranian sites direct';
+
+  @override
+  String get nyxAdvProfileActive => 'Active';
+
+  @override
+  String get nyxAdvProfileChanged => 'Changed since';
+
+  @override
+  String nyxAdvProfileApplied(String name) {
+    return '$name applied';
+  }
+
+  @override
+  String get nyxAdvProfileNote =>
+      'A profile only sets settings that already exist (DNS, TLS fragmentation, WARP, Iranian sites direct, connection type, the public engine\'s switching). You can change any of them afterwards; the profile then shows as changed. The Firefox engine applies them at its next connect.';
+
+  @override
+  String get nyxAdvSplit => 'Smart split tunneling';
+
+  @override
+  String get nyxAdvSplitHint =>
+      'Gaming and Streaming presets, app groups, search';
+
+  @override
+  String get nyxAdvSplitPresets => 'Presets';
+
+  @override
+  String get nyxAdvSplitGaming => 'Gaming mode';
+
+  @override
+  String get nyxAdvSplitStreaming => 'Streaming mode';
+
+  @override
+  String get nyxAdvSplitPresetHint =>
+      'A preset adds its apps (games; or video and music apps) to the list and makes them the only ones that use the VPN. Others go direct.';
+
+  @override
+  String nyxAdvSplitPresetDone(int count) {
+    return '$count apps use the VPN now';
+  }
+
+  @override
+  String get nyxAdvSplitModeBypass =>
+      'All apps use the VPN except the checked ones';
+
+  @override
+  String get nyxAdvSplitModeOnly => 'Only the checked apps use the VPN';
+
+  @override
+  String get nyxAdvSplitPublic => 'Apply to public configs too';
+
+  @override
+  String get nyxAdvSplitPublicHint =>
+      'The same per-app list for the public configs\' VPN, from the next connect';
+
+  @override
+  String get nyxAdvSplitSearch => 'Search apps';
+
+  @override
+  String get nyxAdvSplitListOnly => 'Checked apps use the VPN:';
+
+  @override
+  String get nyxAdvSplitListBypass => 'Checked apps go direct:';
+
+  @override
+  String get nyxAdvGroupAll => 'All';
+
+  @override
+  String get nyxAdvGroupGames => 'Games';
+
+  @override
+  String get nyxAdvGroupVideo => 'Video';
+
+  @override
+  String get nyxAdvGroupAudio => 'Music';
+
+  @override
+  String get nyxAdvGroupSocial => 'Social';
+
+  @override
+  String get nyxAdvGroupOther => 'Other';
+
+  @override
+  String get nyxAdvStealth => 'Stealth mode';
+
+  @override
+  String get nyxAdvStealthHint =>
+      'One switch for TLS fragmentation and WARP fallback; fragmentation for public configs';
+
+  @override
+  String get nyxAdvStealthFirefox => 'Firefox 50GB';
+
+  @override
+  String get nyxAdvStealthFrag =>
+      'Server name (SNI) split across TCP packets on every connection';
+
+  @override
+  String get nyxAdvStealthWarp =>
+      'WARP as the automatic fallback when Mozilla is blocked';
+
+  @override
+  String get nyxAdvStealthEch =>
+      'Encrypted Client Hello stays automatic: used where the relay\'s name publishes a key; it cannot be forced';
+
+  @override
+  String get nyxAdvStealthPublic => 'Public configs (sing-box)';
+
+  @override
+  String get nyxAdvStealthPublicFrag =>
+      'The TLS handshake is split across TCP segments and TLS records (sing-box\'s fragment options), from the next connect';
+
+  @override
+  String get nyxAdvStealthUnchanged => 'Left as they are';
+
+  @override
+  String get nyxAdvStealthUnchangedHint =>
+      'Reality, Hysteria2, TUIC and WireGuard configs: they already hide their handshake or do not use TCP';
+
+  @override
+  String get nyxAdvStealthNote =>
+      'Stealth can make connections a little slower. Turning it off puts back your earlier TLS fragmentation and WARP settings.';
+
+  @override
+  String get nyxAdvHop => 'Multi-Hop';
+
+  @override
+  String get nyxAdvHopRowHint => 'Chain two of your configs: entry → exit';
+
+  @override
+  String get nyxAdvHopTitle => 'Your chains';
+
+  @override
+  String get nyxAdvHopHint =>
+      'Traffic goes to the entry server first, then to the exit server, then to the internet (sing-box dials the exit through the entry). The entry\'s operator does not see your destinations; the exit\'s does not see your address. Two hops are slower; automatic switching is off for a chain.';
+
+  @override
+  String get nyxAdvHopNew => 'New chain';
+
+  @override
+  String get nyxAdvHopEntry => 'Entry (first hop)';
+
+  @override
+  String get nyxAdvHopExit => 'Exit (seen by websites)';
+
+  @override
+  String get nyxAdvHopName => 'Name (optional)';
+
+  @override
+  String get nyxAdvHopNeedTwo => 'Add at least two configs first.';
+
+  @override
+  String get nyxAdvHopUdpNote =>
+      'A Hysteria2 or TUIC exit needs an entry that carries UDP.';
+
+  @override
+  String get nyxAdvHopFailed => 'The chain did not start.';
+
+  @override
+  String get nyxAdvHopFirefox => 'Firefox 50GB chain';
+
+  @override
+  String get nyxAdvHopFirefoxHint =>
+      'Front hop already chains: with Public config, Mozilla is reached through a public config (two operators).';
+
+  @override
+  String get nyxAdvHopNote =>
+      'Chains are kept on this phone only. Multi-Hop hides who you are from each server; it does not make a public server trustworthy.';
+
+  @override
+  String get nyxAdvPrivacy => 'Privacy report';
+
+  @override
+  String get nyxAdvPrivacyHint =>
+      'Your traffic and who carries it, on this phone only';
+
+  @override
+  String get nyxAdvPrivacyTraffic => 'Traffic (counted on this phone)';
+
+  @override
+  String get nyxAdvPrivacySession => 'This session';
+
+  @override
+  String get nyxAdvPrivacyPublicToday =>
+      'Public configs, through the tunnel today';
+
+  @override
+  String get nyxAdvPrivacyDirectToday =>
+      'Public configs, direct today (Iranian sites)';
+
+  @override
+  String get nyxAdvPrivacyPublicMonth =>
+      'Public configs, through the tunnel this month';
+
+  @override
+  String get nyxAdvPrivacyFirefoxToday => 'Firefox 50GB today';
+
+  @override
+  String get nyxAdvPrivacyFirefoxWeek => 'Firefox 50GB, last 7 days';
+
+  @override
+  String get nyxAdvPrivacyWho => 'Who carries your traffic';
+
+  @override
+  String nyxAdvPrivacyNowPublic(String server) {
+    return 'Now: a public config ($server), run by its unknown owner';
+  }
+
+  @override
+  String get nyxAdvPrivacyNowFirefox =>
+      'Now: Firefox 50GB, Mozilla\'s VPN servers';
+
+  @override
+  String get nyxAdvPrivacyNowOff => 'Now: not connected';
+
+  @override
+  String get nyxAdvPrivacyMozilla =>
+      'Firefox 50GB: Mozilla runs the servers and sees your traffic leave them (sites see Mozilla\'s address).';
+
+  @override
+  String get nyxAdvPrivacyPublic =>
+      'Public configs: whoever runs the server carries your traffic and can see where it goes. NyxonFX does not know them.';
+
+  @override
+  String get nyxAdvPrivacyWarp =>
+      'With WARP on, some connections go through Cloudflare.';
+
+  @override
+  String get nyxAdvPrivacyApp => 'What NyxonFX itself does';
+
+  @override
+  String get nyxAdvPrivacyNoAnalytics =>
+      'No analytics, no ads, no NyxonFX account, no servers of its own.';
+
+  @override
+  String get nyxAdvPrivacyLogs =>
+      'Logs, settings, accounts and these numbers stay on this phone. An error report leaves only when you share it.';
+
+  @override
+  String get nyxAdvPrivacyFetches =>
+      'It downloads, without any ID: its settings file and updates from GitHub, public config lists, and Mozilla\'s or Proton\'s pages when you sign in.';
+
+  @override
+  String get nyxAdvPrivacyThisReport =>
+      'This report is built on this phone and sent nowhere.';
+
+  @override
+  String get nyxAdvPrivacyNote =>
+      'Numbers come from the app\'s own meters (Data Saver\'s meter for public configs, the core\'s counter for Firefox 50GB) and may differ from your operator\'s bill.';
 }

@@ -7709,6 +7709,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this color'**
   String get nyxPaletteUse;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced features'**
+  String get nyxAdvSection;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Optional modules, all off until you turn them on. A module that is off does nothing.'**
+  String get nyxAdvSectionHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get nyxAdvRemove;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Test'**
+  String get nyxAdvTest;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Testing…'**
+  String get nyxAdvTesting;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get nyxAdvConnect;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Needs the public configs engine (Android app).'**
+  String get nyxAdvNeedsEngine;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Available on Android only.'**
+  String get nyxAdvAndroidOnly;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Add your own configs in the Configs tab first.'**
+  String get nyxAdvNoConfigs;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Kill Switch & Network Lock'**
+  String get nyxAdvKill;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Always-on guidance, auto-reconnect, trusted networks'**
+  String get nyxAdvKillHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Kill switch'**
+  String get nyxAdvKillTitle;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Android blocks traffic outside a VPN only through its own setting; no app can do it alone. Open the VPN settings, tap the gear beside NyxonFX, then turn on 1) Always-on VPN and 2) Block connections without VPN (lockdown). Lockdown also blocks the internet while NyxonFX switches servers or is off.'**
+  String get nyxAdvKillSteps;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Open Android\'s VPN settings'**
+  String get nyxAdvKillOpen;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-reconnect'**
+  String get nyxAdvReconnect;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'When the tunnel drops by itself (not when you turn it off), connect again: after 15 s, then less often.'**
+  String get nyxAdvReconnectHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Network Lock'**
+  String get nyxAdvLockTitle;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Network Lock'**
+  String get nyxAdvLock;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'On a network that is not trusted, with the VPN off: warn or connect'**
+  String get nyxAdvLockHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Current network'**
+  String get nyxAdvLockNow;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted'**
+  String get nyxAdvLockTrusted;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Not trusted'**
+  String get nyxAdvLockUntrusted;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Warn me (notification)'**
+  String get nyxAdvLockWarn;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Connect the VPN by itself'**
+  String get nyxAdvLockConnect;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Trust mobile data'**
+  String get nyxAdvLockTrustMobile;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Trust the current Wi-Fi'**
+  String get nyxAdvLockAddWifi;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Android shows the Wi-Fi\'s name only with the location permission. It stays on this phone.'**
+  String get nyxAdvLockLocationHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'No Wi-Fi name: connect to Wi-Fi, allow location and turn location on.'**
+  String get nyxAdvLockNoSsid;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Network Lock and auto-reconnect run while NyxonFX is open or connected (Android may stop a closed app). For full protection use Always-on VPN with lockdown above.'**
+  String get nyxAdvLockNote;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Untrusted network'**
+  String get nyxAdvLockWarnTitle;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'{network} is not on your trusted list and the VPN is off.'**
+  String nyxAdvLockWarnBody(String network);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi (name hidden)'**
+  String get nyxAdvNetWifiHidden;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile data'**
+  String get nyxAdvNetMobile;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get nyxAdvNetNone;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Speed test & smart select'**
+  String get nyxAdvSpeed;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Real download test; rank configs by latency, jitter and loss'**
+  String get nyxAdvSpeedRowHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Speed test'**
+  String get nyxAdvSpeedTitle;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Downloads up to 10 MB from Cloudflare\'s speed test through the connected public config (or the chosen one) and times it.'**
+  String get nyxAdvSpeedHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Run speed test'**
+  String get nyxAdvSpeedRun;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Latency'**
+  String get nyxAdvSpeedLatency;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'The test did not finish: {error}'**
+  String nyxAdvSpeedFailed(String error);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'No public config connected or chosen'**
+  String get nyxAdvSpeedNothing;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'A speed test uses data (up to 10 MB). Firefox 50GB is not measured here; use Connection Doctor. Scores: median + 2 × jitter + 15 ms per lost percent; lower is better.'**
+  String get nyxAdvSpeedNote;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Smart select'**
+  String get nyxAdvSelectTitle;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Each of your configs (the 12 most promising) is tested several times; the score weighs latency, jitter and packet loss.'**
+  String get nyxAdvSelectHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Score my configs'**
+  String get nyxAdvSelectRun;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to best'**
+  String get nyxAdvSelectConnect;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'No config answered.'**
+  String get nyxAdvSelectNone;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Chosen: {name}'**
+  String nyxAdvSelectDone(String name);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Auto select'**
+  String get nyxAdvAutoSelect;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'When the app starts, the best-scoring config becomes the chosen one'**
+  String get nyxAdvAutoSelectHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'{median} ms · jitter {jitter} ms · loss {loss}%'**
+  String nyxAdvProbeLine(int median, int jitter, int loss);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'No answer'**
+  String get nyxAdvProbeDead;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'One-click profiles'**
+  String get nyxAdvProfiles;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Max privacy, High speed, Streaming, Gaming'**
+  String get nyxAdvProfilesHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Max privacy'**
+  String get nyxAdvProfilePrivacy;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Quad9 encrypted DNS, everything through the tunnel (Iranian sites too), whole device, no WARP'**
+  String get nyxAdvProfilePrivacyHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'High speed'**
+  String get nyxAdvProfileSpeed;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Cloudflare DNS, Iranian sites direct, WARP fallback, switch away from configs over 200 ms'**
+  String get nyxAdvProfileSpeedHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming'**
+  String get nyxAdvProfileStreaming;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Steady over fast: a config is kept through short slow spells (up to 600 ms) so videos do not stall'**
+  String get nyxAdvProfileStreamingHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming'**
+  String get nyxAdvProfileGaming;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Low delay first: configs over 150 ms are left quickly; Iranian sites direct'**
+  String get nyxAdvProfileGamingHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get nyxAdvProfileActive;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Changed since'**
+  String get nyxAdvProfileChanged;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'{name} applied'**
+  String nyxAdvProfileApplied(String name);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'A profile only sets settings that already exist (DNS, TLS fragmentation, WARP, Iranian sites direct, connection type, the public engine\'s switching). You can change any of them afterwards; the profile then shows as changed. The Firefox engine applies them at its next connect.'**
+  String get nyxAdvProfileNote;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Smart split tunneling'**
+  String get nyxAdvSplit;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming and Streaming presets, app groups, search'**
+  String get nyxAdvSplitHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get nyxAdvSplitPresets;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Gaming mode'**
+  String get nyxAdvSplitGaming;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Streaming mode'**
+  String get nyxAdvSplitStreaming;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'A preset adds its apps (games; or video and music apps) to the list and makes them the only ones that use the VPN. Others go direct.'**
+  String get nyxAdvSplitPresetHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'{count} apps use the VPN now'**
+  String nyxAdvSplitPresetDone(int count);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'All apps use the VPN except the checked ones'**
+  String get nyxAdvSplitModeBypass;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Only the checked apps use the VPN'**
+  String get nyxAdvSplitModeOnly;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to public configs too'**
+  String get nyxAdvSplitPublic;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'The same per-app list for the public configs\' VPN, from the next connect'**
+  String get nyxAdvSplitPublicHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Search apps'**
+  String get nyxAdvSplitSearch;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Checked apps use the VPN:'**
+  String get nyxAdvSplitListOnly;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Checked apps go direct:'**
+  String get nyxAdvSplitListBypass;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get nyxAdvGroupAll;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Games'**
+  String get nyxAdvGroupGames;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get nyxAdvGroupVideo;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Music'**
+  String get nyxAdvGroupAudio;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Social'**
+  String get nyxAdvGroupSocial;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get nyxAdvGroupOther;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth mode'**
+  String get nyxAdvStealth;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'One switch for TLS fragmentation and WARP fallback; fragmentation for public configs'**
+  String get nyxAdvStealthHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB'**
+  String get nyxAdvStealthFirefox;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Server name (SNI) split across TCP packets on every connection'**
+  String get nyxAdvStealthFrag;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'WARP as the automatic fallback when Mozilla is blocked'**
+  String get nyxAdvStealthWarp;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted Client Hello stays automatic: used where the relay\'s name publishes a key; it cannot be forced'**
+  String get nyxAdvStealthEch;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs (sing-box)'**
+  String get nyxAdvStealthPublic;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'The TLS handshake is split across TCP segments and TLS records (sing-box\'s fragment options), from the next connect'**
+  String get nyxAdvStealthPublicFrag;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Left as they are'**
+  String get nyxAdvStealthUnchanged;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Reality, Hysteria2, TUIC and WireGuard configs: they already hide their handshake or do not use TCP'**
+  String get nyxAdvStealthUnchangedHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Stealth can make connections a little slower. Turning it off puts back your earlier TLS fragmentation and WARP settings.'**
+  String get nyxAdvStealthNote;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Multi-Hop'**
+  String get nyxAdvHop;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Chain two of your configs: entry → exit'**
+  String get nyxAdvHopRowHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Your chains'**
+  String get nyxAdvHopTitle;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic goes to the entry server first, then to the exit server, then to the internet (sing-box dials the exit through the entry). The entry\'s operator does not see your destinations; the exit\'s does not see your address. Two hops are slower; automatic switching is off for a chain.'**
+  String get nyxAdvHopHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'New chain'**
+  String get nyxAdvHopNew;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Entry (first hop)'**
+  String get nyxAdvHopEntry;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Exit (seen by websites)'**
+  String get nyxAdvHopExit;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get nyxAdvHopName;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least two configs first.'**
+  String get nyxAdvHopNeedTwo;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'A Hysteria2 or TUIC exit needs an entry that carries UDP.'**
+  String get nyxAdvHopUdpNote;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'The chain did not start.'**
+  String get nyxAdvHopFailed;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB chain'**
+  String get nyxAdvHopFirefox;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Front hop already chains: with Public config, Mozilla is reached through a public config (two operators).'**
+  String get nyxAdvHopFirefoxHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Chains are kept on this phone only. Multi-Hop hides who you are from each server; it does not make a public server trustworthy.'**
+  String get nyxAdvHopNote;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy report'**
+  String get nyxAdvPrivacy;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Your traffic and who carries it, on this phone only'**
+  String get nyxAdvPrivacyHint;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic (counted on this phone)'**
+  String get nyxAdvPrivacyTraffic;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'This session'**
+  String get nyxAdvPrivacySession;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs, through the tunnel today'**
+  String get nyxAdvPrivacyPublicToday;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs, direct today (Iranian sites)'**
+  String get nyxAdvPrivacyDirectToday;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs, through the tunnel this month'**
+  String get nyxAdvPrivacyPublicMonth;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB today'**
+  String get nyxAdvPrivacyFirefoxToday;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB, last 7 days'**
+  String get nyxAdvPrivacyFirefoxWeek;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Who carries your traffic'**
+  String get nyxAdvPrivacyWho;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Now: a public config ({server}), run by its unknown owner'**
+  String nyxAdvPrivacyNowPublic(String server);
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Now: Firefox 50GB, Mozilla\'s VPN servers'**
+  String get nyxAdvPrivacyNowFirefox;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Now: not connected'**
+  String get nyxAdvPrivacyNowOff;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50GB: Mozilla runs the servers and sees your traffic leave them (sites see Mozilla\'s address).'**
+  String get nyxAdvPrivacyMozilla;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs: whoever runs the server carries your traffic and can see where it goes. NyxonFX does not know them.'**
+  String get nyxAdvPrivacyPublic;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'With WARP on, some connections go through Cloudflare.'**
+  String get nyxAdvPrivacyWarp;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'What NyxonFX itself does'**
+  String get nyxAdvPrivacyApp;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'No analytics, no ads, no NyxonFX account, no servers of its own.'**
+  String get nyxAdvPrivacyNoAnalytics;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Logs, settings, accounts and these numbers stay on this phone. An error report leaves only when you share it.'**
+  String get nyxAdvPrivacyLogs;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'It downloads, without any ID: its settings file and updates from GitHub, public config lists, and Mozilla\'s or Proton\'s pages when you sign in.'**
+  String get nyxAdvPrivacyFetches;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'This report is built on this phone and sent nowhere.'**
+  String get nyxAdvPrivacyThisReport;
+
+  /// NyxonFX Advanced features
+  ///
+  /// In en, this message translates to:
+  /// **'Numbers come from the app\'s own meters (Data Saver\'s meter for public configs, the core\'s counter for Firefox 50GB) and may differ from your operator\'s bill.'**
+  String get nyxAdvPrivacyNote;
 }
 
 class _AppLocalizationsDelegate

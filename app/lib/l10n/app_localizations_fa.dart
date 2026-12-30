@@ -4315,4 +4315,469 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'استفاده از این رنگ';
+
+  @override
+  String get nyxAdvSection => 'قابلیت‌های پیشرفته';
+
+  @override
+  String get nyxAdvSectionHint =>
+      'ماژول‌های اختیاری؛ همه خاموش‌اند تا خودتان روشنشان کنید. ماژول خاموش هیچ کاری نمی‌کند.';
+
+  @override
+  String get nyxAdvRemove => 'حذف';
+
+  @override
+  String get nyxAdvTest => 'تست';
+
+  @override
+  String get nyxAdvTesting => 'در حال تست…';
+
+  @override
+  String get nyxAdvConnect => 'اتصال';
+
+  @override
+  String get nyxAdvNeedsEngine =>
+      'به موتور کانفیگ‌های عمومی نیاز دارد (نسخه اندروید).';
+
+  @override
+  String get nyxAdvAndroidOnly => 'فقط در اندروید در دسترس است.';
+
+  @override
+  String get nyxAdvNoConfigs =>
+      'اول کانفیگ‌های خودتان را در زبانه کانفیگ‌ها اضافه کنید.';
+
+  @override
+  String get nyxAdvKill => 'کیل‌سوییچ هوشمند و قفل شبکه';
+
+  @override
+  String get nyxAdvKillHint =>
+      'راهنمای VPN همیشه روشن، اتصال دوباره خودکار، شبکه‌های مورد اعتماد';
+
+  @override
+  String get nyxAdvKillTitle => 'کیل‌سوییچ';
+
+  @override
+  String get nyxAdvKillSteps =>
+      'اندروید فقط با تنظیم خودش ترافیک بیرون از VPN را مسدود می‌کند و هیچ برنامه‌ای به‌تنهایی نمی‌تواند. تنظیمات VPN را باز کنید، چرخ‌دنده کنار NyxonFX را بزنید و ۱) «VPN همیشه روشن» و ۲) «مسدود کردن اتصال‌های بدون VPN» را روشن کنید. این قفل اینترنت را هنگام عوض شدن سرور یا خاموش بودن NyxonFX هم قطع می‌کند.';
+
+  @override
+  String get nyxAdvKillOpen => 'باز کردن تنظیمات VPN اندروید';
+
+  @override
+  String get nyxAdvReconnect => 'اتصال دوباره خودکار';
+
+  @override
+  String get nyxAdvReconnectHint =>
+      'وقتی تونل خودش قطع شود (نه وقتی شما خاموشش می‌کنید)، دوباره وصل می‌شود: بعد از ۱۵ ثانیه و سپس با فاصله بیشتر.';
+
+  @override
+  String get nyxAdvLockTitle => 'قفل شبکه';
+
+  @override
+  String get nyxAdvLock => 'قفل شبکه';
+
+  @override
+  String get nyxAdvLockHint =>
+      'در شبکه‌ای که مورد اعتماد نیست و VPN خاموش است: هشدار یا اتصال';
+
+  @override
+  String get nyxAdvLockNow => 'شبکه فعلی';
+
+  @override
+  String get nyxAdvLockTrusted => 'مورد اعتماد';
+
+  @override
+  String get nyxAdvLockUntrusted => 'غیرقابل اعتماد';
+
+  @override
+  String get nyxAdvLockWarn => 'هشدار بده (اعلان)';
+
+  @override
+  String get nyxAdvLockConnect => 'VPN را خودکار وصل کن';
+
+  @override
+  String get nyxAdvLockTrustMobile => 'اعتماد به داده همراه';
+
+  @override
+  String get nyxAdvLockAddWifi => 'اعتماد به وای‌فای فعلی';
+
+  @override
+  String get nyxAdvLockLocationHint =>
+      'اندروید نام وای‌فای را فقط با مجوز موقعیت مکانی نشان می‌دهد. این نام روی همین گوشی می‌ماند.';
+
+  @override
+  String get nyxAdvLockNoSsid =>
+      'نام وای‌فای در دسترس نیست: به وای‌فای وصل شوید، مجوز موقعیت را بدهید و موقعیت مکانی را روشن کنید.';
+
+  @override
+  String get nyxAdvLockNote =>
+      'قفل شبکه و اتصال دوباره خودکار تا وقتی NyxonFX باز یا وصل است کار می‌کنند (اندروید ممکن است برنامه بسته را متوقف کند). برای محافظت کامل از «VPN همیشه روشن» با قفل بالا استفاده کنید.';
+
+  @override
+  String get nyxAdvLockWarnTitle => 'شبکه غیرقابل اعتماد';
+
+  @override
+  String nyxAdvLockWarnBody(String network) {
+    return '$network در فهرست مورد اعتماد شما نیست و VPN خاموش است.';
+  }
+
+  @override
+  String get nyxAdvNetWifiHidden => 'وای‌فای (نام پنهان)';
+
+  @override
+  String get nyxAdvNetMobile => 'داده همراه';
+
+  @override
+  String get nyxAdvNetNone => 'بدون اتصال';
+
+  @override
+  String get nyxAdvSpeed => 'تست سرعت و انتخاب هوشمند';
+
+  @override
+  String get nyxAdvSpeedRowHint =>
+      'تست دانلود واقعی؛ رتبه‌بندی کانفیگ‌ها با تاخیر، جیتر و افت بسته';
+
+  @override
+  String get nyxAdvSpeedTitle => 'تست سرعت';
+
+  @override
+  String get nyxAdvSpeedHint =>
+      'تا ۱۰ مگابایت از سرویس تست سرعت Cloudflare از طریق کانفیگ عمومی وصل‌شده (یا انتخاب‌شده) دانلود و زمان‌گیری می‌کند.';
+
+  @override
+  String get nyxAdvSpeedRun => 'اجرای تست سرعت';
+
+  @override
+  String get nyxAdvSpeedLatency => 'تاخیر';
+
+  @override
+  String nyxAdvSpeedFailed(String error) {
+    return 'تست کامل نشد: $error';
+  }
+
+  @override
+  String get nyxAdvSpeedNothing => 'هیچ کانفیگ عمومی وصل یا انتخاب نشده است';
+
+  @override
+  String get nyxAdvSpeedNote =>
+      'تست سرعت داده مصرف می‌کند (تا ۱۰ مگابایت). فایرفاکس ۵۰ گیگ اینجا اندازه‌گیری نمی‌شود؛ از «دکتر اتصال» استفاده کنید. امتیاز: میانه + ۲ × جیتر + ۱۵ میلی‌ثانیه برای هر درصد افت؛ کمتر بهتر است.';
+
+  @override
+  String get nyxAdvSelectTitle => 'انتخاب هوشمند';
+
+  @override
+  String get nyxAdvSelectHint =>
+      'هر کدام از کانفیگ‌های شما (۱۲ مورد امیدوارکننده‌تر) چند بار تست می‌شود؛ امتیاز، تاخیر و جیتر و افت بسته را با هم می‌سنجد.';
+
+  @override
+  String get nyxAdvSelectRun => 'امتیازدهی کانفیگ‌ها';
+
+  @override
+  String get nyxAdvSelectConnect => 'اتصال به بهترین';
+
+  @override
+  String get nyxAdvSelectNone => 'هیچ کانفیگی پاسخ نداد.';
+
+  @override
+  String nyxAdvSelectDone(String name) {
+    return 'انتخاب شد: $name';
+  }
+
+  @override
+  String get nyxAdvAutoSelect => 'انتخاب خودکار';
+
+  @override
+  String get nyxAdvAutoSelectHint =>
+      'با باز شدن برنامه، کانفیگ با بهترین امتیاز انتخاب می‌شود';
+
+  @override
+  String nyxAdvProbeLine(int median, int jitter, int loss) {
+    return '$median میلی‌ثانیه · جیتر $jitter · افت $loss٪';
+  }
+
+  @override
+  String get nyxAdvProbeDead => 'بدون پاسخ';
+
+  @override
+  String get nyxAdvProfiles => 'پروفایل‌های یک‌کلیکی';
+
+  @override
+  String get nyxAdvProfilesHint => 'حداکثر حریم خصوصی، سرعت بالا، استریم، بازی';
+
+  @override
+  String get nyxAdvProfilePrivacy => 'حداکثر حریم خصوصی';
+
+  @override
+  String get nyxAdvProfilePrivacyHint =>
+      'DNS رمزنگاری‌شده Quad9، همه ترافیک از تونل (سایت‌های ایرانی هم)، کل دستگاه، بدون WARP';
+
+  @override
+  String get nyxAdvProfileSpeed => 'سرعت بالا';
+
+  @override
+  String get nyxAdvProfileSpeedHint =>
+      'DNS کلادفلر، سایت‌های ایرانی مستقیم، WARP پشتیبان، تعویض کانفیگ‌های بالای ۲۰۰ میلی‌ثانیه';
+
+  @override
+  String get nyxAdvProfileStreaming => 'استریم';
+
+  @override
+  String get nyxAdvProfileStreamingHint =>
+      'پایداری مهم‌تر از سرعت: کانفیگ در کندی‌های کوتاه (تا ۶۰۰ میلی‌ثانیه) عوض نمی‌شود تا ویدیو قطع نشود';
+
+  @override
+  String get nyxAdvProfileGaming => 'بازی';
+
+  @override
+  String get nyxAdvProfileGamingHint =>
+      'اول تاخیر کم: کانفیگ‌های بالای ۱۵۰ میلی‌ثانیه سریع عوض می‌شوند؛ سایت‌های ایرانی مستقیم';
+
+  @override
+  String get nyxAdvProfileActive => 'فعال';
+
+  @override
+  String get nyxAdvProfileChanged => 'از آن زمان تغییر کرده';
+
+  @override
+  String nyxAdvProfileApplied(String name) {
+    return '$name اعمال شد';
+  }
+
+  @override
+  String get nyxAdvProfileNote =>
+      'پروفایل فقط تنظیمات موجود را تغییر می‌دهد (DNS، تکه‌تکه کردن TLS، WARP، سایت‌های ایرانی مستقیم، نوع اتصال، تعویض موتور عمومی). بعدا می‌توانید هرکدام را عوض کنید؛ آن وقت پروفایل «تغییر کرده» نشان داده می‌شود. موتور فایرفاکس آن‌ها را در اتصال بعدی اعمال می‌کند.';
+
+  @override
+  String get nyxAdvSplit => 'تونل‌زنی تقسیمی هوشمند';
+
+  @override
+  String get nyxAdvSplitHint =>
+      'پیش‌تنظیم بازی و استریم، گروه برنامه‌ها، جستجو';
+
+  @override
+  String get nyxAdvSplitPresets => 'پیش‌تنظیم‌ها';
+
+  @override
+  String get nyxAdvSplitGaming => 'حالت بازی';
+
+  @override
+  String get nyxAdvSplitStreaming => 'حالت استریم';
+
+  @override
+  String get nyxAdvSplitPresetHint =>
+      'پیش‌تنظیم برنامه‌های خودش (بازی‌ها؛ یا برنامه‌های ویدیو و موسیقی) را به فهرست اضافه می‌کند و فقط همان‌ها از VPN استفاده می‌کنند. بقیه مستقیم می‌روند.';
+
+  @override
+  String nyxAdvSplitPresetDone(int count) {
+    return 'اکنون $count برنامه از VPN استفاده می‌کنند';
+  }
+
+  @override
+  String get nyxAdvSplitModeBypass =>
+      'همه برنامه‌ها جز موارد تیک‌خورده از VPN استفاده می‌کنند';
+
+  @override
+  String get nyxAdvSplitModeOnly =>
+      'فقط برنامه‌های تیک‌خورده از VPN استفاده می‌کنند';
+
+  @override
+  String get nyxAdvSplitPublic => 'برای کانفیگ‌های عمومی هم اعمال شود';
+
+  @override
+  String get nyxAdvSplitPublicHint =>
+      'همین فهرست برنامه‌ها برای VPN کانفیگ‌های عمومی، از اتصال بعدی';
+
+  @override
+  String get nyxAdvSplitSearch => 'جستجوی برنامه‌ها';
+
+  @override
+  String get nyxAdvSplitListOnly =>
+      'برنامه‌های تیک‌خورده از VPN استفاده می‌کنند:';
+
+  @override
+  String get nyxAdvSplitListBypass => 'برنامه‌های تیک‌خورده مستقیم می‌روند:';
+
+  @override
+  String get nyxAdvGroupAll => 'همه';
+
+  @override
+  String get nyxAdvGroupGames => 'بازی‌ها';
+
+  @override
+  String get nyxAdvGroupVideo => 'ویدیو';
+
+  @override
+  String get nyxAdvGroupAudio => 'موسیقی';
+
+  @override
+  String get nyxAdvGroupSocial => 'شبکه اجتماعی';
+
+  @override
+  String get nyxAdvGroupOther => 'سایر';
+
+  @override
+  String get nyxAdvStealth => 'حالت مخفی';
+
+  @override
+  String get nyxAdvStealthHint =>
+      'یک کلید برای تکه‌تکه کردن TLS و WARP پشتیبان؛ تکه‌تکه کردن برای کانفیگ‌های عمومی';
+
+  @override
+  String get nyxAdvStealthFirefox => 'فایرفاکس ۵۰ گیگ';
+
+  @override
+  String get nyxAdvStealthFrag =>
+      'نام سرور (SNI) در هر اتصال بین چند بسته TCP تقسیم می‌شود';
+
+  @override
+  String get nyxAdvStealthWarp =>
+      'WARP به‌عنوان پشتیبان خودکار وقتی موزیلا مسدود است';
+
+  @override
+  String get nyxAdvStealthEch =>
+      'Encrypted Client Hello خودکار می‌ماند: هرجا نام رله کلید منتشر کرده باشد استفاده می‌شود و اجباری‌شدنی نیست';
+
+  @override
+  String get nyxAdvStealthPublic => 'کانفیگ‌های عمومی (sing-box)';
+
+  @override
+  String get nyxAdvStealthPublicFrag =>
+      'دست‌دهی TLS بین چند بخش TCP و رکورد TLS تقسیم می‌شود (گزینه‌های fragment در sing-box)، از اتصال بعدی';
+
+  @override
+  String get nyxAdvStealthUnchanged => 'بدون تغییر';
+
+  @override
+  String get nyxAdvStealthUnchangedHint =>
+      'کانفیگ‌های Reality، Hysteria2، TUIC و WireGuard: یا دست‌دهی‌شان را پنهان می‌کنند یا از TCP استفاده نمی‌کنند';
+
+  @override
+  String get nyxAdvStealthNote =>
+      'حالت مخفی ممکن است اتصال را کمی کندتر کند. خاموش کردنش تنظیمات قبلی تکه‌تکه کردن TLS و WARP را برمی‌گرداند.';
+
+  @override
+  String get nyxAdvHop => 'چندمرحله‌ای (Multi-Hop)';
+
+  @override
+  String get nyxAdvHopRowHint =>
+      'دو کانفیگ خودتان را زنجیر کنید: ورودی → خروجی';
+
+  @override
+  String get nyxAdvHopTitle => 'زنجیره‌های شما';
+
+  @override
+  String get nyxAdvHopHint =>
+      'ترافیک اول به سرور ورودی، بعد به سرور خروجی و سپس به اینترنت می‌رود (sing-box خروجی را از طریق ورودی شماره‌گیری می‌کند). گرداننده ورودی مقصدهای شما را نمی‌بیند و گرداننده خروجی آدرس شما را. دو مرحله کندتر است و تعویض خودکار برای زنجیره خاموش است.';
+
+  @override
+  String get nyxAdvHopNew => 'زنجیره جدید';
+
+  @override
+  String get nyxAdvHopEntry => 'ورودی (مرحله اول)';
+
+  @override
+  String get nyxAdvHopExit => 'خروجی (آنچه سایت‌ها می‌بینند)';
+
+  @override
+  String get nyxAdvHopName => 'نام (اختیاری)';
+
+  @override
+  String get nyxAdvHopNeedTwo => 'اول دست‌کم دو کانفیگ اضافه کنید.';
+
+  @override
+  String get nyxAdvHopUdpNote =>
+      'خروجی Hysteria2 یا TUIC به ورودی‌ای نیاز دارد که UDP را منتقل کند.';
+
+  @override
+  String get nyxAdvHopFailed => 'زنجیره شروع نشد.';
+
+  @override
+  String get nyxAdvHopFirefox => 'زنجیره فایرفاکس ۵۰ گیگ';
+
+  @override
+  String get nyxAdvHopFirefoxHint =>
+      '«پرش جلویی» از قبل زنجیره می‌سازد: با «کانفیگ عمومی»، اتصال به موزیلا از طریق یک کانفیگ عمومی انجام می‌شود (دو گرداننده).';
+
+  @override
+  String get nyxAdvHopNote =>
+      'زنجیره‌ها فقط روی همین گوشی نگه داشته می‌شوند. چندمرحله‌ای هویت شما را از هر سرور پنهان می‌کند، اما سرور عمومی را قابل اعتماد نمی‌کند.';
+
+  @override
+  String get nyxAdvPrivacy => 'گزارش حریم خصوصی';
+
+  @override
+  String get nyxAdvPrivacyHint =>
+      'ترافیک شما و اینکه چه کسی آن را منتقل می‌کند، فقط روی همین گوشی';
+
+  @override
+  String get nyxAdvPrivacyTraffic => 'ترافیک (شمارش‌شده روی همین گوشی)';
+
+  @override
+  String get nyxAdvPrivacySession => 'این نشست';
+
+  @override
+  String get nyxAdvPrivacyPublicToday => 'کانفیگ‌های عمومی، از تونل امروز';
+
+  @override
+  String get nyxAdvPrivacyDirectToday =>
+      'کانفیگ‌های عمومی، مستقیم امروز (سایت‌های ایرانی)';
+
+  @override
+  String get nyxAdvPrivacyPublicMonth => 'کانفیگ‌های عمومی، از تونل این ماه';
+
+  @override
+  String get nyxAdvPrivacyFirefoxToday => 'فایرفاکس ۵۰ گیگ امروز';
+
+  @override
+  String get nyxAdvPrivacyFirefoxWeek => 'فایرفاکس ۵۰ گیگ، ۷ روز اخیر';
+
+  @override
+  String get nyxAdvPrivacyWho => 'چه کسی ترافیک شما را منتقل می‌کند';
+
+  @override
+  String nyxAdvPrivacyNowPublic(String server) {
+    return 'اکنون: یک کانفیگ عمومی ($server) که گرداننده‌اش ناشناس است';
+  }
+
+  @override
+  String get nyxAdvPrivacyNowFirefox =>
+      'اکنون: فایرفاکس ۵۰ گیگ، سرورهای VPN موزیلا';
+
+  @override
+  String get nyxAdvPrivacyNowOff => 'اکنون: وصل نیست';
+
+  @override
+  String get nyxAdvPrivacyMozilla =>
+      'فایرفاکس ۵۰ گیگ: موزیلا سرورها را اداره می‌کند و خروج ترافیک شما از آن‌ها را می‌بیند (سایت‌ها آدرس موزیلا را می‌بینند).';
+
+  @override
+  String get nyxAdvPrivacyPublic =>
+      'کانفیگ‌های عمومی: هر کس سرور را اداره کند ترافیک شما را منتقل می‌کند و می‌تواند مقصدش را ببیند. NyxonFX آن‌ها را نمی‌شناسد.';
+
+  @override
+  String get nyxAdvPrivacyWarp =>
+      'با روشن بودن WARP، بعضی اتصال‌ها از Cloudflare عبور می‌کنند.';
+
+  @override
+  String get nyxAdvPrivacyApp => 'خود NyxonFX چه می‌کند';
+
+  @override
+  String get nyxAdvPrivacyNoAnalytics =>
+      'بدون آنالیتیکس، بدون تبلیغات، بدون حساب NyxonFX و بدون سرور اختصاصی.';
+
+  @override
+  String get nyxAdvPrivacyLogs =>
+      'لاگ‌ها، تنظیمات، حساب‌ها و همین اعداد روی همین گوشی می‌مانند. گزارش خطا فقط وقتی خودتان بفرستید خارج می‌شود.';
+
+  @override
+  String get nyxAdvPrivacyFetches =>
+      'بدون هیچ شناسه‌ای این‌ها را دانلود می‌کند: فایل تنظیمات و به‌روزرسانی‌ها از گیت‌هاب، فهرست کانفیگ‌های عمومی، و صفحه‌های موزیلا یا پروتون هنگام ورود.';
+
+  @override
+  String get nyxAdvPrivacyThisReport =>
+      'این گزارش روی همین گوشی ساخته می‌شود و به هیچ جا فرستاده نمی‌شود.';
+
+  @override
+  String get nyxAdvPrivacyNote =>
+      'اعداد از شمارنده‌های خود برنامه می‌آیند (شمارنده صرفه‌جویی داده برای کانفیگ‌های عمومی و شمارنده هسته برای فایرفاکس ۵۰ گیگ) و ممکن است با صورت‌حساب اپراتور فرق داشته باشند.';
 }

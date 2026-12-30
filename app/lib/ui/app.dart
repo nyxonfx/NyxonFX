@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -11,6 +12,7 @@ import '../core/models.dart';
 import '../l10n/app_localizations.dart';
 import '../nyx/nyx_shell.dart';
 import '../nyx/nyx_theme.dart';
+import '../nyx/nyx_update_dialog.dart';
 import 'about_page.dart';
 import 'announcement_panel.dart';
 import 'accounts_page.dart';
@@ -209,10 +211,23 @@ class _ShellState extends State<Shell> {
   /// page is chosen.
   SettingsSection? _settingsOpening;
 
+  /// NyxonFX on Android: looks for a newer version's dialog
+  /// (NyxUpdatePrompt) while it has not been shown in this run.
+  Timer? _updateLook;
+
   @override
   void initState() {
     super.initState();
     AndroidCore.homeRequests.addListener(_openHome);
+    if (Platform.isAndroid) {
+      // A few seconds in, past the splash; then while it waits for the
+      // first run's pages or another page to close.
+      _updateLook = Timer.periodic(const Duration(seconds: 4), (_) {
+        if (mounted) {
+          unawaited(NyxUpdatePrompt.maybeShow(context, widget.settings));
+        }
+      });
+    }
   }
 
   void _openHome() {
@@ -226,6 +241,7 @@ class _ShellState extends State<Shell> {
   @override
   void dispose() {
     AndroidCore.homeRequests.removeListener(_openHome);
+    _updateLook?.cancel();
     super.dispose();
   }
 

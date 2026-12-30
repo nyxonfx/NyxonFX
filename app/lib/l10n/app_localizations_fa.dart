@@ -4315,4 +4315,75 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'استفاده از این رنگ';
+
+  @override
+  String get nyxUpdateTitle => 'به‌روزرسانی NyxonFX';
+
+  @override
+  String get nyxUpdateHeadline => 'نسخه تازه آماده است';
+
+  @override
+  String get nyxUpdateRequired => 'به‌روزرسانی ضروری';
+
+  @override
+  String get nyxUpdateCurrent => 'نسخه فعلی';
+
+  @override
+  String get nyxUpdateNew => 'نسخه جدید';
+
+  @override
+  String nyxUpdateSize(String size) {
+    return 'حجم $size';
+  }
+
+  @override
+  String get nyxUpdateWhatsNew => 'تازه‌ها';
+
+  @override
+  String get nyxUpdateNow => 'همین حالا به‌روز کن';
+
+  @override
+  String get nyxUpdateLater => 'بعدا';
+
+  @override
+  String get nyxUpdateDownloading => 'در حال دانلود به‌روزرسانی…';
+
+  @override
+  String nyxUpdateProgress(String done, String total) {
+    return '$done از $total';
+  }
+
+  @override
+  String get nyxUpdateVerifying => 'در حال بررسی فایل…';
+
+  @override
+  String get nyxUpdateBackground => 'پنهان کن';
+
+  @override
+  String get nyxUpdateFailed =>
+      'دانلود کامل نشد. اتصال را بررسی کنید و دوباره امتحان کنید.';
+
+  @override
+  String get nyxUpdateChecksum =>
+      'فایل دانلودشده با نسخه منتشرشده جور نبود و پاک شد.';
+
+  @override
+  String get nyxUpdateInstallFailed => 'اندروید نتوانست صفحه نصب را باز کند.';
+
+  @override
+  String get nyxUpdateReady =>
+      'دانلود شد. اندروید برای نصب از شما تایید می‌خواهد.';
+
+  @override
+  String get nyxUpdateInstall => 'نصب';
+
+  @override
+  String get nyxUpdatePermission =>
+      'به NyxonFX اجازه نصب برنامه بدهید («نصب برنامه‌های ناشناس») و به اینجا برگردید.';
+
+  @override
+  String get nyxUpdateOpenSettings => 'باز کردن تنظیمات';
+
+  @override
+  String get nyxUpdateBrowser => 'دانلود با مرورگر';
 }

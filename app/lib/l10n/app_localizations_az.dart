@@ -4342,4 +4342,75 @@ class AppLocalizationsAz extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'Use this color';
+
+  @override
+  String get nyxUpdateTitle => 'NyxonFX Update';
+
+  @override
+  String get nyxUpdateHeadline => 'A new version is ready';
+
+  @override
+  String get nyxUpdateRequired => 'Required update';
+
+  @override
+  String get nyxUpdateCurrent => 'Current';
+
+  @override
+  String get nyxUpdateNew => 'New';
+
+  @override
+  String nyxUpdateSize(String size) {
+    return 'Size $size';
+  }
+
+  @override
+  String get nyxUpdateWhatsNew => 'What\'s new';
+
+  @override
+  String get nyxUpdateNow => 'Update now';
+
+  @override
+  String get nyxUpdateLater => 'Later';
+
+  @override
+  String get nyxUpdateDownloading => 'Downloading update…';
+
+  @override
+  String nyxUpdateProgress(String done, String total) {
+    return '$done of $total';
+  }
+
+  @override
+  String get nyxUpdateVerifying => 'Checking the file…';
+
+  @override
+  String get nyxUpdateBackground => 'Hide';
+
+  @override
+  String get nyxUpdateFailed =>
+      'The download didn\'t finish. Check your connection and try again.';
+
+  @override
+  String get nyxUpdateChecksum =>
+      'The downloaded file didn\'t match the release, so it was deleted.';
+
+  @override
+  String get nyxUpdateInstallFailed => 'Android couldn\'t open the installer.';
+
+  @override
+  String get nyxUpdateReady =>
+      'Downloaded. Android asks you to confirm the install.';
+
+  @override
+  String get nyxUpdateInstall => 'Install';
+
+  @override
+  String get nyxUpdatePermission =>
+      'Allow NyxonFX to install apps (Install unknown apps), then come back here.';
+
+  @override
+  String get nyxUpdateOpenSettings => 'Open settings';
+
+  @override
+  String get nyxUpdateBrowser => 'Download in browser';
 }

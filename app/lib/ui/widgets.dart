@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -9,6 +11,7 @@ import '../core/ports.dart';
 import '../core/remote_flags.dart';
 import '../core/updates.dart';
 import '../l10n/app_localizations.dart';
+import '../nyx/nyx_update_dialog.dart' show showNyxUpdateDialog;
 import '../platform.dart';
 import 'country_names.dart';
 import 'format.dart';
@@ -924,6 +927,9 @@ Future<void> showLink(BuildContext context, String url) async {
 /// opens the release's file for this copy of the app ([downloadUrl]) as
 /// [openLink] does.
 Future<void> openDownload(BuildContext context, Release release) async {
+  // NyxonFX on Android: the update dialog downloads the APK inside the
+  // app and opens the package installer. The desktop keeps the browser.
+  if (Platform.isAndroid) return showNyxUpdateDialog(context, release);
   final url = await downloadUrl(release);
   if (context.mounted) await openLink(context, url);
 }

@@ -7709,6 +7709,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this color'**
   String get nyxPaletteUse;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'NyxonFX Update'**
+  String get nyxUpdateTitle;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'A new version is ready'**
+  String get nyxUpdateHeadline;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Required update'**
+  String get nyxUpdateRequired;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get nyxUpdateCurrent;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get nyxUpdateNew;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Size {size}'**
+  String nyxUpdateSize(String size);
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s new'**
+  String get nyxUpdateWhatsNew;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get nyxUpdateNow;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get nyxUpdateLater;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update…'**
+  String get nyxUpdateDownloading;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String nyxUpdateProgress(String done, String total);
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the file…'**
+  String get nyxUpdateVerifying;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get nyxUpdateBackground;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The download didn\'t finish. Check your connection and try again.'**
+  String get nyxUpdateFailed;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'The downloaded file didn\'t match the release, so it was deleted.'**
+  String get nyxUpdateChecksum;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Android couldn\'t open the installer.'**
+  String get nyxUpdateInstallFailed;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded. Android asks you to confirm the install.'**
+  String get nyxUpdateReady;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get nyxUpdateInstall;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Allow NyxonFX to install apps (Install unknown apps), then come back here.'**
+  String get nyxUpdatePermission;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get nyxUpdateOpenSettings;
+
+  /// NyxonFX in-app update dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Download in browser'**
+  String get nyxUpdateBrowser;
 }
 
 class _AppLocalizationsDelegate

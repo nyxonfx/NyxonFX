@@ -15,6 +15,7 @@ import '../ui/servers_page.dart';
 import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
 import 'firefox_home.dart';
+import 'action_splash.dart';
 import 'nyx_app_icon.dart';
 import 'nyx_settings_page.dart';
 import 'nyx_marks.dart';
@@ -64,6 +65,9 @@ class NyxShell extends StatefulWidget {
 class _NyxShellState extends State<NyxShell> {
   /// The splash plays once per start of the app.
   static bool _splashDone = false;
+
+  /// The splash has zoomed away (after [_splashDone], the app beneath it).
+  static bool _splashGone = false;
 
   /// Auto-connect runs once per start of the app.
   static bool _autoConnected = false;
@@ -280,15 +284,34 @@ class _NyxShellState extends State<NyxShell> {
 
   @override
   Widget build(BuildContext context) {
+    // The splash over the app, which builds beneath it as it zooms away.
+    // Always a Stack, so the page keeps its state when the splash goes.
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (_splashDone)
+          _page(context)
+        else
+          const ColoredBox(color: NyxActionSplash.background),
+        if (!_splashGone)
+          NyxActionSplash(
+            fullEffects: widget.settings.look.fullEffects,
+            isReady: () => widget.core.status != null,
+            onReady: () => setState(() => _splashDone = true),
+            onDone: () {
+              setState(() {
+                _splashDone = true;
+                _splashGone = true;
+              });
+              _remoteNotice();
+            },
+          ),
+      ],
+    );
+  }
+
+  Widget _page(BuildContext context) {
     final settings = widget.settings;
-    if (!_splashDone) {
-      return NyxSplash(
-        onDone: () {
-          setState(() => _splashDone = true);
-          _remoteNotice();
-        },
-      );
-    }
     if (!settings.nyxOnboarded) return NyxRulesPage(settings: settings);
     if (settings.firstRun && widget.core.status != null) {
       // Arman VPN's own first run: the country whose sites go directly.

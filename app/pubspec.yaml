@@ -46,6 +46,9 @@ flutter:
     - assets/fonts/Inter/OFL.txt
     - assets/fonts/Orbitron/OFL.txt
     - assets/fonts/Lalezar/OFL.txt
+    - assets/fonts/SpaceGrotesk/OFL.txt
+    - assets/fonts/JetBrainsMono/OFL.txt
+    - assets/fonts/Sora/OFL.txt
 
   fonts:
     - family: Inter
@@ -67,6 +70,33 @@ flutter:
     - family: Lalezar
       fonts:
         - asset: assets/fonts/Lalezar/Lalezar-Regular.ttf
+    # The layouts' faces (SIL Open Font License 1.1, OFL.txt beside each;
+    # static instances, SOURCE.txt): Space Grotesk for Neon Glass,
+    # JetBrains Mono for AMOLED Pulse's numerals, Sora for Dynamic Aurora.
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/SpaceGrotesk/SpaceGrotesk-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SpaceGrotesk/SpaceGrotesk-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/SpaceGrotesk/SpaceGrotesk-Bold.ttf
+          weight: 700
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-Light.ttf
+          weight: 300
+        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/JetBrainsMono/JetBrainsMono-SemiBold.ttf
+          weight: 600
+    - family: Sora
+      fonts:
+        - asset: assets/fonts/Sora/Sora-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Sora/Sora-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Sora/Sora-ExtraBold.ttf
+          weight: 800
     # Vazirmatn (SIL Open Font License 1.1, assets/fonts/OFL.txt) for Persian.
     - family: Vazirmatn
       fonts:

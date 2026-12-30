@@ -188,7 +188,7 @@ NyxonFX مثل Arman VPN ساخته می‌شود: Go و gomobile برای هس�
 - ساخت و طراحی: **رامین** (Created & designed by Ramin).
 - بر پایه **[Arman VPN](https://github.com/armanlife/arman-vpn-client)** (armanlife/arman-vpn-client)، GPL-3.0: هسته Go، موتور حساب فایرفاکس، WARP و سرویس VPN اندروید کار armanlife و مشارکت‌کنندگان آن است.
 - تنظیمات تم: انتخابگر رنگ (شبکه، طیف، اسلایدر) و نمونه رنگ‌های تم دلخواه و ایده اندازه متن از **[FlClashX](https://github.com/flclashx/FlClashX)** (GPL-3.0، انشعابی از FlClash) گرفته شده است: `app/lib/nyx/nyx_palette.dart`.
-- فونت‌ها: Inter، Orbitron و Vazirmatn (SIL OFL). پرچم‌ها: flag-icons (MIT).
+- فونت‌ها: Inter، Orbitron، Lalezar، Vazirmatn، Space Grotesk، JetBrains Mono و Sora (SIL OFL). پرچم‌ها: flag-icons (MIT).
 
 ## 📄 مجوز
 

@@ -37,6 +37,8 @@ flutter:
     - assets/logo.png
     # NyxonFX's shield in each neon preset (tool/nyx/nyx_icons.py).
     - assets/nyx/
+    # The launch splash's artwork (tool/nyx/splash_action.py).
+    - assets/nyx/splash/
     - assets/tray/
     # Country flags from flag-icons (MIT, assets/flags/LICENSE), the same
     # SVG files as the core's web dashboard.

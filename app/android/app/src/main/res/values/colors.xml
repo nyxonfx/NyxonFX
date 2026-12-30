@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launch splash artwork's background (NyxActionSplash.background),
+         so the native launch screen runs into the animated splash. -->
+    <color name="nyx_splash_background">#FF131419</color>
+</resources>

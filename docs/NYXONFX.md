@@ -107,7 +107,8 @@ objects, is ignored.
   "maintenance": {
     "id": "2026-12-maint", "title_fa": "", "title_en": "",
     "message_fa": "...", "message_en": "...", "url": ""
-  }
+  },
+  "emailRequestUrl": "https://nyxonfx-email-request.SUBDOMAIN.workers.dev/request"
 }
 ```
 
@@ -123,6 +124,12 @@ objects, is ignored.
   default. They are applied silently to every setting the user has **not**
   changed in Settings › Servers & configs › Public configs engine; what the
   user set there always wins (`public_keys` in `nyx-prefs.json`).
+- `emailRequestUrl`: the deployed email-request relay
+  (`docs/relay/email-request-worker`) the "Automatic email creation" form
+  posts to. Only an `https` address other than the placeholder is used;
+  empty or missing keeps the built-in one (`EMAIL_REQUEST_URL` at build
+  time, a placeholder by default), and with no usable address the form
+  offers "Copy and send on Telegram @nyxonfx" instead of sending.
 
 ## Public configs: the sing-box engine
 

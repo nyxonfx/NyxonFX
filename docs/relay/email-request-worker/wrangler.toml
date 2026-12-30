@@ -1,0 +1,21 @@
+# NyxonFX email request relay (see README.md).
+#
+#   npx wrangler kv namespace create REQUESTS   # put the id it prints below
+#   npx wrangler secret put BOT_TOKEN
+#   npx wrangler secret put ADMIN_CHAT_ID
+#   npx wrangler secret put WEBHOOK_SECRET
+#   npx wrangler deploy
+name = "nyxonfx-email-request"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "REQUESTS"
+id = "PUT_THE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+# Requests per IP per hour.
+RATE_PER_HOUR = "3"
+# "1" keeps the note of /done in KV (it may hold a password: off by default).
+STORE_NOTES = "0"

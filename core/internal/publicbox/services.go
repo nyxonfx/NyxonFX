@@ -114,7 +114,13 @@ func probeServices(ctx context.Context, dialer N.Dialer, services []Service, tim
 	return out
 }
 
-func probeService(ctx context.Context, dialer N.Dialer, s Service, timeout time.Duration) (r ServiceResult) {
+func probeService(ctx context.Context, dialer N.Dialer, s Service, timeout time.Duration) ServiceResult {
+	return probeServiceLimit(ctx, dialer, s, timeout, serviceBodyLimit)
+}
+
+// probeServiceLimit fetches s through dialer, reading at most limit bytes
+// of its page (the compatibility test's light runs read less).
+func probeServiceLimit(ctx context.Context, dialer N.Dialer, s Service, timeout time.Duration, limit int64) (r ServiceResult) {
 	r = ServiceResult{ID: s.ID, State: ServiceFail, DelayMS: -1}
 	defer func() {
 		if p := recover(); p != nil {
@@ -143,7 +149,7 @@ func probeService(ctx context.Context, dialer N.Dialer, s Service, timeout time.
 		r.DelayMS = 1
 	}
 	r.Code = resp.StatusCode
-	b, _ := io.ReadAll(io.LimitReader(resp.Body, serviceBodyLimit))
+	b, _ := io.ReadAll(io.LimitReader(resp.Body, limit))
 	final := s.URL
 	if resp.Request != nil && resp.Request.URL != nil {
 		final = resp.Request.URL.String()

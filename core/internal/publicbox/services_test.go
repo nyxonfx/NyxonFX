@@ -74,3 +74,96 @@ func TestServiceTestThroughConfig(t *testing.T) {
 		t.Fatalf("bad config: %+v", res[0])
 	}
 }
+
+func TestCompatSummarize(t *testing.T) {
+	ok := CompatDest{State: ServiceOK, DelayMS: 120}
+	slow := CompatDest{State: ServiceOK, DelayMS: 2400}
+	dead := CompatDest{State: ServiceFail, DelayMS: -1, Reason: ReasonTimeout}
+	geo := CompatDest{State: ServiceBlocked, DelayMS: 90, Code: 403, Reason: ReasonRegion}
+	rate := CompatDest{State: ServiceUnknown, DelayMS: 80, Code: 429, Reason: ReasonRateLimited}
+	for _, c := range []struct {
+		dests  []CompatDest
+		state  string
+		reason string
+	}{
+		{[]CompatDest{ok, ok}, ServiceOK, ""},
+		{[]CompatDest{slow}, ServiceSlow, ReasonSlow},
+		{[]CompatDest{ok, dead}, ServiceSlow, ReasonPartial},
+		{[]CompatDest{dead, dead}, ServiceFail, ReasonTimeout},
+		{[]CompatDest{ok, geo}, ServiceBlocked, ReasonRegion},
+		{[]CompatDest{rate}, ServiceUnknown, ReasonRateLimited},
+		{nil, ServiceUnknown, ReasonNotCheck},
+	} {
+		got := summarize("x", c.dests, 1500)
+		if got.State != c.state || got.Reason != c.reason {
+			t.Errorf("%v: %s/%s, want %s/%s", c.dests, got.State, got.Reason, c.state, c.reason)
+		}
+	}
+	if r := reasonOf("context deadline exceeded"); r != ReasonTimeout {
+		t.Errorf("deadline: %s", r)
+	}
+	if r := reasonOf("remote error: tls: handshake failure"); r != ReasonTLS {
+		t.Errorf("tls: %s", r)
+	}
+	if r := reasonOf("dial tcp: lookup x: no such host"); r != ReasonDNS {
+		t.Errorf("dns: %s", r)
+	}
+}
+
+func TestEncryption(t *testing.T) {
+	for _, c := range []struct {
+		l    *Link
+		want string
+	}{
+		{&Link{Protocol: "vless", Outbound: map[string]any{"tls": map[string]any{"enabled": true, "reality": map[string]any{"enabled": true}}}}, "reality"},
+		{&Link{Protocol: "trojan", Outbound: map[string]any{"tls": map[string]any{"enabled": true}}}, "tls"},
+		{&Link{Protocol: "hysteria2", Outbound: map[string]any{}}, "quic"},
+		{&Link{Protocol: "shadowsocks", Outbound: map[string]any{"method": "chacha20-ietf-poly1305"}}, "shadowsocks:chacha20-ietf-poly1305"},
+		{&Link{Protocol: "vmess", Outbound: map[string]any{"security": "auto"}}, "vmess"},
+		{&Link{Protocol: "vless", Outbound: map[string]any{}}, "none"},
+		{&Link{Protocol: "wireguard", Outbound: map[string]any{"type": "wireguard"}}, "wireguard"},
+	} {
+		if got := Encryption(c.l); got != c.want {
+			t.Errorf("%s: %s, want %s", c.l.Protocol, got, c.want)
+		}
+	}
+}
+
+func TestCompatTestThroughConfig(t *testing.T) {
+	ok := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = w.Write([]byte("hello"))
+	}))
+	defer ok.Close()
+	geo := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+	}))
+	defer geo.Close()
+	port, pw := ssServer(t)
+	link := ssLink(t, port, pw, "good")
+	services := []CompatService{
+		{ID: "a", URLs: []string{ok.URL, ok.URL + "/two"}},
+		{ID: "b", URLs: []string{geo.URL}},
+		{ID: "c", Check: "none"},
+	}
+	res := CompatTest(context.Background(), link, services, ok.URL, "127.0.0.1", CompatOptions{TimeoutMS: 2000, Samples: 3})
+	if !res.Route.OK || res.Route.LossPct != 0 || res.Route.Samples != 3 {
+		t.Fatalf("route: %+v", res.Route)
+	}
+	if res.Route.Encryption == "" || res.Route.Protocol == "" {
+		t.Fatalf("route without encryption/protocol: %+v", res.Route)
+	}
+	want := map[string]string{"a": ServiceOK, "b": ServiceBlocked, "c": ServiceUnknown}
+	for _, s := range res.Services {
+		if s.State != want[s.ID] {
+			t.Errorf("%s: %s, want %s (%+v)", s.ID, s.State, want[s.ID], s)
+		}
+	}
+	if len(res.Services[0].Dests) != 2 {
+		t.Errorf("a: %d destinations, want 2", len(res.Services[0].Dests))
+	}
+	// Light: only the main destination.
+	light := CompatTest(context.Background(), link, services[:1], ok.URL, "127.0.0.1", CompatOptions{Light: true, TimeoutMS: 2000})
+	if len(light.Services[0].Dests) != 1 || light.Route.Samples != 2 {
+		t.Errorf("light: %+v", light)
+	}
+}

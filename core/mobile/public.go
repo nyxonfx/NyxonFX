@@ -260,6 +260,37 @@ func PublicServiceTest(uri, servicesJSON string) (string, error) {
 	return string(b), err
 }
 
+// PublicCompatTest is the compatibility test through the config uri on its
+// own (publicbox.CompatTest): servicesJSON is a list of {"id", "urls":
+// [...], "check"}, optionsJSON {"light", "samples", "slow_ms",
+// "timeout_ms", "dns"}. Answers {"route": {...}, "services": [...],
+// "tested_at"}; the whole run is bounded to 45 seconds.
+func PublicCompatTest(uri, servicesJSON, optionsJSON string) (string, error) {
+	m, err := publicEngine()
+	if err != nil {
+		return "", err
+	}
+	l, err := publicbox.ParseLink(uri)
+	if err != nil {
+		return "", err
+	}
+	var services []publicbox.CompatService
+	if err := json.Unmarshal([]byte(servicesJSON), &services); err != nil {
+		return "", err
+	}
+	var o publicbox.CompatOptions
+	if strings.TrimSpace(optionsJSON) != "" {
+		if err := json.Unmarshal([]byte(optionsJSON), &o); err != nil {
+			return "", err
+		}
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 45*time.Second)
+	defer cancel()
+	res := publicbox.CompatTest(ctx, l, services, m.Settings().TestURL, m.DNS(), o)
+	b, err := json.Marshal(res)
+	return string(b), err
+}
+
 // serviceTimeout bounds each service of PublicServiceTest.
 const serviceTimeout = 8 * time.Second
 

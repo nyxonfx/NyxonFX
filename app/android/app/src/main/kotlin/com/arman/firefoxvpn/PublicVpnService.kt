@@ -364,7 +364,7 @@ class PublicVpnService : VpnService() {
         /**
          * Channel nyx/tunnel (app/lib/nyx/public_tunnel.dart): available,
          * start, startAuto, stop, status, pool, settings, setSettings, delay,
-         * test, batchTest, serviceTest, refresh.
+         * test, batchTest, serviceTest, compatTest, refresh.
          */
         fun bind(context: Context, messenger: BinaryMessenger) {
             val app = context.applicationContext
@@ -421,6 +421,13 @@ class PublicVpnService : VpnService() {
                         mobile.Mobile.publicServiceTest(
                             call.argument<String>("uri") ?: "",
                             call.argument<String>("services") ?: "",
+                        )
+                    }
+                    "compatTest" -> later {
+                        mobile.Mobile.publicCompatTest(
+                            call.argument<String>("uri") ?: "",
+                            call.argument<String>("services") ?: "[]",
+                            call.argument<String>("options") ?: "",
                         )
                     }
                     "batchTest" -> later { mobile.Mobile.publicBatchTest(call.argument<String>("uris") ?: "[]") }

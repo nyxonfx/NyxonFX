@@ -4521,7 +4521,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the WireGuard / Proton home.'**
+  /// **'1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the Proton home.'**
   String get nyxProtonSteps;
 
   /// NyxonFX
@@ -5958,24 +5958,6 @@ abstract class AppLocalizations {
   /// **'Import the .conf file here.'**
   String get nyxGuideProton6;
 
-  /// No description provided for @nyxGuideWindscribe2.
-  ///
-  /// In en, this message translates to:
-  /// **'Open windscribe.com/signup.'**
-  String get nyxGuideWindscribe2;
-
-  /// No description provided for @nyxGuideWindscribe3.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm your email (10 GB a month free).'**
-  String get nyxGuideWindscribe3;
-
-  /// No description provided for @nyxGuideWindscribe4.
-  ///
-  /// In en, this message translates to:
-  /// **'Config generator › WireGuard: download one.'**
-  String get nyxGuideWindscribe4;
-
   /// No description provided for @nyxWgImport.
   ///
   /// In en, this message translates to:
@@ -6083,150 +6065,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'NX (main)'**
   String get nyxIconNX;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'NX Teal'**
-  String get nyxThemeTeal;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'NX Gold'**
-  String get nyxThemeGold;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'NX Violet'**
-  String get nyxThemeViolet;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Charcoal matte with electric teal. The default.'**
-  String get nyxThemeTealHint;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Graphite with warm gold.'**
-  String get nyxThemeGoldHint;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Near black with violet and magenta.'**
-  String get nyxThemeVioletHint;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Three looks, all light on the phone: matte cards, soft shadows, no live blur.'**
-  String get nyxThemesHint;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Usage'**
-  String get nyxUsage;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Data today, connected time and Firefox 50 GB left'**
-  String get nyxUsageHint;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Data today'**
-  String get nyxUsageToday;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Connected for'**
-  String get nyxUsageConnected;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Not connected'**
-  String get nyxUsageNotConnected;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Firefox left'**
-  String get nyxUsageFirefoxLeft;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'of {total}'**
-  String nyxUsageOf(String total);
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Public configs today'**
-  String get nyxUsagePublicToday;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Firefox 50 GB today'**
-  String get nyxUsageFirefoxToday;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Counted on this phone. Firefox left is the active account\'s own counter from Mozilla. A public config\'s connected time starts when the app first saw it connected.'**
-  String get nyxUsageNote;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Share as QR'**
-  String get nyxShareQr;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'This link is too long for a QR code; share or copy it instead.'**
-  String get nyxShareQrTooLong;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.'**
-  String get nyxShareQrNote;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Share'**
-  String get nyxShareLink;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Copy link'**
-  String get nyxCopyLink;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'Link copied'**
-  String get nyxLinkCopied;
-
-  /// NyxonFX
-  ///
-  /// In en, this message translates to:
-  /// **'More'**
-  String get nyxConfigMenu;
 
   /// NyxonFX
   ///
@@ -6563,6 +6401,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.'**
   String get nyxEmergencyHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Share as QR'**
+  String get nyxShareQr;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'This link is too long for a QR code; share or copy it instead.'**
+  String get nyxShareQrTooLong;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.'**
+  String get nyxShareQrNote;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get nyxShareLink;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get nyxCopyLink;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Link copied'**
+  String get nyxLinkCopied;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get nyxConfigMenu;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get nyxUsage;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Data today, connected time and Firefox 50 GB left'**
+  String get nyxUsageHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Data today'**
+  String get nyxUsageToday;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connected for'**
+  String get nyxUsageConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get nyxUsageNotConnected;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox left'**
+  String get nyxUsageFirefoxLeft;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'of {total}'**
+  String nyxUsageOf(String total);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Public configs today'**
+  String get nyxUsagePublicToday;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Firefox 50 GB today'**
+  String get nyxUsageFirefoxToday;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Counted on this phone. Firefox left is the active account\'s own counter from Mozilla. A public config\'s connected time starts when the app first saw it connected.'**
+  String get nyxUsageNote;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Teal'**
+  String get nyxThemeTeal;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Gold'**
+  String get nyxThemeGold;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'NX Violet'**
+  String get nyxThemeViolet;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Charcoal matte with electric teal. The default.'**
+  String get nyxThemeTealHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite with warm gold.'**
+  String get nyxThemeGoldHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Near black with violet and magenta.'**
+  String get nyxThemeVioletHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Three looks, all light on the phone: matte cards, soft shadows, no live blur.'**
+  String get nyxThemesHint;
 }
 
 class _AppLocalizationsDelegate

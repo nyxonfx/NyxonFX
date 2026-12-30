@@ -55,6 +55,7 @@ class ProviderContext {
     required this.configs,
     required this.profiles,
     required this.openFirefox,
+    this.openProton,
   });
 
   final PublicConfigStore configs;
@@ -62,6 +63,9 @@ class ProviderContext {
 
   /// Shows the Firefox 50GB half of Home.
   final VoidCallback openFirefox;
+
+  /// Shows the Proton VPN home (sign-up, its WireGuard files, connect).
+  final VoidCallback? openProton;
 }
 
 final nyxProviders = <VpnProvider>[
@@ -82,6 +86,22 @@ final nyxProviders = <VpnProvider>[
     stage: ProviderStage.importOnly,
     description: (l) => l.nyxProvPublic,
     open: (context, p) => showAddConfigDialog(context, p.configs),
+  ),
+  VpnProvider(
+    id: 'proton',
+    name: 'Proton VPN',
+    icon: Icons.shield_moon_rounded,
+    color: NyxModeColors.proton,
+    stage: ProviderStage.works,
+    description: (l) => l.nyxProvProton,
+    open: (context, p) async {
+      final open = p.openProton;
+      if (open != null) {
+        open();
+      } else {
+        await showImportProfile(context, p.profiles, source: 'proton');
+      }
+    },
   ),
 ];
 
@@ -300,7 +320,8 @@ Future<void> showImportProfile(
   );
 }
 
-/// The free VPN sources: Foxy Fast (Firefox 50GB) and public configs.
+/// The free VPN sources: Foxy Fast (Firefox 50GB), public configs and
+/// Proton VPN.
 class ProvidersSection extends StatelessWidget {
   const ProvidersSection({super.key, required this.sources});
 

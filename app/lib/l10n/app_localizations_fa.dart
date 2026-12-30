@@ -2553,7 +2553,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxProtonSteps =>
-      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید و از خانه WireGuard / Proton وصل شوید.';
+      '۱. در مرورگر داخل برنامه یک حساب رایگان Proton VPN بسازید.\n۲. در صفحه دانلودهای Proton یک پیکربندی WireGuard برای یک سرور رایگان بسازید و دانلود کنید.\n۳. فایل را اینجا وارد کنید و از خانه Proton وصل شوید.';
 
   @override
   String get nyxProtonSignUp => 'ساخت حساب رایگان';
@@ -3346,17 +3346,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get nyxGuideProton6 => 'فایل ‎.conf را اینجا وارد کنید.';
 
   @override
-  String get nyxGuideWindscribe2 => 'صفحه windscribe.com/signup را باز کنید.';
-
-  @override
-  String get nyxGuideWindscribe3 =>
-      'ایمیل خود را تایید کنید (ماهی ۱۰ گیگ رایگان).';
-
-  @override
-  String get nyxGuideWindscribe4 =>
-      'سازنده کانفیگ › WireGuard: یکی دانلود کنید.';
-
-  @override
   String get nyxWgImport => 'واردکردن فایل WireGuard (‎.conf)';
 
   @override
@@ -3412,80 +3401,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxIconNX => 'NX (اصلی)';
-
-  @override
-  String get nyxThemeTeal => 'NX فیروزه‌ای';
-
-  @override
-  String get nyxThemeGold => 'NX طلایی';
-
-  @override
-  String get nyxThemeViolet => 'NX بنفش';
-
-  @override
-  String get nyxThemeTealHint => 'زغالی مات با فیروزه‌ای درخشان. پیش‌فرض.';
-
-  @override
-  String get nyxThemeGoldHint => 'گرافیتی با طلایی گرم.';
-
-  @override
-  String get nyxThemeVioletHint => 'تقریبا مشکی با بنفش و ارغوانی.';
-
-  @override
-  String get nyxThemesHint => 'سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.';
-
-  @override
-  String get nyxUsage => 'مصرف';
-
-  @override
-  String get nyxUsageHint => 'داده امروز، مدت اتصال و باقی‌مانده فایرفاکس ۵۰ گیگ';
-
-  @override
-  String get nyxUsageToday => 'داده امروز';
-
-  @override
-  String get nyxUsageConnected => 'مدت اتصال';
-
-  @override
-  String get nyxUsageNotConnected => 'وصل نیست';
-
-  @override
-  String get nyxUsageFirefoxLeft => 'باقی‌مانده فایرفاکس';
-
-  @override
-  String nyxUsageOf(String total) {
-    return 'از $total';
-  }
-
-  @override
-  String get nyxUsagePublicToday => 'کانفیگ‌های عمومی امروز';
-
-  @override
-  String get nyxUsageFirefoxToday => 'فایرفاکس ۵۰ گیگ امروز';
-
-  @override
-  String get nyxUsageNote => 'روی همین گوشی شمرده می‌شود. باقی‌مانده فایرفاکس شمارنده خود موزیلا برای حساب فعال است. مدت اتصال کانفیگ عمومی از وقتی است که برنامه اتصال را دیده.';
-
-  @override
-  String get nyxShareQr => 'اشتراک با QR';
-
-  @override
-  String get nyxShareQrTooLong => 'این لینک برای QR خیلی طولانی است؛ آن را اشتراک یا کپی کنید.';
-
-  @override
-  String get nyxShareQrNote => 'هر کس این لینک را داشته باشد می‌تواند از این کانفیگ عمومی استفاده کند. آن را در NyxonFX یا هر کلاینت v2ray اسکن کنید.';
-
-  @override
-  String get nyxShareLink => 'اشتراک';
-
-  @override
-  String get nyxCopyLink => 'کپی لینک';
-
-  @override
-  String get nyxLinkCopied => 'لینک کپی شد';
-
-  @override
-  String get nyxConfigMenu => 'بیشتر';
 
   @override
   String get nyxFullEffects => 'جلوه‌های کامل';
@@ -3675,4 +3590,83 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nyxEmergencyHint =>
       'وقتی هیچ اتصالی برقرار نشود، فعال‌سازی هوشمند به ترتیب امتحان می‌کند: کانفیگ‌های تازه از آینه‌ها، فایرفاکس با فرگمنت TLS، تقسیم SNI و رکوردهای جدا، و بعد کانفیگ‌های عمومی. روشی که جواب داد تنظیم می‌ماند.';
+
+  @override
+  String get nyxShareQr => 'اشتراک با QR';
+
+  @override
+  String get nyxShareQrTooLong =>
+      'این لینک برای QR خیلی طولانی است؛ آن را اشتراک یا کپی کنید.';
+
+  @override
+  String get nyxShareQrNote =>
+      'هر کس این لینک را داشته باشد می‌تواند از این کانفیگ عمومی استفاده کند. آن را در NyxonFX یا هر کلاینت v2ray اسکن کنید.';
+
+  @override
+  String get nyxShareLink => 'اشتراک';
+
+  @override
+  String get nyxCopyLink => 'کپی لینک';
+
+  @override
+  String get nyxLinkCopied => 'لینک کپی شد';
+
+  @override
+  String get nyxConfigMenu => 'بیشتر';
+
+  @override
+  String get nyxUsage => 'مصرف';
+
+  @override
+  String get nyxUsageHint =>
+      'داده امروز، مدت اتصال و باقی‌مانده فایرفاکس ۵۰ گیگ';
+
+  @override
+  String get nyxUsageToday => 'داده امروز';
+
+  @override
+  String get nyxUsageConnected => 'مدت اتصال';
+
+  @override
+  String get nyxUsageNotConnected => 'وصل نیست';
+
+  @override
+  String get nyxUsageFirefoxLeft => 'باقی‌مانده فایرفاکس';
+
+  @override
+  String nyxUsageOf(String total) {
+    return 'از $total';
+  }
+
+  @override
+  String get nyxUsagePublicToday => 'کانفیگ‌های عمومی امروز';
+
+  @override
+  String get nyxUsageFirefoxToday => 'فایرفاکس ۵۰ گیگ امروز';
+
+  @override
+  String get nyxUsageNote =>
+      'روی همین گوشی شمرده می‌شود. باقی‌مانده فایرفاکس شمارنده خود موزیلا برای حساب فعال است. مدت اتصال کانفیگ عمومی از وقتی است که برنامه اتصال را دیده.';
+
+  @override
+  String get nyxThemeTeal => 'NX فیروزه‌ای';
+
+  @override
+  String get nyxThemeGold => 'NX طلایی';
+
+  @override
+  String get nyxThemeViolet => 'NX بنفش';
+
+  @override
+  String get nyxThemeTealHint => 'زغالی مات با فیروزه‌ای درخشان. پیش‌فرض.';
+
+  @override
+  String get nyxThemeGoldHint => 'گرافیتی با طلایی گرم.';
+
+  @override
+  String get nyxThemeVioletHint => 'تقریبا مشکی با بنفش و ارغوانی.';
+
+  @override
+  String get nyxThemesHint =>
+      'سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.';
 }

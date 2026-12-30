@@ -1,7 +1,7 @@
 package publicbox
 
-// NyxonFX: WireGuard configs (a standard .conf: Proton VPN free,
-// Windscribe's config generator, WARP) through sing-box's WireGuard
+// NyxonFX: WireGuard configs (a standard .conf: Proton VPN free, WARP,
+// any other WireGuard file) through sing-box's WireGuard
 // endpoint, on its userspace network stack. The engine keeps a .conf as a
 // link of its own, wg://<base64url of the .conf>#name, so it is stored,
 // tested and started like any other public config. In a build without the

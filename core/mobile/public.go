@@ -326,8 +326,8 @@ func PublicRefresh() error {
 	return nil
 }
 
-// PublicWireGuardLink reads a WireGuard .conf (Proton VPN, Windscribe,
-// WARP) and answers its link (wg://...), which PublicStart, PublicTest and
+// PublicWireGuardLink reads a WireGuard .conf (Proton VPN, WARP, any
+// other WireGuard file) and answers its link (wg://...), which PublicStart, PublicTest and
 // the app's list take like any other config. name is shown for it (the
 // file's name; empty: its server).
 func PublicWireGuardLink(conf, name string) (string, error) {

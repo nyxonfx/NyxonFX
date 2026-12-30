@@ -7,12 +7,10 @@ import 'nyx_theme.dart';
 
 /// The services a sign-up guide is for. The user fills every page
 /// themselves: the guide only explains the steps.
-enum SignupGuide { mozilla, proton, windscribe }
+enum SignupGuide { mozilla, proton }
 
 const protonSignupUrl = 'https://account.proton.me/signup';
 const protonDownloadsUrl = 'https://account.protonvpn.com/downloads';
-const windscribeSignupUrl = 'https://windscribe.com/signup';
-const windscribeConfigUrl = 'https://windscribe.com/getconfig/wireguard';
 
 /// The guide's title, color and steps: each the app's language, and the
 /// English beside it when that is another one.
@@ -40,17 +38,6 @@ const windscribeConfigUrl = 'https://windscribe.com/getconfig/wireguard';
       (l.nyxGuideProton3, 'Pick the Free plan.'),
       (l.nyxGuideProton4, 'Verify with the code sent to your email.'),
       (l.nyxGuideProton5, 'Downloads › WireGuard: download a config.'),
-      (l.nyxGuideProton6, 'Import the .conf file here.'),
-    ],
-  ),
-  SignupGuide.windscribe => (
-    title: 'Windscribe',
-    color: const Color(0xFF3FD1FF),
-    steps: [
-      (l.nyxGuideProton1, 'Connect first (any mode).'),
-      (l.nyxGuideWindscribe2, 'Open windscribe.com/signup.'),
-      (l.nyxGuideWindscribe3, 'Confirm your email (10 GB a month free).'),
-      (l.nyxGuideWindscribe4, 'Config generator › WireGuard: download one.'),
       (l.nyxGuideProton6, 'Import the .conf file here.'),
     ],
   ),

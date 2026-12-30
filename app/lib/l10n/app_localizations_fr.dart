@@ -2590,7 +2590,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nyxProtonSteps =>
-      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the WireGuard / Proton home.';
+      '1. Create a free Proton VPN account in the in-app browser.\n2. On Proton\'s Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the Proton home.';
 
   @override
   String get nyxProtonSignUp => 'Create free account';
@@ -3382,16 +3382,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get nyxGuideProton6 => 'Import the .conf file here.';
 
   @override
-  String get nyxGuideWindscribe2 => 'Open windscribe.com/signup.';
-
-  @override
-  String get nyxGuideWindscribe3 => 'Confirm your email (10 GB a month free).';
-
-  @override
-  String get nyxGuideWindscribe4 =>
-      'Config generator › WireGuard: download one.';
-
-  @override
   String get nyxWgImport => 'Import a WireGuard file (.conf)';
 
   @override
@@ -3447,80 +3437,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get nyxIconNX => 'NX (main)';
-
-  @override
-  String get nyxThemeTeal => 'NX Teal';
-
-  @override
-  String get nyxThemeGold => 'NX Gold';
-
-  @override
-  String get nyxThemeViolet => 'NX Violet';
-
-  @override
-  String get nyxThemeTealHint => 'Charcoal matte with electric teal. The default.';
-
-  @override
-  String get nyxThemeGoldHint => 'Graphite with warm gold.';
-
-  @override
-  String get nyxThemeVioletHint => 'Near black with violet and magenta.';
-
-  @override
-  String get nyxThemesHint => 'Three looks, all light on the phone: matte cards, soft shadows, no live blur.';
-
-  @override
-  String get nyxUsage => 'Usage';
-
-  @override
-  String get nyxUsageHint => 'Data today, connected time and Firefox 50 GB left';
-
-  @override
-  String get nyxUsageToday => 'Data today';
-
-  @override
-  String get nyxUsageConnected => 'Connected for';
-
-  @override
-  String get nyxUsageNotConnected => 'Not connected';
-
-  @override
-  String get nyxUsageFirefoxLeft => 'Firefox left';
-
-  @override
-  String nyxUsageOf(String total) {
-    return 'of $total';
-  }
-
-  @override
-  String get nyxUsagePublicToday => 'Public configs today';
-
-  @override
-  String get nyxUsageFirefoxToday => 'Firefox 50 GB today';
-
-  @override
-  String get nyxUsageNote => 'Counted on this phone. Firefox left is the active account\'s own counter from Mozilla. A public config\'s connected time starts when the app first saw it connected.';
-
-  @override
-  String get nyxShareQr => 'Share as QR';
-
-  @override
-  String get nyxShareQrTooLong => 'This link is too long for a QR code; share or copy it instead.';
-
-  @override
-  String get nyxShareQrNote => 'Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.';
-
-  @override
-  String get nyxShareLink => 'Share';
-
-  @override
-  String get nyxCopyLink => 'Copy link';
-
-  @override
-  String get nyxLinkCopied => 'Link copied';
-
-  @override
-  String get nyxConfigMenu => 'More';
 
   @override
   String get nyxFullEffects => 'Full effects';
@@ -3713,4 +3629,84 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get nyxEmergencyHint =>
       'When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.';
+
+  @override
+  String get nyxShareQr => 'Share as QR';
+
+  @override
+  String get nyxShareQrTooLong =>
+      'This link is too long for a QR code; share or copy it instead.';
+
+  @override
+  String get nyxShareQrNote =>
+      'Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.';
+
+  @override
+  String get nyxShareLink => 'Share';
+
+  @override
+  String get nyxCopyLink => 'Copy link';
+
+  @override
+  String get nyxLinkCopied => 'Link copied';
+
+  @override
+  String get nyxConfigMenu => 'More';
+
+  @override
+  String get nyxUsage => 'Usage';
+
+  @override
+  String get nyxUsageHint =>
+      'Data today, connected time and Firefox 50 GB left';
+
+  @override
+  String get nyxUsageToday => 'Data today';
+
+  @override
+  String get nyxUsageConnected => 'Connected for';
+
+  @override
+  String get nyxUsageNotConnected => 'Not connected';
+
+  @override
+  String get nyxUsageFirefoxLeft => 'Firefox left';
+
+  @override
+  String nyxUsageOf(String total) {
+    return 'of $total';
+  }
+
+  @override
+  String get nyxUsagePublicToday => 'Public configs today';
+
+  @override
+  String get nyxUsageFirefoxToday => 'Firefox 50 GB today';
+
+  @override
+  String get nyxUsageNote =>
+      'Counted on this phone. Firefox left is the active account\'s own counter from Mozilla. A public config\'s connected time starts when the app first saw it connected.';
+
+  @override
+  String get nyxThemeTeal => 'NX Teal';
+
+  @override
+  String get nyxThemeGold => 'NX Gold';
+
+  @override
+  String get nyxThemeViolet => 'NX Violet';
+
+  @override
+  String get nyxThemeTealHint =>
+      'Charcoal matte with electric teal. The default.';
+
+  @override
+  String get nyxThemeGoldHint => 'Graphite with warm gold.';
+
+  @override
+  String get nyxThemeVioletHint => 'Near black with violet and magenta.';
+
+  @override
+  String get nyxThemesHint =>
+      'Three looks, all light on the phone: matte cards, soft shadows, no live blur.';
 }

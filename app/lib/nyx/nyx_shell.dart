@@ -28,6 +28,7 @@ import 'public_configs_ui.dart';
 import 'public_tunnel.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
+import 'proton_home.dart';
 import 'config_badges.dart';
 import 'nyx_tools.dart';
 import 'smart_portal.dart';
@@ -67,20 +68,21 @@ class _NyxShellState extends State<NyxShell> {
 
   int _tab = 0;
 
-  /// The home page's mode: 0 Public Configs, 1 Firefox 50GB (the mode
-  /// hub).
+  /// The home page's mode: 0 Public Configs, 1 Firefox 50GB, 2 Proton VPN
+  /// (the mode hub).
   int _mode = 1;
   PublicConfigStore? _store;
   TunnelProfileStore? _profiles;
 
-  /// The mode that is connected (0 public, 1 Firefox), or null: while one
+  /// The mode that is connected (0 public, 1 Firefox, 2 Proton: a
+  /// WireGuard file on the public engine), or null: while one
   /// is, Home shows only that mode, without the mode switch.
   final _connectedMode = ValueNotifier<int?>(null);
 
   void _syncConnected() {
     final public = PublicEngine.instance.status;
     final int? mode = public.connected || public.starting
-        ? 0
+        ? (public.uri.startsWith('wg://') ? 2 : 0)
         : (widget.core.status?.proxyOn ?? false)
         ? 1
         : null;
@@ -325,6 +327,10 @@ class _NyxShellState extends State<NyxShell> {
                         _tab = 0;
                         _mode = 1;
                       }),
+                      openProton: () => setState(() {
+                        _tab = 0;
+                        _mode = 2;
+                      }),
                     ),
                   ),
           ),
@@ -371,8 +377,12 @@ class _NyxShellState extends State<NyxShell> {
         ),
         bottomNavigationBar: NyxModeTint(
           firefox: _tab == 0 && _mode != 0,
-          tintColor: NyxModeColors.firefoxViolet,
-          washColor: NyxModeColors.firefox,
+          tintColor: _mode == 2
+              ? NyxModeColors.proton
+              : NyxModeColors.firefoxViolet,
+          washColor: _mode == 2
+              ? NyxModeColors.protonLavender
+              : NyxModeColors.firefox,
           wash: false,
           child: NyxNavBar(
             tiles: _tab == 0 && _mode == 1,
@@ -406,8 +416,12 @@ class _NyxShellState extends State<NyxShell> {
     return RepaintBoundary(
       child: NyxModeTint(
         firefox: mode != 0,
-        tintColor: NyxModeColors.firefoxViolet,
-        washColor: NyxModeColors.firefox,
+        tintColor: mode == 2
+            ? NyxModeColors.proton
+            : NyxModeColors.firefoxViolet,
+        washColor: mode == 2
+            ? NyxModeColors.protonLavender
+            : NyxModeColors.firefox,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
           children: [
@@ -456,6 +470,11 @@ class _NyxShellState extends State<NyxShell> {
                     NyxModeColors.firefox,
                     art: (size, _) => NyxFoxGlobeMark(size: size * 1.1),
                   ),
+                  const NyxHubMode(
+                    Icons.shield_moon_rounded,
+                    'Proton VPN',
+                    NyxModeColors.proton,
+                  ),
                 ],
                 onChanged: (i) => setState(() => _mode = i),
               ),
@@ -469,6 +488,17 @@ class _NyxShellState extends State<NyxShell> {
                       store: store,
                       onOpenConfigs: () => setState(() => _tab = 1),
                     )
+                  : mode == 2
+                  ? (_profiles == null
+                        ? const SizedBox(
+                            key: ValueKey('proton-loading'),
+                            height: 320,
+                            child: Center(child: CircularProgressIndicator()),
+                          )
+                        : ProtonHome(
+                            key: const ValueKey('proton'),
+                            profiles: _profiles!,
+                          ))
                   : widget.noCore != null
                   ? SizedBox(
                       key: const ValueKey('nocore'),

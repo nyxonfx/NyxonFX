@@ -19,6 +19,7 @@ import '../ui/servers_page.dart';
 import '../ui/settings_page.dart';
 import '../ui/widgets.dart';
 import 'about_card.dart';
+import 'advanced/advanced_section.dart';
 import 'connection_doctor.dart';
 import 'edge_panel.dart';
 import 'nyx_accordion.dart';
@@ -688,6 +689,13 @@ class _NyxSettingsPageState extends State<NyxSettingsPage> {
                 onTap: _clearCache,
               ),
             ],
+          ),
+          // Advanced features: opt-in modules (advanced/), all off by default.
+          AdvancedFeaturesSection(
+            core: core,
+            store: widget.store,
+            push: _push,
+            android: android,
           ),
           // 5. Advanced.
           NyxAccordion(

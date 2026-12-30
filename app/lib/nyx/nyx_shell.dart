@@ -14,6 +14,7 @@ import '../ui/overview_page.dart';
 import '../ui/servers_page.dart';
 import '../ui/settings_page.dart';
 import '../ui/welcome_page.dart';
+import 'advanced/advanced_section.dart';
 import 'firefox_home.dart';
 import 'nyx_app_icon.dart';
 import 'nyx_settings_page.dart';
@@ -160,6 +161,15 @@ class _NyxShellState extends State<NyxShell> {
     unawaited(PublicEngine.instance.warmUp());
     // Settings › Connection › Rotate exit (off unless chosen).
     ExitRotator.instance.start();
+    // Settings › Advanced features: only the modules turned on start.
+    unawaited(
+      AdvancedFeatures.boot(
+        dir,
+        widget.core,
+        store,
+        language: widget.settings.language,
+      ),
+    );
     if (store.configs.isNotEmpty &&
         store.configs.length <= 300 &&
         store.configs.any((c) => c.pingMs == null)) {

@@ -13,8 +13,13 @@ const nxThemeNames = {
   'custom',
 };
 
+/// The saved names of the layouts (NyxLayout): the whole screen's design.
+const nxLayoutNames = {'classic', 'neonGlass', 'amoledPulse', 'dynamicAurora'};
+
 class NyxLook {
   const NyxLook({
+    this.layout = 'classic',
+    this.layoutPalettes = const {},
     this.preset = 'cyberCyan',
     this.customAccent,
     this.glassOpacity = 0.65,
@@ -32,6 +37,13 @@ class NyxLook {
     this.customGlow = 0.55,
     this.textScale = 1.0,
   });
+
+  /// The layout's name (NyxLayout.name): Classic (the NX themes) or one of
+  /// the three designs (Neon Glass, AMOLED Pulse, Dynamic Aurora).
+  final String layout;
+
+  /// Each layout's chosen color combination (layout name to palette id).
+  final Map<String, String> layoutPalettes;
 
   /// The custom theme's first accent: NX teal.
   static const defaultCustomAccent = 0xFF22E5CF;
@@ -106,6 +118,8 @@ class NyxLook {
   static const maxBlur = 40.0;
 
   NyxLook copyWith({
+    String? layout,
+    Map<String, String>? layoutPalettes,
     String? preset,
     int? customAccent,
     bool clearCustom = false,
@@ -125,6 +139,8 @@ class NyxLook {
     double? customGlow,
     double? textScale,
   }) => NyxLook(
+    layout: layout ?? this.layout,
+    layoutPalettes: layoutPalettes ?? this.layoutPalettes,
     preset: preset ?? this.preset,
     customAccent: clearCustom ? null : (customAccent ?? this.customAccent),
     glassOpacity: (glassOpacity ?? this.glassOpacity).clamp(
@@ -151,6 +167,8 @@ class NyxLook {
   );
 
   Map<String, Object?> toJson() => {
+    'layout': layout,
+    if (layoutPalettes.isNotEmpty) 'layout_palettes': layoutPalettes,
     'preset': preset,
     'custom_accent': customAccent,
     'glass_opacity': glassOpacity,
@@ -178,7 +196,25 @@ class NyxLook {
     // are kept whichever theme is chosen.
     final style = j['style'];
     final custom = j['custom_accent'];
+    final layout = j['layout'];
+    final palettes = j['layout_palettes'];
+    // AMOLED black and the wallpaper's color belong to the layouts: the
+    // Classic look (the NX themes) never kept them.
+    final designed =
+        layout is String &&
+        layout != 'classic' &&
+        nxLayoutNames.contains(layout);
     return const NyxLook().copyWith(
+      layout: designed ? layout : 'classic',
+      layoutPalettes: palettes is Map
+          ? {
+              for (final e in palettes.entries)
+                if (e.key is String && e.value is String)
+                  e.key as String: e.value as String,
+            }
+          : const {},
+      amoled: designed && j['amoled'] == true,
+      dynamicColor: designed && j['dynamic_color'] == true,
       customAccent: custom is int ? custom : null,
       customLight: j['custom_light'] == true,
       customShade: number(j['custom_shade'], 0.5),

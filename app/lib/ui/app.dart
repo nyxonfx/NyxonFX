@@ -130,7 +130,9 @@ class VpnApp extends StatelessWidget {
         // The NX text colors follow a light theme. Switching between a
         // light and a dark theme rebuilds every page once, so text built
         // before the switch takes the new ink too.
-        if (NyxColors.useLight(Platform.isAndroid && spec.light)) {
+        if (NyxColors.useSpec(
+          Platform.isAndroid ? spec : NyxStyle.nxTeal.spec,
+        )) {
           WidgetsBinding.instance.addPostFrameCallback((_) => rebuildAll());
         }
         final mq = MediaQuery.of(context);

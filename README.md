@@ -13,7 +13,7 @@
 # NyxonFX
 
 **A free, open-source VPN for Android, built to stay connected.**<br>
-Firefox's free 50 GB and public configs, one neon-glass app.
+Firefox's free 50 GB, public configs and Proton VPN's free plan, one neon-glass app.
 
 <br>
 
@@ -66,14 +66,28 @@ The quickest config in your list wears the VIP badge, so the best choice is one 
 <tr>
 <td valign="top">
 
-### 🎨 5 styles · 15 palettes
-**Midnight Teal Glass**, **3D Neon**, **Aurora**, **Obsidian** and **Eclipse** styles; 6 neon presets plus 9 curated palettes; any custom color; **AMOLED** black; **Material You** colors from your wallpaper. The NFX launcher icon follows your theme.
+### 🎨 3 NX themes
+**NX Teal** (charcoal matte, electric teal; the default), **NX Gold** (graphite, warm gold) and **NX Violet** (near black, violet and magenta): matte 3D cards, soft shadows, light on the phone, with **Full effects** for live glass. The NFX launcher icon follows your theme.
 
 </td>
 <td valign="top">
 
 ### 🇮🇷 Bypass Iran & clean IP scanner
 **Bypass Iran** sends Iranian sites and apps directly, so banking and local services keep working while you are connected. The **clean IP scanner** finds the quickest Cloudflare address on port 443 from your network and can put it into the chosen config.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+### 🛡️ Proton VPN free plan
+Sign up for Proton VPN's free plan in the in-app browser, then import the WireGuard file from Proton's downloads page and connect it from the Proton home (sing-box's WireGuard endpoint). Sign-up pages open through a free public config inside the app, so no other VPN is needed; if a page does not load, **Retry through another config** moves it to the next fastest one.
+
+</td>
+<td valign="top">
+
+### ✉️ Automatic email creation
+Can't reach the sign-up page, or don't know how to make an email? The **Automatic email creation** card on the Firefox and Proton homes sends a short request (your Telegram or Rubika ID and your email, behind a drag-the-letter security puzzle) to support, who make the email and send it to you. No password is ever asked for.
 
 </td>
 </tr>
@@ -102,7 +116,7 @@ A neon-grid, glitching NFX intro, on a pure black launch screen. Full Persian (r
 | **Subscriptions** | Auto-update every N minutes |
 | **Tools** | Clean IP scanner, battery optimization exemption, Quick Settings tile, Samsung Edge panel guide |
 | **Data** | Import / export configs, back up and restore settings and configs, Firefox account backup, logs, clear cache |
-| **Look** | Style, palette, custom color, glass opacity and blur, 3D depth, animated background, AMOLED, Material You |
+| **Look** | Three NX themes (Teal, Gold, Violet), Full effects, app icon, language |
 
 </details>
 

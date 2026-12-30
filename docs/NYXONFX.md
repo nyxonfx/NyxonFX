@@ -260,17 +260,22 @@ and this repository is that source. Obfuscation only makes the *compiled
 APK* harder to read back; it does not and cannot make the project
 closed or proprietary, and the license and credits stay.
 
-## State and how to resume (2026-12-26)
+## State and how to resume (2026-12-30)
 
-Everything below is on `nyxonfx-redesign` (PR #4 merged, `nyxonfx-features`
-and `nyxonfx-saver` folded in).
+Everything below is on `nyxonfx-update-2` (1.0.25+286; PR #4 merged into
+`main` before it). Update 2 adds, on top of `main`: three NX themes, Smart
+Activate, per-config service test, usage, QR share, the home-screen widget,
+Proton VPN back as a mode, the sign-up fallback, automatic email creation
+and the compatibility test. Nothing of it is released or merged yet.
 
 ### Done
 
 - **v3 redesign**: beveled 3D cards, accordion settings, refreshed homes.
 - **Mode hub** (`app/lib/nyx/nyx_mode_hub.dart`): one 3D card on the home
-  with Public configs, Firefox 50GB and WireGuard / Proton tiles; each opens
-  its own home (`_mode` 0/1/2 in `nyx_shell.dart`).
+  with Public configs, Firefox 50GB and Proton VPN tiles; each opens its own
+  home (`_mode` 0/1/2 in `nyx_shell.dart`; a connected `wg://` config shows
+  the Proton home). Proton was out of the UI from 91d00bf and is back in
+  update 2; Windscribe is gone for good (only Firefox and Proton sign-up).
 - **Main home** (Public configs) follows the v3 mockup: "N" mark in the top
   bar (`nyx_marks.dart`), Hiddify-style and Firefox-style logos on the hub
   tiles, leaning server rows, one glass bottom bar (the Firefox home keeps
@@ -291,11 +296,12 @@ and `nyxonfx-saver` folded in).
   teal plasma + NYXONFX connected; waves run 8 s after connecting, then
   hold still).
 - **WireGuard** (`core/internal/publicbox/wireguard.go`): a standard `.conf`
-  (Proton free, Windscribe's config generator, WARP) becomes a `wg://` link
+  (Proton free, WARP, any WireGuard file) becomes a `wg://` link
   and runs on sing-box's WireGuard endpoint (userspace stack: the
   `with_gvisor` tag, added to the Android bind and CI). Tests convert a
   sample `.conf` into options sing-box accepts and start the endpoint.
-  Home: `wireguard_home.dart` (import, choose, connect, sign-up rows).
+  Home: `proton_home.dart` (Proton sign-up and downloads rows, import,
+  choose, connect, the email-request card).
 - **Data Saver** (`core/internal/saver`, `core/mobile/saver.go`): off by
   default. On: Iranian domains (lists + routing folder's `geosite:ir`,
   `geoip:ir`) leave sing-box through a direct outbound and known Iranian
@@ -305,12 +311,25 @@ and `nyxonfx-saver` folded in).
 - **Firefox front hop** (`core/mobile/fronthop.go`): Relay (default, changes
   nothing), WARP, Public config (a sing-box hop as the engine's upstream
   SOCKS5), Auto (= Relay for now). Applied when the Firefox engine starts.
-- **Sign-up help**: Proton/Windscribe pages open in the in-app browser
+- **Sign-up help**: Mozilla's and Proton's pages open in the in-app browser
   through the core's sign-up proxy (`core/mobile/signup_proxy.go`, loopback
-  CONNECT to :443 only, armed while the page is open, via the running public
-  config / front hop / the pool's best). Mozilla sign-up already uses the
-  core's sign-in proxy. "Sign-up guide" panels (`nyx_signup_guide.dart`).
-  Nothing is auto-filled or automated.
+  CONNECT to :443 only, armed while the page is open, via the page's own
+  config / the running public config / front hop / the pool's best, each
+  tested first). `nyx/signup_route.dart` opens it with progress text; a page
+  that has not loaded in 35 s (or whose main frame fails) shows a fallback
+  panel: Retry through another config (`SignupProxyNext`: the pool's next
+  fastest not yet tried for the page), Try again, TLS fragmentation
+  (Mozilla's page through the core's sign-in proxy), the services' other
+  official addresses (through the proxy) and the phone's browser. "Sign-up
+  guide" panels (`nyx_signup_guide.dart`). Nothing is auto-filled.
+- **Automatic email creation** (`nyx/email_request.dart` logic,
+  `nyx/email_request_ui.dart` UI): a card on the Firefox and Proton homes,
+  an intro dialog in the theme's accent (Lalezar, OFL), a form (Telegram or
+  Rubika ID, contact email) with a drag-the-O letter puzzle; it posts to the
+  relay `docs/relay/email-request-worker` (Cloudflare Worker, Telegram Bot
+  API, KV) at `emailRequestUrl` from the remote config, through the sign-up
+  proxy first. Until the worker is deployed and the URL set, the form
+  offers Copy + Telegram @nyxonfx instead. Setup: that folder's README.
 - **Block page fast fail**: configs whose server name resolves to
   10.10.34.x fail their test at once.
 - **CI**: the android job checks the release keystore opens (alias
@@ -329,14 +348,16 @@ and `nyxonfx-saver` folded in).
 
 ### Untested on a phone
 
-- WireGuard handshake and traffic through Proton / Windscribe / WARP files
-  (only config conversion and endpoint start are tested).
+- WireGuard handshake and traffic through Proton / WARP files (only config
+  conversion and endpoint start are tested).
 - Data Saver direct routing and app exclusion on a real VPN; the meter's
   numbers against an operator's bill.
 - Front hop WARP / Public on the Firefox engine (WARP may still look Iranian
   to Mozilla; Public is the reliable path).
-- The sign-up proxy with Android's WebView `ProxyController` on Proton and
-  Windscribe (captcha and email steps).
+- The sign-up proxy with Android's WebView `ProxyController` on Proton
+  (captcha and email steps), and Retry through another config on a phone.
+- The email-request relay end to end (needs the worker deployed, its
+  secrets and webhook set, and `emailRequestUrl` on `main`).
 - The holo cube's frame cost on low-end phones.
 
 ### Resume
@@ -345,6 +366,9 @@ and `nyxonfx-saver` folded in).
   `.github/workflows/build.yml`. Core checks: `go test -tags "with_quic
   with_utls with_gvisor" ./internal/publicbox/ ./internal/saver/ ./mobile/`.
 - App: `flutter analyze` and `flutter test`; `update_manifest_test` fails
-  only on arm64 hosts (it expects the x64 archive).
+  only on arm64 hosts (it expects the x64 archive). Behind an HTTP proxy set
+  `NO_PROXY=127.0.0.1,localhost` or the test runner cannot reach its own
+  loopback socket.
+- Relay: `node --test docs/relay/email-request-worker/worker.test.mjs`.
 - Next: the Public-configs connect button redesign; on-device tests of the
   list above.

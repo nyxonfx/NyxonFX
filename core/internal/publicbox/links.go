@@ -90,6 +90,8 @@ func ParseLink(raw string) (l *Link, err error) {
 		return parseUserAtHost(s, strings.ToLower(s[:i]))
 	case WireGuardScheme:
 		return parseWireGuardLink(s)
+	case ChainScheme: // NyxonFX Multi-Hop (chain.go)
+		return parseChainLink(s)
 	}
 	return nil, errUnsupported
 }

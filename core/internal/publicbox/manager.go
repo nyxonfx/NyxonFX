@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 )
@@ -290,6 +291,11 @@ func (m *Manager) check(ctx context.Context) {
 	}
 	m.mu.Unlock()
 	if !need || !cool || !s.AutoSwitch {
+		return
+	}
+	// A Multi-Hop chain is the user's own pair (chain.go): two hops are
+	// slower by design, so it is never swapped for a single pool config.
+	if strings.HasPrefix(current, ChainScheme+"://") {
 		return
 	}
 	if current != "" {

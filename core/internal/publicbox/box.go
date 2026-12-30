@@ -83,10 +83,22 @@ func buildOptions(outbound map[string]any, listen *inboundSpec, dnsServer string
 			"default_domain_resolver": map[string]any{"server": "dns", "strategy": "prefer_ipv4"},
 		},
 	}
-	if isEndpoint(ob) { // NyxonFX: WireGuard (wireguard.go)
-		o["endpoints"] = []any{ob}
-	} else {
-		o["outbounds"] = []any{ob}
+	// NyxonFX Multi-Hop (chain.go): the exit dials through the entry.
+	entry := splitChain(ob)
+	var endpoints, outbounds []any
+	for _, x := range []map[string]any{entry, ob} {
+		if x == nil {
+			continue
+		}
+		if isEndpoint(x) { // NyxonFX: WireGuard (wireguard.go)
+			endpoints = append(endpoints, x)
+		} else {
+			outbounds = append(outbounds, x)
+		}
+	}
+	o["outbounds"] = append([]any{}, outbounds...)
+	if len(endpoints) > 0 {
+		o["endpoints"] = endpoints
 	}
 	if listen != nil {
 		o["inbounds"] = []any{map[string]any{

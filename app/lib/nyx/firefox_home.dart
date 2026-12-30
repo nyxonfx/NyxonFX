@@ -12,6 +12,7 @@ import '../ui/widgets.dart';
 import 'compat_test_ui.dart';
 import 'email_request.dart';
 import 'email_request_ui.dart';
+import 'nyx_layout_home.dart';
 import 'nyx_warp_portal.dart';
 import 'nyx_signup_guide.dart';
 import 'nyx_stage.dart';
@@ -62,10 +63,60 @@ class FirefoxHome extends StatelessWidget {
     final ping = connected && test != null && test.ok && test.responseMs > 0
         ? l.nyxMs(test.responseMs)
         : '—';
+    final designed = layoutHome(NyxScope.of(context).look);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         const SizedBox(height: 6),
+        if (designed) ...[
+          NyxLayoutHero(
+            on: connected,
+            busy: busy || (on && !connected),
+            onTap: busy
+                ? null
+                : () => runShowingErrors(context, () => core.setOn(!on)),
+            semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
+            status: look.label,
+            since: connected ? since : null,
+            ip: exit != null && exit.ipv4.isNotEmpty ? exit.ipv4 : null,
+            place: exit != null && exit.countryCode.isNotEmpty
+                ? exit.countryCode
+                : null,
+            downRate: traffic?.downRate,
+            upRate: traffic?.upRate,
+            pingMs: connected && test != null && test.ok
+                ? test.responseMs
+                : null,
+            footer: look.hint.isEmpty
+                ? null
+                : Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      look.hint,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: NyxColors.muted, fontSize: 12.5),
+                    ),
+                  ),
+            locations: [
+              NyxLocationCardData(
+                title: status.selectionName.isEmpty
+                    ? l.navServers
+                    : status.selectionName,
+                subtitle: exit != null && exit.city.isNotEmpty
+                    ? exit.city
+                    : l.nyxFirefox50,
+                country: exit != null && exit.countryCode.length == 2
+                    ? exit.countryCode
+                    : null,
+                icon: Icons.public_rounded,
+                active: connected,
+                onTap: onOpenServers,
+              ),
+            ],
+            onLocations: onOpenServers,
+          ),
+          const SizedBox(height: 14),
+        ],
         _QuotaCard(account: active, onTap: onOpenAccounts),
         const SizedBox(height: 12),
         if (active != null)
@@ -170,133 +221,137 @@ class FirefoxHome extends StatelessWidget {
           threshold: threshold,
           onOpen: onOpenAccounts,
         ),
-        const SizedBox(height: 16),
-        NyxStage(
-          glow: connected ? null : color,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    connected
-                        ? Icons.verified_user_rounded
-                        : Icons.shield_outlined,
-                    color: color,
-                    size: 24,
-                  ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      look.label,
-                      style: TextStyle(
-                        fontSize: 25,
-                        fontWeight: FontWeight.w700,
-                        color: NyxColors.text,
-                        shadows: [
-                          Shadow(
-                            color: color.withValues(alpha: 0.8),
-                            blurRadius: 16,
-                          ),
-                        ],
+        if (!designed) ...[
+          const SizedBox(height: 16),
+          NyxStage(
+            glow: connected ? null : color,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      connected
+                          ? Icons.verified_user_rounded
+                          : Icons.shield_outlined,
+                      color: color,
+                      size: 24,
+                    ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        look.label,
+                        style: TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.w700,
+                          color: NyxColors.text,
+                          shadows: [
+                            Shadow(
+                              color: color.withValues(alpha: 0.8),
+                              blurRadius: 16,
+                            ),
+                          ],
+                        ),
                       ),
+                    ),
+                  ],
+                ),
+                if (look.hint.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      look.hint,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: NyxColors.muted),
+                    ),
+                  ),
+                const SizedBox(height: 10),
+                Center(
+                  // Warp Portal: a violet vortex in Firefox's orange glow.
+                  child: NyxWarpPortal(
+                    on: connected,
+                    busy: busy || (on && !connected),
+                    size: 200,
+                    accent: NyxModeColors.firefoxViolet,
+                    glow: NyxModeColors.firefox,
+                    semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
+                    onTap: busy
+                        ? null
+                        : () =>
+                              runShowingErrors(context, () => core.setOn(!on)),
+                  ),
+                ),
+                if (connected && since != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    ltr(_clock(DateTime.now().difference(since))),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 30,
+                      fontWeight: FontWeight.w600,
+                      color: NyxColors.text,
+                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                 ],
-              ),
-              if (look.hint.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    look.hint,
+                const SizedBox(height: 6),
+                NyxLocationLine(
+                  text: status.selectionName.isEmpty
+                      ? l.navServers
+                      : status.selectionName,
+                  color: connected ? NyxColors.good : NyxColors.muted,
+                  onTap: onOpenServers,
+                ),
+                if (connected && exit != null && exit.ipv4.isNotEmpty)
+                  Text(
+                    l.nyxStageIp(ltr(exit.ipv4)),
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: NyxColors.muted),
+                    style: TextStyle(color: NyxColors.muted, fontSize: 13),
                   ),
-                ),
-              const SizedBox(height: 10),
-              Center(
-                // Warp Portal: a violet vortex in Firefox's orange glow.
-                child: NyxWarpPortal(
-                  on: connected,
-                  busy: busy || (on && !connected),
-                  size: 200,
-                  accent: NyxModeColors.firefoxViolet,
-                  glow: NyxModeColors.firefox,
-                  semanticLabel: on ? l.nyxDisconnect : l.nyxConnect,
-                  onTap: busy
-                      ? null
-                      : () => runShowingErrors(context, () => core.setOn(!on)),
-                ),
-              ),
-              if (connected && since != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  ltr(_clock(DateTime.now().difference(since))),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 30,
-                    fontWeight: FontWeight.w600,
-                    color: NyxColors.text,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
               ],
-              const SizedBox(height: 6),
-              NyxLocationLine(
-                text: status.selectionName.isEmpty
-                    ? l.navServers
-                    : status.selectionName,
-                color: connected ? NyxColors.good : NyxColors.muted,
-                onTap: onOpenServers,
-              ),
-              if (connected && exit != null && exit.ipv4.isNotEmpty)
-                Text(
-                  l.nyxStageIp(ltr(exit.ipv4)),
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: NyxColors.muted, fontSize: 13),
-                ),
-            ],
+            ),
           ),
-        ),
-        const SizedBox(height: 14),
+          const SizedBox(height: 14),
+        ],
         // As in the mockup: the compatibility matrix under the status. Its
         // routes are public configs (Connect moves to that config).
         if (Platform.isAndroid) ...[
           const CompatMatrixCard(),
           const SizedBox(height: 14),
         ],
-        Row(
-          children: [
-            Expanded(
-              child: NyxStatPill(
-                icon: Icons.south_rounded,
-                label: l.nyxStatDown,
-                value: connected && traffic != null
-                    ? ltr(formatRate(traffic.downRate))
-                    : '—',
+        if (!designed)
+          Row(
+            children: [
+              Expanded(
+                child: NyxStatPill(
+                  icon: Icons.south_rounded,
+                  label: l.nyxStatDown,
+                  value: connected && traffic != null
+                      ? ltr(formatRate(traffic.downRate))
+                      : '—',
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: NyxStatPill(
-                icon: Icons.north_rounded,
-                label: l.nyxStatUp,
-                value: connected && traffic != null
-                    ? ltr(formatRate(traffic.upRate))
-                    : '—',
+              const SizedBox(width: 8),
+              Expanded(
+                child: NyxStatPill(
+                  icon: Icons.north_rounded,
+                  label: l.nyxStatUp,
+                  value: connected && traffic != null
+                      ? ltr(formatRate(traffic.upRate))
+                      : '—',
+                ),
               ),
-            ),
-            const SizedBox(width: 8),
-            Expanded(
-              child: NyxStatPill(
-                icon: Icons.network_ping_rounded,
-                label: l.nyxStatPing,
-                value: ping,
+              const SizedBox(width: 8),
+              Expanded(
+                child: NyxStatPill(
+                  icon: Icons.network_ping_rounded,
+                  label: l.nyxStatPing,
+                  value: ping,
+                ),
               ),
-            ),
-          ],
-        ),
+            ],
+          ),
       ],
     );
   }

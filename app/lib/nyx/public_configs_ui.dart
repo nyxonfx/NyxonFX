@@ -11,6 +11,7 @@ import 'config_badges.dart';
 import 'compat_test_ui.dart';
 import 'config_share.dart';
 import 'nyx_accordion.dart';
+import 'nyx_layout_home.dart';
 import 'nyx_liquid_orb.dart';
 import 'nyx_platform.dart';
 import 'nyx_saver.dart';
@@ -467,67 +468,114 @@ class PublicHome extends StatelessWidget {
             : chosen == null
             ? null
             : displayConfigName(l, chosen);
+        final designed = layoutHome(NyxScope.of(context).look);
+        final statusText = connected
+            ? l.nyxPublicConnected
+            : busy
+            ? l.nyxConnecting
+            : chosen == null
+            ? l.nyxNoConfigYet
+            : l.nyxNotConnected;
+        final failure = !connected && !busy && st.error.isNotEmpty
+            ? Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  st.error == 'vpn_denied'
+                      ? l.nyxPublicVpnDenied
+                      : l.nyxPublicStartFailed(st.error),
+                  textAlign: TextAlign.center,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(color: NyxColors.bad, fontSize: 12.5),
+                ),
+              )
+            : null;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 6),
-            NyxStage(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _StatusLine(
-                    connected: connected,
-                    text: connected
-                        ? l.nyxPublicConnected
-                        : busy
-                        ? l.nyxConnecting
-                        : chosen == null
-                        ? l.nyxNoConfigYet
-                        : l.nyxNotConnected,
-                    ping: connected && st.delayMs > 0
-                        ? l.nyxMs(st.delayMs)
-                        : !connected && (chosen?.pingMs ?? -1) > 0
-                        ? l.nyxMs(chosen!.pingMs!)
-                        : null,
-                    pingMs: connected ? st.delayMs : chosen?.pingMs,
-                  ),
-                  const SizedBox(height: 10),
-                  Center(
-                    // Liquid Metal Orb (nyx_liquid_orb.dart).
-                    child: NyxLiquidOrb(
-                      on: connected,
-                      busy: busy,
-                      size: 136,
-                      semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
-                      onTap: () => _tap(context),
+            if (designed)
+              NyxLayoutHero(
+                on: connected,
+                busy: busy,
+                onTap: () => _tap(context),
+                semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
+                status: statusText,
+                since: engine.connectedSince,
+                place: st.country.isNotEmpty ? st.country : null,
+                downRate: engine.downRate,
+                upRate: engine.upRate,
+                pingMs: connected ? st.delayMs : chosen?.pingMs,
+                footer: failure,
+                onLocations: onOpenConfigs,
+                locations: [
+                  for (final c in [
+                    ?chosen,
+                    ...configs.where((c) => c.id != chosen?.id).take(7),
+                  ])
+                    _locationCard(context, l, c, st, connected),
+                ],
+              )
+            else
+              NyxStage(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _StatusLine(
+                      connected: connected,
+                      text: connected
+                          ? l.nyxPublicConnected
+                          : busy
+                          ? l.nyxConnecting
+                          : chosen == null
+                          ? l.nyxNoConfigYet
+                          : l.nyxNotConnected,
+                      ping: connected && st.delayMs > 0
+                          ? l.nyxMs(st.delayMs)
+                          : !connected && (chosen?.pingMs ?? -1) > 0
+                          ? l.nyxMs(chosen!.pingMs!)
+                          : null,
+                      pingMs: connected ? st.delayMs : chosen?.pingMs,
                     ),
-                  ),
-                  if (line != null && line.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    NyxLocationLine(
-                      text: ltr(line),
-                      color: connected ? null : NyxColors.muted,
-                    ),
-                  ],
-                  if (!connected && !busy && st.error.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text(
-                        st.error == 'vpn_denied'
-                            ? l.nyxPublicVpnDenied
-                            : l.nyxPublicStartFailed(st.error),
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: NyxColors.bad,
-                          fontSize: 12.5,
-                        ),
+                    const SizedBox(height: 10),
+                    Center(
+                      // Liquid Metal Orb (nyx_liquid_orb.dart).
+                      child: NyxLiquidOrb(
+                        on: connected,
+                        busy: busy,
+                        size: 136,
+                        semanticLabel: connected
+                            ? l.nyxDisconnect
+                            : l.nyxConnect,
+                        onTap: () => _tap(context),
                       ),
                     ),
-                ],
+                    if (line != null && line.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      NyxLocationLine(
+                        text: ltr(line),
+                        color: connected ? null : NyxColors.muted,
+                      ),
+                    ],
+                    if (!connected && !busy && st.error.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          st.error == 'vpn_denied'
+                              ? l.nyxPublicVpnDenied
+                              : l.nyxPublicStartFailed(st.error),
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: NyxColors.bad,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
-            ),
             // Data Saver's usage: domestic vs international (Android).
             if (engine.available) const DataSaverCard(),
             // Which services open through which config (compat_test.dart).
@@ -571,7 +619,7 @@ class PublicHome extends StatelessWidget {
                   ],
                 ),
               ),
-            for (final c in shown)
+            for (final c in designed ? const <PublicConfig>[] : shown)
               ConfigTile(
                 config: c,
                 vip: c.id == vipId,
@@ -580,7 +628,8 @@ class PublicHome extends StatelessWidget {
                 onTap: () => _choose(context, c),
                 onPing: () => store.ping(c),
               ),
-            if (store.configs.length > shown.length)
+            if (store.configs.length > shown.length ||
+                designed && store.configs.isNotEmpty)
               Center(
                 child: TextButton(
                   onPressed: onOpenConfigs,
@@ -629,6 +678,34 @@ class PublicHome extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  /// A config as a card of the hero's location row (designed layouts).
+  NyxLocationCardData _locationCard(
+    BuildContext context,
+    AppLocalizations l,
+    PublicConfig c,
+    PublicStatus st,
+    bool connected,
+  ) {
+    final country = configCountry(c.name, c.host);
+    final proto = (c.params['security'] ?? '') == 'reality'
+        ? 'Reality'
+        : c.protocol.label;
+    final ms = connected && c.uri == st.uri && st.delayMs > 0
+        ? st.delayMs
+        : c.pingMs;
+    return NyxLocationCardData(
+      title: country != null ? countryName(l, country) : proto,
+      subtitle: [
+        if (country != null) proto,
+        if (ms != null && ms > 0) l.nyxMs(ms),
+      ].join(' · '),
+      country: country,
+      icon: Icons.dns_rounded,
+      active: connected ? c.uri == st.uri : c.id == store.selectedId,
+      onTap: () => _choose(context, c),
     );
   }
 

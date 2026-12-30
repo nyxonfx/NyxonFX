@@ -11,6 +11,7 @@ import 'email_request_ui.dart';
 import 'nyx_warp_portal.dart';
 import 'nyx_saver.dart';
 import 'nyx_signup_guide.dart';
+import 'nyx_layout_home.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
@@ -114,87 +115,135 @@ class _ProtonHomeState extends State<ProtonHome> {
         final chosen = _chosen;
         final files = _files;
         const purple = NyxModeColors.proton;
+        final designed = layoutHome(NyxScope.of(context).look);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             const SizedBox(height: 6),
-            NyxStage(
-              glow: connected ? null : purple,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    connected
-                        ? l.nyxPublicConnected
-                        : busy
-                        ? l.nyxConnecting
-                        : chosen == null
-                        ? l.nyxWgNoFile
-                        : l.nyxNotConnected,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 25,
-                      fontWeight: FontWeight.w700,
-                      color: NyxColors.text,
-                      shadows: [
-                        Shadow(
-                          color: (connected ? NyxColors.good : purple)
-                              .withValues(alpha: 0.8),
-                          blurRadius: 16,
+            if (designed)
+              NyxLayoutHero(
+                on: connected,
+                busy: busy,
+                onTap: () => _tap(context),
+                semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
+                status: connected
+                    ? l.nyxPublicConnected
+                    : busy
+                    ? l.nyxConnecting
+                    : chosen == null
+                    ? l.nyxWgNoFile
+                    : l.nyxNotConnected,
+                since: connected ? engine.connectedSince : null,
+                place: st.country.isNotEmpty ? st.country : null,
+                downRate: connected ? engine.downRate : null,
+                upRate: connected ? engine.upRate : null,
+                pingMs: connected ? st.delayMs : null,
+                footer: mine && !connected && !busy && st.error.isNotEmpty
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          l.nyxPublicStartFailed(st.error),
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: NyxColors.bad),
                         ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Center(
-                    child: NyxWarpPortal(
-                      on: connected,
-                      busy: busy,
-                      size: 200,
-                      accent: purple,
-                      glow: NyxModeColors.protonLavender,
-                      semanticLabel: connected ? l.nyxDisconnect : l.nyxConnect,
-                      onTap: () => _tap(context),
-                    ),
-                  ),
-                  if (chosen != null) ...[
-                    const SizedBox(height: 6),
-                    NyxLocationLine(
-                      text: ltr(
-                        [
-                          chosen.name,
-                          if (connected && st.delayMs > 0) l.nyxMs(st.delayMs),
-                        ].join('  ·  '),
+                      )
+                    : _supported == false
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          l.nyxWgNotInBuild,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: NyxColors.muted,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      )
+                    : null,
+              )
+            else
+              NyxStage(
+                glow: connected ? null : purple,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      connected
+                          ? l.nyxPublicConnected
+                          : busy
+                          ? l.nyxConnecting
+                          : chosen == null
+                          ? l.nyxWgNoFile
+                          : l.nyxNotConnected,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w700,
+                        color: NyxColors.text,
+                        shadows: [
+                          Shadow(
+                            color: (connected ? NyxColors.good : purple)
+                                .withValues(alpha: 0.8),
+                            blurRadius: 16,
+                          ),
+                        ],
                       ),
-                      color: connected ? NyxColors.good : NyxColors.muted,
                     ),
+                    const SizedBox(height: 10),
+                    Center(
+                      child: NyxWarpPortal(
+                        on: connected,
+                        busy: busy,
+                        size: 200,
+                        accent: purple,
+                        glow: NyxModeColors.protonLavender,
+                        semanticLabel: connected
+                            ? l.nyxDisconnect
+                            : l.nyxConnect,
+                        onTap: () => _tap(context),
+                      ),
+                    ),
+                    if (chosen != null) ...[
+                      const SizedBox(height: 6),
+                      NyxLocationLine(
+                        text: ltr(
+                          [
+                            chosen.name,
+                            if (connected && st.delayMs > 0)
+                              l.nyxMs(st.delayMs),
+                          ].join('  ·  '),
+                        ),
+                        color: connected ? NyxColors.good : NyxColors.muted,
+                      ),
+                    ],
+                    if (mine && !connected && !busy && st.error.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          l.nyxPublicStartFailed(st.error),
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: NyxColors.bad),
+                        ),
+                      ),
+                    if (_supported == false)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Text(
+                          l.nyxWgNotInBuild,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: NyxColors.muted,
+                            fontSize: 12.5,
+                          ),
+                        ),
+                      ),
                   ],
-                  if (mine && !connected && !busy && st.error.isNotEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text(
-                        l.nyxPublicStartFailed(st.error),
-                        textAlign: TextAlign.center,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: NyxColors.bad),
-                      ),
-                    ),
-                  if (_supported == false)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 6),
-                      child: Text(
-                        l.nyxWgNotInBuild,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: NyxColors.muted,
-                          fontSize: 12.5,
-                        ),
-                      ),
-                    ),
-                ],
+                ),
               ),
-            ),
             const SizedBox(height: 12),
             for (final p in files)
               Padding(

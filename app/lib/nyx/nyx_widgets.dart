@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../ui/widgets.dart' show OwnTopBar;
 import 'nyx_backdrops.dart';
+import 'nyx_layout.dart';
+import 'nyx_layout_art.dart';
+import 'nyx_layout_widgets.dart';
 import 'nyx_look.dart';
 import 'nyx_marks.dart';
 import 'nyx_theme.dart';
@@ -59,15 +62,26 @@ class _NyxBackgroundState extends State<NyxBackground>
           child: AnimatedBuilder(
             animation: _drift,
             builder: (context, _) => CustomPaint(
-              painter: NyxSkyPainter(
-                backdrop: style.backdrop,
-                accent: accent,
-                partner: style.partner,
-                amoled: amoled,
-                t: _drift.value,
-                baseTop: style.baseTop,
-                baseBottom: style.baseBottom,
-              ),
+              painter: !style.layout.isClassic
+                  ? NyxLayoutSkyPainter(
+                      layout: style.layout,
+                      accent: style.accent,
+                      partner: style.partner,
+                      tertiary: style.third,
+                      baseTop: style.baseTop,
+                      baseBottom: style.baseBottom,
+                      amoled: amoled,
+                      t: _drift.value,
+                    )
+                  : NyxSkyPainter(
+                      backdrop: style.backdrop,
+                      accent: accent,
+                      partner: style.partner,
+                      amoled: amoled,
+                      t: _drift.value,
+                      baseTop: style.baseTop,
+                      baseBottom: style.baseBottom,
+                    ),
             ),
           ),
         ),
@@ -136,6 +150,23 @@ class NyxGlass extends StatelessWidget {
     final opacity = look.glassOpacity;
     final glow = this.glow * style.glow;
     final amoled = look.amoled;
+    if (!style.layout.isClassic) {
+      final card = layoutGlass(
+        look: look,
+        spec: style,
+        neon: neon,
+        child: child,
+        padding: padding,
+        radius: radius * style.radiusScale,
+        selected: selected,
+        solid: solid,
+        tinted: color != null && this.glow > 0.3,
+        glow: this.glow,
+        onTap: onTap,
+      );
+      if (onTap == null) return card;
+      return NyxPressDepth(strength: 0.6, child: card);
+    }
     Widget body = Padding(padding: padding, child: child);
     if (lean != 0) {
       // The card leans; its content does not.
@@ -504,7 +535,93 @@ class NyxHeader extends StatelessWidget {
   final Widget? leading;
 
   @override
-  Widget build(BuildContext context) => NyxGlass(
+  Widget build(BuildContext context) {
+    final spec = NyxScope.of(context).look.spec;
+    if (!spec.layout.isClassic) return _layoutHeader(context, spec);
+    return _classic(context);
+  }
+
+  /// A designed layout's top bar: no card, the mark and name in the
+  /// middle (or the title at the start), as on the boards.
+  Widget _layoutHeader(BuildContext context, NyxSpec spec) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final layout = spec.layout;
+    if (title != null) {
+      return SizedBox(
+        height: 52,
+        child: Row(
+          children: [
+            ?leading,
+            if (leading == null) const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                title!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: layout == NyxLayout.amoledPulse ? 19 : 24,
+                  fontWeight: layout == NyxLayout.dynamicAurora
+                      ? FontWeight.w800
+                      : FontWeight.w700,
+                  letterSpacing: rtl ? 0 : -0.3,
+                  fontFamily: rtl ? null : layout.displayFont,
+                  fontFamilyFallback: layoutFallback,
+                  color: NyxColors.text,
+                ),
+              ),
+            ),
+            ?trailing,
+          ],
+        ),
+      );
+    }
+    return SizedBox(
+      height: 52,
+      child: Row(
+        children: [
+          SizedBox(width: 48, child: leading),
+          const Spacer(),
+          const NyxNMark(size: 26),
+          const SizedBox(width: 8),
+          Text(
+            'NyxonFX',
+            textDirection: TextDirection.ltr,
+            style: TextStyle(
+              fontSize: 16.5,
+              fontWeight: FontWeight.w700,
+              fontFamily: layout.displayFont ?? 'Inter',
+              color: NyxColors.text,
+            ),
+          ),
+          if (layout == NyxLayout.amoledPulse) ...[
+            const SizedBox(width: 6),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(4),
+                border: Border.all(color: spec.partner.withValues(alpha: 0.7)),
+              ),
+              child: Text(
+                'HUD',
+                style: TextStyle(
+                  fontFamily: 'JetBrainsMono',
+                  fontSize: 9,
+                  color: spec.partner,
+                ),
+              ),
+            ),
+          ],
+          const Spacer(),
+          ConstrainedBox(
+            constraints: const BoxConstraints(minWidth: 48),
+            child: trailing ?? const SizedBox.shrink(),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _classic(BuildContext context) => NyxGlass(
     skew: -0.04,
     tilt: false,
     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -571,6 +688,16 @@ class NyxSegmented extends StatelessWidget {
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
     final accent = scope.accent;
+    final spec = scope.look.spec;
+    if (!spec.layout.isClassic) {
+      return LayoutSegmented(
+        spec: spec,
+        index: index,
+        items: items,
+        onChanged: onChanged,
+        icons: icons,
+      );
+    }
     // 3D Neon: tall leaning tiles, the icon over the name; the flat styles:
     // a compact pill each.
     final tall = scope.look.is3d;
@@ -1008,6 +1135,19 @@ class NyxButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final neon = color ?? NyxScope.of(context).accent;
+    final spec = NyxScope.of(context).look.spec;
+    if (!spec.layout.isClassic) {
+      return LayoutButton(
+        spec: spec,
+        label: label,
+        onPressed: onPressed,
+        filled: filled,
+        // AMOLED Pulse lights its buttons in the magenta partner.
+        neon: color ??
+            (spec.layout == NyxLayout.amoledPulse ? spec.partner : neon),
+        icon: icon,
+      );
+    }
     final fg = filled ? onAccent(neon) : NyxColors.text;
     return Opacity(
       opacity: onPressed == null ? 0.5 : 1,
@@ -1059,7 +1199,45 @@ class NyxGroup extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => Padding(
+  Widget build(BuildContext context) {
+    final spec = NyxScope.of(context).look.spec;
+    if (spec.layout.isClassic) return _classic(context);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final pulse = spec.layout == NyxLayout.amoledPulse;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 8, bottom: 8),
+            child: Text(
+              pulse && !rtl ? '// ${title.toUpperCase()}' : title,
+              style: TextStyle(
+                fontSize: pulse ? 11 : 14,
+                fontWeight: FontWeight.w700,
+                letterSpacing: pulse && !rtl ? 1.2 : 0,
+                fontFamily: rtl
+                    ? null
+                    : (pulse ? 'JetBrainsMono' : spec.layout.displayFont),
+                fontFamilyFallback: layoutFallback,
+                color: pulse ? spec.partner : NyxColors.muted,
+              ),
+            ),
+          ),
+          NyxGlass(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _classic(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 16),
     child: NyxGlass(
       skew: -0.03,
@@ -1110,10 +1288,13 @@ class NyxRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = NyxScope.of(context).accent;
+    final spec = NyxScope.of(context).look.spec;
     return ListTile(
       dense: true,
       visualDensity: VisualDensity.compact,
-      leading: Icon(icon, color: accent),
+      leading: spec.layout.isClassic
+          ? Icon(icon, color: accent)
+          : layoutRowIcon(spec, icon, accent),
       title: Text(
         title,
         style: TextStyle(fontSize: 15.5, color: NyxColors.text),

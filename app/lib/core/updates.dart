@@ -180,6 +180,11 @@ abstract final class Updates {
   /// fails ([retryAfter]); the notice says so once it is ready.
   static String? _userAsked;
 
+  /// The VPN's own local proxy for GitHub requests while it runs
+  /// ([updateProxy]): Android's in-app update tries it when a direct
+  /// download fails.
+  static String? get proxy => updateProxy(_core?.status);
+
   /// Whether the user asked for [version] with Update in this run.
   static bool userAsked(String version) => _userAsked == version;
 

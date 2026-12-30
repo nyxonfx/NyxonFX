@@ -19,12 +19,49 @@ bool newerVersion(String a, String b) {
 
 /// A named file in the signed checksum list, downloaded from any HTTPS host.
 class ReleaseDownload {
-  const ReleaseDownload(this.file, this.url);
+  const ReleaseDownload(this.file, this.url, {this.size, this.sha256 = ''});
 
   final String file;
   final String url;
 
-  Map<String, Object?> toJson() => {'file': file, 'url': url};
+  /// The file's size in bytes, when the manifest gives it (`size`).
+  final int? size;
+
+  /// The file's SHA-256 in lowercase hex, when the manifest gives it
+  /// (`sha256`); '' otherwise (the checksum list still names it).
+  final String sha256;
+
+  Map<String, Object?> toJson() => {
+    'file': file,
+    'url': url,
+    'size': ?size,
+    if (sha256.isNotEmpty) 'sha256': sha256,
+  };
+}
+
+/// A manifest's file size: a positive whole number of bytes, else null.
+int? _fileSize(Object? value) => value is int && value > 0 ? value : null;
+
+/// A manifest's SHA-256: 64 hex digits, lowercased; '' otherwise.
+String _sha256(Object? value) =>
+    value is String && RegExp(r'^[0-9a-fA-F]{64}$').hasMatch(value)
+    ? value.toLowerCase()
+    : '';
+
+/// A manifest's release notes (`notes`, or `changelog`): trimmed, at most
+/// 4000 characters; '' without them.
+String releaseNotes(Map<String, Object?> record) {
+  final value = record['notes'] ?? record['changelog'];
+  final text = value is String
+      ? value
+      : value is List
+      ? [
+          for (final line in value)
+            if (line is String) '• $line',
+        ].join('\n')
+      : '';
+  final trimmed = text.trim();
+  return trimmed.length > 4000 ? '${trimmed.substring(0, 4000)}…' : trimmed;
 }
 
 /// An update offered to one platform. Empty downloads identify a legacy
@@ -38,6 +75,7 @@ class Release {
     this.signatureUrl = '',
     this.downloads = const {},
     this.mirrors,
+    this.notes = '',
   });
 
   final String version;
@@ -51,6 +89,9 @@ class Release {
   /// GitHub URL when GitHub cannot be reached; null leaves the core's own.
   final List<String>? mirrors;
 
+  /// What is new in it, as the manifest says (`notes`); '' without them.
+  final String notes;
+
   /// This release with the manifest's [mirrors].
   Release withMirrors(List<String>? mirrors) => Release(
     version,
@@ -60,6 +101,7 @@ class Release {
     signatureUrl: signatureUrl,
     downloads: downloads,
     mirrors: mirrors,
+    notes: notes,
   );
 
   Map<String, Object?> toJson() => {
@@ -72,6 +114,7 @@ class Release {
       'downloads': {for (final e in downloads.entries) e.key: e.value.toJson()},
     },
     'mirrors': ?mirrors,
+    if (notes.isNotEmpty) 'notes': notes,
   };
 
   /// The desktop updater always unpacks an archive, including installed
@@ -97,7 +140,8 @@ class Release {
       throw const FormatException('No update archive for this system');
     }
     return {
-      ...asset.toJson(),
+      'file': asset.file,
+      'url': asset.url,
       'checksums_url': checksumsUrl,
       'signature_url': signatureUrl,
       'mirrors': ?mirrors,
@@ -169,9 +213,7 @@ String? appImageOf(Map<String, String> env, String exe) {
   final image = env['APPIMAGE'], mount = env['APPDIR'];
   if (image == null || mount == null) return null;
   if (!image.startsWith('/') || !mount.startsWith('/')) return null;
-  return exe.startsWith(mount.endsWith('/') ? mount : '$mount/')
-      ? image
-      : null;
+  return exe.startsWith(mount.endsWith('/') ? mount : '$mount/') ? image : null;
 }
 
 bool validUpdateVersion(Object? value) =>
@@ -241,7 +283,13 @@ Release? _manifestRelease(Object? value, Map<String, Object?>? releases) {
       record['base_url'],
     );
     if (url == null) return null;
-    downloads[entry.key] = {'file': asset['file'], 'url': url};
+    downloads[entry.key] = {
+      'file': asset['file'],
+      'url': url,
+      'size': ?_fileSize(asset['size']),
+      if (_sha256(asset['sha256']).isNotEmpty)
+        'sha256': _sha256(asset['sha256']),
+    };
   }
   return releaseFromJson({
     'version': record['version'],
@@ -258,6 +306,7 @@ Release? _manifestRelease(Object? value, Map<String, Object?>? releases) {
       record['base_url'],
     ),
     'downloads': downloads,
+    'notes': releaseNotes(record),
   });
 }
 
@@ -291,6 +340,8 @@ Release? releaseFromJson(Object? value) {
       downloads[entry.key] = ReleaseDownload(
         file! as String,
         asset['url']! as String,
+        size: _fileSize(asset['size']),
+        sha256: _sha256(asset['sha256']),
       );
     }
   }
@@ -302,6 +353,7 @@ Release? releaseFromJson(Object? value) {
     signatureUrl: downloads.isEmpty ? '' : value['signature_url']! as String,
     downloads: Map.unmodifiable(downloads),
     mirrors: downloadMirrors(value['mirrors']),
+    notes: releaseNotes(value),
   );
 }
 

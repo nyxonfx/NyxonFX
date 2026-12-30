@@ -108,6 +108,7 @@ class MainActivity : FlutterActivity() {
         nyx = NyxBridge(this, flutterEngine.dartExecutor.binaryMessenger)
         PublicVpnService.bind(this, flutterEngine.dartExecutor.binaryMessenger) // NyxonFX: channel nyx/tunnel
         NyxSaver.bind(this, flutterEngine.dartExecutor.binaryMessenger) // NyxonFX: channel nyx/saver
+        NyxUpdater.bind(this, flutterEngine.dartExecutor.binaryMessenger) // NyxonFX: channel nyx/updater
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app/android")
         androidChannel = channel
         channel.setMethodCallHandler { call, result ->

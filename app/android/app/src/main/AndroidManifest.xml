@@ -7,6 +7,9 @@
     <!-- NyxonFX's first-run screen asks to run in the background (the
          system's battery optimization prompt), which a VPN needs. -->
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- NyxonFX's in-app update (NyxUpdater.kt): the downloaded APK opens in
+         Android's package installer, which asks the user to confirm. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- The apps a user can route: also the system's, which have no icon
          (Google Play services, the download manager). The app is not on
          Google Play, whose rules limit this permission. -->
@@ -292,6 +295,17 @@
         <receiver
             android:name=".ConnectWidget$Toggle"
             android:exported="false" />
+        <!-- NyxonFX: the downloaded update's content:// URI for the package
+             installer (NyxUpdater.kt); only the cache's updates folder. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.updates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/nyx_update_paths" />
+        </provider>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

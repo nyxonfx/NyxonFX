@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NyxonFX's in-app update: the APK the app downloaded (NyxUpdater.kt
+     updatesDir), shared with the package installer and nothing else. -->
+<paths>
+    <cache-path name="updates" path="updates/" />
+</paths>

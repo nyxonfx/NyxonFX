@@ -116,4 +116,8 @@ dependencies {
     // ProxyController: the browser sign-in's WebView uses the core's
     // sign-in proxy. The version webview_flutter_android itself uses.
     implementation("androidx.webkit:webkit:1.15.0")
+    // NyxonFX's in-app update: FileProvider hands the downloaded APK to the
+    // package installer (NyxUpdater.kt). Already on the classpath through
+    // webkit and the Flutter embedding; named here because the app uses it.
+    implementation("androidx.core:core:1.13.1")
 }

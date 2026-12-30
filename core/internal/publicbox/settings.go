@@ -41,6 +41,9 @@ type Settings struct {
 	Country string `json:"country"`
 	// Sources: subscription URLs; empty for the built-in list.
 	Sources []string `json:"sources,omitempty"`
+	// Stealth splits the running config's TLS handshake (stealth.go);
+	// NyxonFX Advanced features, off by default.
+	Stealth bool `json:"stealth,omitempty"`
 }
 
 // DefaultSettings are the engine's own.

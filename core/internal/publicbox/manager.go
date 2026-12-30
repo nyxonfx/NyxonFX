@@ -158,11 +158,16 @@ func firstN[T any](l []T, n int) []T {
 func (m *Manager) start(link *Link, auto bool) error {
 	m.mu.Lock()
 	r, err := m.ensureRunner()
+	stealth := m.settings.Stealth
 	m.mu.Unlock()
 	if err != nil {
 		return err
 	}
-	if err := r.Start(link); err != nil {
+	run := link
+	if stealth { // NyxonFX Stealth mode (stealth.go)
+		run = stealthLink(link)
+	}
+	if err := r.Start(run); err != nil {
 		m.mu.Lock()
 		m.lastError = err.Error()
 		m.mu.Unlock()
@@ -181,7 +186,7 @@ func (m *Manager) start(link *Link, auto bool) error {
 		go m.loop(ctx)
 	}
 	m.mu.Unlock()
-	go m.learnCountry(link)
+	go m.learnCountry(run)
 	return nil
 }
 

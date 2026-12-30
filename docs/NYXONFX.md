@@ -63,18 +63,47 @@ NyxonFX is an unofficial fork of [Arman VPN](https://github.com/armanlife/arman-
 
 ## App icons
 
-Eight 3D "NFX" tiles, made by `app/tool/nyx/nyx_icons_3d.py`: Cyber Cyan,
-Midnight Teal, Neon Violet, Toxic Green, Hot Magenta, Solar Gold, Ice Blue
-and Obsidian Black. Each is an Android adaptive icon
-(`mipmap-anydpi-v26/ic_launcher_<name>.xml`, foreground + background) with
-legacy `.webp` mipmaps, and an `activity-alias` in `AndroidManifest.xml`
-(`IconCyan` ... `IconObsidian`; `NyxBridge.ALIASES`). The picker
-(Settings › Appearance › App icon) shows `assets/nyx/icon_<name>.webp`.
-**Auto** follows the theme: Midnight Teal's palette gets the teal icon,
-otherwise the preset nearest to the accent; a chosen icon stays until
-changed (`app_icon` in `nyx-prefs.json`). Switching enables one alias and
-disables the others; some launchers take a few seconds, or move the icon.
+The main icon is the **NX shield** (`IconNX`, the manifest's default and
+the application icon `ic_launcher`/`ic_launcher_round`); alternates are
+**NX Hexagon**, **NX Neon**, **NX Halo** and **NX Silver** (`IconHex`,
+`IconNeon`, `IconHalo`, `IconSilver`), made by
+`app/tool/nyx/nyx_launcher_icons.py` from the artwork in
+`app/tool/nyx/icon_sources/`. The script fits each picture's background as a
+smooth surface and un-blends every pixel from it (the neon glow keeps a soft
+alpha), then writes per icon: the adaptive foreground (emblem in the 66 dp
+safe zone), `drawable/nyx_icon_bg_<name>.xml` (radial gradient of the
+artwork's own dark colours), `drawable-nodpi/ic_launcher_<name>_monochrome.png`
+(themed icons, Android 13+), `mipmap-anydpi-v26/ic_launcher_<name>[_round].xml`,
+legacy square and round `.webp` mipmaps and the picker's
+`assets/nyx/icon_<name>.webp`. For the shield it also writes the Play
+store icon (`android/app/src/main/ic_launcher-playstore.png`), the Windows
+`.ico` and the Linux `app_icon.png`. `--preview DIR` writes the emblem on
+transparency and an adaptive-shape sheet per icon.
+
+The picker (Settings › Appearance › App icon) shows the five, then the
+teal, gold and violet 3D tiles (`tool/nyx/nyx_icons_3d.py`) that **Auto**
+uses: Teal → teal, Gold and Fire Gold → gold, Violet and Light → violet,
+Dark → the shield, Custom → the nearest of the three. Cyber Cyan, Toxic
+Green, Hot Magenta, Ice Blue and Obsidian left the picker; their aliases
+stay in the manifest and `NyxBridge.ALIASES` so a phone with one enabled
+keeps a launcher entry, and `migrateAppIcon()` moves a saved choice of one
+to the shield at the next start. Switching enables one alias and disables
+the others; some launchers take a few seconds, or move the icon.
 `res/raw/nyx_keep.xml` keeps every `ic_launcher*` from resource shrinking.
+
+## Themes
+
+Six presets (`NyxStyle`: nxTeal, nxGold, nxViolet, nxLight, nxDark,
+nxFireGold) and `custom`. A theme is a `NyxSpec` (base, card and accent
+colours, light or dark, radius, glow); `NyxLook.spec` returns the preset's
+or builds the custom one (`customSpec`: accent `custom_accent`, `custom_light`,
+`custom_shade` depth, `glass_opacity`, `custom_radius`, `custom_glow`).
+The custom accent is nudged to stand 3:1 against its cards
+(`readableAccent`); button labels use `onAccent` (WCAG). `NyxColors.text`
+and `.muted` follow a light theme (`NyxColors.useLight`, set in `app.dart`,
+which rebuilds every page once when it flips). `text_scale` (85–130 %)
+applies to every theme. The colour picker (`nyx_palette.dart`) is ported
+from FlClashX (GPL-3.0). Tests: `test/themes_test.dart`.
 
 ## Remote config (`remote/config.json`)
 
@@ -263,13 +292,18 @@ closed or proprietary, and the license and credits stay.
 ## State and how to resume (2026-12-30)
 
 Everything below is on `nyxonfx-update-2` (1.0.25+286; PR #4 merged into
-`main` before it). Update 2 adds, on top of `main`: three NX themes, Smart
+`main` before it). Update 2 adds, on top of `main`: six NX themes and a
+custom theme, the NX shield icon and four alternates, Smart
 Activate, per-config service test, usage, QR share, the home-screen widget,
 Proton VPN back as a mode, the sign-up fallback, automatic email creation
 and the compatibility test. Nothing of it is released or merged yet.
 
 ### Done
 
+- **Icons and themes** (2026-12-30): the NX shield is the main launcher
+  icon; NX Hexagon, Neon, Halo and Silver join the picker (see App icons).
+  NX Light, NX Dark and NX Fire Gold join the three NX themes, plus Custom
+  with a live preview and text size (see Themes).
 - **v3 redesign**: beveled 3D cards, accordion settings, refreshed homes.
 - **Mode hub** (`app/lib/nyx/nyx_mode_hub.dart`): one 3D card on the home
   with Public configs, Firefox 50GB and Proton VPN tiles; each opens its own
@@ -378,6 +412,11 @@ and the compatibility test. Nothing of it is released or merged yet.
 - The email-request relay end to end (needs the worker deployed, its
   secrets and webhook set, and `emailRequestUrl` on `main`).
 - The holo cube's frame cost on low-end phones.
+- The new launcher icons on real launchers (Pixel, Samsung One UI, MIUI),
+  themed icons on Android 13+, and the move off a retired icon.
+- NX Light and light custom themes on the home screens (portal, orb,
+  mode hub were drawn for dark themes; they sit on the light page as dark
+  objects): checked in widget renders of the Themes and App icon pages only.
 
 ### Resume
 

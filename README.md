@@ -66,8 +66,11 @@ The quickest config in your list wears the VIP badge, so the best choice is one 
 <tr>
 <td valign="top">
 
-### 🎨 3 NX themes
-**NX Teal** (charcoal matte, electric teal; the default), **NX Gold** (graphite, warm gold) and **NX Violet** (near black, violet and magenta): matte 3D cards, soft shadows, light on the phone, with **Full effects** for live glass. The NFX launcher icon follows your theme.
+### 🎨 6 NX themes + your own
+**NX Teal** (charcoal matte, electric teal; the default), **NX Gold** (graphite, warm gold), **NX Violet** (near black, violet and magenta), **NX Light** (off-white, dark text, deep violet), **NX Dark** (true black for OLED, ice blue) and **NX Fire Gold** (black, fiery gold, ember glow): matte 3D cards, soft shadows, light on the phone, with **Full effects** for live glass. **Custom**: pick any accent (swatches or a full color picker), light or dark, background depth, card opacity, corners and glow, with a live preview; text size for every theme. Contrast is checked (WCAG AA).
+
+### 🛡️ App icons
+The **NX shield** is the main icon; **NX Hexagon**, **NX Neon**, **NX Halo** and **NX Silver** are alternates (Settings › Appearance › App icon), each an adaptive icon with a themed (monochrome) layer for Android 13+. **Auto** follows the theme.
 
 </td>
 <td valign="top">
@@ -122,7 +125,7 @@ A neon-grid, glitching NFX intro, on a pure black launch screen. Full Persian (r
 | **Subscriptions** | Auto-update every N minutes |
 | **Tools** | Clean IP scanner, battery optimization exemption, Quick Settings tile, Samsung Edge panel guide |
 | **Data** | Import / export configs, back up and restore settings and configs, Firefox account backup, logs, clear cache |
-| **Look** | Three NX themes (Teal, Gold, Violet), Full effects, app icon, language |
+| **Look** | Six NX themes (Teal, Gold, Violet, Light, Dark, Fire Gold) and Custom, text size, Full effects, app icon, language |
 
 </details>
 
@@ -255,6 +258,7 @@ Found a bug? [Open an issue](https://github.com/nyxonfx/NyxonFX/issues/new/choos
 
 - Created & designed by **Ramin**.
 - Based on **[Arman VPN](https://github.com/armanlife/arman-vpn-client)** (armanlife/arman-vpn-client), GPL-3.0: the Go core, the Firefox account engine, WARP and the Android VPN service are the work of armanlife and its contributors.
+- Theme settings: the color picker (grid, spectrum, sliders) and swatches of Themes › Custom, and the text-size idea, are ported from **[FlClashX](https://github.com/flclashx/FlClashX)** (GPL-3.0, a fork of FlClash by chen08209): `app/lib/nyx/nyx_palette.dart`.
 - Fonts: Inter, Orbitron and Vazirmatn (SIL OFL). Flags: flag-icons (MIT).
 
 ## 📄 License

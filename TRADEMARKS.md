@@ -11,6 +11,11 @@ copy or a modified version must keep the license and the credits (NyxonFX,
 and Arman VPN by armanlife), and must publish the complete corresponding
 source under the same license.
 
+Third-party GPL-3.0 code in NyxonFX keeps its own credit: the color picker
+and swatches of Themes › Custom (`app/lib/nyx/nyx_palette.dart`) are ported
+from [FlClashX](https://github.com/flclashx/FlClashX), a fork of FlClash by
+chen08209.
+
 ## The brand: not licensed
 
 The following are **not** covered by the GPL and are **not** licensed to

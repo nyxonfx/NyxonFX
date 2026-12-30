@@ -1143,7 +1143,8 @@ class NyxButton extends StatelessWidget {
         onPressed: onPressed,
         filled: filled,
         // AMOLED Pulse lights its buttons in the magenta partner.
-        neon: color ??
+        neon:
+            color ??
             (spec.layout == NyxLayout.amoledPulse ? spec.partner : neon),
         icon: icon,
       );

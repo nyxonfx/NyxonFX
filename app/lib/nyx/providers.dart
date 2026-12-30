@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -13,6 +14,7 @@ import 'nyx_signup_guide.dart';
 import 'nyx_widgets.dart';
 import 'public_configs.dart';
 import 'public_configs_ui.dart';
+import 'signup_route.dart';
 import 'tunnel_profiles.dart';
 
 /// How far NyxonFX goes with a free VPN source today.
@@ -113,11 +115,15 @@ String stageLabel(AppLocalizations l, ProviderStage s) => switch (s) {
 
 /// A web page in the in-app browser (Android, macOS); elsewhere the
 /// system's browser. The user fills the site's own forms themselves.
+/// [links] are the service's other official addresses, offered when the
+/// page does not load.
 Future<void> openInAppBrowser(
   BuildContext context,
   String title,
   String url, {
   SignupGuide? guide,
+  List<SignupLink> links = const [],
+  Color? color,
 }) async {
   if (!(Platform.isAndroid || Platform.isMacOS)) {
     await openLink(context, url);
@@ -125,19 +131,33 @@ Future<void> openInAppBrowser(
   }
   await Navigator.of(context, rootNavigator: true).push<void>(
     MaterialPageRoute(
-      builder: (_) => _WebPage(title: title, url: url, guide: guide),
+      builder: (_) => _WebPage(
+        title: title,
+        url: url,
+        guide: guide,
+        links: links,
+        color: color,
+      ),
     ),
   );
 }
 
 class _WebPage extends StatefulWidget {
-  const _WebPage({required this.title, required this.url, this.guide});
+  const _WebPage({
+    required this.title,
+    required this.url,
+    this.guide,
+    this.links = const [],
+    this.color,
+  });
 
   final String title;
   final String url;
 
   /// The sign-up guide its app bar offers.
   final SignupGuide? guide;
+  final List<SignupLink> links;
+  final Color? color;
 
   @override
   State<_WebPage> createState() => _WebPageState();
@@ -154,6 +174,17 @@ class _WebPageState extends State<_WebPage> {
   bool _proxied = false;
   bool _direct = false;
 
+  /// What opening the route is doing (shown over the empty page).
+  SignupStep? _step;
+
+  /// The page did not load in [signupLoadTimeout] or failed: the fallback
+  /// panel, with the page's own error when it gave one.
+  bool _failed = false;
+  String _failDetail = '';
+  String? _busy;
+  Timer? _watch;
+  late String _current = widget.url;
+
   @override
   void initState() {
     super.initState();
@@ -162,7 +193,12 @@ class _WebPageState extends State<_WebPage> {
 
   Future<void> _open() async {
     if (Platform.isAndroid) {
-      final address = await NyxSaverApi.signupProxyOpen();
+      final address = await openSignupRoute(
+        onStep: (s) {
+          if (mounted) setState(() => _step = s);
+        },
+        alive: () => mounted,
+      );
       if (address != null && await AndroidCore.setWebViewProxy(address)) {
         _proxied = true;
       } else {
@@ -171,21 +207,74 @@ class _WebPageState extends State<_WebPage> {
     }
     if (!mounted) return;
     setState(() {
+      _step = SignupStep.loading;
       _view = wf.WebViewController()
         ..setJavaScriptMode(wf.JavaScriptMode.unrestricted)
         ..setNavigationDelegate(
           wf.NavigationDelegate(
             onPageFinished: (_) {
-              if (mounted) setState(() => _loading = false);
+              _watch?.cancel();
+              if (mounted) {
+                setState(() {
+                  _loading = false;
+                  _step = null;
+                });
+              }
+            },
+            onWebResourceError: (e) {
+              if (e.isForMainFrame ?? true) _fail(e.description);
             },
           ),
-        )
-        ..loadRequest(Uri.parse(widget.url));
+        );
     });
+    _load(_current);
+  }
+
+  void _load(String url) {
+    _current = url;
+    _watch?.cancel();
+    _watch = Timer(signupLoadTimeout, () => _fail(''));
+    setState(() {
+      _failed = false;
+      _failDetail = '';
+      _loading = true;
+    });
+    _view?.loadRequest(Uri.parse(url));
+  }
+
+  void _fail(String detail) {
+    _watch?.cancel();
+    if (!mounted) return;
+    setState(() {
+      _failed = true;
+      _failDetail = detail;
+      _loading = false;
+      _step = null;
+    });
+  }
+
+  /// The next fastest config that answers carries the page from now on.
+  Future<void> _next() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = l.nyxSignupFindingNext);
+    final address = await NyxSaverApi.signupProxyNext();
+    if (!mounted) return;
+    if (address != null && await AndroidCore.setWebViewProxy(address)) {
+      _proxied = true;
+      _direct = false;
+      messenger.showSnackBar(SnackBar(content: Text(l.nyxSignupNextConfigOn)));
+    } else {
+      messenger.showSnackBar(SnackBar(content: Text(l.nyxSignupNoOtherConfig)));
+    }
+    if (!mounted) return;
+    setState(() => _busy = null);
+    _load(_current);
   }
 
   @override
   void dispose() {
+    _watch?.cancel();
     if (_proxied) AndroidCore.setWebViewProxy(null).ignore();
     if (Platform.isAndroid) NyxSaverApi.signupProxyClose().ignore();
     super.dispose();
@@ -193,6 +282,7 @@ class _WebPageState extends State<_WebPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final view = _view;
     return Scaffold(
       appBar: AppBar(
@@ -202,7 +292,7 @@ class _WebPageState extends State<_WebPage> {
           IconButton(
             tooltip: widget.url,
             icon: const Icon(Icons.open_in_browser_rounded),
-            onPressed: () => openLink(context, widget.url),
+            onPressed: () => openLink(context, _current),
           ),
         ],
       ),
@@ -210,21 +300,51 @@ class _WebPageState extends State<_WebPage> {
         children: [
           if (_direct)
             MaterialBanner(
-              content: Text(AppLocalizations.of(context).nyxSignupDirect),
+              content: Text(l.nyxSignupDirect),
               leading: const Icon(Icons.info_outline_rounded),
               actions: const [SizedBox.shrink()],
             ),
           Expanded(
             child: Stack(
               children: [
-                if (view != null)
+                if (view != null && !_failed)
                   Positioned.fill(child: wf.WebViewWidget(controller: view)),
-                if (_loading)
+                if (_failed)
+                  Positioned.fill(
+                    child: SignupLoadFallback(
+                      links: widget.links,
+                      color: widget.color,
+                      detail: _failDetail,
+                      busy: _busy,
+                      onNext: _next,
+                      onRetry: () => _load(_current),
+                      onOpen: (link) => _load(link.url),
+                      onSystemBrowser: () => openLink(context, _current),
+                    ),
+                  ),
+                if (_loading && !_failed)
                   const Positioned(
                     top: 0,
                     left: 0,
                     right: 0,
                     child: LinearProgressIndicator(),
+                  ),
+                if (_step != null && !_failed)
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.vpn_lock_rounded, size: 40),
+                          const SizedBox(height: 12),
+                          Text(
+                            signupStepText(l, _step!),
+                            textAlign: TextAlign.center,
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
               ],
             ),

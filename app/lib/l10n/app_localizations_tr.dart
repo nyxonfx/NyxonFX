@@ -3691,4 +3691,39 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get nyxThemesHint =>
       'Three looks, all light on the phone: matte cards, soft shadows, no live blur.';
+
+  @override
+  String get nyxSignupLoading => 'Loading the page through the proxy…';
+
+  @override
+  String get nyxSignupLoadFailedTitle => 'The page did not open';
+
+  @override
+  String get nyxSignupLoadFailedBody =>
+      'This route may be filtered or slow. Try another config, or one of the official addresses below: they open through the same proxy.';
+
+  @override
+  String get nyxSignupNextConfig => 'Retry through another config';
+
+  @override
+  String get nyxSignupRetry => 'Try again';
+
+  @override
+  String get nyxSignupAltLinks => 'Other official addresses';
+
+  @override
+  String get nyxSignupSystemBrowser => 'Open in the phone\'s browser';
+
+  @override
+  String get nyxSignupFindingNext => 'Testing the next fastest config…';
+
+  @override
+  String get nyxSignupNextConfigOn => 'Now through another config.';
+
+  @override
+  String get nyxSignupNoOtherConfig =>
+      'No other config answered; the page keeps its route.';
+
+  @override
+  String get nyxSignupFragment => 'Open with TLS fragmentation (no config)';
 }

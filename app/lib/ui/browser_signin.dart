@@ -16,7 +16,8 @@ import '../l10n/app_localizations.dart';
 import '../nyx/nyx_safety.dart';
 import '../nyx/nyx_saver.dart';
 import '../nyx/nyx_signup_guide.dart';
-import '../nyx/public_tunnel.dart';
+import '../nyx/nyx_theme.dart';
+import '../nyx/signup_route.dart';
 import 'signin_dialog.dart';
 import 'widgets.dart';
 
@@ -294,6 +295,12 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
   String? _publicStep;
   bool? _publicPath;
 
+  // NyxonFX: the load fallback (Android, macOS views): set when the page
+  // did not load ('' or the page's own error), and what the panel is doing.
+  String? _loadFail;
+  String? _fallbackBusy;
+  Timer? _watch;
+
   @override
   void initState() {
     super.initState();
@@ -304,6 +311,7 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
   void dispose() {
     // Closed before the core finished: that sign-in ends too.
     _stopFollowing(cancel: true);
+    _watch?.cancel();
     _messages?.cancel();
     _windows?.dispose();
     if (_viewProxySet) _setViewProxy(null).ignore();
@@ -367,33 +375,94 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
     await Future<void>.value();
     if (!mounted) return null;
     final l = AppLocalizations.of(context);
-    setState(() => _publicStep = l.nyxPublicPathStarting);
-    var address = await NyxSaverApi.signupProxyOpen();
-    if (address != null) {
-      _publicOpen = true;
-      return address;
-    }
-    final engine = PublicEngine.instance;
-    if (!mounted) return null;
-    setState(() => _publicStep = l.nyxPublicPathFinding);
-    try {
-      if (!(await PublicTunnel.status()).refreshing) await engine.refresh();
-      final until = DateTime.now().add(const Duration(minutes: 2));
-      while (mounted && DateTime.now().isBefore(until)) {
-        await Future<void>.delayed(const Duration(seconds: 3));
-        final pool = await PublicTunnel.pool();
-        final status = await PublicTunnel.status();
-        if (pool.count > 0 || !status.refreshing) break;
-      }
-    } on Object {
-      // No engine: the page opens the usual way.
-    }
-    if (!mounted) return null;
-    setState(() => _publicStep = l.nyxPublicPathStarting);
-    address = await NyxSaverApi.signupProxyOpen();
+    final address = await openSignupRoute(
+      onStep: (step) {
+        if (mounted) setState(() => _publicStep = signupStepText(l, step));
+      },
+      alive: () => mounted,
+    );
     if (address != null) _publicOpen = true;
     return address;
   }
+
+  // ------------------------------------------------- load fallback
+
+  /// The page did not load in [signupLoadTimeout], or its main frame
+  /// failed: the fallback panel replaces the view.
+  void _watchLoad() {
+    _watch?.cancel();
+    _watch = Timer(signupLoadTimeout, () => _loadFailed(''));
+  }
+
+  void _loadFailed(String detail) {
+    _watch?.cancel();
+    if (!mounted || _loadFail != null) return;
+    setState(() {
+      _loadFail = detail;
+      _loading = false;
+    });
+  }
+
+  void _reload(String url) {
+    setState(() {
+      _loadFail = null;
+      _fallbackBusy = null;
+      _loading = true;
+    });
+    _watchLoad();
+    _view?.loadRequest(Uri.parse(url));
+  }
+
+  /// The pool's next fastest config that answers carries the page.
+  Future<void> _nextConfig() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _fallbackBusy = l.nyxSignupFindingNext);
+    final address = _publicOpen
+        ? await NyxSaverApi.signupProxyNext()
+        : await NyxSaverApi.signupProxyOpen();
+    if (!mounted) return;
+    if (address != null && await _setViewProxy(address)) {
+      _publicOpen = true;
+      _viewProxySet = true;
+      setState(() => _publicPath = true);
+      messenger.showSnackBar(SnackBar(content: Text(l.nyxSignupNextConfigOn)));
+    } else {
+      messenger.showSnackBar(SnackBar(content: Text(l.nyxSignupNoOtherConfig)));
+    }
+    if (mounted) _reload(_loginUrl(widget.email));
+  }
+
+  /// The core's sign-in proxy (TLS fragmentation) instead of a config.
+  Future<void> _fragment() async {
+    final api = widget.core.api;
+    if (api == null) return;
+    setState(
+      () => _fallbackBusy = AppLocalizations.of(context).nyxSignupLoading,
+    );
+    try {
+      final address = await api.openSignInProxy(port: _windowsProxyPort);
+      if (!mounted) {
+        api.closeSignInProxy().ignore();
+        return;
+      }
+      _proxyOpen = true;
+      if (await _setViewProxy(address)) {
+        _viewProxySet = true;
+        setState(() => _publicPath = false);
+      }
+    } on Exception {
+      // The page loads again the way it was.
+    }
+    if (mounted) _reload(_loginUrl(widget.email));
+  }
+
+  /// Mozilla's other official addresses: the sign-in page itself first
+  /// (it carries the parameters the app's sign-in needs).
+  List<SignupLink> get _links => [
+    SignupLink('accounts.firefox.com', _loginUrl(widget.email)),
+    for (final link in firefoxSignupLinks.skip(1)) link,
+  ];
 
   Future<void> _initWindows(String? proxy) async {
     if (!_windowsEnvironmentReady) {
@@ -461,11 +530,16 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
           onPageStarted: (_) => c.runJavaScript(hook),
           onPageFinished: (_) {
             c.runJavaScript(hook);
+            _watch?.cancel();
             if (mounted) setState(() => _loading = false);
+          },
+          onWebResourceError: (e) {
+            if (e.isForMainFrame ?? true) _loadFailed(e.description);
           },
         ),
       )
       ..loadRequest(Uri.parse(_loginUrl(widget.email)));
+    _watchLoad();
     setState(() => _view = c);
   }
 
@@ -612,11 +686,31 @@ class _BrowserSignInPageState extends State<BrowserSignInPage> {
                             leading: const Icon(Icons.info_outline_rounded),
                             actions: const [SizedBox.shrink()],
                           ),
-                        Expanded(child: view),
+                        Expanded(
+                          child: _loadFail == null
+                              ? view
+                              : SignupLoadFallback(
+                                  links: _links,
+                                  color: NyxModeColors.firefoxViolet,
+                                  detail: _loadFail!,
+                                  busy: _fallbackBusy,
+                                  onNext: _nextConfig,
+                                  onRetry: () =>
+                                      _reload(_loginUrl(widget.email)),
+                                  onOpen: (link) => _reload(link.url),
+                                  onFragment: Platform.isAndroid
+                                      ? _fragment
+                                      : null,
+                                  onSystemBrowser: () => openLink(
+                                    context,
+                                    firefoxAccountSignUpUrl,
+                                  ),
+                                ),
+                        ),
                       ],
                     ),
                   ),
-                if (_loading || view == null)
+                if ((_loading || view == null) && _loadFail == null)
                   const Positioned(
                     top: 0,
                     left: 0,

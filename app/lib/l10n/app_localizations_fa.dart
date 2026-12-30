@@ -3669,4 +3669,39 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get nyxThemesHint =>
       'سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.';
+
+  @override
+  String get nyxSignupLoading => 'در حال بارگذاری صفحه از راه پراکسی…';
+
+  @override
+  String get nyxSignupLoadFailedTitle => 'صفحه باز نشد';
+
+  @override
+  String get nyxSignupLoadFailedBody =>
+      'شاید این مسیر فیلتر یا کند باشد. با کانفیگ دیگری امتحان کنید یا یکی از آدرس‌های رسمی زیر را باز کنید؛ آن‌ها هم از همین پراکسی باز می‌شوند.';
+
+  @override
+  String get nyxSignupNextConfig => 'تلاش دوباره با کانفیگ دیگر';
+
+  @override
+  String get nyxSignupRetry => 'تلاش دوباره';
+
+  @override
+  String get nyxSignupAltLinks => 'آدرس‌های رسمی دیگر';
+
+  @override
+  String get nyxSignupSystemBrowser => 'باز کردن در مرورگر گوشی';
+
+  @override
+  String get nyxSignupFindingNext => 'در حال آزمودن سریع‌ترین کانفیگ بعدی…';
+
+  @override
+  String get nyxSignupNextConfigOn => 'اکنون از راه کانفیگ دیگری.';
+
+  @override
+  String get nyxSignupNoOtherConfig =>
+      'کانفیگ دیگری جواب نداد؛ صفحه از همان مسیر قبلی باز می‌شود.';
+
+  @override
+  String get nyxSignupFragment => 'باز کردن با فرگمنت TLS (بدون کانفیگ)';
 }

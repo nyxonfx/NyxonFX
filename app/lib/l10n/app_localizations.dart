@@ -6545,6 +6545,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Three looks, all light on the phone: matte cards, soft shadows, no live blur.'**
   String get nyxThemesHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Loading the page through the proxy…'**
+  String get nyxSignupLoading;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The page did not open'**
+  String get nyxSignupLoadFailedTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'This route may be filtered or slow. Try another config, or one of the official addresses below: they open through the same proxy.'**
+  String get nyxSignupLoadFailedBody;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Retry through another config'**
+  String get nyxSignupNextConfig;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get nyxSignupRetry;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Other official addresses'**
+  String get nyxSignupAltLinks;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Open in the phone\'s browser'**
+  String get nyxSignupSystemBrowser;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Testing the next fastest config…'**
+  String get nyxSignupFindingNext;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Now through another config.'**
+  String get nyxSignupNextConfigOn;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No other config answered; the page keeps its route.'**
+  String get nyxSignupNoOtherConfig;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Open with TLS fragmentation (no config)'**
+  String get nyxSignupFragment;
 }
 
 class _AppLocalizationsDelegate

@@ -15,6 +15,7 @@ import 'nyx_widgets.dart';
 import 'providers.dart';
 import 'public_configs_ui.dart';
 import 'public_tunnel.dart';
+import 'signup_route.dart';
 import 'tunnel_profiles.dart';
 
 /// The Proton VPN home: Proton's free plan is signed up for in the in-app
@@ -258,11 +259,8 @@ class _ProtonHomeState extends State<ProtonHome> {
               color: purple,
               icon: Icons.file_open_outlined,
               label: l.nyxWgImport,
-              onPressed: () => showImportProfile(
-                context,
-                widget.profiles,
-                source: 'proton',
-              ),
+              onPressed: () =>
+                  showImportProfile(context, widget.profiles, source: 'proton'),
             ),
             const SizedBox(height: 10),
             _SignupRow(
@@ -326,13 +324,25 @@ class _SignupRow extends StatelessWidget {
             ),
           ),
           TextButton(
-            onPressed: () =>
-                openInAppBrowser(context, name, signup, guide: guide),
+            onPressed: () => openInAppBrowser(
+              context,
+              name,
+              signup,
+              guide: guide,
+              links: protonSignupLinks,
+              color: NyxModeColors.proton,
+            ),
             child: Text(l.nyxWgSignUp),
           ),
           TextButton(
-            onPressed: () =>
-                openInAppBrowser(context, name, config, guide: guide),
+            onPressed: () => openInAppBrowser(
+              context,
+              name,
+              config,
+              guide: guide,
+              links: protonSignupLinks,
+              color: NyxModeColors.proton,
+            ),
             child: Text(l.nyxWgGetConfig),
           ),
           SignupGuideButton(guide: guide),

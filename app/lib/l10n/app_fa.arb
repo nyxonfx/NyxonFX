@@ -1070,5 +1070,16 @@
   "nyxThemeTealHint": "زغالی مات با فیروزه‌ای درخشان. پیش‌فرض.",
   "nyxThemeGoldHint": "گرافیتی با طلایی گرم.",
   "nyxThemeVioletHint": "تقریبا مشکی با بنفش و ارغوانی.",
-  "nyxThemesHint": "سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده."
+  "nyxThemesHint": "سه ظاهر، همه سبک برای گوشی: کارت‌های مات، سایه نرم، بدون تاری زنده.",
+  "nyxSignupLoading": "در حال بارگذاری صفحه از راه پراکسی…",
+  "nyxSignupLoadFailedTitle": "صفحه باز نشد",
+  "nyxSignupLoadFailedBody": "شاید این مسیر فیلتر یا کند باشد. با کانفیگ دیگری امتحان کنید یا یکی از آدرس‌های رسمی زیر را باز کنید؛ آن‌ها هم از همین پراکسی باز می‌شوند.",
+  "nyxSignupNextConfig": "تلاش دوباره با کانفیگ دیگر",
+  "nyxSignupRetry": "تلاش دوباره",
+  "nyxSignupAltLinks": "آدرس‌های رسمی دیگر",
+  "nyxSignupSystemBrowser": "باز کردن در مرورگر گوشی",
+  "nyxSignupFindingNext": "در حال آزمودن سریع‌ترین کانفیگ بعدی…",
+  "nyxSignupNextConfigOn": "اکنون از راه کانفیگ دیگری.",
+  "nyxSignupNoOtherConfig": "کانفیگ دیگری جواب نداد؛ صفحه از همان مسیر قبلی باز می‌شود.",
+  "nyxSignupFragment": "باز کردن با فرگمنت TLS (بدون کانفیگ)"
 }

@@ -7,6 +7,11 @@ package mobile
 // started for the page. A plain HTTP CONNECT proxy on loopback, armed only
 // while the page is open (SignupProxyOpen ... SignupProxyClose), and only
 // to port 443. The user fills the pages themselves: nothing is automated.
+//
+// When the page does not load, SignupProxyNext moves the page to the next
+// fastest config of the pool that answers its test (the ones tried for this
+// page are skipped), even while the VPN runs another config: the page's own
+// config then carries it.
 
 import (
 	"bufio"
@@ -28,11 +33,22 @@ var (
 	signupLn     net.Listener
 	signupArmed  atomic.Bool
 	signupRunner *publicbox.Runner // started for the page, when nothing ran
+	// signupTried holds the keys of the configs tried for the open page
+	// (SignupProxyNext skips them); cleared when the page closes.
+	signupTried = map[string]bool{}
 )
 
 // signupDial is how the proxy connects: the VPN's config, the front hop's,
 // or the page's own.
 func signupDial(ctx context.Context, addr string) (net.Conn, error) {
+	// The page's own config first: SignupProxyNext started it because the
+	// others did not load the page.
+	signupMu.Lock()
+	own := signupRunner
+	signupMu.Unlock()
+	if own != nil && own.Current() != nil {
+		return own.DialContext(ctx, "tcp", addr)
+	}
 	if m, err := publicEngine(); err == nil && m.Running() {
 		return m.DialContext(ctx, "tcp", addr)
 	}
@@ -41,12 +57,6 @@ func signupDial(ctx context.Context, addr string) (net.Conn, error) {
 	hopMu.Unlock()
 	if hop != nil && hop.Current() != nil {
 		return hop.DialContext(ctx, "tcp", addr)
-	}
-	signupMu.Lock()
-	r := signupRunner
-	signupMu.Unlock()
-	if r != nil && r.Current() != nil {
-		return r.DialContext(ctx, "tcp", addr)
 	}
 	return nil, errors.New("no public config runs")
 }
@@ -72,24 +82,29 @@ func signupStartOwn() bool {
 	if signupRunner != nil && signupRunner.Current() != nil {
 		return true
 	}
+	return signupStartLocked(m)
+}
+
+// signupStartLocked starts the page's own config: the pool's fastest that
+// was not tried for this page and answers its test, up to signupTries of
+// them. Called with signupMu held.
+func signupStartLocked(m *publicbox.Manager) bool {
 	port, err := publicbox.FreePort()
 	if err != nil {
 		return false
 	}
 	r := publicbox.NewHopRunner(port, publicbox.RandomToken(8), publicbox.RandomToken(16), m.DNS)
-	// NyxonFX: the pool's fastest configs, each tested first (a pool entry
-	// can have died since its last test), up to signupTries of them.
 	s := m.Settings()
-	tried := 0
+	var links []*publicbox.Link
 	for _, e := range m.Pool().Best("") {
-		if tried >= signupTries {
-			break
-		}
 		l, err := publicbox.ParseLink(e.URI)
 		if err != nil {
 			continue
 		}
-		tried++
+		links = append(links, l)
+	}
+	for _, l := range signupCandidates(links, signupTried, signupTries) {
+		signupTried[l.Key()] = true
 		ctx, cancel := context.WithTimeout(context.Background(), signupTestTimeout)
 		t := publicbox.Test(ctx, l, s.TestURL, signupTestTimeout, m.DNS(), false)
 		cancel()
@@ -98,10 +113,30 @@ func signupStartOwn() bool {
 		}
 		if r.Start(l) == nil {
 			signupRunner = r
+			logx.Info("sign-up proxy config=%s delay_ms=%d", l.Protocol, t.DelayMS)
 			return true
 		}
 	}
 	return false
+}
+
+// signupCandidates are the links (fastest first) the page may still try:
+// those whose key is not in tried, at most max of them.
+func signupCandidates(links []*publicbox.Link, tried map[string]bool, max int) []*publicbox.Link {
+	var out []*publicbox.Link
+	seen := map[string]bool{}
+	for _, l := range links {
+		if len(out) >= max {
+			break
+		}
+		k := l.Key()
+		if tried[k] || seen[k] {
+			continue
+		}
+		seen[k] = true
+		out = append(out, l)
+	}
+	return out
 }
 
 // signupTries bounds the pool's configs tested for the sign-up page;
@@ -133,12 +168,47 @@ func SignupProxyOpen() string {
 	return signupLn.Addr().String()
 }
 
+// SignupProxyNext moves the open page to another config: the page's own
+// config (if any) is dropped, and the pool's next fastest that was not
+// tried for this page and answers its test starts and carries the page,
+// even while the VPN or the front hop runs another one. Answers the proxy's
+// address, or "" when no other config answers (the page keeps its route).
+func SignupProxyNext() string {
+	m, err := publicEngine()
+	if err != nil {
+		return ""
+	}
+	signupMu.Lock()
+	old := signupRunner
+	signupRunner = nil
+	if old != nil {
+		if l := old.Current(); l != nil {
+			signupTried[l.Key()] = true
+		}
+	} else if m.Running() {
+		// The VPN's config carried the page: skip it too.
+		if l, err := publicbox.ParseLink(m.Status().URI); err == nil {
+			signupTried[l.Key()] = true
+		}
+	}
+	ok := signupStartLocked(m)
+	signupMu.Unlock()
+	if old != nil {
+		old.Stop()
+	}
+	if !ok {
+		return ""
+	}
+	return SignupProxyOpen()
+}
+
 // SignupProxyClose disarms the proxy and ends the page's own config.
 func SignupProxyClose() {
 	signupArmed.Store(false)
 	signupMu.Lock()
 	r := signupRunner
 	signupRunner = nil
+	signupTried = map[string]bool{}
 	signupMu.Unlock()
 	if r != nil {
 		r.Stop()

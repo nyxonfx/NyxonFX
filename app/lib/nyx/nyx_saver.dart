@@ -88,6 +88,14 @@ abstract final class NyxSaverApi {
   }
 
   static Future<void> signupProxyClose() => _call<bool>('signupProxyClose');
+
+  /// Moves the open sign-up page to the pool's next fastest config that
+  /// answers (the ones tried for this page are skipped): the proxy's
+  /// address, or null when no other config answers.
+  static Future<String?> signupProxyNext() async {
+    final a = await _call<String>('signupProxyNext');
+    return a == null || a.isEmpty ? null : a;
+  }
 }
 
 /// Bytes up and down.

@@ -59,6 +59,7 @@ object NyxSaver {
                 }
                 "signupProxyOpen" -> later { mobile.Mobile.signupProxyOpen() }
                 "signupProxyClose" -> later { mobile.Mobile.signupProxyClose(); true }
+                "signupProxyNext" -> later { mobile.Mobile.signupProxyNext() }
                 else -> result.notImplemented()
             }
         }

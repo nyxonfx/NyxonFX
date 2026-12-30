@@ -94,6 +94,12 @@ Can't reach the sign-up page, or don't know how to make an email? The **Automati
 <tr>
 <td valign="top">
 
+### 🧪 Compatibility test
+**CONFIG TEST** on the platform compatibility matrix tests, step by step, which services open through which public config: YouTube, TikTok, Google, ChatGPT, messengers, social networks, work and cloud tools, app stores and news, each at several of its own destinations. Every service gets ✓ available, ⚠ slow or unstable, × failed, or unknown (never a guess), with the reason; the best route per service is ranked by stability, latency and success, with **Connect to this route** and details (latency, packet loss, encryption). Quick or full, low-data mode, quality history, a shareable report without config links, and your own service list.
+
+</td>
+<td valign="top">
+
 ### ⚡ Glitch cyberpunk splash
 A neon-grid, glitching NFX intro, on a pure black launch screen. Full Persian (right to left) and English.
 

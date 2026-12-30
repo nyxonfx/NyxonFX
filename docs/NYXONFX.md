@@ -330,6 +330,22 @@ and the compatibility test. Nothing of it is released or merged yet.
   API, KV) at `emailRequestUrl` from the remote config, through the sign-up
   proxy first. Until the worker is deployed and the URL set, the form
   offers Copy + Telegram @nyxonfx instead. Setup: that folder's README.
+- **Compatibility test** (`nyx/compat_test.dart` logic, `nyx/compat_test_ui.dart`
+  UI; core `publicbox/compat.go`, `mobile.PublicCompatTest`, channel
+  `nyx/tunnel` `compatTest`): built on the per-config service test. The core
+  runs one config on its own, samples the route (median delay, loss), fetches
+  each service at several destinations (light: 16 KB, main one only), in full
+  runs also looks each name up with the app's DNS (block-page poisoning), and
+  answers ok / slow / blocked / fail / unknown with a reason. The app tests up
+  to 3 routes (quick) or 5 (full), 1 in low-data mode, the connected config
+  first, then one alternate route for what failed; ranks routes per service
+  (state, loss, latency); keeps results in memory with their time (stale
+  after 30 min) and only a quality history (`nyx-compat-history.json`: time,
+  average ms, success %; 7 days). Settings in `nyx-compat.json` (mode, low
+  data, auto test, auto switch, animations, disabled ids, the user's own
+  services). Card on the Public-configs home (when the engine is there) and
+  the Firefox home (Android); panel from CONFIG TEST. Shared report has no
+  config links or addresses; the raw config is only in a route's details.
 - **Block page fast fail**: configs whose server name resolves to
   10.10.34.x fail their test at once.
 - **CI**: the android job checks the release keystore opens (alias
@@ -356,6 +372,9 @@ and the compatibility test. Nothing of it is released or merged yet.
   to Mozilla; Public is the reliable path).
 - The sign-up proxy with Android's WebView `ProxyController` on Proton
   (captcha and email steps), and Retry through another config on a phone.
+- The compatibility test on a phone (destinations chosen per service may
+  need tuning: some answer 403 to non-browser clients and are read through
+  the same region/bot-check rules as the service test).
 - The email-request relay end to end (needs the worker deployed, its
   secrets and webhook set, and `emailRequestUrl` on `main`).
 - The holo cube's frame cost on low-end phones.

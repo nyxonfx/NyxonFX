@@ -28,6 +28,7 @@ import 'public_configs_ui.dart';
 import 'public_tunnel.dart';
 import 'providers.dart';
 import 'tunnel_profiles.dart';
+import 'compat_test.dart';
 import 'proton_home.dart';
 import 'config_badges.dart';
 import 'nyx_tools.dart';
@@ -131,12 +132,15 @@ class _NyxShellState extends State<NyxShell> {
         widget.core.status?.dataDir ??
         Directory.systemTemp.path;
     // The saved files are read side by side, not one after another.
-    final (store, profiles, _, _) = await (
+    final (store, profiles, _, _, _) = await (
       PublicConfigStore.load(dir),
       TunnelProfileStore.load(dir),
       VipUnlock.instance.load(dir),
       NyxPrefs.instance.load(dir),
+      CompatTester.instance.load(dir),
     ).wait;
+    // The compatibility test's automatic runs (off unless chosen).
+    CompatTester.instance.start();
     // The remote config: values apply silently; a notice shows once. It
     // waits a moment so the first screen draws before the network work.
     unawaited(

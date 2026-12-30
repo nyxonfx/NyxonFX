@@ -8,6 +8,7 @@ import '../ui/country_names.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart' show CountryFlag, countryName;
 import 'config_badges.dart';
+import 'compat_test_ui.dart';
 import 'config_share.dart';
 import 'nyx_accordion.dart';
 import 'nyx_liquid_orb.dart';
@@ -535,6 +536,11 @@ class PublicHome extends StatelessWidget {
             ),
             // Data Saver's usage: domestic vs international (Android).
             if (engine.available) const DataSaverCard(),
+            // Which services open through which config (compat_test.dart).
+            if (engine.available) ...[
+              const SizedBox(height: 12),
+              const CompatMatrixCard(),
+            ],
             const SizedBox(height: 16),
             // Connected: only the status, the server and the list; the
             // choices that do not apply while connected are hidden.

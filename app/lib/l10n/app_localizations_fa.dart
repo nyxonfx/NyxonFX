@@ -3768,21 +3768,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxPuzzleHint =>
-      'حرف جاافتاده را نگه دارید و به خانهٔ درخشان بکشید.';
+      'حرف جاافتاده را نگه دارید و به خانه درخشان بکشید.';
 
   @override
   String get nyxPuzzleWrong =>
       'این نبود. حروف جابه‌جا شدند؛ دوباره امتحان کنید.';
 
   @override
-  String get nyxPuzzleSolved => 'تأیید شد';
+  String get nyxPuzzleSolved => 'تایید شد';
 
   @override
-  String get nyxPuzzleSlot => 'خانهٔ خالی در کلمه';
+  String get nyxPuzzleSlot => 'خانه خالی در کلمه';
 
   @override
   String nyxPuzzleTile(String letter) {
-    return 'حرف $letter، آن را به خانهٔ خالی بکشید';
+    return 'حرف $letter، آن را به خانه خالی بکشید';
   }
 
   @override
@@ -3800,7 +3800,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String nyxEmailRequestId(String id) {
-    return 'شناسهٔ درخواست: $id';
+    return 'شناسه درخواست: $id';
   }
 
   @override
@@ -3812,7 +3812,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxEmailFailRate =>
-      'از این شبکه درخواست زیادی رسیده است. لطفاً یک ساعت دیگر دوباره امتحان کنید.';
+      'از این شبکه درخواست زیادی رسیده است. لطفا یک ساعت دیگر دوباره امتحان کنید.';
 
   @override
   String nyxEmailFailRejected(String detail) {
@@ -3831,4 +3831,365 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxEmailDone => 'تمام';
+
+  @override
+  String get nyxCompatTitle => 'تست سازگاری';
+
+  @override
+  String get nyxCompatMatrix => 'ماتریس سازگاری پلتفرم‌ها';
+
+  @override
+  String get nyxCompatButton => 'تست سازگاری';
+
+  @override
+  String get nyxCompatOptimizedRoute => 'مسیر بهینه';
+
+  @override
+  String get nyxCompatSuitableFor => 'مناسب برای برنامه';
+
+  @override
+  String get nyxCompatNotRunYet => 'هنوز آزمون نشده. «تست سازگاری» را بزنید.';
+
+  @override
+  String nyxCompatVpnOn(String name) {
+    return 'VPN وصل است · $name';
+  }
+
+  @override
+  String get nyxCompatVpnOff => 'VPN خاموش است؛ مسیرها جداگانه آزموده می‌شوند';
+
+  @override
+  String nyxCompatLastTest(String when) {
+    return 'آخرین آزمون: $when';
+  }
+
+  @override
+  String get nyxCompatNever => 'هنوز انجام نشده';
+
+  @override
+  String get nyxCompatJustNow => 'همین حالا';
+
+  @override
+  String nyxCompatMinutesAgo(int n) {
+    return '$n دقیقه پیش';
+  }
+
+  @override
+  String nyxCompatHoursAgo(int n) {
+    return '$n ساعت پیش';
+  }
+
+  @override
+  String get nyxCompatStale =>
+      'این نتیجه قدیمی است و شاید دسترسی تغییر کرده باشد. دوباره آزمون کنید.';
+
+  @override
+  String get nyxCompatRetest => 'آزمون دوباره';
+
+  @override
+  String get nyxCompatQuick => 'سریع';
+
+  @override
+  String get nyxCompatFull => 'کامل';
+
+  @override
+  String get nyxCompatDisclaimer =>
+      'نتیجه بر اساس دسترسی شبکه و پاسخ سرویس است و تضمین دائمی نیست.';
+
+  @override
+  String get nyxCompatImportant => 'سرویس‌های مهم';
+
+  @override
+  String get nyxCompatBestRoutes => 'بهترین مسیر برای هر سرویس';
+
+  @override
+  String get nyxCompatOk => 'در دسترس';
+
+  @override
+  String get nyxCompatSlow => 'کند یا ناپایدار';
+
+  @override
+  String get nyxCompatFailed => 'ناموفق';
+
+  @override
+  String get nyxCompatTesting => 'در حال آزمون';
+
+  @override
+  String get nyxCompatUntested => 'آزمون نشده';
+
+  @override
+  String get nyxCompatUnknown => 'نامشخص';
+
+  @override
+  String get nyxCompatGroupVideo => 'ویدیو';
+
+  @override
+  String get nyxCompatGroupSearchAi => 'جست‌وجو و هوش مصنوعی';
+
+  @override
+  String get nyxCompatGroupMessengers => 'سرویس‌های پیام‌رسان';
+
+  @override
+  String get nyxCompatGroupSocial => 'شبکه‌های اجتماعی';
+
+  @override
+  String get nyxCompatGroupWork => 'ابزارهای کاری و ابری';
+
+  @override
+  String get nyxCompatGroupStores => 'فروشگاه‌های برنامه و بازی';
+
+  @override
+  String get nyxCompatGroupNews => 'وب‌سایت‌های خبری و عمومی';
+
+  @override
+  String get nyxCompatGroupCustom => 'سرویس‌های شما';
+
+  @override
+  String get nyxCompatStepChecking => 'در حال بررسی اتصال و انتخاب مسیرها…';
+
+  @override
+  String nyxCompatStepRoute(int i, int n) {
+    return 'آزمون مسیر $i از $n: DNS، مقصدها و تاخیر…';
+  }
+
+  @override
+  String get nyxCompatStepAlternate =>
+      'امتحان یک مسیر جایگزین برای موارد ناموفق…';
+
+  @override
+  String nyxCompatRouteN(int n) {
+    return 'مسیر $n';
+  }
+
+  @override
+  String get nyxCompatService => 'سرویس';
+
+  @override
+  String get nyxCompatSuggested => 'مسیر پیشنهادی';
+
+  @override
+  String get nyxCompatQuality => 'کیفیت';
+
+  @override
+  String get nyxCompatStable => 'پایدار';
+
+  @override
+  String get nyxCompatUnstable => 'ناپایدار';
+
+  @override
+  String get nyxCompatLatency => 'تاخیر';
+
+  @override
+  String get nyxCompatTestedAt => 'آخرین آزمون';
+
+  @override
+  String get nyxCompatConnect => 'اتصال به این مسیر';
+
+  @override
+  String get nyxCompatDetails => 'دیدن جزئیات';
+
+  @override
+  String nyxCompatWhy(String why) {
+    return 'دلیل انتخاب: $why';
+  }
+
+  @override
+  String nyxCompatWhyText(String state, int loss, String ms) {
+    return '$state، افت بسته $loss٪، $ms';
+  }
+
+  @override
+  String get nyxCompatNoRoute => 'هیچ مسیری این سرویس را باز نکرد.';
+
+  @override
+  String nyxCompatMs(int ms) {
+    return '$ms میلی‌ثانیه';
+  }
+
+  @override
+  String get nyxCompatConfigId => 'نام یا شناسه کانفیگ';
+
+  @override
+  String get nyxCompatLoss => 'افت بسته';
+
+  @override
+  String get nyxCompatEncryption => 'رمزنگاری';
+
+  @override
+  String get nyxCompatDestinations => 'مقصدهای آزموده‌شده';
+
+  @override
+  String nyxCompatLocalDns(String state) {
+    return 'DNS محلی: $state';
+  }
+
+  @override
+  String get nyxCompatDnsOk => 'سالم';
+
+  @override
+  String get nyxCompatDnsPoisoned => 'فیلتر (صفحه مسدود)';
+
+  @override
+  String get nyxCompatDnsFail => 'بی‌پاسخ';
+
+  @override
+  String get nyxCompatRawConfig => 'کانفیگ خام (خصوصی نگه دارید)';
+
+  @override
+  String get nyxCompatShowRaw => 'نمایش';
+
+  @override
+  String get nyxCompatCopyRaw => 'کپی';
+
+  @override
+  String get nyxCompatEncReality => 'TLS 1.3 با Reality';
+
+  @override
+  String get nyxCompatEncTls => 'TLS';
+
+  @override
+  String get nyxCompatEncQuic => 'QUIC (TLS 1.3)';
+
+  @override
+  String get nyxCompatEncWireGuard => 'WireGuard (Noise)';
+
+  @override
+  String nyxCompatEncShadowsocks(String method) {
+    return 'Shadowsocks AEAD ($method)';
+  }
+
+  @override
+  String get nyxCompatEncVmess => 'رمزنگاری خود VMess (بدون TLS)';
+
+  @override
+  String get nyxCompatEncNone => 'بدون رمزنگاری';
+
+  @override
+  String get nyxCompatReasonTimeout => 'پاسخ‌گویی سرویس کند است';
+
+  @override
+  String get nyxCompatReasonDns => 'نام سرویس پیدا نشد (DNS)';
+
+  @override
+  String get nyxCompatReasonTls => 'اتصال امن برقرار نشد';
+
+  @override
+  String get nyxCompatReasonRefused => 'اتصال رد یا قطع شد';
+
+  @override
+  String get nyxCompatReasonServer => 'سرویس با خطا پاسخ داد';
+
+  @override
+  String get nyxCompatReasonRegion => 'سرویس کشور این مسیر را نمی‌پذیرد';
+
+  @override
+  String get nyxCompatReasonRate =>
+      'سرویس درخواست را محدود کرد؛ قضاوت ممکن نشد';
+
+  @override
+  String get nyxCompatReasonNotCheckable =>
+      'این سرویس را نمی‌توان مستقیم بررسی کرد';
+
+  @override
+  String get nyxCompatReasonDest => 'آزمون مقصد انجام نشد';
+
+  @override
+  String get nyxCompatReasonRoute => 'مسیر ترافیک را عبور نداد';
+
+  @override
+  String get nyxCompatReasonSlow => 'پاسخ داد، ولی کند';
+
+  @override
+  String get nyxCompatReasonPartial => 'بعضی از مقصدهای آن پاسخ ندادند';
+
+  @override
+  String get nyxCompatReasonNoEngine => 'این نسخه موتور کانفیگ عمومی ندارد';
+
+  @override
+  String get nyxCompatReasonNoRoutes =>
+      'هنوز کانفیگ عمومی برای آزمون نیست؛ مخزن را به‌روز کنید';
+
+  @override
+  String get nyxCompatHistory => 'تاریخچه کیفیت';
+
+  @override
+  String get nyxCompatHistoryEmpty => 'تاریخچه با هر آزمون پر می‌شود.';
+
+  @override
+  String get nyxCompatHistoryLegend =>
+      'خط: میانگین تاخیر · ستون: سرویس‌های در دسترس';
+
+  @override
+  String get nyxCompat6h => '۶ ساعت';
+
+  @override
+  String get nyxCompat24h => '۲۴ ساعت';
+
+  @override
+  String get nyxCompat7d => '۷ روز';
+
+  @override
+  String get nyxCompatShare => 'اشتراک گزارش';
+
+  @override
+  String get nyxCompatShareHint =>
+      'فقط نتیجه کلی و اطلاعات فنی بی‌خطر؛ بدون لینک یا آدرس کانفیگ.';
+
+  @override
+  String get nyxCompatEditServices => 'ویرایش سرویس‌ها';
+
+  @override
+  String get nyxCompatAddService => 'افزودن سرویس';
+
+  @override
+  String get nyxCompatServiceName => 'نام';
+
+  @override
+  String get nyxCompatServiceUrl => 'آدرس (https://…)';
+
+  @override
+  String get nyxCompatServiceInvalid => 'یک نام و یک آدرس https وارد کنید.';
+
+  @override
+  String get nyxCompatLowData => 'حالت کم‌مصرف';
+
+  @override
+  String get nyxCompatLowDataHint =>
+      'مقصد و مسیر کمتر؛ مناسب اینترنت ضعیف و مصرف کمتر باتری.';
+
+  @override
+  String get nyxCompatAutoTest => 'آزمون خودکار دوره‌ای';
+
+  @override
+  String get nyxCompatAutoTestHint =>
+      'هر ۳۰ دقیقه وقتی برنامه باز است، و وقتی اتصال افت می‌کند.';
+
+  @override
+  String get nyxCompatAutoSwitch => 'جابه‌جایی خودکار به مسیر بهتر';
+
+  @override
+  String get nyxCompatAutoSwitchHint =>
+      'خاموش: مسیر بهتر پیشنهاد می‌شود و شما تایید می‌کنید.';
+
+  @override
+  String get nyxCompatAnimations => 'انیمیشن‌ها';
+
+  @override
+  String nyxCompatBetterRoute(String route) {
+    return '$route برای سرویس‌های شما از کانفیگ وصل‌شده بهتر است.';
+  }
+
+  @override
+  String get nyxCompatSwitch => 'جابه‌جایی';
+
+  @override
+  String nyxCompatSwitched(String route) {
+    return 'به $route، مسیر بهتر، منتقل شد.';
+  }
+
+  @override
+  String get nyxCompatSettings => 'تنظیمات آزمون';
+
+  @override
+  String get nyxCompatReportCopied => 'گزارش کپی شد.';
 }

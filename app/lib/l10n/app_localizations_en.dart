@@ -3859,4 +3859,369 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nyxEmailDone => 'Done';
+
+  @override
+  String get nyxCompatTitle => 'Compatibility test';
+
+  @override
+  String get nyxCompatMatrix => 'PLATFORM COMPATIBILITY MATRIX';
+
+  @override
+  String get nyxCompatButton => 'CONFIG TEST';
+
+  @override
+  String get nyxCompatOptimizedRoute => 'OPTIMIZED ROUTE';
+
+  @override
+  String get nyxCompatSuitableFor => 'SUITABLE FOR APP';
+
+  @override
+  String get nyxCompatNotRunYet => 'Not tested yet. Tap CONFIG TEST.';
+
+  @override
+  String nyxCompatVpnOn(String name) {
+    return 'VPN connected · $name';
+  }
+
+  @override
+  String get nyxCompatVpnOff => 'VPN off: routes are tested on their own';
+
+  @override
+  String nyxCompatLastTest(String when) {
+    return 'Last test: $when';
+  }
+
+  @override
+  String get nyxCompatNever => 'never';
+
+  @override
+  String get nyxCompatJustNow => 'just now';
+
+  @override
+  String nyxCompatMinutesAgo(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String nyxCompatHoursAgo(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String get nyxCompatStale =>
+      'These results are old; access may have changed. Test again.';
+
+  @override
+  String get nyxCompatRetest => 'Test again';
+
+  @override
+  String get nyxCompatQuick => 'Quick';
+
+  @override
+  String get nyxCompatFull => 'Full';
+
+  @override
+  String get nyxCompatDisclaimer =>
+      'Results are based on network access and the service\'s answer; they are not a lasting guarantee.';
+
+  @override
+  String get nyxCompatImportant => 'Important services';
+
+  @override
+  String get nyxCompatBestRoutes => 'Best route for each service';
+
+  @override
+  String get nyxCompatOk => 'Available';
+
+  @override
+  String get nyxCompatSlow => 'Slow or unstable';
+
+  @override
+  String get nyxCompatFailed => 'Failed';
+
+  @override
+  String get nyxCompatTesting => 'Testing';
+
+  @override
+  String get nyxCompatUntested => 'Not tested';
+
+  @override
+  String get nyxCompatUnknown => 'Unknown';
+
+  @override
+  String get nyxCompatGroupVideo => 'Video';
+
+  @override
+  String get nyxCompatGroupSearchAi => 'Search & AI';
+
+  @override
+  String get nyxCompatGroupMessengers => 'Messengers';
+
+  @override
+  String get nyxCompatGroupSocial => 'Social networks';
+
+  @override
+  String get nyxCompatGroupWork => 'Work & cloud tools';
+
+  @override
+  String get nyxCompatGroupStores => 'App stores & games';
+
+  @override
+  String get nyxCompatGroupNews => 'News & general sites';
+
+  @override
+  String get nyxCompatGroupCustom => 'Your services';
+
+  @override
+  String get nyxCompatStepChecking =>
+      'Checking the connection and picking routes…';
+
+  @override
+  String nyxCompatStepRoute(int i, int n) {
+    return 'Testing route $i of $n: DNS, destinations, latency…';
+  }
+
+  @override
+  String get nyxCompatStepAlternate =>
+      'Trying an alternate route for what failed…';
+
+  @override
+  String nyxCompatRouteN(int n) {
+    return 'Route $n';
+  }
+
+  @override
+  String get nyxCompatService => 'Service';
+
+  @override
+  String get nyxCompatSuggested => 'Suggested route';
+
+  @override
+  String get nyxCompatQuality => 'Quality';
+
+  @override
+  String get nyxCompatStable => 'Stable';
+
+  @override
+  String get nyxCompatUnstable => 'Unstable';
+
+  @override
+  String get nyxCompatLatency => 'Latency';
+
+  @override
+  String get nyxCompatTestedAt => 'Last test';
+
+  @override
+  String get nyxCompatConnect => 'Connect to this route';
+
+  @override
+  String get nyxCompatDetails => 'See details';
+
+  @override
+  String nyxCompatWhy(String why) {
+    return 'Why this route: $why';
+  }
+
+  @override
+  String nyxCompatWhyText(String state, int loss, String ms) {
+    return '$state here, $loss% loss, $ms';
+  }
+
+  @override
+  String get nyxCompatNoRoute => 'No route carried this service.';
+
+  @override
+  String nyxCompatMs(int ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get nyxCompatConfigId => 'Config name / ID';
+
+  @override
+  String get nyxCompatLoss => 'Packet loss';
+
+  @override
+  String get nyxCompatEncryption => 'Encryption';
+
+  @override
+  String get nyxCompatDestinations => 'Destinations tested';
+
+  @override
+  String nyxCompatLocalDns(String state) {
+    return 'local DNS: $state';
+  }
+
+  @override
+  String get nyxCompatDnsOk => 'ok';
+
+  @override
+  String get nyxCompatDnsPoisoned => 'filtered (block page)';
+
+  @override
+  String get nyxCompatDnsFail => 'no answer';
+
+  @override
+  String get nyxCompatRawConfig => 'Raw config (keep it private)';
+
+  @override
+  String get nyxCompatShowRaw => 'Show';
+
+  @override
+  String get nyxCompatCopyRaw => 'Copy';
+
+  @override
+  String get nyxCompatEncReality => 'TLS 1.3 with Reality';
+
+  @override
+  String get nyxCompatEncTls => 'TLS';
+
+  @override
+  String get nyxCompatEncQuic => 'QUIC (TLS 1.3)';
+
+  @override
+  String get nyxCompatEncWireGuard => 'WireGuard (Noise)';
+
+  @override
+  String nyxCompatEncShadowsocks(String method) {
+    return 'Shadowsocks AEAD ($method)';
+  }
+
+  @override
+  String get nyxCompatEncVmess => 'VMess\'s own encryption (no TLS)';
+
+  @override
+  String get nyxCompatEncNone => 'No encryption of its own';
+
+  @override
+  String get nyxCompatReasonTimeout => 'The service is slow to answer';
+
+  @override
+  String get nyxCompatReasonDns => 'The service\'s name could not be resolved';
+
+  @override
+  String get nyxCompatReasonTls => 'The secure connection failed';
+
+  @override
+  String get nyxCompatReasonRefused => 'The connection was refused or cut';
+
+  @override
+  String get nyxCompatReasonServer => 'The service answered with an error';
+
+  @override
+  String get nyxCompatReasonRegion =>
+      'The service refuses this route\'s country';
+
+  @override
+  String get nyxCompatReasonRate =>
+      'The service asked to slow down; could not judge';
+
+  @override
+  String get nyxCompatReasonNotCheckable =>
+      'This service cannot be checked directly';
+
+  @override
+  String get nyxCompatReasonDest => 'The destination test could not run';
+
+  @override
+  String get nyxCompatReasonRoute => 'The route did not carry traffic';
+
+  @override
+  String get nyxCompatReasonSlow => 'It answered, but slowly';
+
+  @override
+  String get nyxCompatReasonPartial =>
+      'Some of its destinations did not answer';
+
+  @override
+  String get nyxCompatReasonNoEngine =>
+      'This build has no public-config engine';
+
+  @override
+  String get nyxCompatReasonNoRoutes =>
+      'No public config to test yet; refresh the pool';
+
+  @override
+  String get nyxCompatHistory => 'Quality history';
+
+  @override
+  String get nyxCompatHistoryEmpty => 'The history fills as you test.';
+
+  @override
+  String get nyxCompatHistoryLegend =>
+      'line: average latency · bars: services that answered';
+
+  @override
+  String get nyxCompat6h => '6 h';
+
+  @override
+  String get nyxCompat24h => '24 h';
+
+  @override
+  String get nyxCompat7d => '7 days';
+
+  @override
+  String get nyxCompatShare => 'Share report';
+
+  @override
+  String get nyxCompatShareHint =>
+      'Only overall results and safe technical details; no config links or addresses.';
+
+  @override
+  String get nyxCompatEditServices => 'Edit services';
+
+  @override
+  String get nyxCompatAddService => 'Add a service';
+
+  @override
+  String get nyxCompatServiceName => 'Name';
+
+  @override
+  String get nyxCompatServiceUrl => 'Address (https://…)';
+
+  @override
+  String get nyxCompatServiceInvalid => 'Give a name and an https address.';
+
+  @override
+  String get nyxCompatLowData => 'Low-data mode';
+
+  @override
+  String get nyxCompatLowDataHint =>
+      'Fewer destinations and routes: for weak internet and less battery.';
+
+  @override
+  String get nyxCompatAutoTest => 'Test automatically';
+
+  @override
+  String get nyxCompatAutoTestHint =>
+      'Every 30 min while the app is open, and when the connection drops or slows.';
+
+  @override
+  String get nyxCompatAutoSwitch => 'Switch to a better route by itself';
+
+  @override
+  String get nyxCompatAutoSwitchHint =>
+      'Off: a better route is offered and you confirm.';
+
+  @override
+  String get nyxCompatAnimations => 'Animations';
+
+  @override
+  String nyxCompatBetterRoute(String route) {
+    return '$route is better for your services than the connected config.';
+  }
+
+  @override
+  String get nyxCompatSwitch => 'Switch';
+
+  @override
+  String nyxCompatSwitched(String route) {
+    return 'Moved to $route, the better route.';
+  }
+
+  @override
+  String get nyxCompatSettings => 'Test settings';
+
+  @override
+  String get nyxCompatReportCopied => 'Report copied.';
 }

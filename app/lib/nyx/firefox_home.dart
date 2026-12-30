@@ -9,6 +9,7 @@ import '../l10n/app_localizations.dart';
 import '../ui/browser_signin.dart';
 import '../ui/format.dart';
 import '../ui/widgets.dart';
+import 'compat_test_ui.dart';
 import 'email_request.dart';
 import 'email_request_ui.dart';
 import 'nyx_warp_portal.dart';
@@ -262,6 +263,12 @@ class FirefoxHome extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
+        // As in the mockup: the compatibility matrix under the status. Its
+        // routes are public configs (Connect moves to that config).
+        if (Platform.isAndroid) ...[
+          const CompatMatrixCard(),
+          const SizedBox(height: 14),
+        ],
         Row(
           children: [
             Expanded(

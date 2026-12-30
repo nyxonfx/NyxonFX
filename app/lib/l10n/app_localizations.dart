@@ -6827,6 +6827,654 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get nyxEmailDone;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Compatibility test'**
+  String get nyxCompatTitle;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'PLATFORM COMPATIBILITY MATRIX'**
+  String get nyxCompatMatrix;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'CONFIG TEST'**
+  String get nyxCompatButton;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'OPTIMIZED ROUTE'**
+  String get nyxCompatOptimizedRoute;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'SUITABLE FOR APP'**
+  String get nyxCompatSuitableFor;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not tested yet. Tap CONFIG TEST.'**
+  String get nyxCompatNotRunYet;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'VPN connected · {name}'**
+  String nyxCompatVpnOn(String name);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'VPN off: routes are tested on their own'**
+  String get nyxCompatVpnOff;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Last test: {when}'**
+  String nyxCompatLastTest(String when);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'never'**
+  String get nyxCompatNever;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get nyxCompatJustNow;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String nyxCompatMinutesAgo(int n);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String nyxCompatHoursAgo(int n);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'These results are old; access may have changed. Test again.'**
+  String get nyxCompatStale;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test again'**
+  String get nyxCompatRetest;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Quick'**
+  String get nyxCompatQuick;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get nyxCompatFull;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Results are based on network access and the service\'s answer; they are not a lasting guarantee.'**
+  String get nyxCompatDisclaimer;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Important services'**
+  String get nyxCompatImportant;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Best route for each service'**
+  String get nyxCompatBestRoutes;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get nyxCompatOk;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Slow or unstable'**
+  String get nyxCompatSlow;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get nyxCompatFailed;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Testing'**
+  String get nyxCompatTesting;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Not tested'**
+  String get nyxCompatUntested;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get nyxCompatUnknown;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get nyxCompatGroupVideo;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Search & AI'**
+  String get nyxCompatGroupSearchAi;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Messengers'**
+  String get nyxCompatGroupMessengers;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Social networks'**
+  String get nyxCompatGroupSocial;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Work & cloud tools'**
+  String get nyxCompatGroupWork;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'App stores & games'**
+  String get nyxCompatGroupStores;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'News & general sites'**
+  String get nyxCompatGroupNews;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Your services'**
+  String get nyxCompatGroupCustom;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the connection and picking routes…'**
+  String get nyxCompatStepChecking;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Testing route {i} of {n}: DNS, destinations, latency…'**
+  String nyxCompatStepRoute(int i, int n);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Trying an alternate route for what failed…'**
+  String get nyxCompatStepAlternate;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Route {n}'**
+  String nyxCompatRouteN(int n);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get nyxCompatService;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested route'**
+  String get nyxCompatSuggested;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get nyxCompatQuality;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Stable'**
+  String get nyxCompatStable;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Unstable'**
+  String get nyxCompatUnstable;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Latency'**
+  String get nyxCompatLatency;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Last test'**
+  String get nyxCompatTestedAt;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to this route'**
+  String get nyxCompatConnect;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'See details'**
+  String get nyxCompatDetails;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Why this route: {why}'**
+  String nyxCompatWhy(String why);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{state} here, {loss}% loss, {ms}'**
+  String nyxCompatWhyText(String state, int loss, String ms);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No route carried this service.'**
+  String get nyxCompatNoRoute;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{ms} ms'**
+  String nyxCompatMs(int ms);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Config name / ID'**
+  String get nyxCompatConfigId;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Packet loss'**
+  String get nyxCompatLoss;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Encryption'**
+  String get nyxCompatEncryption;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Destinations tested'**
+  String get nyxCompatDestinations;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'local DNS: {state}'**
+  String nyxCompatLocalDns(String state);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'ok'**
+  String get nyxCompatDnsOk;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'filtered (block page)'**
+  String get nyxCompatDnsPoisoned;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'no answer'**
+  String get nyxCompatDnsFail;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Raw config (keep it private)'**
+  String get nyxCompatRawConfig;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get nyxCompatShowRaw;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get nyxCompatCopyRaw;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'TLS 1.3 with Reality'**
+  String get nyxCompatEncReality;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'TLS'**
+  String get nyxCompatEncTls;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'QUIC (TLS 1.3)'**
+  String get nyxCompatEncQuic;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'WireGuard (Noise)'**
+  String get nyxCompatEncWireGuard;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Shadowsocks AEAD ({method})'**
+  String nyxCompatEncShadowsocks(String method);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'VMess\'s own encryption (no TLS)'**
+  String get nyxCompatEncVmess;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No encryption of its own'**
+  String get nyxCompatEncNone;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The service is slow to answer'**
+  String get nyxCompatReasonTimeout;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The service\'s name could not be resolved'**
+  String get nyxCompatReasonDns;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The secure connection failed'**
+  String get nyxCompatReasonTls;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The connection was refused or cut'**
+  String get nyxCompatReasonRefused;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The service answered with an error'**
+  String get nyxCompatReasonServer;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The service refuses this route\'s country'**
+  String get nyxCompatReasonRegion;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The service asked to slow down; could not judge'**
+  String get nyxCompatReasonRate;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'This service cannot be checked directly'**
+  String get nyxCompatReasonNotCheckable;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The destination test could not run'**
+  String get nyxCompatReasonDest;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The route did not carry traffic'**
+  String get nyxCompatReasonRoute;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'It answered, but slowly'**
+  String get nyxCompatReasonSlow;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Some of its destinations did not answer'**
+  String get nyxCompatReasonPartial;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'This build has no public-config engine'**
+  String get nyxCompatReasonNoEngine;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'No public config to test yet; refresh the pool'**
+  String get nyxCompatReasonNoRoutes;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Quality history'**
+  String get nyxCompatHistory;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'The history fills as you test.'**
+  String get nyxCompatHistoryEmpty;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'line: average latency · bars: services that answered'**
+  String get nyxCompatHistoryLegend;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'6 h'**
+  String get nyxCompat6h;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'24 h'**
+  String get nyxCompat24h;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get nyxCompat7d;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Share report'**
+  String get nyxCompatShare;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Only overall results and safe technical details; no config links or addresses.'**
+  String get nyxCompatShareHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Edit services'**
+  String get nyxCompatEditServices;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Add a service'**
+  String get nyxCompatAddService;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nyxCompatServiceName;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Address (https://…)'**
+  String get nyxCompatServiceUrl;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Give a name and an https address.'**
+  String get nyxCompatServiceInvalid;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Low-data mode'**
+  String get nyxCompatLowData;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer destinations and routes: for weak internet and less battery.'**
+  String get nyxCompatLowDataHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test automatically'**
+  String get nyxCompatAutoTest;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Every 30 min while the app is open, and when the connection drops or slows.'**
+  String get nyxCompatAutoTestHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to a better route by itself'**
+  String get nyxCompatAutoSwitch;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Off: a better route is offered and you confirm.'**
+  String get nyxCompatAutoSwitchHint;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Animations'**
+  String get nyxCompatAnimations;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'{route} is better for your services than the connected config.'**
+  String nyxCompatBetterRoute(String route);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get nyxCompatSwitch;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {route}, the better route.'**
+  String nyxCompatSwitched(String route);
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Test settings'**
+  String get nyxCompatSettings;
+
+  /// NyxonFX
+  ///
+  /// In en, this message translates to:
+  /// **'Report copied.'**
+  String get nyxCompatReportCopied;
 }
 
 class _AppLocalizationsDelegate

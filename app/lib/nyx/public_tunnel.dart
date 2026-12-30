@@ -132,6 +132,19 @@ abstract final class PublicTunnel {
     }
   }
 
+  /// The compatibility test through [uri] on its own (compat_test.dart):
+  /// the core's JSON answer, or null without the engine or when the config
+  /// cannot be read.
+  static Future<String?> compatTest(
+    String uri,
+    String servicesJson,
+    String optionsJson,
+  ) => _call<String>('compatTest', {
+    'uri': uri,
+    'services': servicesJson,
+    'options': optionsJson,
+  });
+
   /// Fetches the public sources and tests them again, in the background.
   static Future<void> refresh() => _call<bool>('refresh');
 }

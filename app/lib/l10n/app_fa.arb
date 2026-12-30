@@ -1285,5 +1285,21 @@
   "nyxUpdateInstall": "نصب",
   "nyxUpdatePermission": "به NyxonFX اجازه نصب برنامه بدهید («نصب برنامه‌های ناشناس») و به اینجا برگردید.",
   "nyxUpdateOpenSettings": "باز کردن تنظیمات",
-  "nyxUpdateBrowser": "دانلود با مرورگر"
+  "nyxUpdateBrowser": "دانلود با مرورگر",
+  "nyxGlobeOpen": "سرورها بر اساس کشور",
+  "nyxGlobeOpenHint": "کانفیگ‌های شما روی کره زمین، کشور به کشور",
+  "nyxGlobeServers": "سرورها",
+  "nyxGlobeDownload": "دانلود",
+  "nyxGlobeUpload": "آپلود",
+  "nyxGlobePing": "پینگ",
+  "nyxGlobeConfigCount": "{count} کانفیگ",
+  "nyxGlobeBestPing": "بهترین پینگ",
+  "nyxGlobePacketLoss": "افت بسته",
+  "nyxGlobeConnect": "اتصال",
+  "nyxGlobeConnected": "وصل",
+  "nyxGlobeOther": "مکان نامشخص",
+  "nyxGlobeEmpty": "هنوز کانفیگی نیست. از بخش کانفیگ‌ها اضافه کنید یا صبر کنید تا سرورهای عمومی پیدا شوند.",
+  "nyxGlobeList": "فهرست کانفیگ‌ها",
+  "nyxGlobeRefresh": "به‌روزرسانی سرورها",
+  "nyxGlobeConnectedTime": "مدت اتصال"
 }

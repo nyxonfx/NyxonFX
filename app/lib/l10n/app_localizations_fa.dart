@@ -4386,4 +4386,55 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxUpdateBrowser => 'دانلود با مرورگر';
+
+  @override
+  String get nyxGlobeOpen => 'سرورها بر اساس کشور';
+
+  @override
+  String get nyxGlobeOpenHint => 'کانفیگ‌های شما روی کره زمین، کشور به کشور';
+
+  @override
+  String get nyxGlobeServers => 'سرورها';
+
+  @override
+  String get nyxGlobeDownload => 'دانلود';
+
+  @override
+  String get nyxGlobeUpload => 'آپلود';
+
+  @override
+  String get nyxGlobePing => 'پینگ';
+
+  @override
+  String nyxGlobeConfigCount(int count) {
+    return '$count کانفیگ';
+  }
+
+  @override
+  String get nyxGlobeBestPing => 'بهترین پینگ';
+
+  @override
+  String get nyxGlobePacketLoss => 'افت بسته';
+
+  @override
+  String get nyxGlobeConnect => 'اتصال';
+
+  @override
+  String get nyxGlobeConnected => 'وصل';
+
+  @override
+  String get nyxGlobeOther => 'مکان نامشخص';
+
+  @override
+  String get nyxGlobeEmpty =>
+      'هنوز کانفیگی نیست. از بخش کانفیگ‌ها اضافه کنید یا صبر کنید تا سرورهای عمومی پیدا شوند.';
+
+  @override
+  String get nyxGlobeList => 'فهرست کانفیگ‌ها';
+
+  @override
+  String get nyxGlobeRefresh => 'به‌روزرسانی سرورها';
+
+  @override
+  String get nyxGlobeConnectedTime => 'مدت اتصال';
 }

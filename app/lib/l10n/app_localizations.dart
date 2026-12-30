@@ -7835,6 +7835,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download in browser'**
   String get nyxUpdateBrowser;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Servers by location'**
+  String get nyxGlobeOpen;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Your configs on a globe, country by country'**
+  String get nyxGlobeOpenHint;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Servers'**
+  String get nyxGlobeServers;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get nyxGlobeDownload;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get nyxGlobeUpload;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Ping'**
+  String get nyxGlobePing;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Config} other{{count} Configs}}'**
+  String nyxGlobeConfigCount(int count);
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Best ping'**
+  String get nyxGlobeBestPing;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Packet loss'**
+  String get nyxGlobePacketLoss;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get nyxGlobeConnect;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get nyxGlobeConnected;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get nyxGlobeOther;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'No configs yet. Add some in Configs, or wait while the public servers are found.'**
+  String get nyxGlobeEmpty;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Configs list'**
+  String get nyxGlobeList;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh servers'**
+  String get nyxGlobeRefresh;
+
+  /// NyxonFX servers globe
+  ///
+  /// In en, this message translates to:
+  /// **'Connected time'**
+  String get nyxGlobeConnectedTime;
 }
 
 class _AppLocalizationsDelegate

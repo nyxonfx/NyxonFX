@@ -195,7 +195,11 @@
   "reasonQuotaThreshold": "Used {percent}% of its data, so the next account took over.",
   "@reasonQuotaThreshold": {
     "description": "An account set aside at the switch threshold (percent, the setting) while the next account is used.",
-    "placeholders": {"percent": {"type": "int"}}
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
   },
   "reasonQuotaExhausted": "This month's data is used up; it is used again after the monthly reset.",
   "reasonSignInRequired": "Sign in again to use this account.",
@@ -483,7 +487,16 @@
   "usageWeek": "Last 7 days",
   "usageMonth": "Last 30 days",
   "usagePage": "Page {page} of {pages}",
-  "@usagePage": {"placeholders": {"page": {"type": "int"}, "pages": {"type": "int"}}},
+  "@usagePage": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "pages": {
+        "type": "int"
+      }
+    }
+  },
   "usageNewer": "Newer days",
   "usageOlder": "Older days",
   "delayProgress": "{done} of {total} tested",
@@ -588,10 +601,30 @@
   "resolveDomains": "Look up names for IP rules",
   "routingLists": "Geo files",
   "routingMissingTags": "Left out because the lists have no such tag: {rules}. Another list source may have it.",
-  "@routingMissingTags": {"description": "Routing settings, under the lists: rules left out because the downloaded lists lack their tags.", "placeholders": {"rules": {"type": "String", "example": "geosite:ir"}}},
+  "@routingMissingTags": {
+    "description": "Routing settings, under the lists: rules left out because the downloaded lists lack their tags.",
+    "placeholders": {
+      "rules": {
+        "type": "String",
+        "example": "geosite:ir"
+      }
+    }
+  },
   "listSourceNoIranTitle": "These lists are incomplete for Iran",
   "listSourceNoIran": "{source} has no list of Iran's sites, so they go through the VPN. For Iran, {better} is better.",
-  "@listSourceNoIran": {"description": "Confirmation when a list source without geosite:ir is chosen while the routing country is Iran.", "placeholders": {"source": {"type": "String", "example": "Loyalsoldier"}, "better": {"type": "String", "example": "Chocolate4U"}}},
+  "@listSourceNoIran": {
+    "description": "Confirmation when a list source without geosite:ir is chosen while the routing country is Iran.",
+    "placeholders": {
+      "source": {
+        "type": "String",
+        "example": "Loyalsoldier"
+      },
+      "better": {
+        "type": "String",
+        "example": "Chocolate4U"
+      }
+    }
+  },
   "listSourceNoIranConfirm": "Use anyway",
   "listSource": "List source",
   "listSourceCustom": "Set by hand",
@@ -708,7 +741,9 @@
   "updateRequired": "Please update to version {version}. This update is required.",
   "@updateRequired": {
     "placeholders": {
-      "version": { "type": "String" }
+      "version": {
+        "type": "String"
+      }
     }
   },
   "@updateAvailable": {
@@ -846,15 +881,27 @@
   "appClipboardReplace": "Replace",
   "appClipboardImportPrompt": "{count, plural, one{Found 1 installed app.} other{Found {count} installed apps.}} Add the matches to the current selection or replace it?",
   "@appClipboardImportPrompt": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "appClipboardImported": "{count, plural, one{Imported 1 app.} other{Imported {count} apps.}}",
   "@appClipboardImported": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "appClipboardExported": "{count, plural, one{Copied 1 package name.} other{Copied {count} package names.}}",
   "@appClipboardExported": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "connectRetrying": "Couldn't connect. Check your internet.",
   "failUnreachable": "Couldn't reach Mozilla's servers. Try another internet connection.",
@@ -1091,9 +1138,25 @@
     }
   },
   "upstreamLoopBody": "The upstream proxy {address} is on this computer, but its program was not found. Add it to “Programs that bypass the VPN” (Settings, TUN), or its connections loop back into the VPN.",
-  "@upstreamLoopBody": {"description": "A card on the home page in TUN mode: the upstream proxy runs on this computer and its program could not be left out of the TUN.", "placeholders": {"address": {"type": "String", "example": "127.0.0.1:10808"}}},
+  "@upstreamLoopBody": {
+    "description": "A card on the home page in TUN mode: the upstream proxy runs on this computer and its program could not be left out of the TUN.",
+    "placeholders": {
+      "address": {
+        "type": "String",
+        "example": "127.0.0.1:10808"
+      }
+    }
+  },
   "upstreamLoopBodyMac": "The upstream proxy {address} is on this computer, and in TUN mode its connections loop back into the VPN. Use the system proxy mode, or a proxy on another device.",
-  "@upstreamLoopBodyMac": {"description": "The same card on macOS, where no program can skip the TUN.", "placeholders": {"address": {"type": "String", "example": "127.0.0.1:10808"}}},
+  "@upstreamLoopBodyMac": {
+    "description": "The same card on macOS, where no program can skip the TUN.",
+    "placeholders": {
+      "address": {
+        "type": "String",
+        "example": "127.0.0.1:10808"
+      }
+    }
+  },
   "dontShowAgain": "Don't show again",
   "addRunningProgram": "From running programs",
   "@addRunningProgram": {
@@ -1147,41 +1210,77 @@
   "relayTestCopy": "Copy report",
   "relayTestInterrupted": "The test ended before a complete result was received.",
   "warp": "WARP",
-  "@warp": {"description": "Settings section: Cloudflare's WARP as the way to Mozilla."},
+  "@warp": {
+    "description": "Settings section: Cloudflare's WARP as the way to Mozilla."
+  },
   "warpHint": "When your network blocks Mozilla, the connection goes through Cloudflare's WARP.",
-  "@warpHint": {"description": "What WARP does, under the switch."},
+  "@warpHint": {
+    "description": "What WARP does, under the switch."
+  },
   "warpUnavailable": "WARP is not included in this build.",
-  "@warpUnavailable": {"description": "This build has no WARP engine."},
+  "@warpUnavailable": {
+    "description": "This build has no WARP engine."
+  },
   "warpServer": "WARP server",
-  "@warpServer": {"description": "Label before the Cloudflare address WARP uses."},
+  "@warpServer": {
+    "description": "Label before the Cloudflare address WARP uses."
+  },
   "warpSitesSee": "Sites see",
-  "@warpSitesSee": {"description": "Label before the exit country's flag and name."},
+  "@warpSitesSee": {
+    "description": "Label before the exit country's flag and name."
+  },
   "warpLog": "WARP log",
-  "@warpLog": {"description": "Expandable list of the WARP engine's log lines."},
+  "@warpLog": {
+    "description": "Expandable list of the WARP engine's log lines."
+  },
   "warpHelped": "Connected through WARP",
-  "@warpHelped": {"description": "Home page, under the location: the connection goes through WARP."},
+  "@warpHelped": {
+    "description": "Home page, under the location: the connection goes through WARP."
+  },
   "warpNetwork": "Your network",
-  "@warpNetwork": {"description": "Label before this network's operator, e.g. AS44244 Irancell."},
+  "@warpNetwork": {
+    "description": "Label before this network's operator, e.g. AS44244 Irancell."
+  },
   "warpTest": "Test WARP",
-  "@warpTest": {"description": "Button: send one request through WARP."},
+  "@warpTest": {
+    "description": "Button: send one request through WARP."
+  },
   "warpTesting": "Testing…",
-  "@warpTesting": {"description": "The WARP test is running."},
+  "@warpTesting": {
+    "description": "The WARP test is running."
+  },
   "warpTestFailed": "Did not work",
-  "@warpTestFailed": {"description": "WARP page: the WARP test failed; why is said under it."},
+  "@warpTestFailed": {
+    "description": "WARP page: the WARP test failed; why is said under it."
+  },
   "connRouteWarp": "WARP",
-  "@connRouteWarp": {"description": "Connections list: a routing rule sent it through WARP alone."},
+  "@connRouteWarp": {
+    "description": "Connections list: a routing rule sent it through WARP alone."
+  },
   "warpExit": "WARP's own exit",
-  "@warpExit": {"description": "Label before where WARP itself comes out (its flag, data center, address)."},
+  "@warpExit": {
+    "description": "Label before where WARP itself comes out (its flag, data center, address)."
+  },
   "warpLogCopy": "Copy the log",
-  "@warpLogCopy": {"description": "Button: copy the WARP log."},
+  "@warpLogCopy": {
+    "description": "Button: copy the WARP log."
+  },
   "warpLogClear": "Clear the log",
-  "@warpLogClear": {"description": "Button: clear the WARP log."},
+  "@warpLogClear": {
+    "description": "Button: clear the WARP log."
+  },
   "warpPath": "Connection path",
-  "@warpPath": {"description": "Title of the steps the connection takes: network, WARP, exit."},
+  "@warpPath": {
+    "description": "Title of the steps the connection takes: network, WARP, exit."
+  },
   "warpOnlyWarnTitle": "Use WARP only?",
-  "@warpOnlyWarnTitle": {"description": "Warning dialog title before turning WARP-only on."},
+  "@warpOnlyWarnTitle": {
+    "description": "Warning dialog title before turning WARP-only on."
+  },
   "warpOnlyWarn": "Mozilla won't be used, and all connections will go through WARP. Are you sure?",
-  "@warpOnlyWarn": {"description": "Warning dialog text before turning WARP-only on."},
+  "@warpOnlyWarn": {
+    "description": "Warning dialog text before turning WARP-only on."
+  },
   "warpOnlyConfirm": "Turn on",
   "warpAdvanced": "WARP settings",
   "warpSni": "SNI",
@@ -1208,17 +1307,29 @@
   "warpRulesHint": "Domains or IPs, one per line",
   "warpOtherPorts": "Ports Mozilla does not support",
   "warpOtherPortsHint": "TCP and UDP traffic on these ports goes through WARP.",
-  "@warpOnlyConfirm": {"description": "Warning dialog button that turns WARP-only on."},
+  "@warpOnlyConfirm": {
+    "description": "Warning dialog button that turns WARP-only on."
+  },
   "failWarp": "WARP is finding a way through. Please wait.",
-  "@failWarp": {"description": "A connection through WARP failed: WARP is not up yet, or refused it."},
+  "@failWarp": {
+    "description": "A connection through WARP failed: WARP is not up yet, or refused it."
+  },
   "upstreamProxyTest": "Test",
-  "@upstreamProxyTest": {"description": "Upstream proxy: the button that tests the proxy as the form holds it."},
+  "@upstreamProxyTest": {
+    "description": "Upstream proxy: the button that tests the proxy as the form holds it."
+  },
   "upstreamProxyWorks": "The proxy works",
-  "@upstreamProxyWorks": {"description": "Upstream proxy test: traffic came back through the proxy."},
+  "@upstreamProxyWorks": {
+    "description": "Upstream proxy test: traffic came back through the proxy."
+  },
   "upstreamProxyNoAnswer": "Nothing came back through this proxy. Check the address, the port, and the login.",
-  "@upstreamProxyNoAnswer": {"description": "Upstream proxy test: nothing came back through the proxy."},
+  "@upstreamProxyNoAnswer": {
+    "description": "Upstream proxy test: nothing came back through the proxy."
+  },
   "warpMode": "WARP mode",
-  "@warpMode": {"description": "WARP settings: the choice of how WARP is used (network.warp_enabled, warp_always, warp_only)."},
+  "@warpMode": {
+    "description": "WARP settings: the choice of how WARP is used (network.warp_enabled, warp_always, warp_only)."
+  },
   "warpModeAuto": "Automatic",
   "warpModeAutoHint": "Connects to Mozilla directly first, and through WARP if that fails.",
   "warpModeAlways": "Always through WARP",
@@ -1228,674 +1339,1473 @@
   "warpModeOff": "Off",
   "warpModeOffHint": "WARP isn't used.",
   "failWarpGaveUp": "WARP couldn't connect. Try again.",
-  "@failWarpGaveUp": {"description": "Home page, after a connect through WARP was given up (the proxy is off again)."},
+  "@failWarpGaveUp": {
+    "description": "Home page, after a connect through WARP was given up (the proxy is off again)."
+  },
   "resetSettings": "Reset settings",
-  "@resetSettings": {"description": "Settings list, the last row of the App group: puts the connection's settings back at their defaults, after a confirmation."},
+  "@resetSettings": {
+    "description": "Settings list, the last row of the App group: puts the connection's settings back at their defaults, after a confirmation."
+  },
   "resetSettingsText": "Are you sure you want to go back to the default settings?",
   "reset": "Reset",
   "resetSettingsDone": "Settings reset",
   "nyxConnect": "Connect",
-  "@nyxConnect": {"description": "NyxonFX"},
+  "@nyxConnect": {
+    "description": "NyxonFX"
+  },
   "nyxDisconnect": "Disconnect",
-  "@nyxDisconnect": {"description": "NyxonFX"},
+  "@nyxDisconnect": {
+    "description": "NyxonFX"
+  },
   "nyx3dDepth": "3D depth effects",
-  "@nyx3dDepth": {"description": "NyxonFX"},
+  "@nyx3dDepth": {
+    "description": "NyxonFX"
+  },
   "nyxAcceptContinue": "Accept & Continue",
-  "@nyxAcceptContinue": {"description": "NyxonFX"},
+  "@nyxAcceptContinue": {
+    "description": "NyxonFX"
+  },
   "nyxAcceptNeeded": "Accept the rules to continue.",
-  "@nyxAcceptNeeded": {"description": "NyxonFX"},
+  "@nyxAcceptNeeded": {
+    "description": "NyxonFX"
+  },
   "nyxAcceptTerms": "I accept the rules",
-  "@nyxAcceptTerms": {"description": "NyxonFX"},
+  "@nyxAcceptTerms": {
+    "description": "NyxonFX"
+  },
   "nyxAccountsBackup": "Firefox accounts and backup",
-  "@nyxAccountsBackup": {"description": "NyxonFX"},
+  "@nyxAccountsBackup": {
+    "description": "NyxonFX"
+  },
   "nyxAddConfig": "Add config",
-  "@nyxAddConfig": {"description": "NyxonFX"},
+  "@nyxAddConfig": {
+    "description": "NyxonFX"
+  },
   "nyxAddConfigHint": "Paste a subscription link, or one or more config links (vless, vmess, trojan, ss, hysteria2, tuic), one per line.",
-  "@nyxAddConfigHint": {"description": "NyxonFX"},
+  "@nyxAddConfigHint": {
+    "description": "NyxonFX"
+  },
   "nyxAddConfigTitle": "Add configs",
-  "@nyxAddConfigTitle": {"description": "NyxonFX"},
+  "@nyxAddConfigTitle": {
+    "description": "NyxonFX"
+  },
   "nyxAdvanced": "All network settings",
-  "@nyxAdvanced": {"description": "NyxonFX"},
+  "@nyxAdvanced": {
+    "description": "NyxonFX"
+  },
   "nyxAdvancedHint": "WARP, relay, TLS fragment, upstream proxy, and more",
-  "@nyxAdvancedHint": {"description": "NyxonFX"},
+  "@nyxAdvancedHint": {
+    "description": "NyxonFX"
+  },
   "nyxAllConfigs": "All {count} configs",
-  "@nyxAllConfigs": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxAllConfigs": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxAllow": "Allow",
-  "@nyxAllow": {"description": "NyxonFX"},
+  "@nyxAllow": {
+    "description": "NyxonFX"
+  },
   "nyxAllowed": "Allowed",
-  "@nyxAllowed": {"description": "NyxonFX"},
+  "@nyxAllowed": {
+    "description": "NyxonFX"
+  },
   "nyxAnimatedBackground": "Animated background",
-  "@nyxAnimatedBackground": {"description": "NyxonFX"},
+  "@nyxAnimatedBackground": {
+    "description": "NyxonFX"
+  },
   "nyxAutoConnect": "Auto-connect on start",
-  "@nyxAutoConnect": {"description": "NyxonFX"},
+  "@nyxAutoConnect": {
+    "description": "NyxonFX"
+  },
   "nyxAutoSwitch": "Auto-switch before full",
-  "@nyxAutoSwitch": {"description": "NyxonFX"},
+  "@nyxAutoSwitch": {
+    "description": "NyxonFX"
+  },
   "nyxBeforeYouStart": "Before you start",
-  "@nyxBeforeYouStart": {"description": "NyxonFX"},
+  "@nyxBeforeYouStart": {
+    "description": "NyxonFX"
+  },
   "nyxBlurStrength": "Blur strength",
-  "@nyxBlurStrength": {"description": "NyxonFX"},
+  "@nyxBlurStrength": {
+    "description": "NyxonFX"
+  },
   "nyxCacheCleared": "Cache cleared ({size})",
-  "@nyxCacheCleared": {"description": "NyxonFX", "placeholders": {"size": {"type": "String"}}},
+  "@nyxCacheCleared": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "nyxClassicDashboard": "Classic dashboard",
-  "@nyxClassicDashboard": {"description": "NyxonFX"},
+  "@nyxClassicDashboard": {
+    "description": "NyxonFX"
+  },
   "nyxClearCache": "Clear cache",
-  "@nyxClearCache": {"description": "NyxonFX"},
+  "@nyxClearCache": {
+    "description": "NyxonFX"
+  },
   "nyxConfigs": "Configs",
-  "@nyxConfigs": {"description": "NyxonFX"},
+  "@nyxConfigs": {
+    "description": "NyxonFX"
+  },
   "nyxConfigsAdded": "{count} configs added",
-  "@nyxConfigsAdded": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxConfigsAdded": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxConfigsCount": "Configs ({count})",
-  "@nyxConfigsCount": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxConfigsCount": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxConfigsEmpty": "No configs yet. Add a subscription link or paste config links.",
-  "@nyxConfigsEmpty": {"description": "NyxonFX"},
+  "@nyxConfigsEmpty": {
+    "description": "NyxonFX"
+  },
   "nyxConnecting": "Connecting…",
-  "@nyxConnecting": {"description": "NyxonFX"},
+  "@nyxConnecting": {
+    "description": "NyxonFX"
+  },
   "nyxCore": "Core",
-  "@nyxCore": {"description": "NyxonFX"},
+  "@nyxCore": {
+    "description": "NyxonFX"
+  },
   "nyxCoreValue": "Firefox · sing-box soon",
-  "@nyxCoreValue": {"description": "NyxonFX"},
+  "@nyxCoreValue": {
+    "description": "NyxonFX"
+  },
   "nyxCreateFirefoxAccount": "Create Firefox Account",
-  "@nyxCreateFirefoxAccount": {"description": "NyxonFX"},
+  "@nyxCreateFirefoxAccount": {
+    "description": "NyxonFX"
+  },
   "nyxCredits": "Based on Arman VPN (armanlife/arman-vpn-client). Free software under the GNU GPL-3.0: the source stays open.",
-  "@nyxCredits": {"description": "NyxonFX"},
+  "@nyxCredits": {
+    "description": "NyxonFX"
+  },
   "nyxCustomColor": "Custom color",
-  "@nyxCustomColor": {"description": "NyxonFX"},
+  "@nyxCustomColor": {
+    "description": "NyxonFX"
+  },
   "nyxCustomDns": "Custom DNS",
-  "@nyxCustomDns": {"description": "NyxonFX"},
+  "@nyxCustomDns": {
+    "description": "NyxonFX"
+  },
   "nyxData": "Data",
-  "@nyxData": {"description": "NyxonFX"},
+  "@nyxData": {
+    "description": "NyxonFX"
+  },
   "nyxDelete": "Delete",
-  "@nyxDelete": {"description": "NyxonFX"},
+  "@nyxDelete": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeConfirm": "I've added NyxonFX to the Edge panel",
-  "@nyxEdgeConfirm": {"description": "NyxonFX"},
+  "@nyxEdgeConfirm": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeNeeded": "Add NyxonFX to the Edge panel and confirm it to continue.",
-  "@nyxEdgeNeeded": {"description": "NyxonFX"},
+  "@nyxEdgeNeeded": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeNotOpened": "Couldn't open the settings. Open Settings › Display › Edge panels yourself.",
-  "@nyxEdgeNotOpened": {"description": "NyxonFX"},
+  "@nyxEdgeNotOpened": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeOpen": "Open Edge panel settings",
-  "@nyxEdgeOpen": {"description": "NyxonFX"},
+  "@nyxEdgeOpen": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeOpenedDisplay": "Display settings opened: tap Edge panels.",
-  "@nyxEdgeOpenedDisplay": {"description": "NyxonFX"},
+  "@nyxEdgeOpenedDisplay": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeOpenedSettings": "Settings opened: go to Display › Edge panels.",
-  "@nyxEdgeOpenedSettings": {"description": "NyxonFX"},
+  "@nyxEdgeOpenedSettings": {
+    "description": "NyxonFX"
+  },
   "nyxEdgePanel": "Edge panel",
-  "@nyxEdgePanel": {"description": "NyxonFX"},
+  "@nyxEdgePanel": {
+    "description": "NyxonFX"
+  },
   "nyxEdgePanelShortcut": "Edge panel shortcut",
-  "@nyxEdgePanelShortcut": {"description": "NyxonFX"},
+  "@nyxEdgePanelShortcut": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeStep1": "Turn on Edge panels and open the Apps panel's Edit.",
-  "@nyxEdgeStep1": {"description": "NyxonFX"},
+  "@nyxEdgeStep1": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeStep2": "Find NyxonFX in the list and drag it into the panel.",
-  "@nyxEdgeStep2": {"description": "NyxonFX"},
+  "@nyxEdgeStep2": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeStep3": "Come back here and confirm below.",
-  "@nyxEdgeStep3": {"description": "NyxonFX"},
+  "@nyxEdgeStep3": {
+    "description": "NyxonFX"
+  },
   "nyxEdgeTitle": "Add NyxonFX to Samsung Edge panel",
-  "@nyxEdgeTitle": {"description": "NyxonFX"},
+  "@nyxEdgeTitle": {
+    "description": "NyxonFX"
+  },
   "nyxEmail": "Email",
-  "@nyxEmail": {"description": "NyxonFX"},
+  "@nyxEmail": {
+    "description": "NyxonFX"
+  },
   "nyxEngineMissingText": "Connecting through public configs works in the Android app. On this device your configs are saved and can be pinged; use Firefox 50GB to connect.",
-  "@nyxEngineMissingText": {"description": "NyxonFX"},
+  "@nyxEngineMissingText": {
+    "description": "NyxonFX"
+  },
   "nyxEngineMissingTitle": "Android only",
-  "@nyxEngineMissingTitle": {"description": "NyxonFX"},
+  "@nyxEngineMissingTitle": {
+    "description": "NyxonFX"
+  },
   "nyxEngineNote": "Public configs are run by unknown third parties: don't use them for anything private. On Android, a ping is a real test through the config (sing-box).",
-  "@nyxEngineNote": {"description": "NyxonFX"},
+  "@nyxEngineNote": {
+    "description": "NyxonFX"
+  },
   "nyxExportConfigs": "Export configs (copy)",
-  "@nyxExportConfigs": {"description": "NyxonFX"},
+  "@nyxExportConfigs": {
+    "description": "NyxonFX"
+  },
   "nyxExported": "{count} config links copied",
-  "@nyxExported": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxExported": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxFaq": "FAQ",
-  "@nyxFaq": {"description": "NyxonFX"},
+  "@nyxFaq": {
+    "description": "NyxonFX"
+  },
   "nyxFaq50A": "Each free Firefox (Mozilla) account comes with a monthly data allowance. Sign in with one or more accounts; NyxonFX uses one and switches to the next before it runs out.",
-  "@nyxFaq50A": {"description": "NyxonFX"},
+  "@nyxFaq50A": {
+    "description": "NyxonFX"
+  },
   "nyxFaq50Q": "How does the 50 GB plan work?",
-  "@nyxFaq50Q": {"description": "NyxonFX"},
+  "@nyxFaq50Q": {
+    "description": "NyxonFX"
+  },
   "nyxFaqConfigsA": "Open Configs, tap Add config, and paste a subscription link or config links. Test pings and pick one.",
-  "@nyxFaqConfigsA": {"description": "NyxonFX"},
+  "@nyxFaqConfigsA": {
+    "description": "NyxonFX"
+  },
   "nyxFaqConfigsQ": "How do I add configs?",
-  "@nyxFaqConfigsQ": {"description": "NyxonFX"},
+  "@nyxFaqConfigsQ": {
+    "description": "NyxonFX"
+  },
   "nyxFaqProblemsA": "Try another location or config, turn on WARP in All network settings, and send us your logs (Settings › Logs) on Telegram.",
-  "@nyxFaqProblemsA": {"description": "NyxonFX"},
+  "@nyxFaqProblemsA": {
+    "description": "NyxonFX"
+  },
   "nyxFaqProblemsQ": "Connection problems",
-  "@nyxFaqProblemsQ": {"description": "NyxonFX"},
+  "@nyxFaqProblemsQ": {
+    "description": "NyxonFX"
+  },
   "nyxFirefox50": "Foxy Fast",
-  "@nyxFirefox50": {"description": "NyxonFX"},
+  "@nyxFirefox50": {
+    "description": "NyxonFX"
+  },
   "nyxFreePlan": "Free {limit} plan",
-  "@nyxFreePlan": {"description": "NyxonFX", "placeholders": {"limit": {"type": "String"}}},
+  "@nyxFreePlan": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "nyxGlass": "Glass",
-  "@nyxGlass": {"description": "NyxonFX"},
+  "@nyxGlass": {
+    "description": "NyxonFX"
+  },
   "nyxGlassOpacity": "Glass opacity",
-  "@nyxGlassOpacity": {"description": "NyxonFX"},
+  "@nyxGlassOpacity": {
+    "description": "NyxonFX"
+  },
   "nyxIconFollowsTheme": "The app icon follows the theme.",
-  "@nyxIconFollowsTheme": {"description": "NyxonFX"},
+  "@nyxIconFollowsTheme": {
+    "description": "NyxonFX"
+  },
   "nyxIconNearest": "The app icon uses the nearest preset: {preset}.",
-  "@nyxIconNearest": {"description": "NyxonFX", "placeholders": {"preset": {"type": "String"}}},
+  "@nyxIconNearest": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      }
+    }
+  },
   "nyxImport": "Import",
-  "@nyxImport": {"description": "NyxonFX"},
+  "@nyxImport": {
+    "description": "NyxonFX"
+  },
   "nyxImportConfigs": "Import configs",
-  "@nyxImportConfigs": {"description": "NyxonFX"},
+  "@nyxImportConfigs": {
+    "description": "NyxonFX"
+  },
   "nyxKillSwitch": "Kill switch (Always-on VPN)",
-  "@nyxKillSwitch": {"description": "NyxonFX"},
+  "@nyxKillSwitch": {
+    "description": "NyxonFX"
+  },
   "nyxKillSwitchHint": "In Android's VPN settings, turn on Always-on VPN and Block connections without VPN for NyxonFX.",
-  "@nyxKillSwitchHint": {"description": "NyxonFX"},
+  "@nyxKillSwitchHint": {
+    "description": "NyxonFX"
+  },
   "nyxLeft": "{size} left",
-  "@nyxLeft": {"description": "NyxonFX", "placeholders": {"size": {"type": "String"}}},
+  "@nyxLeft": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "nyxMs": "{ms} ms",
-  "@nyxMs": {"description": "NyxonFX", "placeholders": {"ms": {"type": "int"}}},
+  "@nyxMs": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
   "nyxNoConfigYet": "No config chosen",
-  "@nyxNoConfigYet": {"description": "NyxonFX"},
+  "@nyxNoConfigYet": {
+    "description": "NyxonFX"
+  },
   "nyxNoFirefoxAccount": "No Firefox account yet. Create one or sign in below.",
-  "@nyxNoFirefoxAccount": {"description": "NyxonFX"},
+  "@nyxNoFirefoxAccount": {
+    "description": "NyxonFX"
+  },
   "nyxNotConnected": "Not connected",
-  "@nyxNotConnected": {"description": "NyxonFX"},
+  "@nyxNotConnected": {
+    "description": "NyxonFX"
+  },
   "nyxNothingImported": "No new configs found",
-  "@nyxNothingImported": {"description": "NyxonFX"},
+  "@nyxNothingImported": {
+    "description": "NyxonFX"
+  },
   "nyxNotifications": "Notifications",
-  "@nyxNotifications": {"description": "NyxonFX"},
+  "@nyxNotifications": {
+    "description": "NyxonFX"
+  },
   "nyxOpensInAppBrowser": "Opens Mozilla's page in the in-app browser",
-  "@nyxOpensInAppBrowser": {"description": "NyxonFX"},
+  "@nyxOpensInAppBrowser": {
+    "description": "NyxonFX"
+  },
   "nyxPaste": "Paste",
-  "@nyxPaste": {"description": "NyxonFX"},
+  "@nyxPaste": {
+    "description": "NyxonFX"
+  },
   "nyxPermBackground": "Run in background",
-  "@nyxPermBackground": {"description": "NyxonFX"},
+  "@nyxPermBackground": {
+    "description": "NyxonFX"
+  },
   "nyxPermNotifications": "Notifications",
-  "@nyxPermNotifications": {"description": "NyxonFX"},
+  "@nyxPermNotifications": {
+    "description": "NyxonFX"
+  },
   "nyxPermVpn": "VPN connection",
-  "@nyxPermVpn": {"description": "NyxonFX"},
+  "@nyxPermVpn": {
+    "description": "NyxonFX"
+  },
   "nyxPermissions": "Permissions",
-  "@nyxPermissions": {"description": "NyxonFX"},
+  "@nyxPermissions": {
+    "description": "NyxonFX"
+  },
   "nyxPingFailed": "timeout",
-  "@nyxPingFailed": {"description": "NyxonFX"},
+  "@nyxPingFailed": {
+    "description": "NyxonFX"
+  },
   "nyxPresetCyberCyan": "Cyber Cyan",
-  "@nyxPresetCyberCyan": {"description": "NyxonFX"},
+  "@nyxPresetCyberCyan": {
+    "description": "NyxonFX"
+  },
   "nyxPresetHotMagenta": "Hot Magenta",
-  "@nyxPresetHotMagenta": {"description": "NyxonFX"},
+  "@nyxPresetHotMagenta": {
+    "description": "NyxonFX"
+  },
   "nyxPresetIceBlue": "Ice Blue",
-  "@nyxPresetIceBlue": {"description": "NyxonFX"},
+  "@nyxPresetIceBlue": {
+    "description": "NyxonFX"
+  },
   "nyxPresetNeonViolet": "Neon Violet",
-  "@nyxPresetNeonViolet": {"description": "NyxonFX"},
+  "@nyxPresetNeonViolet": {
+    "description": "NyxonFX"
+  },
   "nyxPresetSolarGold": "Solar Gold",
-  "@nyxPresetSolarGold": {"description": "NyxonFX"},
+  "@nyxPresetSolarGold": {
+    "description": "NyxonFX"
+  },
   "nyxPresetToxicGreen": "Toxic Green",
-  "@nyxPresetToxicGreen": {"description": "NyxonFX"},
+  "@nyxPresetToxicGreen": {
+    "description": "NyxonFX"
+  },
   "nyxPublicConfigs": "Public Configs",
-  "@nyxPublicConfigs": {"description": "NyxonFX"},
+  "@nyxPublicConfigs": {
+    "description": "NyxonFX"
+  },
   "nyxQuickTile": "Quick Settings tile",
-  "@nyxQuickTile": {"description": "NyxonFX"},
+  "@nyxQuickTile": {
+    "description": "NyxonFX"
+  },
   "nyxQuickTileHint": "Turn NyxonFX on or off from the notification shade",
-  "@nyxQuickTileHint": {"description": "NyxonFX"},
+  "@nyxQuickTileHint": {
+    "description": "NyxonFX"
+  },
   "nyxRenewsInDays": "Renews in {days} days",
-  "@nyxRenewsInDays": {"description": "NyxonFX", "placeholders": {"days": {"type": "int"}}},
+  "@nyxRenewsInDays": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
   "nyxRequired": "Required",
-  "@nyxRequired": {"description": "NyxonFX"},
+  "@nyxRequired": {
+    "description": "NyxonFX"
+  },
   "nyxResponseTime": "Response time: within 24 hours",
-  "@nyxResponseTime": {"description": "NyxonFX"},
+  "@nyxResponseTime": {
+    "description": "NyxonFX"
+  },
   "nyxRule1": "No illegal use",
-  "@nyxRule1": {"description": "NyxonFX"},
+  "@nyxRule1": {
+    "description": "NyxonFX"
+  },
   "nyxRule2": "No data logging by NyxonFX",
-  "@nyxRule2": {"description": "NyxonFX"},
+  "@nyxRule2": {
+    "description": "NyxonFX"
+  },
   "nyxRule3": "Fair use of free traffic",
-  "@nyxRule3": {"description": "NyxonFX"},
+  "@nyxRule3": {
+    "description": "NyxonFX"
+  },
   "nyxRule4": "Unofficial app, not affiliated with Mozilla",
-  "@nyxRule4": {"description": "NyxonFX"},
+  "@nyxRule4": {
+    "description": "NyxonFX"
+  },
   "nyxSeeAll": "See all",
-  "@nyxSeeAll": {"description": "NyxonFX"},
+  "@nyxSeeAll": {
+    "description": "NyxonFX"
+  },
   "nyxSignIn": "Sign in",
-  "@nyxSignIn": {"description": "NyxonFX"},
+  "@nyxSignIn": {
+    "description": "NyxonFX"
+  },
   "nyxSignUpHint": "Enter a new email address to create your free Firefox account, then follow Mozilla's steps. NyxonFX activates it when you're signed in.",
-  "@nyxSignUpHint": {"description": "NyxonFX"},
+  "@nyxSignUpHint": {
+    "description": "NyxonFX"
+  },
   "nyxSourceCode": "Source code",
-  "@nyxSourceCode": {"description": "NyxonFX"},
+  "@nyxSourceCode": {
+    "description": "NyxonFX"
+  },
   "nyxSpeedInNotification": "Speed in notification",
-  "@nyxSpeedInNotification": {"description": "NyxonFX"},
+  "@nyxSpeedInNotification": {
+    "description": "NyxonFX"
+  },
   "nyxSplitTunnel": "Per-app proxy (split tunnel)",
-  "@nyxSplitTunnel": {"description": "NyxonFX"},
+  "@nyxSplitTunnel": {
+    "description": "NyxonFX"
+  },
   "nyxSubscriptionFailed": "Couldn't update: {error}",
-  "@nyxSubscriptionFailed": {"description": "NyxonFX", "placeholders": {"error": {"type": "String"}}},
+  "@nyxSubscriptionFailed": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "nyxSubscriptionUpdated": "Subscription updated: {count} new",
-  "@nyxSubscriptionUpdated": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxSubscriptionUpdated": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxSubscriptions": "Subscriptions",
-  "@nyxSubscriptions": {"description": "NyxonFX"},
+  "@nyxSubscriptions": {
+    "description": "NyxonFX"
+  },
   "nyxSupport": "Support",
-  "@nyxSupport": {"description": "NyxonFX"},
+  "@nyxSupport": {
+    "description": "NyxonFX"
+  },
   "nyxTelegram": "Telegram",
-  "@nyxTelegram": {"description": "NyxonFX"},
+  "@nyxTelegram": {
+    "description": "NyxonFX"
+  },
   "nyxTermsTitle": "Terms & Rules",
-  "@nyxTermsTitle": {"description": "NyxonFX"},
+  "@nyxTermsTitle": {
+    "description": "NyxonFX"
+  },
   "nyxTestAllPings": "Test all pings",
-  "@nyxTestAllPings": {"description": "NyxonFX"},
+  "@nyxTestAllPings": {
+    "description": "NyxonFX"
+  },
   "nyxThemes": "Themes & Colors",
-  "@nyxThemes": {"description": "NyxonFX"},
+  "@nyxThemes": {
+    "description": "NyxonFX"
+  },
   "nyxTileHint": "Pull down the notification shade, tap the pencil, and drag the NyxonFX tile in.",
-  "@nyxTileHint": {"description": "NyxonFX"},
+  "@nyxTileHint": {
+    "description": "NyxonFX"
+  },
   "nyxUnofficial": "Unofficial client. Not affiliated with or endorsed by Mozilla.",
-  "@nyxUnofficial": {"description": "NyxonFX"},
+  "@nyxUnofficial": {
+    "description": "NyxonFX"
+  },
   "nyxUpdateSubscription": "Update subscription",
-  "@nyxUpdateSubscription": {"description": "NyxonFX"},
+  "@nyxUpdateSubscription": {
+    "description": "NyxonFX"
+  },
   "nyxUpdatedAgo": "Updated {ago}",
-  "@nyxUpdatedAgo": {"description": "NyxonFX", "placeholders": {"ago": {"type": "String"}}},
+  "@nyxUpdatedAgo": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
   "nyxUsedOf": "used of {limit}",
-  "@nyxUsedOf": {"description": "NyxonFX", "placeholders": {"limit": {"type": "String"}}},
+  "@nyxUsedOf": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCreatedBy": "Created & designed by Ramin",
-  "@nyxCreatedBy": {"description": "NyxonFX"},
+  "@nyxCreatedBy": {
+    "description": "NyxonFX"
+  },
   "nyxVersionLine": "NyxonFX {version}",
-  "@nyxVersionLine": {"description": "NyxonFX", "placeholders": {"version": {"type": "String"}}},
+  "@nyxVersionLine": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "nyxFreeSources": "Free VPN sources",
-  "@nyxFreeSources": {"description": "NyxonFX"},
+  "@nyxFreeSources": {
+    "description": "NyxonFX"
+  },
   "nyxStageWorks": "Works",
-  "@nyxStageWorks": {"description": "NyxonFX"},
+  "@nyxStageWorks": {
+    "description": "NyxonFX"
+  },
   "nyxStageImport": "Import works · tunnel soon",
-  "@nyxStageImport": {"description": "NyxonFX"},
+  "@nyxStageImport": {
+    "description": "NyxonFX"
+  },
   "nyxStageSoon": "Coming soon",
-  "@nyxStageSoon": {"description": "NyxonFX"},
+  "@nyxStageSoon": {
+    "description": "NyxonFX"
+  },
   "nyxProvFirefox": "Free 50 GB with Firefox accounts",
-  "@nyxProvFirefox": {"description": "NyxonFX"},
+  "@nyxProvFirefox": {
+    "description": "NyxonFX"
+  },
   "nyxProvPublic": "Subscriptions and vless/vmess/trojan links",
-  "@nyxProvPublic": {"description": "NyxonFX"},
+  "@nyxProvPublic": {
+    "description": "NyxonFX"
+  },
   "nyxProvProton": "Free plan: sign up, then import its config",
-  "@nyxProvProton": {"description": "NyxonFX"},
+  "@nyxProvProton": {
+    "description": "NyxonFX"
+  },
   "nyxProvWireGuard": "Import a .conf file or paste it",
-  "@nyxProvWireGuard": {"description": "NyxonFX"},
+  "@nyxProvWireGuard": {
+    "description": "NyxonFX"
+  },
   "nyxProtonSteps": "1. Create a free Proton VPN account in the in-app browser.\n2. On Proton's Downloads page, create a WireGuard configuration for a free server and download it.\n3. Import the file here and connect from the Proton home.",
-  "@nyxProtonSteps": {"description": "NyxonFX"},
+  "@nyxProtonSteps": {
+    "description": "NyxonFX"
+  },
   "nyxProtonSignUp": "Create free account",
-  "@nyxProtonSignUp": {"description": "NyxonFX"},
+  "@nyxProtonSignUp": {
+    "description": "NyxonFX"
+  },
   "nyxProtonDownloads": "Open Proton downloads",
-  "@nyxProtonDownloads": {"description": "NyxonFX"},
+  "@nyxProtonDownloads": {
+    "description": "NyxonFX"
+  },
   "nyxImportProfile": "Import WireGuard",
-  "@nyxImportProfile": {"description": "NyxonFX"},
+  "@nyxImportProfile": {
+    "description": "NyxonFX"
+  },
   "nyxImportProfileHint": "Choose a WireGuard .conf file, or paste its text.",
-  "@nyxImportProfileHint": {"description": "NyxonFX"},
+  "@nyxImportProfileHint": {
+    "description": "NyxonFX"
+  },
   "nyxChooseFile": "Choose file",
-  "@nyxChooseFile": {"description": "NyxonFX"},
+  "@nyxChooseFile": {
+    "description": "NyxonFX"
+  },
   "nyxProfileInvalid": "That isn't a WireGuard profile",
-  "@nyxProfileInvalid": {"description": "NyxonFX"},
+  "@nyxProfileInvalid": {
+    "description": "NyxonFX"
+  },
   "nyxProfileAdded": "Added {name}",
-  "@nyxProfileAdded": {"description": "NyxonFX", "placeholders": {"name": {"type": "String"}}},
+  "@nyxProfileAdded": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "nyxProfiles": "WireGuard profiles",
-  "@nyxProfiles": {"description": "NyxonFX"},
+  "@nyxProfiles": {
+    "description": "NyxonFX"
+  },
   "nyxTunnelSoon": "tunnel soon",
-  "@nyxTunnelSoon": {"description": "NyxonFX"},
+  "@nyxTunnelSoon": {
+    "description": "NyxonFX"
+  },
   "nyxVipTitle": "Unlock the VIP config",
-  "@nyxVipTitle": {"description": "NyxonFX"},
+  "@nyxVipTitle": {
+    "description": "NyxonFX"
+  },
   "nyxVipText": "The fastest config is VIP. Support NyxonFX with a star on GitHub, then enter your GitHub username to unlock it.",
-  "@nyxVipText": {"description": "NyxonFX"},
+  "@nyxVipText": {
+    "description": "NyxonFX"
+  },
   "nyxVipStar": "Star NyxonFX on GitHub",
-  "@nyxVipStar": {"description": "NyxonFX"},
+  "@nyxVipStar": {
+    "description": "NyxonFX"
+  },
   "nyxVipUsername": "GitHub username",
-  "@nyxVipUsername": {"description": "NyxonFX"},
+  "@nyxVipUsername": {
+    "description": "NyxonFX"
+  },
   "nyxVipVerify": "Verify",
-  "@nyxVipVerify": {"description": "NyxonFX"},
+  "@nyxVipVerify": {
+    "description": "NyxonFX"
+  },
   "nyxVipChecking": "Checking…",
-  "@nyxVipChecking": {"description": "NyxonFX"},
+  "@nyxVipChecking": {
+    "description": "NyxonFX"
+  },
   "nyxVipUnlocked": "Thank you! VIP unlocked.",
-  "@nyxVipUnlocked": {"description": "NyxonFX"},
+  "@nyxVipUnlocked": {
+    "description": "NyxonFX"
+  },
   "nyxVipNotStarred": "No star from this user yet. Star the project, then try again.",
-  "@nyxVipNotStarred": {"description": "NyxonFX"},
+  "@nyxVipNotStarred": {
+    "description": "NyxonFX"
+  },
   "nyxVipRateLimited": "GitHub is busy right now. Try again in a few minutes.",
-  "@nyxVipRateLimited": {"description": "NyxonFX"},
+  "@nyxVipRateLimited": {
+    "description": "NyxonFX"
+  },
   "nyxVipOffline": "Couldn't reach GitHub. Check the connection and try again.",
-  "@nyxVipOffline": {"description": "NyxonFX"},
+  "@nyxVipOffline": {
+    "description": "NyxonFX"
+  },
   "nyxVipInvalidName": "Enter a valid GitHub username",
-  "@nyxVipInvalidName": {"description": "NyxonFX"},
+  "@nyxVipInvalidName": {
+    "description": "NyxonFX"
+  },
   "nyxOff": "Off",
-  "@nyxOff": {"description": "NyxonFX"},
+  "@nyxOff": {
+    "description": "NyxonFX"
+  },
   "nyxEveryMinutes": "Every {minutes} min",
-  "@nyxEveryMinutes": {"description": "NyxonFX", "placeholders": {"minutes": {"type": "int"}}},
+  "@nyxEveryMinutes": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
   "nyxCleanIp": "Clean IP scanner",
-  "@nyxCleanIp": {"description": "NyxonFX"},
+  "@nyxCleanIp": {
+    "description": "NyxonFX"
+  },
   "nyxCleanIpHint": "Scans Cloudflare's addresses for the quickest connection on port 443 from your network. Use one as the server address of a config that runs behind Cloudflare (keeps its SNI/Host).",
-  "@nyxCleanIpHint": {"description": "NyxonFX"},
+  "@nyxCleanIpHint": {
+    "description": "NyxonFX"
+  },
   "nyxStartScan": "Start scan",
-  "@nyxStartScan": {"description": "NyxonFX"},
+  "@nyxStartScan": {
+    "description": "NyxonFX"
+  },
   "nyxStop": "Stop",
-  "@nyxStop": {"description": "NyxonFX"},
+  "@nyxStop": {
+    "description": "NyxonFX"
+  },
   "nyxCopy": "Copy",
-  "@nyxCopy": {"description": "NyxonFX"},
+  "@nyxCopy": {
+    "description": "NyxonFX"
+  },
   "nyxCopied": "Copied",
-  "@nyxCopied": {"description": "NyxonFX"},
+  "@nyxCopied": {
+    "description": "NyxonFX"
+  },
   "nyxApplyToConfig": "Use in the chosen config",
-  "@nyxApplyToConfig": {"description": "NyxonFX"},
+  "@nyxApplyToConfig": {
+    "description": "NyxonFX"
+  },
   "nyxIpApplied": "Server address of {name} changed",
-  "@nyxIpApplied": {"description": "NyxonFX", "placeholders": {"name": {"type": "String"}}},
+  "@nyxIpApplied": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "nyxIpNotApplied": "Choose a VLESS, VMess, Trojan, Hysteria2 or TUIC config first",
-  "@nyxIpNotApplied": {"description": "NyxonFX"},
+  "@nyxIpNotApplied": {
+    "description": "NyxonFX"
+  },
   "nyxPingTest": "Ping test",
-  "@nyxPingTest": {"description": "NyxonFX"},
+  "@nyxPingTest": {
+    "description": "NyxonFX"
+  },
   "nyxTestUrl": "Test URL",
-  "@nyxTestUrl": {"description": "NyxonFX"},
+  "@nyxTestUrl": {
+    "description": "NyxonFX"
+  },
   "nyxTestUrlHint": "For the real-delay test once public configs connect; today's ping is a TCP connect to the server.",
-  "@nyxTestUrlHint": {"description": "NyxonFX"},
+  "@nyxTestUrlHint": {
+    "description": "NyxonFX"
+  },
   "nyxTimeoutMs": "Timeout (ms)",
-  "@nyxTimeoutMs": {"description": "NyxonFX"},
+  "@nyxTimeoutMs": {
+    "description": "NyxonFX"
+  },
   "nyxAutoUpdate": "Auto-update subscriptions",
-  "@nyxAutoUpdate": {"description": "NyxonFX"},
+  "@nyxAutoUpdate": {
+    "description": "NyxonFX"
+  },
   "nyxAutoUpdateHint": "Runs while NyxonFX is open or its VPN is running; Android may pause it when the app is closed.",
-  "@nyxAutoUpdateHint": {"description": "NyxonFX"},
+  "@nyxAutoUpdateHint": {
+    "description": "NyxonFX"
+  },
   "nyxAntiDpi": "Anti-DPI (TLS fragment)",
-  "@nyxAntiDpi": {"description": "NyxonFX"},
+  "@nyxAntiDpi": {
+    "description": "NyxonFX"
+  },
   "nyxIpv6": "IPv6",
-  "@nyxIpv6": {"description": "NyxonFX"},
+  "@nyxIpv6": {
+    "description": "NyxonFX"
+  },
   "nyxIpv6Hint": "IP version, in the connection settings",
-  "@nyxIpv6Hint": {"description": "NyxonFX"},
+  "@nyxIpv6Hint": {
+    "description": "NyxonFX"
+  },
   "nyxReconnect": "Reconnect on network change",
-  "@nyxReconnect": {"description": "NyxonFX"},
+  "@nyxReconnect": {
+    "description": "NyxonFX"
+  },
   "nyxAutomatic": "Automatic",
-  "@nyxAutomatic": {"description": "NyxonFX"},
+  "@nyxAutomatic": {
+    "description": "NyxonFX"
+  },
   "nyxBattery": "Battery optimization exemption",
-  "@nyxBattery": {"description": "NyxonFX"},
+  "@nyxBattery": {
+    "description": "NyxonFX"
+  },
   "nyxTools": "Tools",
-  "@nyxTools": {"description": "NyxonFX"},
+  "@nyxTools": {
+    "description": "NyxonFX"
+  },
   "nyxConnectionType": "Connection type",
-  "@nyxConnectionType": {"description": "NyxonFX"},
+  "@nyxConnectionType": {
+    "description": "NyxonFX"
+  },
   "nyxTypeVpn": "VPN (whole device)",
-  "@nyxTypeVpn": {"description": "NyxonFX"},
+  "@nyxTypeVpn": {
+    "description": "NyxonFX"
+  },
   "nyxTypeVpnHint": "Every app goes through NyxonFX, except bypassed apps",
-  "@nyxTypeVpnHint": {"description": "NyxonFX"},
+  "@nyxTypeVpnHint": {
+    "description": "NyxonFX"
+  },
   "nyxTypePerApp": "Per-app",
-  "@nyxTypePerApp": {"description": "NyxonFX"},
+  "@nyxTypePerApp": {
+    "description": "NyxonFX"
+  },
   "nyxTypePerAppHint": "Only the apps you choose use the VPN",
-  "@nyxTypePerAppHint": {"description": "NyxonFX"},
+  "@nyxTypePerAppHint": {
+    "description": "NyxonFX"
+  },
   "nyxTypeProxy": "Proxy only",
-  "@nyxTypeProxy": {"description": "NyxonFX"},
+  "@nyxTypeProxy": {
+    "description": "NyxonFX"
+  },
   "nyxTypeProxyHint": "No VPN: apps set to the local proxy use it",
-  "@nyxTypeProxyHint": {"description": "NyxonFX"},
+  "@nyxTypeProxyHint": {
+    "description": "NyxonFX"
+  },
   "nyxBypassIran": "Bypass Iran",
-  "@nyxBypassIran": {"description": "NyxonFX"},
+  "@nyxBypassIran": {
+    "description": "NyxonFX"
+  },
   "nyxBypassIranHint": "Iranian sites and apps go directly, so they keep working while connected",
-  "@nyxBypassIranHint": {"description": "NyxonFX"},
+  "@nyxBypassIranHint": {
+    "description": "NyxonFX"
+  },
   "nyxIranOn": "Bypass Iran is on · {count} apps added to the bypass list",
-  "@nyxIranOn": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxIranOn": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxBackup": "Back up NyxonFX settings & configs",
-  "@nyxBackup": {"description": "NyxonFX"},
+  "@nyxBackup": {
+    "description": "NyxonFX"
+  },
   "nyxBackupCopied": "Backup copied as text. Keep it somewhere safe.",
-  "@nyxBackupCopied": {"description": "NyxonFX"},
+  "@nyxBackupCopied": {
+    "description": "NyxonFX"
+  },
   "nyxRestore": "Restore from backup",
-  "@nyxRestore": {"description": "NyxonFX"},
+  "@nyxRestore": {
+    "description": "NyxonFX"
+  },
   "nyxRestoreHint": "Paste the backup text",
-  "@nyxRestoreHint": {"description": "NyxonFX"},
+  "@nyxRestoreHint": {
+    "description": "NyxonFX"
+  },
   "nyxRestored": "Restored",
-  "@nyxRestored": {"description": "NyxonFX"},
+  "@nyxRestored": {
+    "description": "NyxonFX"
+  },
   "nyxRestoreInvalid": "That isn't a NyxonFX backup",
-  "@nyxRestoreInvalid": {"description": "NyxonFX"},
+  "@nyxRestoreInvalid": {
+    "description": "NyxonFX"
+  },
   "nyxStyles": "Styles",
-  "@nyxStyles": {"description": "NyxonFX"},
+  "@nyxStyles": {
+    "description": "NyxonFX"
+  },
   "nyxStyleMidnightTeal": "Midnight Teal Glass",
-  "@nyxStyleMidnightTeal": {"description": "NyxonFX"},
+  "@nyxStyleMidnightTeal": {
+    "description": "NyxonFX"
+  },
   "nyxStyleNeon3d": "3D Neon",
-  "@nyxStyleNeon3d": {"description": "NyxonFX"},
+  "@nyxStyleNeon3d": {
+    "description": "NyxonFX"
+  },
   "nyxStyleAurora": "Aurora",
-  "@nyxStyleAurora": {"description": "NyxonFX"},
+  "@nyxStyleAurora": {
+    "description": "NyxonFX"
+  },
   "nyxStyleObsidian": "Obsidian Neon",
-  "@nyxStyleObsidian": {"description": "NyxonFX"},
+  "@nyxStyleObsidian": {
+    "description": "NyxonFX"
+  },
   "nyxStyleEclipse": "Eclipse",
-  "@nyxStyleEclipse": {"description": "NyxonFX"},
+  "@nyxStyleEclipse": {
+    "description": "NyxonFX"
+  },
   "nyxColorPalettes": "Color palettes",
-  "@nyxColorPalettes": {"description": "NyxonFX"},
+  "@nyxColorPalettes": {
+    "description": "NyxonFX"
+  },
   "nyxNeonPresets": "Neon presets",
-  "@nyxNeonPresets": {"description": "NyxonFX"},
+  "@nyxNeonPresets": {
+    "description": "NyxonFX"
+  },
   "nyxCuratedPalettes": "Curated palettes",
-  "@nyxCuratedPalettes": {"description": "NyxonFX"},
+  "@nyxCuratedPalettes": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteMidnightTeal": "Midnight Teal",
-  "@nyxPaletteMidnightTeal": {"description": "NyxonFX"},
+  "@nyxPaletteMidnightTeal": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteAuroraViolet": "Aurora Violet",
-  "@nyxPaletteAuroraViolet": {"description": "NyxonFX"},
+  "@nyxPaletteAuroraViolet": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteObsidianMagenta": "Obsidian Pink",
-  "@nyxPaletteObsidianMagenta": {"description": "NyxonFX"},
+  "@nyxPaletteObsidianMagenta": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteLimeVolt": "Lime Volt",
-  "@nyxPaletteLimeVolt": {"description": "NyxonFX"},
+  "@nyxPaletteLimeVolt": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteEclipseGold": "Eclipse Gold",
-  "@nyxPaletteEclipseGold": {"description": "NyxonFX"},
+  "@nyxPaletteEclipseGold": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteSunsetCoral": "Sunset Coral",
-  "@nyxPaletteSunsetCoral": {"description": "NyxonFX"},
+  "@nyxPaletteSunsetCoral": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteCrimsonPulse": "Crimson Pulse",
-  "@nyxPaletteCrimsonPulse": {"description": "NyxonFX"},
+  "@nyxPaletteCrimsonPulse": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteOceanBlue": "Ocean Blue",
-  "@nyxPaletteOceanBlue": {"description": "NyxonFX"},
+  "@nyxPaletteOceanBlue": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteArcticFrost": "Arctic Frost",
-  "@nyxPaletteArcticFrost": {"description": "NyxonFX"},
+  "@nyxPaletteArcticFrost": {
+    "description": "NyxonFX"
+  },
   "nyxDisplay": "Display",
-  "@nyxDisplay": {"description": "NyxonFX"},
+  "@nyxDisplay": {
+    "description": "NyxonFX"
+  },
   "nyxAmoled": "AMOLED black",
-  "@nyxAmoled": {"description": "NyxonFX"},
+  "@nyxAmoled": {
+    "description": "NyxonFX"
+  },
   "nyxAmoledHint": "Pure black backgrounds and darker glass; saves battery on OLED screens.",
-  "@nyxAmoledHint": {"description": "NyxonFX"},
+  "@nyxAmoledHint": {
+    "description": "NyxonFX"
+  },
   "nyxDynamicColor": "Dynamic color",
-  "@nyxDynamicColor": {"description": "NyxonFX"},
+  "@nyxDynamicColor": {
+    "description": "NyxonFX"
+  },
   "nyxDynamicColorHint": "Takes the accent from your wallpaper (Material You).",
-  "@nyxDynamicColorHint": {"description": "NyxonFX"},
+  "@nyxDynamicColorHint": {
+    "description": "NyxonFX"
+  },
   "nyxPreview": "Live preview",
-  "@nyxPreview": {"description": "NyxonFX"},
+  "@nyxPreview": {
+    "description": "NyxonFX"
+  },
   "nyxPreviewProtected": "Protected",
-  "@nyxPreviewProtected": {"description": "NyxonFX"},
+  "@nyxPreviewProtected": {
+    "description": "NyxonFX"
+  },
   "nyxSplashBy": "by Ramin",
-  "@nyxSplashBy": {"description": "NyxonFX"},
+  "@nyxSplashBy": {
+    "description": "NyxonFX"
+  },
   "nyxSecConnection": "Connection",
-  "@nyxSecConnection": {"description": "NyxonFX"},
+  "@nyxSecConnection": {
+    "description": "NyxonFX"
+  },
   "nyxSecSecurity": "Security & privacy",
-  "@nyxSecSecurity": {"description": "NyxonFX"},
+  "@nyxSecSecurity": {
+    "description": "NyxonFX"
+  },
   "nyxSecNetwork": "Network & DNS",
-  "@nyxSecNetwork": {"description": "NyxonFX"},
+  "@nyxSecNetwork": {
+    "description": "NyxonFX"
+  },
   "nyxSecAntiFilter": "Anti-filter",
-  "@nyxSecAntiFilter": {"description": "NyxonFX"},
+  "@nyxSecAntiFilter": {
+    "description": "NyxonFX"
+  },
   "nyxSecServers": "Servers & configs",
-  "@nyxSecServers": {"description": "NyxonFX"},
+  "@nyxSecServers": {
+    "description": "NyxonFX"
+  },
   "nyxSecAppearance": "Appearance",
-  "@nyxSecAppearance": {"description": "NyxonFX"},
+  "@nyxSecAppearance": {
+    "description": "NyxonFX"
+  },
   "nyxSecTools": "Tools & diagnostics",
-  "@nyxSecTools": {"description": "NyxonFX"},
+  "@nyxSecTools": {
+    "description": "NyxonFX"
+  },
   "nyxSecData": "Backup & data",
-  "@nyxSecData": {"description": "NyxonFX"},
+  "@nyxSecData": {
+    "description": "NyxonFX"
+  },
   "nyxSecAbout": "About & support",
-  "@nyxSecAbout": {"description": "NyxonFX"},
+  "@nyxSecAbout": {
+    "description": "NyxonFX"
+  },
   "nyxSecCount": "{count} items",
-  "@nyxSecCount": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxSecCount": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxAccountNoticeTitle": "Before you sign in",
-  "@nyxAccountNoticeTitle": {"description": "NyxonFX"},
+  "@nyxAccountNoticeTitle": {
+    "description": "NyxonFX"
+  },
   "nyxAccountNoticeBody": "NyxonFX is an unofficial client: it is not made or endorsed by Mozilla. Using a Firefox account through it may go against Mozilla's terms, and Mozilla could limit or ban the account. Use an account you can afford to lose. Your password is used only to sign in with Mozilla, and the account's tokens stay on this device.",
-  "@nyxAccountNoticeBody": {"description": "NyxonFX"},
+  "@nyxAccountNoticeBody": {
+    "description": "NyxonFX"
+  },
   "nyxAccountNoticeAgree": "I understand, continue",
-  "@nyxAccountNoticeAgree": {"description": "NyxonFX"},
+  "@nyxAccountNoticeAgree": {
+    "description": "NyxonFX"
+  },
   "nyxAccountNotice": "Account notice",
-  "@nyxAccountNotice": {"description": "NyxonFX"},
+  "@nyxAccountNotice": {
+    "description": "NyxonFX"
+  },
   "nyxDoctor": "Connection Doctor",
-  "@nyxDoctor": {"description": "NyxonFX"},
+  "@nyxDoctor": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorHint": "One tap tests DNS, TCP, TLS, UDP, your relay and the tunnel, then explains what is wrong",
-  "@nyxDoctorHint": {"description": "NyxonFX"},
+  "@nyxDoctorHint": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorRun": "Run the test",
-  "@nyxDoctorRun": {"description": "NyxonFX"},
+  "@nyxDoctorRun": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorRunning": "Testing…",
-  "@nyxDoctorRunning": {"description": "NyxonFX"},
+  "@nyxDoctorRunning": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorDns": "DNS (finding addresses)",
-  "@nyxDoctorDns": {"description": "NyxonFX"},
+  "@nyxDoctorDns": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorTcp": "TCP to Mozilla",
-  "@nyxDoctorTcp": {"description": "NyxonFX"},
+  "@nyxDoctorTcp": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorTls": "TLS handshake",
-  "@nyxDoctorTls": {"description": "NyxonFX"},
+  "@nyxDoctorTls": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorUdp": "UDP (used by HTTP/3)",
-  "@nyxDoctorUdp": {"description": "NyxonFX"},
+  "@nyxDoctorUdp": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorRelay": "Your relay",
-  "@nyxDoctorRelay": {"description": "NyxonFX"},
+  "@nyxDoctorRelay": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorTunnel": "Through the tunnel",
-  "@nyxDoctorTunnel": {"description": "NyxonFX"},
+  "@nyxDoctorTunnel": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorNoRelay": "No relay set",
-  "@nyxDoctorNoRelay": {"description": "NyxonFX"},
+  "@nyxDoctorNoRelay": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorNotConnected": "Not connected",
-  "@nyxDoctorNotConnected": {"description": "NyxonFX"},
+  "@nyxDoctorNotConnected": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorVerdict": "What it means",
-  "@nyxDoctorVerdict": {"description": "NyxonFX"},
+  "@nyxDoctorVerdict": {
+    "description": "NyxonFX"
+  },
   "nyxCauseOffline": "Your internet isn't reaching anything. Check Wi-Fi or mobile data and airplane mode, or try another network.",
-  "@nyxCauseOffline": {"description": "NyxonFX"},
+  "@nyxCauseOffline": {
+    "description": "NyxonFX"
+  },
   "nyxCauseDns": "Addresses can't be found: DNS is blocked or broken on this network. Set a DNS over HTTPS server.",
-  "@nyxCauseDns": {"description": "NyxonFX"},
+  "@nyxCauseDns": {
+    "description": "NyxonFX"
+  },
   "nyxCauseTcp": "Mozilla's servers can't be reached; this network is probably filtering them. Try WARP or a relay.",
-  "@nyxCauseTcp": {"description": "NyxonFX"},
+  "@nyxCauseTcp": {
+    "description": "NyxonFX"
+  },
   "nyxCauseTls": "The connection opens but the secure handshake is cut: deep packet inspection (DPI). Turn on TLS fragmentation (Anti-DPI).",
-  "@nyxCauseTls": {"description": "NyxonFX"},
+  "@nyxCauseTls": {
+    "description": "NyxonFX"
+  },
   "nyxCauseUdp": "UDP is blocked on this network, so HTTP/3 can't work. The app falls back to HTTP/2 by itself; nothing to do.",
-  "@nyxCauseUdp": {"description": "NyxonFX"},
+  "@nyxCauseUdp": {
+    "description": "NyxonFX"
+  },
   "nyxCauseRelay": "Your relay isn't answering. Check its address or turn it off.",
-  "@nyxCauseRelay": {"description": "NyxonFX"},
+  "@nyxCauseRelay": {
+    "description": "NyxonFX"
+  },
   "nyxCauseTunnel": "The network is fine but the tunnel test failed: the account may be out of data or signed out. Check Accounts or choose another server.",
-  "@nyxCauseTunnel": {"description": "NyxonFX"},
+  "@nyxCauseTunnel": {
+    "description": "NyxonFX"
+  },
   "nyxCauseOk": "Everything passed. If a site still doesn't open, the site itself may be down or blocking VPNs.",
-  "@nyxCauseOk": {"description": "NyxonFX"},
+  "@nyxCauseOk": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorFix": "Fix it",
-  "@nyxDoctorFix": {"description": "NyxonFX"},
+  "@nyxDoctorFix": {
+    "description": "NyxonFX"
+  },
   "nyxDoctorExit": "Exit address: {ip}",
-  "@nyxDoctorExit": {"description": "NyxonFX", "placeholders": {"ip": {"type": "String"}}},
+  "@nyxDoctorExit": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
   "nyxDoctorIpv6Note": "IPv6 is routed into the tunnel as well, so it can't leak around it. The app itself stays outside the tunnel, so these tests see your own network.",
-  "@nyxDoctorIpv6Note": {"description": "NyxonFX"},
+  "@nyxDoctorIpv6Note": {
+    "description": "NyxonFX"
+  },
   "nyxErrorReport": "Error report",
-  "@nyxErrorReport": {"description": "NyxonFX"},
+  "@nyxErrorReport": {
+    "description": "NyxonFX"
+  },
   "nyxErrorReportHint": "A cleaned log for support: emails, addresses and keys removed",
-  "@nyxErrorReportHint": {"description": "NyxonFX"},
+  "@nyxErrorReportHint": {
+    "description": "NyxonFX"
+  },
   "nyxErrorReportConsent": "Review it below. Nothing leaves your phone unless you copy, save or email it yourself.",
-  "@nyxErrorReportConsent": {"description": "NyxonFX"},
+  "@nyxErrorReportConsent": {
+    "description": "NyxonFX"
+  },
   "nyxReportCopy": "Copy",
-  "@nyxReportCopy": {"description": "NyxonFX"},
+  "@nyxReportCopy": {
+    "description": "NyxonFX"
+  },
   "nyxReportSave": "Save",
-  "@nyxReportSave": {"description": "NyxonFX"},
+  "@nyxReportSave": {
+    "description": "NyxonFX"
+  },
   "nyxReportEmail": "Email support",
-  "@nyxReportEmail": {"description": "NyxonFX"},
+  "@nyxReportEmail": {
+    "description": "NyxonFX"
+  },
   "nyxReportCopied": "Report copied",
-  "@nyxReportCopied": {"description": "NyxonFX"},
+  "@nyxReportCopied": {
+    "description": "NyxonFX"
+  },
   "nyxReportEmailHint": "The report is copied: paste it into the email.",
-  "@nyxReportEmailHint": {"description": "NyxonFX"},
+  "@nyxReportEmailHint": {
+    "description": "NyxonFX"
+  },
   "nyxReportSendTo": "Send the report to support",
-  "@nyxReportSendTo": {"description": "NyxonFX"},
+  "@nyxReportSendTo": {
+    "description": "NyxonFX"
+  },
   "nyxReportTelegram": "Telegram: {id}",
-  "@nyxReportTelegram": {"description": "NyxonFX", "placeholders": {"id": {"type": "String"}}},
+  "@nyxReportTelegram": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "nyxReportGmail": "Gmail: {address}",
-  "@nyxReportGmail": {"description": "NyxonFX", "placeholders": {"address": {"type": "String"}}},
+  "@nyxReportGmail": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
   "nyxTrust": "Trust & privacy",
-  "@nyxTrust": {"description": "NyxonFX"},
+  "@nyxTrust": {
+    "description": "NyxonFX"
+  },
   "nyxTrustHint": "Privacy, where your data goes, file hashes, reporting a vulnerability",
-  "@nyxTrustHint": {"description": "NyxonFX"},
+  "@nyxTrustHint": {
+    "description": "NyxonFX"
+  },
   "nyxTrustPrivacyTitle": "Privacy",
-  "@nyxTrustPrivacyTitle": {"description": "NyxonFX"},
+  "@nyxTrustPrivacyTitle": {
+    "description": "NyxonFX"
+  },
   "nyxTrustPrivacy": "NyxonFX has no servers of its own, no analytics and no ads. Accounts, settings and logs stay on this device; nothing is sent to the developer.",
-  "@nyxTrustPrivacy": {"description": "NyxonFX"},
+  "@nyxTrustPrivacy": {
+    "description": "NyxonFX"
+  },
   "nyxTrustPathTitle": "Where your data goes",
-  "@nyxTrustPathTitle": {"description": "NyxonFX"},
+  "@nyxTrustPathTitle": {
+    "description": "NyxonFX"
+  },
   "nyxTrustPath": "Firefox 50GB: your apps → this phone's VPN → Mozilla's VPN servers → the internet. Signing in talks to accounts.firefox.com. With WARP on, some connections go through Cloudflare instead. A relay, if you set one, carries only sign-in and API requests, never your traffic. Updates and routing lists come from GitHub.",
-  "@nyxTrustPath": {"description": "NyxonFX"},
+  "@nyxTrustPath": {
+    "description": "NyxonFX"
+  },
   "nyxTrustHashesTitle": "Check the files",
-  "@nyxTrustHashesTitle": {"description": "NyxonFX"},
+  "@nyxTrustHashesTitle": {
+    "description": "NyxonFX"
+  },
   "nyxTrustHashes": "Each release lists the SHA-256 of every file in SHA256SUMS.txt. Compare it with the APK before installing. The code is open (GPL-3.0) and the APKs are built from it by GitHub Actions.",
-  "@nyxTrustHashes": {"description": "NyxonFX"},
+  "@nyxTrustHashes": {
+    "description": "NyxonFX"
+  },
   "nyxTrustVulnTitle": "Report a vulnerability",
-  "@nyxTrustVulnTitle": {"description": "NyxonFX"},
+  "@nyxTrustVulnTitle": {
+    "description": "NyxonFX"
+  },
   "nyxTrustVuln": "Found a security problem? Email nyxonfx@gmail.com with the subject \"Security\" instead of opening a public issue, so it can be fixed before it is shared.",
-  "@nyxTrustVuln": {"description": "NyxonFX"},
+  "@nyxTrustVuln": {
+    "description": "NyxonFX"
+  },
   "nyxTrustReleases": "Releases",
-  "@nyxTrustReleases": {"description": "NyxonFX"},
+  "@nyxTrustReleases": {
+    "description": "NyxonFX"
+  },
   "nyxTrustSource": "Source code",
-  "@nyxTrustSource": {"description": "NyxonFX"},
+  "@nyxTrustSource": {
+    "description": "NyxonFX"
+  },
   "nyxStatDown": "Down",
-  "@nyxStatDown": {"description": "NyxonFX"},
+  "@nyxStatDown": {
+    "description": "NyxonFX"
+  },
   "nyxStatUp": "Up",
-  "@nyxStatUp": {"description": "NyxonFX"},
+  "@nyxStatUp": {
+    "description": "NyxonFX"
+  },
   "nyxStatPing": "Ping",
-  "@nyxStatPing": {"description": "NyxonFX"},
+  "@nyxStatPing": {
+    "description": "NyxonFX"
+  },
   "nyxStageIp": "IP {ip}",
-  "@nyxStageIp": {"description": "NyxonFX", "placeholders": {"ip": {"type": "String"}}},
+  "@nyxStageIp": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "ip": {
+        "type": "String"
+      }
+    }
+  },
   "nyxRemoteUpdate": "A new version is ready",
-  "@nyxRemoteUpdate": {"description": "NyxonFX"},
+  "@nyxRemoteUpdate": {
+    "description": "NyxonFX"
+  },
   "nyxRemoteMaintenance": "Maintenance notice",
-  "@nyxRemoteMaintenance": {"description": "NyxonFX"},
+  "@nyxRemoteMaintenance": {
+    "description": "NyxonFX"
+  },
   "nyxRemoteNews": "News",
-  "@nyxRemoteNews": {"description": "NyxonFX"},
+  "@nyxRemoteNews": {
+    "description": "NyxonFX"
+  },
   "nyxRemoteLater": "Later",
-  "@nyxRemoteLater": {"description": "NyxonFX"},
+  "@nyxRemoteLater": {
+    "description": "NyxonFX"
+  },
   "nyxRemoteDownload": "Download",
-  "@nyxRemoteDownload": {"description": "NyxonFX"},
+  "@nyxRemoteDownload": {
+    "description": "NyxonFX"
+  },
   "nyxRemoteOpen": "Open",
-  "@nyxRemoteOpen": {"description": "NyxonFX"},
+  "@nyxRemoteOpen": {
+    "description": "NyxonFX"
+  },
   "nyxAppIcon": "App icon",
-  "@nyxAppIcon": {"description": "NyxonFX"},
+  "@nyxAppIcon": {
+    "description": "NyxonFX"
+  },
   "nyxAppIconAuto": "Auto (follows the theme)",
-  "@nyxAppIconAuto": {"description": "NyxonFX"},
+  "@nyxAppIconAuto": {
+    "description": "NyxonFX"
+  },
   "nyxAppIconHint": "Some launchers take a few seconds to show the new icon, and may move it on the home screen.",
-  "@nyxAppIconHint": {"description": "NyxonFX"},
+  "@nyxAppIconHint": {
+    "description": "NyxonFX"
+  },
   "nyxIconTeal": "Midnight Teal",
-  "@nyxIconTeal": {"description": "NyxonFX"},
+  "@nyxIconTeal": {
+    "description": "NyxonFX"
+  },
   "nyxIconObsidian": "Obsidian Black",
-  "@nyxIconObsidian": {"description": "NyxonFX"},
+  "@nyxIconObsidian": {
+    "description": "NyxonFX"
+  },
   "nyxSubStartup": "Start & reconnect",
-  "@nyxSubStartup": {"description": "NyxonFX"},
+  "@nyxSubStartup": {
+    "description": "NyxonFX"
+  },
   "nyxSubMode": "How traffic goes",
-  "@nyxSubMode": {"description": "NyxonFX"},
+  "@nyxSubMode": {
+    "description": "NyxonFX"
+  },
   "nyxSubProtection": "Protection",
-  "@nyxSubProtection": {"description": "NyxonFX"},
+  "@nyxSubProtection": {
+    "description": "NyxonFX"
+  },
   "nyxSubTransparency": "Transparency",
-  "@nyxSubTransparency": {"description": "NyxonFX"},
+  "@nyxSubTransparency": {
+    "description": "NyxonFX"
+  },
   "nyxSubDnsIp": "DNS & IP",
-  "@nyxSubDnsIp": {"description": "NyxonFX"},
+  "@nyxSubDnsIp": {
+    "description": "NyxonFX"
+  },
   "nyxSubRoutingTun": "Routing & tunnel",
-  "@nyxSubRoutingTun": {"description": "NyxonFX"},
+  "@nyxSubRoutingTun": {
+    "description": "NyxonFX"
+  },
   "nyxSubBypass": "Bypass",
-  "@nyxSubBypass": {"description": "NyxonFX"},
+  "@nyxSubBypass": {
+    "description": "NyxonFX"
+  },
   "nyxSubScanners": "Scanners",
-  "@nyxSubScanners": {"description": "NyxonFX"},
+  "@nyxSubScanners": {
+    "description": "NyxonFX"
+  },
   "nyxSubLook": "Look",
-  "@nyxSubLook": {"description": "NyxonFX"},
+  "@nyxSubLook": {
+    "description": "NyxonFX"
+  },
   "nyxSubShortcuts": "Shortcuts & notifications",
-  "@nyxSubShortcuts": {"description": "NyxonFX"},
+  "@nyxSubShortcuts": {
+    "description": "NyxonFX"
+  },
   "nyxSubDiagnostics": "Diagnostics",
-  "@nyxSubDiagnostics": {"description": "NyxonFX"},
+  "@nyxSubDiagnostics": {
+    "description": "NyxonFX"
+  },
   "nyxSubMaintenance": "Maintenance",
-  "@nyxSubMaintenance": {"description": "NyxonFX"},
+  "@nyxSubMaintenance": {
+    "description": "NyxonFX"
+  },
   "nyxSubBackup": "Backup",
-  "@nyxSubBackup": {"description": "NyxonFX"},
+  "@nyxSubBackup": {
+    "description": "NyxonFX"
+  },
   "nyxSubReset": "Reset",
-  "@nyxSubReset": {"description": "NyxonFX"},
+  "@nyxSubReset": {
+    "description": "NyxonFX"
+  },
   "nyxPublicConnected": "Connected",
-  "@nyxPublicConnected": {"description": "NyxonFX"},
+  "@nyxPublicConnected": {
+    "description": "NyxonFX"
+  },
   "nyxPublicAuto": "Fastest server (auto)",
-  "@nyxPublicAuto": {"description": "NyxonFX"},
+  "@nyxPublicAuto": {
+    "description": "NyxonFX"
+  },
   "nyxPublicAutoHint": "Picks a working public server and switches when it slows down.",
-  "@nyxPublicAutoHint": {"description": "NyxonFX"},
+  "@nyxPublicAutoHint": {
+    "description": "NyxonFX"
+  },
   "nyxPublicServers": "Public servers",
-  "@nyxPublicServers": {"description": "NyxonFX"},
+  "@nyxPublicServers": {
+    "description": "NyxonFX"
+  },
   "nyxPublicServersCount": "{count} tested servers in {countries} countries",
-  "@nyxPublicServersCount": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}, "countries": {"type": "int"}}},
+  "@nyxPublicServersCount": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "countries": {
+        "type": "int"
+      }
+    }
+  },
   "nyxPublicRefresh": "Find servers",
-  "@nyxPublicRefresh": {"description": "NyxonFX"},
+  "@nyxPublicRefresh": {
+    "description": "NyxonFX"
+  },
   "nyxPublicRefreshing": "Finding and testing servers…",
-  "@nyxPublicRefreshing": {"description": "NyxonFX"},
+  "@nyxPublicRefreshing": {
+    "description": "NyxonFX"
+  },
   "nyxPublicNoPool": "No tested servers yet. Tap Find servers; it takes a minute or two.",
-  "@nyxPublicNoPool": {"description": "NyxonFX"},
+  "@nyxPublicNoPool": {
+    "description": "NyxonFX"
+  },
   "nyxPublicNotice": "Public servers are run by unknown third parties, who can see where your traffic goes. Don't use them for banking or anything private.",
-  "@nyxPublicNotice": {"description": "NyxonFX"},
+  "@nyxPublicNotice": {
+    "description": "NyxonFX"
+  },
   "nyxPublicStartFailed": "Couldn't connect: {error}",
-  "@nyxPublicStartFailed": {"description": "NyxonFX", "placeholders": {"error": {"type": "String"}}},
+  "@nyxPublicStartFailed": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "nyxPublicVpnDenied": "Android didn't allow the VPN.",
-  "@nyxPublicVpnDenied": {"description": "NyxonFX"},
+  "@nyxPublicVpnDenied": {
+    "description": "NyxonFX"
+  },
   "nyxPublicEngine": "Public configs engine",
-  "@nyxPublicEngine": {"description": "NyxonFX"},
+  "@nyxPublicEngine": {
+    "description": "NyxonFX"
+  },
   "nyxPublicAutoSwitch": "Switch when slow",
-  "@nyxPublicAutoSwitch": {"description": "NyxonFX"},
+  "@nyxPublicAutoSwitch": {
+    "description": "NyxonFX"
+  },
   "nyxPublicAutoSwitchHint": "Checks the server every 30 seconds and moves to another one, from the same country first, when it's slow or fails.",
-  "@nyxPublicAutoSwitchHint": {"description": "NyxonFX"},
+  "@nyxPublicAutoSwitchHint": {
+    "description": "NyxonFX"
+  },
   "nyxPublicMaxDelay": "Slow above (ms)",
-  "@nyxPublicMaxDelay": {"description": "NyxonFX"},
+  "@nyxPublicMaxDelay": {
+    "description": "NyxonFX"
+  },
   "nyxPublicCheckEvery": "Check every (seconds)",
-  "@nyxPublicCheckEvery": {"description": "NyxonFX"},
+  "@nyxPublicCheckEvery": {
+    "description": "NyxonFX"
+  },
   "nyxPublicRefreshEvery": "Find servers again every (minutes)",
-  "@nyxPublicRefreshEvery": {"description": "NyxonFX"},
+  "@nyxPublicRefreshEvery": {
+    "description": "NyxonFX"
+  },
   "nyxPublicCountry": "Preferred country",
-  "@nyxPublicCountry": {"description": "NyxonFX"},
+  "@nyxPublicCountry": {
+    "description": "NyxonFX"
+  },
   "nyxPublicCountryAny": "Fastest anywhere",
-  "@nyxPublicCountryAny": {"description": "NyxonFX"},
+  "@nyxPublicCountryAny": {
+    "description": "NyxonFX"
+  },
   "nyxPublicCountryHint": "A two-letter code, such as DE; empty for any country.",
-  "@nyxPublicCountryHint": {"description": "NyxonFX"},
+  "@nyxPublicCountryHint": {
+    "description": "NyxonFX"
+  },
   "nyxPublicTestUrl": "Test URL",
-  "@nyxPublicTestUrl": {"description": "NyxonFX"},
+  "@nyxPublicTestUrl": {
+    "description": "NyxonFX"
+  },
   "nyxSubServers": "Servers",
-  "@nyxSubServers": {"description": "NyxonFX"},
+  "@nyxSubServers": {
+    "description": "NyxonFX"
+  },
   "nyxSubConfigs": "Configs & subscriptions",
-  "@nyxSubConfigs": {"description": "NyxonFX"},
+  "@nyxSubConfigs": {
+    "description": "NyxonFX"
+  },
   "nyxSignedIn": "Signed in",
-  "@nyxSignedIn": {"description": "NyxonFX"},
+  "@nyxSignedIn": {
+    "description": "NyxonFX"
+  },
   "nyxDataSaver": "Data Saver",
   "nyxDataSaverHint": "Iranian sites and apps skip the VPN (public configs), so they use domestic data. Off by default.",
   "nyxDataSaverHeavy": "Also bypass heavy background apps",
@@ -1953,595 +2863,1373 @@
   "nyxAutoSwitchFull": "Auto-switch when full",
   "nyxTrademarks": "The NyxonFX name, logo and artwork are trademarks, not GPL (TRADEMARKS.md)",
   "nyxIconNX": "NX Shield (main)",
-  "@nyxIconNX": {"description": "NyxonFX"},
+  "@nyxIconNX": {
+    "description": "NyxonFX"
+  },
   "nyxFullEffects": "Full effects",
-  "@nyxFullEffects": {"description": "NyxonFX"},
+  "@nyxFullEffects": {
+    "description": "NyxonFX"
+  },
   "nyxFullEffectsHint": "Live glass blur and moving backgrounds. Heavier on the phone; off is the light, fast look.",
-  "@nyxFullEffectsHint": {"description": "NyxonFX"},
+  "@nyxFullEffectsHint": {
+    "description": "NyxonFX"
+  },
   "nyxEffectsOnlyFull": "Blur and the moving background apply with Full effects on.",
-  "@nyxEffectsOnlyFull": {"description": "NyxonFX"},
+  "@nyxEffectsOnlyFull": {
+    "description": "NyxonFX"
+  },
   "nyxSecAdvanced": "Advanced",
-  "@nyxSecAdvanced": {"description": "NyxonFX"},
+  "@nyxSecAdvanced": {
+    "description": "NyxonFX"
+  },
   "nyxNoVpnSignup": "Sign up / sign in to Firefox, no other VPN needed",
-  "@nyxNoVpnSignup": {"description": "NyxonFX"},
+  "@nyxNoVpnSignup": {
+    "description": "NyxonFX"
+  },
   "nyxNoVpnSignupHint": "Mozilla's page opens through a free public config inside the app. You type everything yourself.",
-  "@nyxNoVpnSignupHint": {"description": "NyxonFX"},
+  "@nyxNoVpnSignupHint": {
+    "description": "NyxonFX"
+  },
   "nyxPublicPathStarting": "Opening a path to Mozilla through a public config…",
-  "@nyxPublicPathStarting": {"description": "NyxonFX"},
+  "@nyxPublicPathStarting": {
+    "description": "NyxonFX"
+  },
   "nyxPublicPathFinding": "Finding a working public config (up to two minutes)…",
-  "@nyxPublicPathFinding": {"description": "NyxonFX"},
+  "@nyxPublicPathFinding": {
+    "description": "NyxonFX"
+  },
   "nyxPublicPathOn": "Through a public config: no other VPN needed.",
-  "@nyxPublicPathOn": {"description": "NyxonFX"},
+  "@nyxPublicPathOn": {
+    "description": "NyxonFX"
+  },
   "nyxPublicPathFailed": "No public config answered, so Mozilla's page opens directly (with TLS fragmentation).",
-  "@nyxPublicPathFailed": {"description": "NyxonFX"},
+  "@nyxPublicPathFailed": {
+    "description": "NyxonFX"
+  },
   "nyxSecRouting": "Routing",
-  "@nyxSecRouting": {"description": "NyxonFX"},
+  "@nyxSecRouting": {
+    "description": "NyxonFX"
+  },
   "nyxReconnectHint": "Always on: when Wi-Fi or mobile data changes, the VPN reconnects by itself",
-  "@nyxReconnectHint": {"description": "NyxonFX"},
+  "@nyxReconnectHint": {
+    "description": "NyxonFX"
+  },
   "nyxIranDirect": "Iranian sites & apps direct",
-  "@nyxIranDirect": {"description": "NyxonFX"},
+  "@nyxIranDirect": {
+    "description": "NyxonFX"
+  },
   "nyxIranDirectHint": "Iranian sites and apps skip the VPN in both modes, so they stay fast and use domestic data",
-  "@nyxIranDirectHint": {"description": "NyxonFX"},
+  "@nyxIranDirectHint": {
+    "description": "NyxonFX"
+  },
   "nyxSecureDns": "Secure DNS",
-  "@nyxSecureDns": {"description": "NyxonFX"},
+  "@nyxSecureDns": {
+    "description": "NyxonFX"
+  },
   "nyxSecureDnsHint": "DNS over HTTPS and the servers the VPN asks",
-  "@nyxSecureDnsHint": {"description": "NyxonFX"},
+  "@nyxSecureDnsHint": {
+    "description": "NyxonFX"
+  },
   "nyxDiagnose": "Diagnose",
-  "@nyxDiagnose": {"description": "NyxonFX"},
+  "@nyxDiagnose": {
+    "description": "NyxonFX"
+  },
   "nyxDiagnoseHint": "One tap: network, tunnel and server checks, the ping test and an error report",
-  "@nyxDiagnoseHint": {"description": "NyxonFX"},
+  "@nyxDiagnoseHint": {
+    "description": "NyxonFX"
+  },
   "nyxDiagnosePublic": "Public config (delay through it)",
-  "@nyxDiagnosePublic": {"description": "NyxonFX"},
+  "@nyxDiagnosePublic": {
+    "description": "NyxonFX"
+  },
   "nyxBackupRestore": "Backup & Restore",
-  "@nyxBackupRestore": {"description": "NyxonFX"},
+  "@nyxBackupRestore": {
+    "description": "NyxonFX"
+  },
   "nyxBackupRestoreHint": "Settings, configs, subscriptions and Firefox accounts",
-  "@nyxBackupRestoreHint": {"description": "NyxonFX"},
+  "@nyxBackupRestoreHint": {
+    "description": "NyxonFX"
+  },
   "nyxSubscriptionBackup": "Copy subscription links",
-  "@nyxSubscriptionBackup": {"description": "NyxonFX"},
+  "@nyxSubscriptionBackup": {
+    "description": "NyxonFX"
+  },
   "nyxSubscriptionsCopied": "{count} subscription links copied",
-  "@nyxSubscriptionsCopied": {"description": "NyxonFX", "placeholders": {"count": {"type": "int"}}},
+  "@nyxSubscriptionsCopied": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "nyxShortcuts": "Shortcuts",
-  "@nyxShortcuts": {"description": "NyxonFX"},
+  "@nyxShortcuts": {
+    "description": "NyxonFX"
+  },
   "nyxShortcutsHint": "Quick Settings tile, home-screen widget and Edge panel",
-  "@nyxShortcutsHint": {"description": "NyxonFX"},
+  "@nyxShortcutsHint": {
+    "description": "NyxonFX"
+  },
   "nyxHomeWidget": "Home-screen widget",
-  "@nyxHomeWidget": {"description": "NyxonFX"},
+  "@nyxHomeWidget": {
+    "description": "NyxonFX"
+  },
   "nyxHomeWidgetHint": "The VPN's state and one-tap connect on your home screen",
-  "@nyxHomeWidgetHint": {"description": "NyxonFX"},
+  "@nyxHomeWidgetHint": {
+    "description": "NyxonFX"
+  },
   "nyxHomeWidgetManual": "Long-press your home screen, tap Widgets and drag NyxonFX in.",
-  "@nyxHomeWidgetManual": {"description": "NyxonFX"},
+  "@nyxHomeWidgetManual": {
+    "description": "NyxonFX"
+  },
   "nyxIpVersion": "IPv4 / IPv6 & core",
-  "@nyxIpVersion": {"description": "NyxonFX"},
+  "@nyxIpVersion": {
+    "description": "NyxonFX"
+  },
   "nyxIpVersionHint": "The IP version and the core's connection settings",
-  "@nyxIpVersionHint": {"description": "NyxonFX"},
+  "@nyxIpVersionHint": {
+    "description": "NyxonFX"
+  },
   "nyxNetworkDashboard": "Network settings & classic dashboard",
-  "@nyxNetworkDashboard": {"description": "NyxonFX"},
+  "@nyxNetworkDashboard": {
+    "description": "NyxonFX"
+  },
   "nyxNetworkDashboardHint": "Classic dashboard, Firefox servers, relay, upstream proxy and every network setting",
-  "@nyxNetworkDashboardHint": {"description": "NyxonFX"},
+  "@nyxNetworkDashboardHint": {
+    "description": "NyxonFX"
+  },
   "nyxServiceTest": "Test",
-  "@nyxServiceTest": {"description": "NyxonFX"},
+  "@nyxServiceTest": {
+    "description": "NyxonFX"
+  },
   "nyxServiceTestTitle": "Services through this server",
-  "@nyxServiceTestTitle": {"description": "NyxonFX"},
+  "@nyxServiceTestTitle": {
+    "description": "NyxonFX"
+  },
   "nyxServiceBlocked": "Blocked here",
-  "@nyxServiceBlocked": {"description": "NyxonFX"},
+  "@nyxServiceBlocked": {
+    "description": "NyxonFX"
+  },
   "nyxServiceFail": "Unreachable",
-  "@nyxServiceFail": {"description": "NyxonFX"},
+  "@nyxServiceFail": {
+    "description": "NyxonFX"
+  },
   "nyxServiceTesting": "Testing…",
-  "@nyxServiceTesting": {"description": "NyxonFX"},
+  "@nyxServiceTesting": {
+    "description": "NyxonFX"
+  },
   "nyxServiceAgain": "Test again",
-  "@nyxServiceAgain": {"description": "NyxonFX"},
+  "@nyxServiceAgain": {
+    "description": "NyxonFX"
+  },
   "nyxServiceNoEngine": "The service test runs through the public configs engine (Android).",
-  "@nyxServiceNoEngine": {"description": "NyxonFX"},
+  "@nyxServiceNoEngine": {
+    "description": "NyxonFX"
+  },
   "nyxServiceNote": "Blocked here: the service answered but refuses this server's country (HTTP 403 or a region page). Unreachable: no answer within 8 seconds.",
-  "@nyxServiceNote": {"description": "NyxonFX"},
+  "@nyxServiceNote": {
+    "description": "NyxonFX"
+  },
   "nyxSmartActivate": "Smart Activate",
-  "@nyxSmartActivate": {"description": "NyxonFX"},
+  "@nyxSmartActivate": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepSaved": "Testing your good configs…",
-  "@nyxSmartStepSaved": {"description": "NyxonFX"},
+  "@nyxSmartStepSaved": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepPool": "Picking the fastest public config…",
-  "@nyxSmartStepPool": {"description": "NyxonFX"},
+  "@nyxSmartStepPool": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepFirefox": "Connecting Firefox 50 GB…",
-  "@nyxSmartStepFirefox": {"description": "NyxonFX"},
+  "@nyxSmartStepFirefox": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepMirrors": "Fetching fresh configs through mirrors…",
-  "@nyxSmartStepMirrors": {"description": "NyxonFX"},
+  "@nyxSmartStepMirrors": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepFragment": "Firefox with TLS fragmentation…",
-  "@nyxSmartStepFragment": {"description": "NyxonFX"},
+  "@nyxSmartStepFragment": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepSni": "Firefox with SNI split…",
-  "@nyxSmartStepSni": {"description": "NyxonFX"},
+  "@nyxSmartStepSni": {
+    "description": "NyxonFX"
+  },
   "nyxSmartStepRecord": "Firefox with split TLS records…",
-  "@nyxSmartStepRecord": {"description": "NyxonFX"},
+  "@nyxSmartStepRecord": {
+    "description": "NyxonFX"
+  },
   "nyxSmartDonePublic": "Connected with the fastest public config",
-  "@nyxSmartDonePublic": {"description": "NyxonFX"},
+  "@nyxSmartDonePublic": {
+    "description": "NyxonFX"
+  },
   "nyxSmartDoneFirefox": "Connected with Firefox 50 GB",
-  "@nyxSmartDoneFirefox": {"description": "NyxonFX"},
+  "@nyxSmartDoneFirefox": {
+    "description": "NyxonFX"
+  },
   "nyxSmartNone": "Nothing connected. Turn on Iran emergency mode in Settings › Connection to try every anti-filter method.",
-  "@nyxSmartNone": {"description": "NyxonFX"},
+  "@nyxSmartNone": {
+    "description": "NyxonFX"
+  },
   "nyxSmartNoneEmergency": "Nothing connected, even with every anti-filter method. Try again later or on another network.",
-  "@nyxSmartNoneEmergency": {"description": "NyxonFX"},
+  "@nyxSmartNoneEmergency": {
+    "description": "NyxonFX"
+  },
   "nyxRotateExit": "Rotate exit",
-  "@nyxRotateExit": {"description": "NyxonFX"},
+  "@nyxRotateExit": {
+    "description": "NyxonFX"
+  },
   "nyxRotateExitHint": "While a public config is connected, moves to another fast one every few minutes. It changes the exit address only, not your device's fingerprint.",
-  "@nyxRotateExitHint": {"description": "NyxonFX"},
+  "@nyxRotateExitHint": {
+    "description": "NyxonFX"
+  },
   "nyxEmergency": "Iran emergency mode",
-  "@nyxEmergency": {"description": "NyxonFX"},
+  "@nyxEmergency": {
+    "description": "NyxonFX"
+  },
   "nyxEmergencyHint": "When nothing connects, Smart Activate tries in turn: fresh configs through mirrors, Firefox with TLS fragmentation, SNI split and split records, then public configs. The method that worked stays set.",
-  "@nyxEmergencyHint": {"description": "NyxonFX"},
+  "@nyxEmergencyHint": {
+    "description": "NyxonFX"
+  },
   "nyxShareQr": "Share as QR",
-  "@nyxShareQr": {"description": "NyxonFX"},
+  "@nyxShareQr": {
+    "description": "NyxonFX"
+  },
   "nyxShareQrTooLong": "This link is too long for a QR code; share or copy it instead.",
-  "@nyxShareQrTooLong": {"description": "NyxonFX"},
+  "@nyxShareQrTooLong": {
+    "description": "NyxonFX"
+  },
   "nyxShareQrNote": "Anyone with this link can use this public config. Scan it in NyxonFX or any v2ray client.",
-  "@nyxShareQrNote": {"description": "NyxonFX"},
+  "@nyxShareQrNote": {
+    "description": "NyxonFX"
+  },
   "nyxShareLink": "Share",
-  "@nyxShareLink": {"description": "NyxonFX"},
+  "@nyxShareLink": {
+    "description": "NyxonFX"
+  },
   "nyxCopyLink": "Copy link",
-  "@nyxCopyLink": {"description": "NyxonFX"},
+  "@nyxCopyLink": {
+    "description": "NyxonFX"
+  },
   "nyxLinkCopied": "Link copied",
-  "@nyxLinkCopied": {"description": "NyxonFX"},
+  "@nyxLinkCopied": {
+    "description": "NyxonFX"
+  },
   "nyxConfigMenu": "More",
-  "@nyxConfigMenu": {"description": "NyxonFX"},
+  "@nyxConfigMenu": {
+    "description": "NyxonFX"
+  },
   "nyxUsage": "Usage",
-  "@nyxUsage": {"description": "NyxonFX"},
+  "@nyxUsage": {
+    "description": "NyxonFX"
+  },
   "nyxUsageHint": "Data today, connected time and Firefox 50 GB left",
-  "@nyxUsageHint": {"description": "NyxonFX"},
+  "@nyxUsageHint": {
+    "description": "NyxonFX"
+  },
   "nyxUsageToday": "Data today",
-  "@nyxUsageToday": {"description": "NyxonFX"},
+  "@nyxUsageToday": {
+    "description": "NyxonFX"
+  },
   "nyxUsageConnected": "Connected for",
-  "@nyxUsageConnected": {"description": "NyxonFX"},
+  "@nyxUsageConnected": {
+    "description": "NyxonFX"
+  },
   "nyxUsageNotConnected": "Not connected",
-  "@nyxUsageNotConnected": {"description": "NyxonFX"},
+  "@nyxUsageNotConnected": {
+    "description": "NyxonFX"
+  },
   "nyxUsageFirefoxLeft": "Firefox left",
-  "@nyxUsageFirefoxLeft": {"description": "NyxonFX"},
+  "@nyxUsageFirefoxLeft": {
+    "description": "NyxonFX"
+  },
   "nyxUsageOf": "of {total}",
-  "@nyxUsageOf": {"description": "NyxonFX", "placeholders": {"total": {"type": "String"}}},
+  "@nyxUsageOf": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "nyxUsagePublicToday": "Public configs today",
-  "@nyxUsagePublicToday": {"description": "NyxonFX"},
+  "@nyxUsagePublicToday": {
+    "description": "NyxonFX"
+  },
   "nyxUsageFirefoxToday": "Firefox 50 GB today",
-  "@nyxUsageFirefoxToday": {"description": "NyxonFX"},
+  "@nyxUsageFirefoxToday": {
+    "description": "NyxonFX"
+  },
   "nyxUsageNote": "Counted on this phone. Firefox left is the active account's own counter from Mozilla. A public config's connected time starts when the app first saw it connected.",
-  "@nyxUsageNote": {"description": "NyxonFX"},
+  "@nyxUsageNote": {
+    "description": "NyxonFX"
+  },
   "nyxThemeTeal": "NX Teal",
-  "@nyxThemeTeal": {"description": "NyxonFX"},
+  "@nyxThemeTeal": {
+    "description": "NyxonFX"
+  },
   "nyxThemeGold": "NX Gold",
-  "@nyxThemeGold": {"description": "NyxonFX"},
+  "@nyxThemeGold": {
+    "description": "NyxonFX"
+  },
   "nyxThemeViolet": "NX Violet",
-  "@nyxThemeViolet": {"description": "NyxonFX"},
+  "@nyxThemeViolet": {
+    "description": "NyxonFX"
+  },
   "nyxThemeTealHint": "Charcoal matte with electric teal. The default.",
-  "@nyxThemeTealHint": {"description": "NyxonFX"},
+  "@nyxThemeTealHint": {
+    "description": "NyxonFX"
+  },
   "nyxThemeGoldHint": "Graphite with warm gold.",
-  "@nyxThemeGoldHint": {"description": "NyxonFX"},
+  "@nyxThemeGoldHint": {
+    "description": "NyxonFX"
+  },
   "nyxThemeVioletHint": "Near black with violet and magenta.",
-  "@nyxThemeVioletHint": {"description": "NyxonFX"},
+  "@nyxThemeVioletHint": {
+    "description": "NyxonFX"
+  },
   "nyxThemesHint": "Six looks and your own, all light on the phone: matte cards, soft shadows, no live blur.",
-  "@nyxThemesHint": {"description": "NyxonFX"},
+  "@nyxThemesHint": {
+    "description": "NyxonFX"
+  },
   "nyxSignupLoading": "Loading the page through the proxy…",
-  "@nyxSignupLoading": {"description": "NyxonFX"},
+  "@nyxSignupLoading": {
+    "description": "NyxonFX"
+  },
   "nyxSignupLoadFailedTitle": "The page did not open",
-  "@nyxSignupLoadFailedTitle": {"description": "NyxonFX"},
+  "@nyxSignupLoadFailedTitle": {
+    "description": "NyxonFX"
+  },
   "nyxSignupLoadFailedBody": "This route may be filtered or slow. Try another config, or one of the official addresses below: they open through the same proxy.",
-  "@nyxSignupLoadFailedBody": {"description": "NyxonFX"},
+  "@nyxSignupLoadFailedBody": {
+    "description": "NyxonFX"
+  },
   "nyxSignupNextConfig": "Retry through another config",
-  "@nyxSignupNextConfig": {"description": "NyxonFX"},
+  "@nyxSignupNextConfig": {
+    "description": "NyxonFX"
+  },
   "nyxSignupRetry": "Try again",
-  "@nyxSignupRetry": {"description": "NyxonFX"},
+  "@nyxSignupRetry": {
+    "description": "NyxonFX"
+  },
   "nyxSignupAltLinks": "Other official addresses",
-  "@nyxSignupAltLinks": {"description": "NyxonFX"},
+  "@nyxSignupAltLinks": {
+    "description": "NyxonFX"
+  },
   "nyxSignupSystemBrowser": "Open in the phone's browser",
-  "@nyxSignupSystemBrowser": {"description": "NyxonFX"},
+  "@nyxSignupSystemBrowser": {
+    "description": "NyxonFX"
+  },
   "nyxSignupFindingNext": "Testing the next fastest config…",
-  "@nyxSignupFindingNext": {"description": "NyxonFX"},
+  "@nyxSignupFindingNext": {
+    "description": "NyxonFX"
+  },
   "nyxSignupNextConfigOn": "Now through another config.",
-  "@nyxSignupNextConfigOn": {"description": "NyxonFX"},
+  "@nyxSignupNextConfigOn": {
+    "description": "NyxonFX"
+  },
   "nyxSignupNoOtherConfig": "No other config answered; the page keeps its route.",
-  "@nyxSignupNoOtherConfig": {"description": "NyxonFX"},
+  "@nyxSignupNoOtherConfig": {
+    "description": "NyxonFX"
+  },
   "nyxSignupFragment": "Open with TLS fragmentation (no config)",
-  "@nyxSignupFragment": {"description": "NyxonFX"},
+  "@nyxSignupFragment": {
+    "description": "NyxonFX"
+  },
   "nyxEmailAutoTitle": "Automatic email creation",
-  "@nyxEmailAutoTitle": {"description": "NyxonFX"},
+  "@nyxEmailAutoTitle": {
+    "description": "NyxonFX"
+  },
   "nyxEmailAutoCardHint": "Can't reach the sign-up page, or don't know how to make an email? Support makes one for you.",
-  "@nyxEmailAutoCardHint": {"description": "NyxonFX"},
+  "@nyxEmailAutoCardHint": {
+    "description": "NyxonFX"
+  },
   "nyxEmailAutoIntro": "Hello, dear user. If you could not reach the site to sign up, or you don't know how to make an email address, fill in the request form and be a little patient: support will create the email and send it to you.",
-  "@nyxEmailAutoIntro": {"description": "NyxonFX"},
+  "@nyxEmailAutoIntro": {
+    "description": "NyxonFX"
+  },
   "nyxEmailContinue": "Continue",
-  "@nyxEmailContinue": {"description": "NyxonFX"},
+  "@nyxEmailContinue": {
+    "description": "NyxonFX"
+  },
   "nyxEmailFormTitle": "Email creation request form",
-  "@nyxEmailFormTitle": {"description": "NyxonFX"},
+  "@nyxEmailFormTitle": {
+    "description": "NyxonFX"
+  },
   "nyxEmailForFirefox": "For: an email for a Firefox account",
-  "@nyxEmailForFirefox": {"description": "NyxonFX"},
+  "@nyxEmailForFirefox": {
+    "description": "NyxonFX"
+  },
   "nyxEmailForProton": "For: a Proton account",
-  "@nyxEmailForProton": {"description": "NyxonFX"},
+  "@nyxEmailForProton": {
+    "description": "NyxonFX"
+  },
   "nyxEmailTelegram": "Telegram ID",
-  "@nyxEmailTelegram": {"description": "NyxonFX"},
+  "@nyxEmailTelegram": {
+    "description": "NyxonFX"
+  },
   "nyxEmailRubika": "Rubika ID",
-  "@nyxEmailRubika": {"description": "NyxonFX"},
+  "@nyxEmailRubika": {
+    "description": "NyxonFX"
+  },
   "nyxEmailEmail": "Email",
-  "@nyxEmailEmail": {"description": "NyxonFX"},
+  "@nyxEmailEmail": {
+    "description": "NyxonFX"
+  },
   "nyxEmailEmailHint": "Your current email, for support's answer",
-  "@nyxEmailEmailHint": {"description": "NyxonFX"},
+  "@nyxEmailEmailHint": {
+    "description": "NyxonFX"
+  },
   "nyxEmailContactRule": "Fill in Telegram or Rubika (at least one).",
-  "@nyxEmailContactRule": {"description": "NyxonFX"},
+  "@nyxEmailContactRule": {
+    "description": "NyxonFX"
+  },
   "nyxEmailTelegramInvalid": "5–32 letters, digits or _, starting with a letter",
-  "@nyxEmailTelegramInvalid": {"description": "NyxonFX"},
+  "@nyxEmailTelegramInvalid": {
+    "description": "NyxonFX"
+  },
   "nyxEmailRubikaInvalid": "3–32 letters, digits, _ or ., starting with a letter",
-  "@nyxEmailRubikaInvalid": {"description": "NyxonFX"},
+  "@nyxEmailRubikaInvalid": {
+    "description": "NyxonFX"
+  },
   "nyxEmailEmailInvalid": "Enter a valid email, like name@gmail.com",
-  "@nyxEmailEmailInvalid": {"description": "NyxonFX"},
+  "@nyxEmailEmailInvalid": {
+    "description": "NyxonFX"
+  },
   "nyxEmailRequired": "Required",
-  "@nyxEmailRequired": {"description": "NyxonFX"},
+  "@nyxEmailRequired": {
+    "description": "NyxonFX"
+  },
   "nyxEmailNoPassword": "Never send a password: support only needs your ID and email.",
-  "@nyxEmailNoPassword": {"description": "NyxonFX"},
+  "@nyxEmailNoPassword": {
+    "description": "NyxonFX"
+  },
   "nyxPuzzleTitle": "Security check",
-  "@nyxPuzzleTitle": {"description": "NyxonFX"},
+  "@nyxPuzzleTitle": {
+    "description": "NyxonFX"
+  },
   "nyxPuzzleHint": "Press and drag the missing letter into the glowing slot.",
-  "@nyxPuzzleHint": {"description": "NyxonFX"},
+  "@nyxPuzzleHint": {
+    "description": "NyxonFX"
+  },
   "nyxPuzzleWrong": "Not that one. The letters were shuffled; try again.",
-  "@nyxPuzzleWrong": {"description": "NyxonFX"},
+  "@nyxPuzzleWrong": {
+    "description": "NyxonFX"
+  },
   "nyxPuzzleSolved": "Verified",
-  "@nyxPuzzleSolved": {"description": "NyxonFX"},
+  "@nyxPuzzleSolved": {
+    "description": "NyxonFX"
+  },
   "nyxPuzzleSlot": "Empty slot in the word",
-  "@nyxPuzzleSlot": {"description": "NyxonFX"},
+  "@nyxPuzzleSlot": {
+    "description": "NyxonFX"
+  },
   "nyxPuzzleTile": "Letter {letter}, drag it to the slot",
-  "@nyxPuzzleTile": {"description": "NyxonFX", "placeholders": {"letter": {"type": "String"}}},
+  "@nyxPuzzleTile": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      }
+    }
+  },
   "nyxEmailSubmit": "Send request",
-  "@nyxEmailSubmit": {"description": "NyxonFX"},
+  "@nyxEmailSubmit": {
+    "description": "NyxonFX"
+  },
   "nyxEmailSending": "Sending, through a config where needed…",
-  "@nyxEmailSending": {"description": "NyxonFX"},
+  "@nyxEmailSending": {
+    "description": "NyxonFX"
+  },
   "nyxEmailSentTitle": "Request sent",
-  "@nyxEmailSentTitle": {"description": "NyxonFX"},
+  "@nyxEmailSentTitle": {
+    "description": "NyxonFX"
+  },
   "nyxEmailSentBody": "Support will contact you soon via Telegram/Rubika.",
-  "@nyxEmailSentBody": {"description": "NyxonFX"},
+  "@nyxEmailSentBody": {
+    "description": "NyxonFX"
+  },
   "nyxEmailRequestId": "Request ID: {id}",
-  "@nyxEmailRequestId": {"description": "NyxonFX", "placeholders": {"id": {"type": "String"}}},
+  "@nyxEmailRequestId": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
   "nyxEmailFailedTitle": "The request was not sent",
-  "@nyxEmailFailedTitle": {"description": "NyxonFX"},
+  "@nyxEmailFailedTitle": {
+    "description": "NyxonFX"
+  },
   "nyxEmailFailNetwork": "Support's server could not be reached, directly or through a config.",
-  "@nyxEmailFailNetwork": {"description": "NyxonFX"},
+  "@nyxEmailFailNetwork": {
+    "description": "NyxonFX"
+  },
   "nyxEmailFailRate": "Too many requests from this network. Please try again in an hour.",
-  "@nyxEmailFailRate": {"description": "NyxonFX"},
+  "@nyxEmailFailRate": {
+    "description": "NyxonFX"
+  },
   "nyxEmailFailRejected": "Support's server did not accept the form ({detail}).",
-  "@nyxEmailFailRejected": {"description": "NyxonFX", "placeholders": {"detail": {"type": "String"}}},
+  "@nyxEmailFailRejected": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "nyxEmailFailNotConfigured": "Requests are not open in this version yet. Send it on Telegram instead.",
-  "@nyxEmailFailNotConfigured": {"description": "NyxonFX"},
+  "@nyxEmailFailNotConfigured": {
+    "description": "NyxonFX"
+  },
   "nyxEmailViaTelegram": "Copy the request and send it on Telegram @nyxonfx",
-  "@nyxEmailViaTelegram": {"description": "NyxonFX"},
+  "@nyxEmailViaTelegram": {
+    "description": "NyxonFX"
+  },
   "nyxEmailCopied": "Request copied. Paste it in the chat.",
-  "@nyxEmailCopied": {"description": "NyxonFX"},
+  "@nyxEmailCopied": {
+    "description": "NyxonFX"
+  },
   "nyxEmailDone": "Done",
-  "@nyxEmailDone": {"description": "NyxonFX"},
+  "@nyxEmailDone": {
+    "description": "NyxonFX"
+  },
   "nyxCompatTitle": "Compatibility test",
-  "@nyxCompatTitle": {"description": "NyxonFX"},
+  "@nyxCompatTitle": {
+    "description": "NyxonFX"
+  },
   "nyxCompatMatrix": "PLATFORM COMPATIBILITY MATRIX",
-  "@nyxCompatMatrix": {"description": "NyxonFX"},
+  "@nyxCompatMatrix": {
+    "description": "NyxonFX"
+  },
   "nyxCompatButton": "CONFIG TEST",
-  "@nyxCompatButton": {"description": "NyxonFX"},
+  "@nyxCompatButton": {
+    "description": "NyxonFX"
+  },
   "nyxCompatOptimizedRoute": "OPTIMIZED ROUTE",
-  "@nyxCompatOptimizedRoute": {"description": "NyxonFX"},
+  "@nyxCompatOptimizedRoute": {
+    "description": "NyxonFX"
+  },
   "nyxCompatSuitableFor": "SUITABLE FOR APP",
-  "@nyxCompatSuitableFor": {"description": "NyxonFX"},
+  "@nyxCompatSuitableFor": {
+    "description": "NyxonFX"
+  },
   "nyxCompatNotRunYet": "Not tested yet. Tap CONFIG TEST.",
-  "@nyxCompatNotRunYet": {"description": "NyxonFX"},
+  "@nyxCompatNotRunYet": {
+    "description": "NyxonFX"
+  },
   "nyxCompatVpnOn": "VPN connected · {name}",
-  "@nyxCompatVpnOn": {"description": "NyxonFX", "placeholders": {"name": {"type": "String"}}},
+  "@nyxCompatVpnOn": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatVpnOff": "VPN off: routes are tested on their own",
-  "@nyxCompatVpnOff": {"description": "NyxonFX"},
+  "@nyxCompatVpnOff": {
+    "description": "NyxonFX"
+  },
   "nyxCompatLastTest": "Last test: {when}",
-  "@nyxCompatLastTest": {"description": "NyxonFX", "placeholders": {"when": {"type": "String"}}},
+  "@nyxCompatLastTest": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatNever": "never",
-  "@nyxCompatNever": {"description": "NyxonFX"},
+  "@nyxCompatNever": {
+    "description": "NyxonFX"
+  },
   "nyxCompatJustNow": "just now",
-  "@nyxCompatJustNow": {"description": "NyxonFX"},
+  "@nyxCompatJustNow": {
+    "description": "NyxonFX"
+  },
   "nyxCompatMinutesAgo": "{n} min ago",
-  "@nyxCompatMinutesAgo": {"description": "NyxonFX", "placeholders": {"n": {"type": "int"}}},
+  "@nyxCompatMinutesAgo": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "nyxCompatHoursAgo": "{n} h ago",
-  "@nyxCompatHoursAgo": {"description": "NyxonFX", "placeholders": {"n": {"type": "int"}}},
+  "@nyxCompatHoursAgo": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "nyxCompatStale": "These results are old; access may have changed. Test again.",
-  "@nyxCompatStale": {"description": "NyxonFX"},
+  "@nyxCompatStale": {
+    "description": "NyxonFX"
+  },
   "nyxCompatRetest": "Test again",
-  "@nyxCompatRetest": {"description": "NyxonFX"},
+  "@nyxCompatRetest": {
+    "description": "NyxonFX"
+  },
   "nyxCompatQuick": "Quick",
-  "@nyxCompatQuick": {"description": "NyxonFX"},
+  "@nyxCompatQuick": {
+    "description": "NyxonFX"
+  },
   "nyxCompatFull": "Full",
-  "@nyxCompatFull": {"description": "NyxonFX"},
+  "@nyxCompatFull": {
+    "description": "NyxonFX"
+  },
   "nyxCompatDisclaimer": "Results are based on network access and the service's answer; they are not a lasting guarantee.",
-  "@nyxCompatDisclaimer": {"description": "NyxonFX"},
+  "@nyxCompatDisclaimer": {
+    "description": "NyxonFX"
+  },
   "nyxCompatImportant": "Important services",
-  "@nyxCompatImportant": {"description": "NyxonFX"},
+  "@nyxCompatImportant": {
+    "description": "NyxonFX"
+  },
   "nyxCompatBestRoutes": "Best route for each service",
-  "@nyxCompatBestRoutes": {"description": "NyxonFX"},
+  "@nyxCompatBestRoutes": {
+    "description": "NyxonFX"
+  },
   "nyxCompatOk": "Available",
-  "@nyxCompatOk": {"description": "NyxonFX"},
+  "@nyxCompatOk": {
+    "description": "NyxonFX"
+  },
   "nyxCompatSlow": "Slow or unstable",
-  "@nyxCompatSlow": {"description": "NyxonFX"},
+  "@nyxCompatSlow": {
+    "description": "NyxonFX"
+  },
   "nyxCompatFailed": "Failed",
-  "@nyxCompatFailed": {"description": "NyxonFX"},
+  "@nyxCompatFailed": {
+    "description": "NyxonFX"
+  },
   "nyxCompatTesting": "Testing",
-  "@nyxCompatTesting": {"description": "NyxonFX"},
+  "@nyxCompatTesting": {
+    "description": "NyxonFX"
+  },
   "nyxCompatUntested": "Not tested",
-  "@nyxCompatUntested": {"description": "NyxonFX"},
+  "@nyxCompatUntested": {
+    "description": "NyxonFX"
+  },
   "nyxCompatUnknown": "Unknown",
-  "@nyxCompatUnknown": {"description": "NyxonFX"},
+  "@nyxCompatUnknown": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupVideo": "Video",
-  "@nyxCompatGroupVideo": {"description": "NyxonFX"},
+  "@nyxCompatGroupVideo": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupSearchAi": "Search & AI",
-  "@nyxCompatGroupSearchAi": {"description": "NyxonFX"},
+  "@nyxCompatGroupSearchAi": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupMessengers": "Messengers",
-  "@nyxCompatGroupMessengers": {"description": "NyxonFX"},
+  "@nyxCompatGroupMessengers": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupSocial": "Social networks",
-  "@nyxCompatGroupSocial": {"description": "NyxonFX"},
+  "@nyxCompatGroupSocial": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupWork": "Work & cloud tools",
-  "@nyxCompatGroupWork": {"description": "NyxonFX"},
+  "@nyxCompatGroupWork": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupStores": "App stores & games",
-  "@nyxCompatGroupStores": {"description": "NyxonFX"},
+  "@nyxCompatGroupStores": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupNews": "News & general sites",
-  "@nyxCompatGroupNews": {"description": "NyxonFX"},
+  "@nyxCompatGroupNews": {
+    "description": "NyxonFX"
+  },
   "nyxCompatGroupCustom": "Your services",
-  "@nyxCompatGroupCustom": {"description": "NyxonFX"},
+  "@nyxCompatGroupCustom": {
+    "description": "NyxonFX"
+  },
   "nyxCompatStepChecking": "Checking the connection and picking routes…",
-  "@nyxCompatStepChecking": {"description": "NyxonFX"},
+  "@nyxCompatStepChecking": {
+    "description": "NyxonFX"
+  },
   "nyxCompatStepRoute": "Testing route {i} of {n}: DNS, destinations, latency…",
-  "@nyxCompatStepRoute": {"description": "NyxonFX", "placeholders": {"i": {"type": "int"}, "n": {"type": "int"}}},
+  "@nyxCompatStepRoute": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "i": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "nyxCompatStepAlternate": "Trying an alternate route for what failed…",
-  "@nyxCompatStepAlternate": {"description": "NyxonFX"},
+  "@nyxCompatStepAlternate": {
+    "description": "NyxonFX"
+  },
   "nyxCompatRouteN": "Route {n}",
-  "@nyxCompatRouteN": {"description": "NyxonFX", "placeholders": {"n": {"type": "int"}}},
+  "@nyxCompatRouteN": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "nyxCompatService": "Service",
-  "@nyxCompatService": {"description": "NyxonFX"},
+  "@nyxCompatService": {
+    "description": "NyxonFX"
+  },
   "nyxCompatSuggested": "Suggested route",
-  "@nyxCompatSuggested": {"description": "NyxonFX"},
+  "@nyxCompatSuggested": {
+    "description": "NyxonFX"
+  },
   "nyxCompatQuality": "Quality",
-  "@nyxCompatQuality": {"description": "NyxonFX"},
+  "@nyxCompatQuality": {
+    "description": "NyxonFX"
+  },
   "nyxCompatStable": "Stable",
-  "@nyxCompatStable": {"description": "NyxonFX"},
+  "@nyxCompatStable": {
+    "description": "NyxonFX"
+  },
   "nyxCompatUnstable": "Unstable",
-  "@nyxCompatUnstable": {"description": "NyxonFX"},
+  "@nyxCompatUnstable": {
+    "description": "NyxonFX"
+  },
   "nyxCompatLatency": "Latency",
-  "@nyxCompatLatency": {"description": "NyxonFX"},
+  "@nyxCompatLatency": {
+    "description": "NyxonFX"
+  },
   "nyxCompatTestedAt": "Last test",
-  "@nyxCompatTestedAt": {"description": "NyxonFX"},
+  "@nyxCompatTestedAt": {
+    "description": "NyxonFX"
+  },
   "nyxCompatConnect": "Connect to this route",
-  "@nyxCompatConnect": {"description": "NyxonFX"},
+  "@nyxCompatConnect": {
+    "description": "NyxonFX"
+  },
   "nyxCompatDetails": "See details",
-  "@nyxCompatDetails": {"description": "NyxonFX"},
+  "@nyxCompatDetails": {
+    "description": "NyxonFX"
+  },
   "nyxCompatWhy": "Why this route: {why}",
-  "@nyxCompatWhy": {"description": "NyxonFX", "placeholders": {"why": {"type": "String"}}},
+  "@nyxCompatWhy": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "why": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatWhyText": "{state} here, {loss}% loss, {ms}",
-  "@nyxCompatWhyText": {"description": "NyxonFX", "placeholders": {"state": {"type": "String"}, "loss": {"type": "int"}, "ms": {"type": "String"}}},
+  "@nyxCompatWhyText": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "loss": {
+        "type": "int"
+      },
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatNoRoute": "No route carried this service.",
-  "@nyxCompatNoRoute": {"description": "NyxonFX"},
+  "@nyxCompatNoRoute": {
+    "description": "NyxonFX"
+  },
   "nyxCompatMs": "{ms} ms",
-  "@nyxCompatMs": {"description": "NyxonFX", "placeholders": {"ms": {"type": "int"}}},
+  "@nyxCompatMs": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
   "nyxCompatConfigId": "Config name / ID",
-  "@nyxCompatConfigId": {"description": "NyxonFX"},
+  "@nyxCompatConfigId": {
+    "description": "NyxonFX"
+  },
   "nyxCompatLoss": "Packet loss",
-  "@nyxCompatLoss": {"description": "NyxonFX"},
+  "@nyxCompatLoss": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncryption": "Encryption",
-  "@nyxCompatEncryption": {"description": "NyxonFX"},
+  "@nyxCompatEncryption": {
+    "description": "NyxonFX"
+  },
   "nyxCompatDestinations": "Destinations tested",
-  "@nyxCompatDestinations": {"description": "NyxonFX"},
+  "@nyxCompatDestinations": {
+    "description": "NyxonFX"
+  },
   "nyxCompatLocalDns": "local DNS: {state}",
-  "@nyxCompatLocalDns": {"description": "NyxonFX", "placeholders": {"state": {"type": "String"}}},
+  "@nyxCompatLocalDns": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatDnsOk": "ok",
-  "@nyxCompatDnsOk": {"description": "NyxonFX"},
+  "@nyxCompatDnsOk": {
+    "description": "NyxonFX"
+  },
   "nyxCompatDnsPoisoned": "filtered (block page)",
-  "@nyxCompatDnsPoisoned": {"description": "NyxonFX"},
+  "@nyxCompatDnsPoisoned": {
+    "description": "NyxonFX"
+  },
   "nyxCompatDnsFail": "no answer",
-  "@nyxCompatDnsFail": {"description": "NyxonFX"},
+  "@nyxCompatDnsFail": {
+    "description": "NyxonFX"
+  },
   "nyxCompatRawConfig": "Raw config (keep it private)",
-  "@nyxCompatRawConfig": {"description": "NyxonFX"},
+  "@nyxCompatRawConfig": {
+    "description": "NyxonFX"
+  },
   "nyxCompatShowRaw": "Show",
-  "@nyxCompatShowRaw": {"description": "NyxonFX"},
+  "@nyxCompatShowRaw": {
+    "description": "NyxonFX"
+  },
   "nyxCompatCopyRaw": "Copy",
-  "@nyxCompatCopyRaw": {"description": "NyxonFX"},
+  "@nyxCompatCopyRaw": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncReality": "TLS 1.3 with Reality",
-  "@nyxCompatEncReality": {"description": "NyxonFX"},
+  "@nyxCompatEncReality": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncTls": "TLS",
-  "@nyxCompatEncTls": {"description": "NyxonFX"},
+  "@nyxCompatEncTls": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncQuic": "QUIC (TLS 1.3)",
-  "@nyxCompatEncQuic": {"description": "NyxonFX"},
+  "@nyxCompatEncQuic": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncWireGuard": "WireGuard (Noise)",
-  "@nyxCompatEncWireGuard": {"description": "NyxonFX"},
+  "@nyxCompatEncWireGuard": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncShadowsocks": "Shadowsocks AEAD ({method})",
-  "@nyxCompatEncShadowsocks": {"description": "NyxonFX", "placeholders": {"method": {"type": "String"}}},
+  "@nyxCompatEncShadowsocks": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatEncVmess": "VMess's own encryption (no TLS)",
-  "@nyxCompatEncVmess": {"description": "NyxonFX"},
+  "@nyxCompatEncVmess": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEncNone": "No encryption of its own",
-  "@nyxCompatEncNone": {"description": "NyxonFX"},
+  "@nyxCompatEncNone": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonTimeout": "The service is slow to answer",
-  "@nyxCompatReasonTimeout": {"description": "NyxonFX"},
+  "@nyxCompatReasonTimeout": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonDns": "The service's name could not be resolved",
-  "@nyxCompatReasonDns": {"description": "NyxonFX"},
+  "@nyxCompatReasonDns": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonTls": "The secure connection failed",
-  "@nyxCompatReasonTls": {"description": "NyxonFX"},
+  "@nyxCompatReasonTls": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonRefused": "The connection was refused or cut",
-  "@nyxCompatReasonRefused": {"description": "NyxonFX"},
+  "@nyxCompatReasonRefused": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonServer": "The service answered with an error",
-  "@nyxCompatReasonServer": {"description": "NyxonFX"},
+  "@nyxCompatReasonServer": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonRegion": "The service refuses this route's country",
-  "@nyxCompatReasonRegion": {"description": "NyxonFX"},
+  "@nyxCompatReasonRegion": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonRate": "The service asked to slow down; could not judge",
-  "@nyxCompatReasonRate": {"description": "NyxonFX"},
+  "@nyxCompatReasonRate": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonNotCheckable": "This service cannot be checked directly",
-  "@nyxCompatReasonNotCheckable": {"description": "NyxonFX"},
+  "@nyxCompatReasonNotCheckable": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonDest": "The destination test could not run",
-  "@nyxCompatReasonDest": {"description": "NyxonFX"},
+  "@nyxCompatReasonDest": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonRoute": "The route did not carry traffic",
-  "@nyxCompatReasonRoute": {"description": "NyxonFX"},
+  "@nyxCompatReasonRoute": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonSlow": "It answered, but slowly",
-  "@nyxCompatReasonSlow": {"description": "NyxonFX"},
+  "@nyxCompatReasonSlow": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonPartial": "Some of its destinations did not answer",
-  "@nyxCompatReasonPartial": {"description": "NyxonFX"},
+  "@nyxCompatReasonPartial": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonNoEngine": "This build has no public-config engine",
-  "@nyxCompatReasonNoEngine": {"description": "NyxonFX"},
+  "@nyxCompatReasonNoEngine": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReasonNoRoutes": "No public config to test yet; refresh the pool",
-  "@nyxCompatReasonNoRoutes": {"description": "NyxonFX"},
+  "@nyxCompatReasonNoRoutes": {
+    "description": "NyxonFX"
+  },
   "nyxCompatHistory": "Quality history",
-  "@nyxCompatHistory": {"description": "NyxonFX"},
+  "@nyxCompatHistory": {
+    "description": "NyxonFX"
+  },
   "nyxCompatHistoryEmpty": "The history fills as you test.",
-  "@nyxCompatHistoryEmpty": {"description": "NyxonFX"},
+  "@nyxCompatHistoryEmpty": {
+    "description": "NyxonFX"
+  },
   "nyxCompatHistoryLegend": "line: average latency · bars: services that answered",
-  "@nyxCompatHistoryLegend": {"description": "NyxonFX"},
+  "@nyxCompatHistoryLegend": {
+    "description": "NyxonFX"
+  },
   "nyxCompat6h": "6 h",
-  "@nyxCompat6h": {"description": "NyxonFX"},
+  "@nyxCompat6h": {
+    "description": "NyxonFX"
+  },
   "nyxCompat24h": "24 h",
-  "@nyxCompat24h": {"description": "NyxonFX"},
+  "@nyxCompat24h": {
+    "description": "NyxonFX"
+  },
   "nyxCompat7d": "7 days",
-  "@nyxCompat7d": {"description": "NyxonFX"},
+  "@nyxCompat7d": {
+    "description": "NyxonFX"
+  },
   "nyxCompatShare": "Share report",
-  "@nyxCompatShare": {"description": "NyxonFX"},
+  "@nyxCompatShare": {
+    "description": "NyxonFX"
+  },
   "nyxCompatShareHint": "Only overall results and safe technical details; no config links or addresses.",
-  "@nyxCompatShareHint": {"description": "NyxonFX"},
+  "@nyxCompatShareHint": {
+    "description": "NyxonFX"
+  },
   "nyxCompatEditServices": "Edit services",
-  "@nyxCompatEditServices": {"description": "NyxonFX"},
+  "@nyxCompatEditServices": {
+    "description": "NyxonFX"
+  },
   "nyxCompatAddService": "Add a service",
-  "@nyxCompatAddService": {"description": "NyxonFX"},
+  "@nyxCompatAddService": {
+    "description": "NyxonFX"
+  },
   "nyxCompatServiceName": "Name",
-  "@nyxCompatServiceName": {"description": "NyxonFX"},
+  "@nyxCompatServiceName": {
+    "description": "NyxonFX"
+  },
   "nyxCompatServiceUrl": "Address (https://…)",
-  "@nyxCompatServiceUrl": {"description": "NyxonFX"},
+  "@nyxCompatServiceUrl": {
+    "description": "NyxonFX"
+  },
   "nyxCompatServiceInvalid": "Give a name and an https address.",
-  "@nyxCompatServiceInvalid": {"description": "NyxonFX"},
+  "@nyxCompatServiceInvalid": {
+    "description": "NyxonFX"
+  },
   "nyxCompatLowData": "Low-data mode",
-  "@nyxCompatLowData": {"description": "NyxonFX"},
+  "@nyxCompatLowData": {
+    "description": "NyxonFX"
+  },
   "nyxCompatLowDataHint": "Fewer destinations and routes: for weak internet and less battery.",
-  "@nyxCompatLowDataHint": {"description": "NyxonFX"},
+  "@nyxCompatLowDataHint": {
+    "description": "NyxonFX"
+  },
   "nyxCompatAutoTest": "Test automatically",
-  "@nyxCompatAutoTest": {"description": "NyxonFX"},
+  "@nyxCompatAutoTest": {
+    "description": "NyxonFX"
+  },
   "nyxCompatAutoTestHint": "Every 30 min while the app is open, and when the connection drops or slows.",
-  "@nyxCompatAutoTestHint": {"description": "NyxonFX"},
+  "@nyxCompatAutoTestHint": {
+    "description": "NyxonFX"
+  },
   "nyxCompatAutoSwitch": "Switch to a better route by itself",
-  "@nyxCompatAutoSwitch": {"description": "NyxonFX"},
+  "@nyxCompatAutoSwitch": {
+    "description": "NyxonFX"
+  },
   "nyxCompatAutoSwitchHint": "Off: a better route is offered and you confirm.",
-  "@nyxCompatAutoSwitchHint": {"description": "NyxonFX"},
+  "@nyxCompatAutoSwitchHint": {
+    "description": "NyxonFX"
+  },
   "nyxCompatAnimations": "Animations",
-  "@nyxCompatAnimations": {"description": "NyxonFX"},
+  "@nyxCompatAnimations": {
+    "description": "NyxonFX"
+  },
   "nyxCompatBetterRoute": "{route} is better for your services than the connected config.",
-  "@nyxCompatBetterRoute": {"description": "NyxonFX", "placeholders": {"route": {"type": "String"}}},
+  "@nyxCompatBetterRoute": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatSwitch": "Switch",
-  "@nyxCompatSwitch": {"description": "NyxonFX"},
+  "@nyxCompatSwitch": {
+    "description": "NyxonFX"
+  },
   "nyxCompatSwitched": "Moved to {route}, the better route.",
-  "@nyxCompatSwitched": {"description": "NyxonFX", "placeholders": {"route": {"type": "String"}}},
+  "@nyxCompatSwitched": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "route": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCompatSettings": "Test settings",
-  "@nyxCompatSettings": {"description": "NyxonFX"},
+  "@nyxCompatSettings": {
+    "description": "NyxonFX"
+  },
   "nyxCompatReportCopied": "Report copied.",
-  "@nyxCompatReportCopied": {"description": "NyxonFX"},
+  "@nyxCompatReportCopied": {
+    "description": "NyxonFX"
+  },
   "nyxIconHex": "NX Hexagon",
-  "@nyxIconHex": {"description": "NyxonFX"},
+  "@nyxIconHex": {
+    "description": "NyxonFX"
+  },
   "nyxIconNeon": "NX Neon",
-  "@nyxIconNeon": {"description": "NyxonFX"},
+  "@nyxIconNeon": {
+    "description": "NyxonFX"
+  },
   "nyxIconHalo": "NX Halo",
-  "@nyxIconHalo": {"description": "NyxonFX"},
+  "@nyxIconHalo": {
+    "description": "NyxonFX"
+  },
   "nyxIconSilver": "NX Silver",
-  "@nyxIconSilver": {"description": "NyxonFX"},
+  "@nyxIconSilver": {
+    "description": "NyxonFX"
+  },
   "nyxThemeLight": "NX Light",
-  "@nyxThemeLight": {"description": "NyxonFX"},
+  "@nyxThemeLight": {
+    "description": "NyxonFX"
+  },
   "nyxThemeLightHint": "Off-white and light grey with dark text and a deep violet accent. Easy to read in daylight.",
-  "@nyxThemeLightHint": {"description": "NyxonFX"},
+  "@nyxThemeLightHint": {
+    "description": "NyxonFX"
+  },
   "nyxThemeDark": "NX Dark",
-  "@nyxThemeDark": {"description": "NyxonFX"},
+  "@nyxThemeDark": {
+    "description": "NyxonFX"
+  },
   "nyxThemeDarkHint": "True black and neutral cards with ice blue. Saves battery on OLED screens.",
-  "@nyxThemeDarkHint": {"description": "NyxonFX"},
+  "@nyxThemeDarkHint": {
+    "description": "NyxonFX"
+  },
   "nyxThemeFireGold": "NX Fire Gold",
-  "@nyxThemeFireGold": {"description": "NyxonFX"},
+  "@nyxThemeFireGold": {
+    "description": "NyxonFX"
+  },
   "nyxThemeFireGoldHint": "Black with fiery gold and a warm orange ember glow.",
-  "@nyxThemeFireGoldHint": {"description": "NyxonFX"},
+  "@nyxThemeFireGoldHint": {
+    "description": "NyxonFX"
+  },
   "nyxThemeCustom": "Custom",
-  "@nyxThemeCustom": {"description": "NyxonFX"},
+  "@nyxThemeCustom": {
+    "description": "NyxonFX"
+  },
   "nyxThemeCustomHint": "Your own: pick the color, light or dark, depth, corners and glow.",
-  "@nyxThemeCustomHint": {"description": "NyxonFX"},
+  "@nyxThemeCustomHint": {
+    "description": "NyxonFX"
+  },
   "nyxCustomTheme": "Custom theme",
-  "@nyxCustomTheme": {"description": "NyxonFX"},
+  "@nyxCustomTheme": {
+    "description": "NyxonFX"
+  },
   "nyxCustomAccent": "Accent color",
-  "@nyxCustomAccent": {"description": "NyxonFX"},
+  "@nyxCustomAccent": {
+    "description": "NyxonFX"
+  },
   "nyxCustomMoreColors": "More colors",
-  "@nyxCustomMoreColors": {"description": "NyxonFX"},
+  "@nyxCustomMoreColors": {
+    "description": "NyxonFX"
+  },
   "nyxCustomDark": "Dark",
-  "@nyxCustomDark": {"description": "NyxonFX"},
+  "@nyxCustomDark": {
+    "description": "NyxonFX"
+  },
   "nyxCustomLight": "Light",
-  "@nyxCustomLight": {"description": "NyxonFX"},
+  "@nyxCustomLight": {
+    "description": "NyxonFX"
+  },
   "nyxCustomDepthDark": "Background: soft charcoal to pure black",
-  "@nyxCustomDepthDark": {"description": "NyxonFX"},
+  "@nyxCustomDepthDark": {
+    "description": "NyxonFX"
+  },
   "nyxCustomDepthLight": "Background: soft grey to white",
-  "@nyxCustomDepthLight": {"description": "NyxonFX"},
+  "@nyxCustomDepthLight": {
+    "description": "NyxonFX"
+  },
   "nyxCustomCards": "Card opacity",
-  "@nyxCustomCards": {"description": "NyxonFX"},
+  "@nyxCustomCards": {
+    "description": "NyxonFX"
+  },
   "nyxCustomCorners": "Corner radius",
-  "@nyxCustomCorners": {"description": "NyxonFX"},
+  "@nyxCustomCorners": {
+    "description": "NyxonFX"
+  },
   "nyxCustomGlow": "Glow",
-  "@nyxCustomGlow": {"description": "NyxonFX"},
+  "@nyxCustomGlow": {
+    "description": "NyxonFX"
+  },
   "nyxCustomReset": "Reset custom theme",
-  "@nyxCustomReset": {"description": "NyxonFX"},
+  "@nyxCustomReset": {
+    "description": "NyxonFX"
+  },
   "nyxCustomAdjusted": "The color was made a little {direction} so icons and outlines stay readable (3:1).",
-  "@nyxCustomAdjusted": {"description": "NyxonFX", "placeholders": {"direction": {"type": "String"}}},
+  "@nyxCustomAdjusted": {
+    "description": "NyxonFX",
+    "placeholders": {
+      "direction": {
+        "type": "String"
+      }
+    }
+  },
   "nyxCustomDarker": "darker",
-  "@nyxCustomDarker": {"description": "NyxonFX"},
+  "@nyxCustomDarker": {
+    "description": "NyxonFX"
+  },
   "nyxCustomLighter": "lighter",
-  "@nyxCustomLighter": {"description": "NyxonFX"},
+  "@nyxCustomLighter": {
+    "description": "NyxonFX"
+  },
   "nyxCustomPreviewTitle": "Connected",
-  "@nyxCustomPreviewTitle": {"description": "NyxonFX"},
+  "@nyxCustomPreviewTitle": {
+    "description": "NyxonFX"
+  },
   "nyxCustomPreviewBody": "This is how text and cards look.",
-  "@nyxCustomPreviewBody": {"description": "NyxonFX"},
+  "@nyxCustomPreviewBody": {
+    "description": "NyxonFX"
+  },
   "nyxCustomPreviewButton": "Connect",
-  "@nyxCustomPreviewButton": {"description": "NyxonFX"},
+  "@nyxCustomPreviewButton": {
+    "description": "NyxonFX"
+  },
   "nyxTextSize": "Text size",
-  "@nyxTextSize": {"description": "NyxonFX"},
+  "@nyxTextSize": {
+    "description": "NyxonFX"
+  },
   "nyxTextSizeHint": "Bigger or smaller text across the app, on top of the phone's own setting.",
-  "@nyxTextSizeHint": {"description": "NyxonFX"},
+  "@nyxTextSizeHint": {
+    "description": "NyxonFX"
+  },
   "nyxTextSizeReset": "Default size",
-  "@nyxTextSizeReset": {"description": "NyxonFX"},
+  "@nyxTextSizeReset": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteGrid": "Grid",
-  "@nyxPaletteGrid": {"description": "NyxonFX"},
+  "@nyxPaletteGrid": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteSpectrum": "Spectrum",
-  "@nyxPaletteSpectrum": {"description": "NyxonFX"},
+  "@nyxPaletteSpectrum": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteSliders": "Sliders",
-  "@nyxPaletteSliders": {"description": "NyxonFX"},
+  "@nyxPaletteSliders": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteHue": "Hue",
-  "@nyxPaletteHue": {"description": "NyxonFX"},
+  "@nyxPaletteHue": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteSaturation": "Saturation",
-  "@nyxPaletteSaturation": {"description": "NyxonFX"},
+  "@nyxPaletteSaturation": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteBrightness": "Brightness",
-  "@nyxPaletteBrightness": {"description": "NyxonFX"},
+  "@nyxPaletteBrightness": {
+    "description": "NyxonFX"
+  },
   "nyxPaletteUse": "Use this color",
-  "@nyxPaletteUse": {"description": "NyxonFX"},
+  "@nyxPaletteUse": {
+    "description": "NyxonFX"
+  },
   "nyxUpdateTitle": "NyxonFX Update",
-  "@nyxUpdateTitle": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateTitle": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateHeadline": "A new version is ready",
-  "@nyxUpdateHeadline": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateHeadline": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateRequired": "Required update",
-  "@nyxUpdateRequired": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateRequired": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateCurrent": "Current",
-  "@nyxUpdateCurrent": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateCurrent": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateNew": "New",
-  "@nyxUpdateNew": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateNew": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateSize": "Size {size}",
-  "@nyxUpdateSize": {"description": "NyxonFX in-app update dialog", "placeholders": {"size": {"type": "String"}}},
+  "@nyxUpdateSize": {
+    "description": "NyxonFX in-app update dialog",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "nyxUpdateWhatsNew": "What's new",
-  "@nyxUpdateWhatsNew": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateWhatsNew": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateNow": "Update now",
-  "@nyxUpdateNow": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateNow": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateLater": "Later",
-  "@nyxUpdateLater": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateLater": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateDownloading": "Downloading update…",
-  "@nyxUpdateDownloading": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateDownloading": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateProgress": "{done} of {total}",
-  "@nyxUpdateProgress": {"description": "NyxonFX in-app update dialog", "placeholders": {"done": {"type": "String"}, "total": {"type": "String"}}},
+  "@nyxUpdateProgress": {
+    "description": "NyxonFX in-app update dialog",
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "nyxUpdateVerifying": "Checking the file…",
-  "@nyxUpdateVerifying": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateVerifying": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateBackground": "Hide",
-  "@nyxUpdateBackground": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateBackground": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateFailed": "The download didn't finish. Check your connection and try again.",
-  "@nyxUpdateFailed": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateFailed": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateChecksum": "The downloaded file didn't match the release, so it was deleted.",
-  "@nyxUpdateChecksum": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateChecksum": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateInstallFailed": "Android couldn't open the installer.",
-  "@nyxUpdateInstallFailed": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateInstallFailed": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateReady": "Downloaded. Android asks you to confirm the install.",
-  "@nyxUpdateReady": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateReady": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateInstall": "Install",
-  "@nyxUpdateInstall": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateInstall": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdatePermission": "Allow NyxonFX to install apps (Install unknown apps), then come back here.",
-  "@nyxUpdatePermission": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdatePermission": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateOpenSettings": "Open settings",
-  "@nyxUpdateOpenSettings": {"description": "NyxonFX in-app update dialog"},
+  "@nyxUpdateOpenSettings": {
+    "description": "NyxonFX in-app update dialog"
+  },
   "nyxUpdateBrowser": "Download in browser",
-  "@nyxUpdateBrowser": {"description": "NyxonFX in-app update dialog"}
+  "@nyxUpdateBrowser": {
+    "description": "NyxonFX in-app update dialog"
+  },
+  "nyxGlobeOpen": "Servers by location",
+  "@nyxGlobeOpen": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeOpenHint": "Your configs on a globe, country by country",
+  "@nyxGlobeOpenHint": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeServers": "Servers",
+  "@nyxGlobeServers": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeDownload": "Download",
+  "@nyxGlobeDownload": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeUpload": "Upload",
+  "@nyxGlobeUpload": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobePing": "Ping",
+  "@nyxGlobePing": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeConfigCount": "{count, plural, =1{1 Config} other{{count} Configs}}",
+  "@nyxGlobeConfigCount": {
+    "description": "NyxonFX servers globe",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nyxGlobeBestPing": "Best ping",
+  "@nyxGlobeBestPing": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobePacketLoss": "Packet loss",
+  "@nyxGlobePacketLoss": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeConnect": "Connect",
+  "@nyxGlobeConnect": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeConnected": "Connected",
+  "@nyxGlobeConnected": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeOther": "Unknown location",
+  "@nyxGlobeOther": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeEmpty": "No configs yet. Add some in Configs, or wait while the public servers are found.",
+  "@nyxGlobeEmpty": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeList": "Configs list",
+  "@nyxGlobeList": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeRefresh": "Refresh servers",
+  "@nyxGlobeRefresh": {
+    "description": "NyxonFX servers globe"
+  },
+  "nyxGlobeConnectedTime": "Connected time",
+  "@nyxGlobeConnectedTime": {
+    "description": "NyxonFX servers globe"
+  }
 }

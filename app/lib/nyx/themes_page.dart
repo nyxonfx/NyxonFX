@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../app_settings.dart';
 import '../l10n/app_localizations.dart';
 import 'nyx_app_icon.dart';
+import 'nyx_layout.dart';
+import 'nyx_layout_picker.dart';
 import 'nyx_look.dart';
 import 'nyx_palette.dart';
 import 'nyx_platform.dart';
@@ -68,31 +70,35 @@ class ThemesPage extends StatelessWidget {
       builder: (context, _) {
         final look = settings.look;
         final current = look.styleValue;
+        final classic = look.layoutValue.isClassic;
         return ListView(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 110),
           children: [
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 4, bottom: 12),
-              child: Text(
-                l.nyxThemesHint,
-                style: TextStyle(color: NyxColors.muted, height: 1.4),
-              ),
-            ),
-            for (final st in [...NyxStyle.presets, NyxStyle.custom])
+            LayoutSection(settings: settings),
+            if (classic) ...[
               Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: ThemeCard(
-                  style: st,
-                  spec: st == NyxStyle.custom ? customSpec(look) : st.spec,
-                  name: styleName(l, st),
-                  hint: styleHint(l, st),
-                  selected: st == current,
-                  onTap: () => applyLook(settings, look.withStyle(st)),
+                padding: const EdgeInsetsDirectional.only(start: 4, bottom: 12),
+                child: Text(
+                  l.nyxThemesHint,
+                  style: TextStyle(color: NyxColors.muted, height: 1.4),
                 ),
               ),
-            if (current == NyxStyle.custom) ...[
-              const SizedBox(height: 4),
-              CustomThemePanel(settings: settings),
+              for (final st in [...NyxStyle.presets, NyxStyle.custom])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: ThemeCard(
+                    style: st,
+                    spec: st == NyxStyle.custom ? customSpec(look) : st.spec,
+                    name: styleName(l, st),
+                    hint: styleHint(l, st),
+                    selected: st == current,
+                    onTap: () => applyLook(settings, look.withStyle(st)),
+                  ),
+                ),
+              if (current == NyxStyle.custom) ...[
+                const SizedBox(height: 4),
+                CustomThemePanel(settings: settings),
+              ],
             ],
             const SizedBox(height: 6),
             NyxGroup(

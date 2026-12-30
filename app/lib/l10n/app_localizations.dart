@@ -7709,6 +7709,264 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use this color'**
   String get nyxPaletteUse;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get nyxHeroExit;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Protected'**
+  String get nyxHeroProtected;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to connect'**
+  String get nyxHeroTapToConnect;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Iran emergency'**
+  String get nyxEmergencyShort;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get nyxHeroActive;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get nyxHeroLocation;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Layouts'**
+  String get nyxLayouts;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'The design of every screen. Each layout has its own color combinations; Classic keeps the NX themes.'**
+  String get nyxLayoutsHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get nyxLayoutClassic;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'The NX themes: matte cards and the neon ring.'**
+  String get nyxLayoutClassicHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Neon Glass'**
+  String get nyxLayoutNeonGlass;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Frosted violet glass, a dotted globe and a glowing ring.'**
+  String get nyxLayoutNeonGlassHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'AMOLED Pulse'**
+  String get nyxLayoutAmoledPulse;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'A true-black HUD: tick-mark rings, mono numerals and magenta brackets, with depth.'**
+  String get nyxLayoutAmoledPulseHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic Aurora'**
+  String get nyxLayoutDynamicAurora;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora gradients, bold type and Material You shapes.'**
+  String get nyxLayoutDynamicAuroraHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Color combinations'**
+  String get nyxLayoutColors;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'AMOLED black'**
+  String get nyxLayoutAmoled;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Pure black behind everything; saves power on OLED screens.'**
+  String get nyxLayoutAmoledHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic color'**
+  String get nyxLayoutDynamic;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the accent from your wallpaper (Material You, Android 12 and newer).'**
+  String get nyxLayoutDynamicHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'This phone gives no wallpaper color (Android 12 and newer only), so the chosen combination stays.'**
+  String get nyxLayoutDynamicNone;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Glass transparency'**
+  String get nyxLayoutGlass;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Blur'**
+  String get nyxLayoutBlur;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'The live blur shows with Full effects; the Lite look draws the glass without it.'**
+  String get nyxLayoutBlurHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'3D depth'**
+  String get nyxLayoutDepth;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Tilts the HUD ring back in perspective and raises the panels.'**
+  String get nyxLayoutDepthHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Violet & Magenta'**
+  String get nyxPalVioletMagenta;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Cyber Blue'**
+  String get nyxPalCyberBlue;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Rose Gold'**
+  String get nyxPalRoseGold;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald'**
+  String get nyxPalEmerald;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get nyxPalSunset;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Magenta & Violet'**
+  String get nyxPalMagentaViolet;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Mint'**
+  String get nyxPalMint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Cyan'**
+  String get nyxPalCyan;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Amber'**
+  String get nyxPalAmber;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get nyxPalRed;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Violet, Magenta & Blue'**
+  String get nyxPalAurora;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Green'**
+  String get nyxPalNorthern;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean'**
+  String get nyxPalOcean;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Flame'**
+  String get nyxPalFlame;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Candy'**
+  String get nyxPalCandy;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Wallpaper'**
+  String get nyxPalWallpaper;
 }
 
 class _AppLocalizationsDelegate

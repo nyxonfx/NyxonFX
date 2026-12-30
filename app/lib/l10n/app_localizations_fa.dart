@@ -4315,4 +4315,142 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'استفاده از این رنگ';
+
+  @override
+  String get nyxHeroExit => 'خروجی';
+
+  @override
+  String get nyxHeroProtected => 'محافظت‌شده';
+
+  @override
+  String get nyxHeroTapToConnect => 'برای اتصال بزنید';
+
+  @override
+  String get nyxEmergencyShort => 'اضطراری ایران';
+
+  @override
+  String get nyxHeroActive => 'فعال';
+
+  @override
+  String get nyxHeroLocation => 'مکان';
+
+  @override
+  String get nyxLayouts => 'قالب‌ها';
+
+  @override
+  String get nyxLayoutsHint =>
+      'طراحی همه صفحه‌ها. هر قالب ترکیب‌های رنگ خودش را دارد؛ «کلاسیک» همان تم‌های NX است.';
+
+  @override
+  String get nyxLayoutClassic => 'کلاسیک';
+
+  @override
+  String get nyxLayoutClassicHint => 'تم‌های NX: کارت‌های مات و حلقه نئونی.';
+
+  @override
+  String get nyxLayoutNeonGlass => 'شیشه نئونی';
+
+  @override
+  String get nyxLayoutNeonGlassHint =>
+      'شیشه مات بنفش، کره نقطه‌ای و حلقه درخشان.';
+
+  @override
+  String get nyxLayoutAmoledPulse => 'پالس AMOLED';
+
+  @override
+  String get nyxLayoutAmoledPulseHint =>
+      'نمایشگر HUD کاملا مشکی: حلقه‌های درجه‌دار، اعداد تک‌فاصله و گوشه‌های سرخابی، با عمق سه‌بعدی.';
+
+  @override
+  String get nyxLayoutDynamicAurora => 'شفق پویا';
+
+  @override
+  String get nyxLayoutDynamicAuroraHint =>
+      'گرادیان‌های شفق، حروف درشت و شکل‌های Material You.';
+
+  @override
+  String get nyxLayoutColors => 'ترکیب‌های رنگ';
+
+  @override
+  String get nyxLayoutAmoled => 'مشکی AMOLED';
+
+  @override
+  String get nyxLayoutAmoledHint =>
+      'پس‌زمینه کاملا مشکی؛ روی صفحه‌های OLED باتری کمتری مصرف می‌کند.';
+
+  @override
+  String get nyxLayoutDynamic => 'رنگ پویا';
+
+  @override
+  String get nyxLayoutDynamicHint =>
+      'رنگ اصلی را از کاغذدیواری گوشی می‌گیرد (Material You، اندروید ۱۲ و جدیدتر).';
+
+  @override
+  String get nyxLayoutDynamicNone =>
+      'این گوشی رنگی از کاغذدیواری نمی‌دهد (فقط اندروید ۱۲ و جدیدتر)؛ ترکیب انتخاب‌شده می‌ماند.';
+
+  @override
+  String get nyxLayoutGlass => 'شفافیت شیشه';
+
+  @override
+  String get nyxLayoutBlur => 'محوشدگی';
+
+  @override
+  String get nyxLayoutBlurHint =>
+      'محوشدگی زنده فقط با «جلوه‌های کامل» دیده می‌شود؛ حالت سبک شیشه را بدون آن می‌کشد.';
+
+  @override
+  String get nyxLayoutDepth => 'عمق سه‌بعدی';
+
+  @override
+  String get nyxLayoutDepthHint =>
+      'حلقه HUD را با پرسپکتیو به عقب خم می‌کند و پنل‌ها را برجسته نشان می‌دهد.';
+
+  @override
+  String get nyxPalVioletMagenta => 'بنفش و سرخابی';
+
+  @override
+  String get nyxPalCyberBlue => 'آبی سایبری';
+
+  @override
+  String get nyxPalRoseGold => 'رزگلد';
+
+  @override
+  String get nyxPalEmerald => 'زمردی';
+
+  @override
+  String get nyxPalSunset => 'غروب';
+
+  @override
+  String get nyxPalMagentaViolet => 'سرخابی و بنفش';
+
+  @override
+  String get nyxPalMint => 'نعنایی';
+
+  @override
+  String get nyxPalCyan => 'فیروزه‌ای';
+
+  @override
+  String get nyxPalAmber => 'کهربایی';
+
+  @override
+  String get nyxPalRed => 'قرمز';
+
+  @override
+  String get nyxPalAurora => 'بنفش، سرخابی و آبی';
+
+  @override
+  String get nyxPalNorthern => 'سبز شمالی';
+
+  @override
+  String get nyxPalOcean => 'اقیانوس';
+
+  @override
+  String get nyxPalFlame => 'شعله';
+
+  @override
+  String get nyxPalCandy => 'آب‌نباتی';
+
+  @override
+  String get nyxPalWallpaper => 'کاغذدیواری';
 }

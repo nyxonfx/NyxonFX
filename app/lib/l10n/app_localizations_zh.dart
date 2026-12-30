@@ -4252,6 +4252,145 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nyxPaletteUse => 'Use this color';
+
+  @override
+  String get nyxHeroExit => 'Exit';
+
+  @override
+  String get nyxHeroProtected => 'Protected';
+
+  @override
+  String get nyxHeroTapToConnect => 'Tap to connect';
+
+  @override
+  String get nyxEmergencyShort => 'Iran emergency';
+
+  @override
+  String get nyxHeroActive => 'Active';
+
+  @override
+  String get nyxHeroLocation => 'Location';
+
+  @override
+  String get nyxLayouts => 'Layouts';
+
+  @override
+  String get nyxLayoutsHint =>
+      'The design of every screen. Each layout has its own color combinations; Classic keeps the NX themes.';
+
+  @override
+  String get nyxLayoutClassic => 'Classic';
+
+  @override
+  String get nyxLayoutClassicHint =>
+      'The NX themes: matte cards and the neon ring.';
+
+  @override
+  String get nyxLayoutNeonGlass => 'Neon Glass';
+
+  @override
+  String get nyxLayoutNeonGlassHint =>
+      'Frosted violet glass, a dotted globe and a glowing ring.';
+
+  @override
+  String get nyxLayoutAmoledPulse => 'AMOLED Pulse';
+
+  @override
+  String get nyxLayoutAmoledPulseHint =>
+      'A true-black HUD: tick-mark rings, mono numerals and magenta brackets, with depth.';
+
+  @override
+  String get nyxLayoutDynamicAurora => 'Dynamic Aurora';
+
+  @override
+  String get nyxLayoutDynamicAuroraHint =>
+      'Aurora gradients, bold type and Material You shapes.';
+
+  @override
+  String get nyxLayoutColors => 'Color combinations';
+
+  @override
+  String get nyxLayoutAmoled => 'AMOLED black';
+
+  @override
+  String get nyxLayoutAmoledHint =>
+      'Pure black behind everything; saves power on OLED screens.';
+
+  @override
+  String get nyxLayoutDynamic => 'Dynamic color';
+
+  @override
+  String get nyxLayoutDynamicHint =>
+      'Takes the accent from your wallpaper (Material You, Android 12 and newer).';
+
+  @override
+  String get nyxLayoutDynamicNone =>
+      'This phone gives no wallpaper color (Android 12 and newer only), so the chosen combination stays.';
+
+  @override
+  String get nyxLayoutGlass => 'Glass transparency';
+
+  @override
+  String get nyxLayoutBlur => 'Blur';
+
+  @override
+  String get nyxLayoutBlurHint =>
+      'The live blur shows with Full effects; the Lite look draws the glass without it.';
+
+  @override
+  String get nyxLayoutDepth => '3D depth';
+
+  @override
+  String get nyxLayoutDepthHint =>
+      'Tilts the HUD ring back in perspective and raises the panels.';
+
+  @override
+  String get nyxPalVioletMagenta => 'Violet & Magenta';
+
+  @override
+  String get nyxPalCyberBlue => 'Cyber Blue';
+
+  @override
+  String get nyxPalRoseGold => 'Rose Gold';
+
+  @override
+  String get nyxPalEmerald => 'Emerald';
+
+  @override
+  String get nyxPalSunset => 'Sunset';
+
+  @override
+  String get nyxPalMagentaViolet => 'Magenta & Violet';
+
+  @override
+  String get nyxPalMint => 'Mint';
+
+  @override
+  String get nyxPalCyan => 'Cyan';
+
+  @override
+  String get nyxPalAmber => 'Amber';
+
+  @override
+  String get nyxPalRed => 'Red';
+
+  @override
+  String get nyxPalAurora => 'Violet, Magenta & Blue';
+
+  @override
+  String get nyxPalNorthern => 'Northern Green';
+
+  @override
+  String get nyxPalOcean => 'Ocean';
+
+  @override
+  String get nyxPalFlame => 'Flame';
+
+  @override
+  String get nyxPalCandy => 'Candy';
+
+  @override
+  String get nyxPalWallpaper => 'Wallpaper';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).

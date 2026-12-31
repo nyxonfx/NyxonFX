@@ -21,6 +21,7 @@ import 'nyx_marks.dart';
 import 'nyx_mode_hub.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
+import 'nyx_layout.dart';
 import 'nyx_layout_home.dart';
 import 'nyx_layout_widgets.dart';
 import 'nyx_widgets.dart';
@@ -588,9 +589,9 @@ class NyxHomeView extends StatelessWidget {
                               height: 320,
                               child: Center(child: CircularProgressIndicator()),
                             )
-                          : ProtonHome(
+                          : _ModeLook(
                               key: const ValueKey('proton'),
-                              profiles: profiles!,
+                              child: ProtonHome(profiles: profiles!),
                             ))
                     : noCore != null
                     ? SizedBox(
@@ -601,11 +602,13 @@ class NyxHomeView extends StatelessWidget {
                     : ListenableBuilder(
                         key: const ValueKey('firefox'),
                         listenable: core,
-                        builder: (context, _) => FirefoxHome(
-                          core: core,
-                          settings: settings,
-                          onOpenAccounts: onOpenAccounts,
-                          onOpenServers: onOpenServers,
+                        builder: (context, _) => _ModeLook(
+                          child: FirefoxHome(
+                            core: core,
+                            settings: settings,
+                            onOpenAccounts: onOpenAccounts,
+                            onOpenServers: onOpenServers,
+                          ),
                         ),
                       ),
               ),
@@ -865,6 +868,25 @@ class _NavTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Firefox 50 GB and Proton VPN wear their own look, charcoal with electric
+/// teal (the NX Teal design), so they read apart from Public Configs, which
+/// keeps the chosen layout (Neon Glass by default). The user's other
+/// settings (text size, effects) carry over.
+class _ModeLook extends StatelessWidget {
+  const _ModeLook({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = NyxScope.of(context).look;
+    return NyxScope(
+      look: look.withLayout(NyxLayout.classic).withStyle(NyxStyle.nxTeal),
+      child: child,
     );
   }
 }

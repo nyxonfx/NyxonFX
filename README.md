@@ -4,7 +4,7 @@
 
 <br>
 
-<img src="docs/readme/hero.jpg" alt="NyxonFX: free, open-source VPN for Android" width="100%">
+<img src="docs/readme/banner_3d_1.jpg" alt="NyxonFX: free, open-source VPN for Android" width="100%">
 
 <br><br>
 
@@ -12,8 +12,10 @@
 
 # NyxonFX
 
-**A free, open-source VPN for Android, built to stay connected.**<br>
-Firefox's free 50 GB, public configs and Proton VPN's free plan, one neon-glass app.
+### ✦ The free VPN that dresses in neon glass ✦
+
+**A free, open-source VPN for Android, crafted to keep you connected.**<br>
+Firefox's free 50 GB, public configs and Proton VPN's free plan, in one luminous app.
 
 <br>
 
@@ -22,8 +24,9 @@ Firefox's free 50 GB, public configs and Proton VPN's free plan, one neon-glass 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-A46BFF?style=for-the-badge&labelColor=0B1330)](LICENSE)
 [![Platform: Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-39FF88?style=for-the-badge&logo=android&logoColor=white&labelColor=0B1330)](#-download--install)
 [![Telegram](https://img.shields.io/badge/Telegram-@nyxonfx-2AABEE?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0B1330)](https://t.me/nyxonfx)
+[![Email](https://img.shields.io/badge/Email-NYXONFX%40Gmail.Com-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=0B1330)](mailto:NYXONFX@Gmail.Com)
 
-[**Download**](#-download--install) &nbsp;·&nbsp; [Features](#-features) &nbsp;·&nbsp; [Screenshots](#-screenshots) &nbsp;·&nbsp; [Security](#-security--trust) &nbsp;·&nbsp; [FAQ](#-faq) &nbsp;·&nbsp; [Support](#-support)
+[**Download**](#-download--install) &nbsp;·&nbsp; [What's new](#-whats-new-in-1026) &nbsp;·&nbsp; [Features](#-features) &nbsp;·&nbsp; [Screenshots](#-screenshots) &nbsp;·&nbsp; [Security](#-security--trust) &nbsp;·&nbsp; [FAQ](#-faq) &nbsp;·&nbsp; [Support](#-support)
 
 </div>
 
@@ -32,83 +35,86 @@ Firefox's free 50 GB, public configs and Proton VPN's free plan, one neon-glass 
 
 ---
 
+## 💎 What's new in 1.0.26
+
+<div align="center">
+<img src="docs/readme/banner_3d_2.jpg" alt="NyxonFX 1.0.26, Neon Glass" width="100%">
+</div>
+
+<br>
+
+### 🌌 Neon Glass, the new signature look
+- <sub>Every new install now opens in **Neon Glass**: frosted glass cards, a dotted globe and a glowing ring around the connect button.</sub>
+- <sub>A saved Classic look stays Classic; nothing changes until you choose it.</sub>
+
+### 🪐 Three designed layouts
+- <sub>**Neon Glass**, **AMOLED Pulse** (tick-mark HUD, brackets and 3D depth, magenta-lit buttons) and **Dynamic Aurora** (cookie-9 shape and a wavy ring).</sub>
+- <sub>Each with five color combinations plus your wallpaper's, a live preview, AMOLED black, Dynamic color, glass transparency and blur.</sub>
+- <sub>Every surface follows the layout: cards, buttons, tabs, settings rows, header, sky and bottom bar.</sub>
+
+### 📈 A Home that shows everything
+- <sub>Speed stats with sparklines, the connection timer and status, quick toggles, Smart Activate and location cards.</sub>
+- <sub>Live download and upload speed while a public config or WireGuard file is connected.</sub>
+
+### 🔷 Firefox & Proton in NX Teal
+- <sub>The Firefox 50 GB and Proton VPN homes wear charcoal and electric teal, so they read apart from Public Configs at a glance.</sub>
+
+---
+
 ## ✨ Features
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
 ### 🔥 Firefox IP Protection, 50 GB
-Each free Firefox account carries Mozilla's 50 GB a month. **Create account** and **Sign in** open Mozilla's own page in the in-app browser, so your password goes to Mozilla, never to NyxonFX. Add several accounts and the app switches before one runs out.
-
-</td>
-<td width="50%" valign="top">
+- <sub>Every free Firefox account carries Mozilla's 50 GB a month.</sub>
+- <sub>**Create account** and **Sign in** open Mozilla's own page in the in-app browser, so your password goes to Mozilla, never to NyxonFX.</sub>
+- <sub>Add several accounts and the app glides to the next one before the current one runs out.</sub>
 
 ### 🌐 Public configs
-Add subscription links or `vless` · `vmess` · `trojan` · `ss` · `hysteria2` · `tuic` links, ping them all and pick the fastest. Subscriptions refresh on their own on a timer you set.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
+- <sub>Add subscription links or `vless` · `vmess` · `trojan` · `ss` · `hysteria2` · `tuic` links.</sub>
+- <sub>Ping them all at once and pick the fastest.</sub>
+- <sub>Subscriptions refresh on their own, on a timer you set.</sub>
 
 ### 🛰️ Smart server picking &nbsp;<sup>`coming with the sing-box engine`</sup>
-Public configs gathered automatically from 10 built-in subscriptions (with CDN mirrors), tested and listed fastest first, an automatic switch when latency stays over **200 ms**, and a refresh every **45 minutes**. Arrives with the sing-box engine; until then the app says "coming soon" and never pretends to connect.
-
-</td>
-<td valign="top">
+- <sub>Public configs gathered automatically from 10 built-in subscriptions, with CDN mirrors.</sub>
+- <sub>Tested and listed fastest first, with an automatic switch when latency stays over **200 ms** and a refresh every **45 minutes**.</sub>
+- <sub>Until the engine lands, the app says "coming soon" and never pretends to connect.</sub>
 
 ### 💜 VIP: the fastest config
-The quickest config in your list wears the VIP badge, so the best choice is one glance away. It unlocks with a ⭐ on this repository.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🎨 6 NX themes + your own
-**NX Teal** (charcoal matte, electric teal; the default), **NX Gold** (graphite, warm gold), **NX Violet** (near black, violet and magenta), **NX Light** (off-white, dark text, deep violet), **NX Dark** (true black for OLED, ice blue) and **NX Fire Gold** (black, fiery gold, ember glow): matte 3D cards, soft shadows, light on the phone, with **Full effects** for live glass. **Custom**: pick any accent (swatches or a full color picker), light or dark, background depth, card opacity, corners and glow, with a live preview; text size for every theme. Contrast is checked (WCAG AA).
-
-### 🛡️ App icons
-The **NX shield** is the main icon; **NX Hexagon**, **NX Neon**, **NX Halo** and **NX Silver** are alternates (Settings › Appearance › App icon), each an adaptive icon with a themed (monochrome) layer for Android 13+. **Auto** follows the theme.
-
-</td>
-<td valign="top">
-
-### 🇮🇷 Bypass Iran & clean IP scanner
-**Bypass Iran** sends Iranian sites and apps directly, so banking and local services keep working while you are connected. The **clean IP scanner** finds the quickest Cloudflare address on port 443 from your network and can put it into the chosen config.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
+- <sub>The quickest config in your list wears the VIP badge, so the best choice is one glance away.</sub>
+- <sub>It unlocks with a ⭐ on this repository.</sub>
 
 ### 🛡️ Proton VPN free plan
-Sign up for Proton VPN's free plan in the in-app browser, then import the WireGuard file from Proton's downloads page and connect it from the Proton home (sing-box's WireGuard endpoint). Sign-up pages open through a free public config inside the app, so no other VPN is needed; if a page does not load, **Retry through another config** moves it to the next fastest one.
+- <sub>Sign up for Proton VPN's free plan in the in-app browser.</sub>
+- <sub>Import the WireGuard file from Proton's downloads page and connect it from the Proton home.</sub>
+- <sub>Sign-up pages open through a free public config inside the app, so no other VPN is needed; **Retry through another config** moves to the next fastest one.</sub>
 
-</td>
-<td valign="top">
+### 🇮🇷 Bypass Iran & clean IP scanner
+- <sub>**Bypass Iran** sends Iranian sites and apps directly, so banking and local services keep working while you are connected.</sub>
+- <sub>The **clean IP scanner** finds the quickest Cloudflare address on port 443 from your network and can place it into the chosen config.</sub>
 
 ### ✉️ Automatic email creation
-Can't reach the sign-up page, or don't know how to make an email? The **Automatic email creation** card on the Firefox and Proton homes sends a short request (your Telegram or Rubika ID and your email, behind a drag-the-letter security puzzle) to support, who make the email and send it to you. No password is ever asked for.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
+- <sub>Can't reach a sign-up page, or don't know how to make an email? The card on the Firefox and Proton homes sends a short request to support.</sub>
+- <sub>You give your Telegram or Rubika ID and your email, behind a drag-the-letter security puzzle; support makes the email and sends it to you.</sub>
+- <sub>No password is ever asked for.</sub>
 
 ### 🧪 Compatibility test
-**CONFIG TEST** on the platform compatibility matrix tests, step by step, which services open through which public config: YouTube, TikTok, Google, ChatGPT, messengers, social networks, work and cloud tools, app stores and news, each at several of its own destinations. Every service gets ✓ available, ⚠ slow or unstable, × failed, or unknown (never a guess), with the reason; the best route per service is ranked by stability, latency and success, with **Connect to this route** and details (latency, packet loss, encryption). Quick or full, low-data mode, quality history, a shareable report without config links, and your own service list.
+- <sub>**CONFIG TEST** checks, step by step, which services open through which public config: YouTube, TikTok, Google, ChatGPT, messengers, social, work and cloud tools, app stores and news.</sub>
+- <sub>Each service gets ✓ available, ⚠ slow or unstable, × failed, or unknown (never a guess), with the reason.</sub>
+- <sub>The best route per service is ranked by stability, latency and success, with **Connect to this route** and details: latency, packet loss, encryption.</sub>
+- <sub>Quick or full, low-data mode, quality history, a shareable report without config links, and your own service list.</sub>
 
-</td>
-<td valign="top">
+### 🎨 6 NX themes + your own
+- <sub>**NX Teal**, **NX Gold**, **NX Violet**, **NX Light**, **NX Dark** (true black for OLED) and **NX Fire Gold**: matte 3D cards, soft shadows, light on the phone.</sub>
+- <sub>**Full effects** for live glass.</sub>
+- <sub>**Custom**: any accent (swatches or a full color picker), light or dark, background depth, card opacity, corners and glow, with a live preview and text size for every theme.</sub>
+- <sub>Contrast is checked against WCAG AA.</sub>
+
+### 🔰 App icons
+- <sub>The **NX shield** is the main icon; **NX Hexagon**, **NX Neon**, **NX Halo** and **NX Silver** are alternates (Settings › Appearance › App icon).</sub>
+- <sub>Each is an adaptive icon with a themed layer for Android 13+; **Auto** follows the theme.</sub>
 
 ### ⚡ Glitch cyberpunk splash
-A neon-grid, glitching NFX intro, on a pure black launch screen. Full Persian (right to left) and English.
-
-</td>
-</tr>
-</table>
+- <sub>A neon-grid, glitching NFX intro on a pure black launch screen.</sub>
+- <sub>Full Persian (right to left) and English.</sub>
 
 <details>
 <summary><b>⚙️ Everything in Settings</b></summary>
@@ -125,7 +131,7 @@ A neon-grid, glitching NFX intro, on a pure black launch screen. Full Persian (r
 | **Subscriptions** | Auto-update every N minutes |
 | **Tools** | Clean IP scanner, battery optimization exemption, Quick Settings tile, Samsung Edge panel guide |
 | **Data** | Import / export configs, back up and restore settings and configs, Firefox account backup, logs, clear cache |
-| **Look** | Six NX themes (Teal, Gold, Violet, Light, Dark, Fire Gold) and Custom, text size, Full effects, app icon, language |
+| **Look** | Layouts (Neon Glass, AMOLED Pulse, Dynamic Aurora, Classic), six NX themes and Custom, AMOLED black, Dynamic color, glass and blur, text size, Full effects, app icon, language |
 
 </details>
 
@@ -141,7 +147,7 @@ A neon-grid, glitching NFX intro, on a pure black launch screen. Full Persian (r
 | **Eclipse** | **Themes** | **Splash** | |
 | <img src="docs/readme/home_eclipse_en.jpg" width="190" alt="Home, Eclipse"> | <img src="docs/readme/themes_midnightTeal_en.jpg" width="190" alt="Themes page"> | <img src="docs/readme/splash_800.jpg" width="190" alt="Glitch cyberpunk splash"> | |
 
-<sub>Rendered from the app's own UI code with sample data.</sub>
+<sub>Rendered from the app's own UI code with sample data. Banners are artwork.</sub>
 
 </div>
 
@@ -246,7 +252,7 @@ NyxonFX builds like Arman VPN: Go and gomobile for the core, Flutter for the app
 <div align="center">
 
 [![Telegram](https://img.shields.io/badge/Telegram-@nyxonfx-2AABEE?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/nyxonfx)
-[![Email](https://img.shields.io/badge/Email-nyxonfx@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nyxonfx@gmail.com)
+[![Email](https://img.shields.io/badge/Email-NYXONFX%40Gmail.Com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:NYXONFX@Gmail.Com)
 
 Found a bug? [Open an issue](https://github.com/nyxonfx/NyxonFX/issues/new/choose). If NyxonFX helps you, a ⭐ helps others find it.
 

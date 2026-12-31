@@ -1,37 +1,82 @@
 <div align="center">
 
-[English](../../README.md) &nbsp;·&nbsp; **فارسی**
+[English](README_en.md) &nbsp;·&nbsp; **فارسی** &nbsp;·&nbsp; [Русский](README_ru.md) &nbsp;·&nbsp; [中文](README_zh.md)
 
 <br>
 
-<img src="hero.jpg" alt="NyxonFX: VPN رایگان و متن‌باز برای اندروید" width="100%">
+<img src="banner_fa_3d.jpg" alt="NyxonFX، وی‌پی‌ان رایگان در لباس شیشهٔ نئونی" width="100%">
 
 <br><br>
 
 <img src="logo.png" width="96" alt="لوگوی NyxonFX">
 
-# NyxonFX
+# ✦ 𝗡𝘆𝘅𝗼𝗻𝗙𝗫 ✦
 
 <div dir="rtl">
 
-**یک VPN رایگان و متن‌باز برای اندروید، ساخته‌شده برای وصل ماندن.**<br>
-۵۰ گیگ رایگان فایرفاکس، کانفیگ‌های عمومی و طرح رایگان Proton VPN؛ همه در یک برنامه شیشه‌ای نئونی.
+### 🌌 وی‌پی‌ان رایگان، متن‌باز و لوکس، ساخته‌شده برای همیشه وصل ماندن
+
+**۵۰ گیگ رایگان فایرفاکس، کانفیگ‌های عمومیِ تست‌شده و طرح رایگان Proton VPN؛ همه در یک برنامهٔ شیشه‌ای نئونی.**
 
 </div>
 
 <br>
 
-[![Latest release](https://img.shields.io/github/v/release/nyxonfx/NyxonFX?style=for-the-badge&color=1FE5D2&label=release&labelColor=0B1330)](https://github.com/nyxonfx/NyxonFX/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/nyxonfx/NyxonFX/total?style=for-the-badge&color=00E5FF&label=downloads&labelColor=0B1330)](https://github.com/nyxonfx/NyxonFX/releases)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-A46BFF?style=for-the-badge&labelColor=0B1330)](../../LICENSE)
-[![Platform: Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-39FF88?style=for-the-badge&logo=android&logoColor=white&labelColor=0B1330)](#-دانلود-و-نصب)
-[![Telegram](https://img.shields.io/badge/Telegram-@nyxonfx-2AABEE?style=for-the-badge&logo=telegram&logoColor=white&labelColor=0B1330)](https://t.me/nyxonfx)
+[![Latest release](https://img.shields.io/github/v/release/nyxonfx/NyxonFX?style=for-the-badge&color=A46BFF&label=release&labelColor=120A26)](https://github.com/nyxonfx/NyxonFX/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/nyxonfx/NyxonFX/total?style=for-the-badge&color=FF4FD8&label=downloads&labelColor=120A26)](https://github.com/nyxonfx/NyxonFX/releases)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-1FE5D2?style=for-the-badge&labelColor=120A26)](../../LICENSE)
+[![Platform: Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-39FF88?style=for-the-badge&logo=android&logoColor=white&labelColor=120A26)](#-دانلود-و-نصب)
+[![Telegram](https://img.shields.io/badge/Telegram-@nyxonfx-2AABEE?style=for-the-badge&logo=telegram&logoColor=white&labelColor=120A26)](https://t.me/nyxonfx)
+[![Email](https://img.shields.io/badge/Email-NYXONFX%40Gmail.Com-EA4335?style=for-the-badge&logo=gmail&logoColor=white&labelColor=120A26)](mailto:NYXONFX@Gmail.Com)
+
+<br>
+
+<a href="https://github.com/nyxonfx/NyxonFX/releases/latest"><img src="https://img.shields.io/badge/⬇_دانلود_نسخهٔ_۱.۰.۲۶-A46BFF?style=for-the-badge&labelColor=120A26" alt="دانلود"></a>
 
 </div>
 
 <div dir="rtl">
 
 > **غیررسمی:** &rlm;NyxonFX یک پروژه مستقل است. موزیلا، Proton و گوگل آن را نساخته‌اند، وابستگی‌ای به آن ندارند و آن را تایید نکرده‌اند.
+
+---
+
+## 💎 سه قابلیت اختصاصی NyxonFX
+
+</div>
+
+<div align="center">
+
+<table dir="rtl">
+<tr>
+<td align="center" width="33%"><img src="feature_fa_1.png" width="100%" alt="تشخیص هوشمند کانفیگ"></td>
+<td align="center" width="33%"><img src="feature_fa_2.png" width="100%" alt="فعال‌سازی هوشمند"></td>
+<td align="center" width="33%"><img src="feature_fa_3.png" width="100%" alt="چند اکانت، بدون قطعی"></td>
+</tr>
+<tr>
+<td dir="rtl" valign="top"><b>🛰️ تشخیص هوشمند کانفیگ</b><br><sub>ماتریس سازگاری پلتفرم‌ها هر کانفیگ را به‌صورت زنده تست می‌کند و نشان می‌دهد برای کدام اپ (یوتیوب، تلگرام، اینستاگرام، هوش مصنوعی و…) واقعاً کار می‌کند؛ دقیق، آنلاین و بدون حدس.</sub></td>
+<td dir="rtl" valign="top"><b>⚡ فعال‌سازی هوشمند</b><br><sub>با یک لمس، کم‌پینگ‌ترین کانفیگ سالم انتخاب و وصل می‌شود. «چرخش سرور خروجی» و «حالت اضطراری ایران» وقتی شبکه سخت می‌گیرد مسیر تازه پیدا می‌کنند.</sub></td>
+<td dir="rtl" valign="top"><b>🔁 چند اکانت، بدون قطعی</b><br><sub>چند اکانت ۵۰ گیگی فایرفاکس کنار هم؛ پیش از پر شدن حجم، برنامه خودکار به اکانت بعدی می‌رود. فایل WireGuard پروتون هم با یک دکمه وارد می‌شود.</sub></td>
+</tr>
+</table>
+
+<br>
+
+<img src="showcase_fa.jpg" width="92%" alt="سیستم تشخیص کانفیگ آنلاین و دقیق برای هر پلتفرم">
+
+<div dir="rtl">
+
+**🔮 سیستم تشخیص کانفیگ آنلاین و دقیق برای هر پلتفرم**<br>
+<sub>هر کانفیگ پیش از نمایش تست می‌شود: پینگ زنده، پروتکل (VLESS Reality، Hysteria2، Trojan، WireGuard و…)، کشور خروجی و سازگاری با اپ‌های پرکاربرد. فقط کانفیگ‌های سالم و سریع به شما می‌رسند، تا ۸ کانفیگ از هر کشور.</sub><br>
+<sub><i>تصویر بالا نمونهٔ طراحی مفهومی است؛ رابط فعلی برنامه را در بخش تصاویر ببینید.</i></sub>
+
+</div>
+
+</div>
+
+<div dir="rtl">
+
+---
 
 ## ✨ امکانات
 
@@ -66,17 +111,16 @@
 
 </details>
 
-## 📸 تصاویر
+
+## 📸 تصاویر نسخهٔ ۱.۰.۲۶
 
 </div>
 
 <div align="center">
 
-| Midnight Teal Glass | 3D Neon | Aurora | Obsidian |
-| :---: | :---: | :---: | :---: |
-| <img src="home_midnightTeal_en.jpg" width="190" alt="خانه، Midnight Teal Glass"> | <img src="home_neon3d_en.jpg" width="190" alt="خانه، 3D Neon"> | <img src="home_aurora_en.jpg" width="190" alt="خانه، Aurora"> | <img src="home_obsidian_en.jpg" width="190" alt="خانه، Obsidian"> |
-| **Eclipse** | **تم‌ها** | **اسپلش** | |
-| <img src="home_eclipse_en.jpg" width="190" alt="خانه، Eclipse"> | <img src="themes_midnightTeal_en.jpg" width="190" alt="صفحه تم‌ها"> | <img src="splash_800.jpg" width="190" alt="اسپلش گلیچ سایبرپانک"> | |
+| خانه · Neon Glass | فایرفاکس ۵۰ گیگ | Proton VPN |
+| :---: | :---: | :---: |
+| <img src="shot_home_fa.jpg" width="240" alt="صفحه اصلی"> | <img src="shot_firefox_fa.jpg" width="240" alt="فایرفاکس"> | <img src="shot_proton_fa.jpg" width="240" alt="پروتون"> |
 
 <sub dir="rtl">ساخته‌شده از کد رابط خود برنامه با داده نمونه.</sub>
 

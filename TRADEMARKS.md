@@ -1,37 +1,65 @@
-# NyxonFX trademarks and artwork
+# NyxonFX trademarks, brand and artwork
 
-**The code is free software; the brand is not.**
+**The code is free software under GPL-3.0. The brand is not.**
 
-## The code: GPL-3.0
+## 1. The code (GPL-3.0)
 
-NyxonFX's source code is licensed under the
-[GNU General Public License v3.0](LICENSE), like the Arman VPN client it is
-based on. You may use, study, change and share it. Anyone who distributes a
-copy or a modified version must keep the license and the credits (NyxonFX,
-and Arman VPN by armanlife), and must publish the complete corresponding
-source under the same license.
+NyxonFX source code is licensed under the [GNU General Public License v3.0](LICENSE).
+You may use, study, modify and share it.
 
-## The brand: not licensed
+Anyone who distributes a binary or a modified version **must**:
 
-The following are **not** covered by the GPL and are **not** licensed to
-anyone:
+- keep the GPL-3.0 license,
+- keep the copyright and credit notices,
+- publish the complete corresponding source under the same license.
 
-- the name **NyxonFX** (and "NFX" used as a product name),
-- the NyxonFX logo, the **NX** mark and the "N" mark,
-- the app icons (every launcher icon and its variants), and
-- the artwork: splash screens, backgrounds, illustrations, screenshots and
-  promotional images.
+Upstream credit (required by the license and by honesty):
+this project is based on work originally published as Arman VPN
+(armanlife/arman-vpn-client). That attribution must remain in source
+headers, NOTICE/LICENSE files and the Credits section.
 
-They may not be used in forks, copies, modified versions or app store
-listings without the written permission of the NyxonFX author
-(nyxonfx@gmail.com).
+## 2. The brand (not licensed)
 
-## Forks must rename
+The following are **not** covered by the GPL and are **not** licensed
+to anyone without written permission from the NyxonFX author
+(nyxonfx@gmail.com):
 
-A fork or modified build must use its own name, logo, icons and artwork, and
-must not suggest that it is NyxonFX or endorsed by its author. Mentioning
-that a fork is "based on NyxonFX" in its description or credits is fine.
+| Protected item | Examples |
+| --- | --- |
+| **Name** | NyxonFX, NFX (as a product name), "Nyxon" used as an app name |
+| **Marks** | NX mark, N mark, wordmark |
+| **Icons** | Every launcher icon, adaptive icons, monochrome variants |
+| **Layouts & themes** | Neon Glass, AMOLED Pulse, Dynamic Aurora (names and distinctive visual systems) |
+| **Artwork** | Splash screens, backgrounds, illustrations, promotional images, design boards |
+| **UI chrome** | Distinctive HUD elements, power-button art, glass/neon visual language as used in official builds |
 
-Other names: "Firefox" is a trademark of the Mozilla Foundation, "Proton" of
-Proton AG and "WireGuard" of Jason A. Donenfeld; NyxonFX is not affiliated
-with them.
+### Forks and modified builds **must**:
+
+1. Use a **different name** (not NyxonFX / NFX / Nyxon).
+2. Use **different icons, splash and artwork**.
+3. Not claim to be NyxonFX or to be endorsed by its author.
+4. Not ship the official NyxonFX theme packs, layout names or design tokens as the primary identity of the fork.
+
+Mentioning in a README or About page that a project is "based on NyxonFX"
+is allowed and appreciated. Re-using the brand as the product identity is not.
+
+## 3. Why this exists
+
+Open source means the **code** stays free. It does not mean the **identity**
+of the project is free for rebranding or for shipping look-alike apps that
+confuse users. Protecting the name and visual system keeps trust clear:
+users know which build is the official one and who stands behind it.
+
+## 4. Other trademarks
+
+- "Firefox" is a trademark of the Mozilla Foundation.
+- "Proton" is a trademark of Proton AG.
+- "WireGuard" is a trademark of Jason A. Donenfeld.
+
+NyxonFX is an independent project and is not affiliated with, endorsed by,
+or sponsored by Mozilla, Proton, Google or any of the above.
+
+## 5. Contact
+
+Permission requests, brand questions or reports of misuse:
+**nyxonfx@gmail.com**

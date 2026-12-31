@@ -9,3 +9,17 @@ app/android/hev-socks5-tunnel/** -text linguist-vendored
 *.png binary
 *.webp binary
 *.ico binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.apk binary
+
+# Fonts: never line-ending / textual merge.
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+
+# SVG as text with LF (diffable).
+*.svg text eol=lf

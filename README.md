@@ -259,7 +259,7 @@ Found a bug? [Open an issue](https://github.com/nyxonfx/NyxonFX/issues/new/choos
 - Created & designed by **Ramin**.
 - Based on **[Arman VPN](https://github.com/armanlife/arman-vpn-client)** (armanlife/arman-vpn-client), GPL-3.0: the Go core, the Firefox account engine, WARP and the Android VPN service are the work of armanlife and its contributors.
 - Theme settings: the color picker (grid, spectrum, sliders) and swatches of Themes › Custom, and the text-size idea, are ported from **[FlClashX](https://github.com/flclashx/FlClashX)** (GPL-3.0, a fork of FlClash by chen08209): `app/lib/nyx/nyx_palette.dart`.
-- Fonts: Inter, Orbitron and Vazirmatn (SIL OFL). Flags: flag-icons (MIT).
+- Fonts: Inter, Orbitron, Lalezar, Vazirmatn, Space Grotesk, JetBrains Mono and Sora (SIL OFL). Flags: flag-icons (MIT).
 
 ## 📄 License
 

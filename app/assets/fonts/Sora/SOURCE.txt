@@ -1,0 +1,4 @@
+Sora from Google Fonts
+Source commit: d50d12f162efc7bde4ce60f64b03949c56c9f317
+Source: https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/sora/Sora%5Bwght%5D.ttf
+Static instances (fontTools instancer): weights 600,700,800.

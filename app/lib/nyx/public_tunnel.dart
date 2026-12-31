@@ -166,7 +166,14 @@ class PublicStatus {
     this.refreshing = false,
     this.poolSize = 0,
     this.refreshedAt,
+    this.rxBytes = -1,
+    this.txBytes = -1,
   });
+
+  /// The app's bytes received and sent since the phone started (Android's
+  /// TrafficStats for this app); -1 where the engine does not say.
+  final int rxBytes;
+  final int txBytes;
 
   /// The VPN service is on.
   final bool vpn;
@@ -209,6 +216,8 @@ class PublicStatus {
         refreshing: j['refreshing'] == true,
         poolSize: j['pool_size'] is num ? (j['pool_size']! as num).toInt() : 0,
         refreshedAt: DateTime.tryParse(str('refreshed_at')),
+        rxBytes: j['rx_bytes'] is num ? (j['rx_bytes']! as num).toInt() : -1,
+        txBytes: j['tx_bytes'] is num ? (j['tx_bytes']! as num).toInt() : -1,
       );
     } on FormatException {
       return const PublicStatus();
@@ -322,6 +331,12 @@ class PublicEngine extends ChangeNotifier {
   /// When this app first saw the engine connected (the usage summary's
   /// connected time); null while it is not.
   DateTime? connectedSince;
+
+  /// The speed down and up while connected, in bytes a second, from the
+  /// last two polls' byte counts; null when unknown.
+  int? downRate;
+  int? upRate;
+  DateTime? _bytesAt;
   Timer? _timer;
   int _listeners = 0;
   DateTime? _poolAt;
@@ -362,6 +377,21 @@ class PublicEngine extends ChangeNotifier {
     } else if (!status.connected || connectedSince == null) {
       connectedSince = DateTime.now();
     }
+    final now = DateTime.now();
+    final at = _bytesAt;
+    if (s.connected && s.rxBytes >= 0 && status.rxBytes >= 0 && at != null) {
+      final ms = now.difference(at).inMilliseconds;
+      if (ms > 200) {
+        downRate = ((s.rxBytes - status.rxBytes).clamp(0, 1 << 40) * 1000 / ms)
+            .round();
+        upRate = ((s.txBytes - status.txBytes).clamp(0, 1 << 40) * 1000 / ms)
+            .round();
+      }
+    } else if (!s.connected || s.rxBytes < 0) {
+      downRate = null;
+      upRate = null;
+    }
+    _bytesAt = now;
     status = s;
     if (poolDue) {
       pool = await PublicTunnel.pool();

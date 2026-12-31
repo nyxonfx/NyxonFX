@@ -372,6 +372,8 @@ class NyxModeTint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scope = NyxScope.of(context);
+    // A designed layout keeps its own colors on every mode.
+    if (!scope.look.spec.layout.isClassic) return child;
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: firefox ? 1 : 0),

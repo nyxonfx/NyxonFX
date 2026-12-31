@@ -3,6 +3,7 @@ import 'dart:io' show Platform;
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'nyx_layout.dart';
 import 'nyx_look.dart';
 
 /// The neon presets of the Themes page. Each has a launcher icon of its
@@ -214,7 +215,24 @@ class NyxSpec {
     this.radiusScale = 0.9,
     this.glow = 0.55,
     this.border = 1.0,
+    this.layout = NyxLayout.classic,
+    this.tertiary,
+    this.ink,
+    this.inkMuted,
   });
+
+  /// The layout this look belongs to (Classic for the NX themes).
+  final NyxLayout layout;
+
+  /// A designed layout's third color (the aurora's blue, the HUD's mint);
+  /// the partner when there is none.
+  final Color? tertiary;
+
+  /// A designed layout's text and secondary text; null keeps the NX inks.
+  final Color? ink;
+  final Color? inkMuted;
+
+  Color get third => tertiary ?? partner;
 
   final Color accent;
   final Color partner;
@@ -236,13 +254,20 @@ class NyxSpec {
   bool get skewed => false;
 
   /// Body text and secondary text on this theme's cards.
-  Color get text => light ? NyxColors.inkText : NyxColors.darkText;
-  Color get muted => light ? NyxColors.inkMuted : NyxColors.darkMuted;
+  Color get text => ink ?? (light ? NyxColors.inkText : NyxColors.darkText);
+  Color get muted =>
+      inkMuted ?? (light ? NyxColors.inkMuted : NyxColors.darkMuted);
 
   /// A hairline: white on dark cards, ink on light ones.
-  Color get hairline => light
-      ? const Color(0xFF1A2030).withValues(alpha: 0.12)
-      : Colors.white.withValues(alpha: 0.07);
+  Color get hairline => switch (layout) {
+    NyxLayout.neonGlass => Colors.white.withValues(alpha: 0.09),
+    NyxLayout.amoledPulse => accent.withValues(alpha: 0.22),
+    NyxLayout.dynamicAurora => Colors.white.withValues(alpha: 0.06),
+    NyxLayout.classic =>
+      light
+          ? const Color(0xFF1A2030).withValues(alpha: 0.12)
+          : Colors.white.withValues(alpha: 0.07),
+  };
 
   @override
   bool operator ==(Object other) =>
@@ -256,7 +281,11 @@ class NyxSpec {
       other.light == light &&
       other.radiusScale == radiusScale &&
       other.glow == glow &&
-      other.border == border;
+      other.border == border &&
+      other.layout == layout &&
+      other.tertiary == tertiary &&
+      other.ink == ink &&
+      other.inkMuted == inkMuted;
 
   @override
   int get hashCode => Object.hash(
@@ -270,6 +299,10 @@ class NyxSpec {
     radiusScale,
     glow,
     border,
+    layout,
+    tertiary,
+    ink,
+    inkMuted,
   );
 }
 
@@ -308,6 +341,8 @@ abstract final class NyxColors {
   static const inkMuted = Color(0xFF545E6C);
 
   static bool _light = false;
+  static Color? _ink;
+  static Color? _inkMuted;
 
   /// Whether the current theme is light.
   static bool get light => _light;
@@ -320,8 +355,18 @@ abstract final class NyxColors {
     return true;
   }
 
-  static Color get text => _light ? inkText : darkText;
-  static Color get muted => _light ? inkMuted : darkMuted;
+  /// Switches [text] and [muted] to [spec]'s (a designed layout has inks
+  /// of its own). Returns whether they changed.
+  static bool useSpec(NyxSpec spec) {
+    final changed = useLight(spec.light);
+    if (spec.ink == _ink && spec.inkMuted == _inkMuted) return changed;
+    _ink = spec.ink;
+    _inkMuted = spec.inkMuted;
+    return true;
+  }
+
+  static Color get text => _ink ?? (_light ? inkText : darkText);
+  static Color get muted => _inkMuted ?? (_light ? inkMuted : darkMuted);
   static const good = Color(0xFF39FF88);
   static const warn = Color(0xFFFFB547);
   static const bad = Color(0xFFFF4D6D);
@@ -361,8 +406,11 @@ extension NyxLookColors on NyxLook {
 
   /// The chosen theme's whole look: a preset's, or the custom one built
   /// from the look's own settings.
-  NyxSpec get spec =>
-      styleValue == NyxStyle.custom ? customSpec(this) : styleValue.spec;
+  NyxSpec get spec => !layoutValue.isClassic
+      ? layoutSpec(this)
+      : styleValue == NyxStyle.custom
+      ? customSpec(this)
+      : styleValue.spec;
 
   /// Whether the chosen theme is light.
   bool get isLight => spec.light;
@@ -436,6 +484,80 @@ NyxSpec customSpec(NyxLook look) {
   );
 }
 
+/// The look of a designed layout: its palette (or the wallpaper's four
+/// tones with Dynamic color), its base and cards (pure black with AMOLED),
+/// its corners and glow.
+NyxSpec layoutSpec(NyxLook look) {
+  final layout = look.layoutValue;
+  final seed = look.dynamicColor ? NyxDynamic.color.value : null;
+  final p = seed != null
+      ? dynamicPalette(seed)
+      : layout.palette(look.layoutPalettes[layout.name]);
+  final a = p.accent;
+  final amoled = look.amoled || layout == NyxLayout.amoledPulse;
+  Color tint(Color c, double k) => Color.lerp(c, a, k)!;
+  final (
+    Color baseTop,
+    Color baseBottom,
+    Color cardTop,
+    Color cardBottom,
+  ) = switch (layout) {
+    NyxLayout.neonGlass =>
+      amoled
+          ? (
+              tint(const Color(0xFF050308), 0.06),
+              Colors.black,
+              tint(const Color(0xFF110D18), 0.06),
+              tint(const Color(0xFF09070D), 0.04),
+            )
+          : (
+              tint(const Color(0xFF120A22), 0.16),
+              tint(const Color(0xFF05030B), 0.05),
+              tint(const Color(0xFF1C1430), 0.12),
+              tint(const Color(0xFF0E0A18), 0.08),
+            ),
+    NyxLayout.amoledPulse => (
+      tint(const Color(0xFF040306), 0.05),
+      Colors.black,
+      tint(const Color(0xFF0A080E), 0.04),
+      const Color(0xFF040305),
+    ),
+    _ =>
+      amoled
+          ? (
+              tint(const Color(0xFF060409), 0.06),
+              Colors.black,
+              tint(const Color(0xFF14111A), 0.085),
+              tint(const Color(0xFF0B0910), 0.085),
+            )
+          : (
+              tint(const Color(0xFF1A0E33), 0.12),
+              tint(const Color(0xFF07050E), 0.04),
+              tint(const Color(0xFF1A1622), 0.14),
+              tint(const Color(0xFF110E18), 0.085),
+            ),
+  };
+  final muted = Color.lerp(p.ink, const Color(0xFF8C8399), 0.55)!;
+  return NyxSpec(
+    accent: readableAccent(a, cardBottom),
+    partner: p.partner,
+    tertiary: p.tertiary,
+    baseTop: baseTop,
+    baseBottom: baseBottom,
+    cardTop: cardTop,
+    cardBottom: cardBottom,
+    radiusScale: layout.cardRadius / 22,
+    glow: switch (layout) {
+      NyxLayout.neonGlass => 0.8,
+      NyxLayout.amoledPulse => 1.0,
+      _ => 0.5,
+    },
+    layout: layout,
+    ink: p.ink,
+    inkMuted: muted,
+  );
+}
+
 /// [accent], darkened (on a light [card]) or lightened (on a dark one)
 /// just enough to stand 3:1 against [card].
 Color readableAccent(Color accent, Color card) {
@@ -473,6 +595,7 @@ class NyxScope extends InheritedWidget {
   @override
   bool updateShouldNotify(NyxScope old) =>
       old.accent != accent ||
+      old.look.spec != look.spec ||
       old.look.toJson().toString() != look.toJson().toString();
 }
 
@@ -504,6 +627,9 @@ ThemeData nyxThemeData(
   NyxSpec? spec,
 }) {
   final st = spec ?? NyxStyle.nxTeal.spec;
+  final lay = st.layout;
+  // A designed layout's controls take its own corners (the boards' tokens).
+  final control = lay.isClassic ? 14.0 : lay.controlRadius.clamp(4.0, 24.0);
   final light = st.light;
   final text = st.text;
   final muted = st.muted;
@@ -549,8 +675,12 @@ ThemeData nyxThemeData(
       elevation: 0,
       color: fill,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-        side: BorderSide(color: accent.withValues(alpha: 0.35)),
+        borderRadius: BorderRadius.circular(
+          lay.isClassic ? 18 : lay.tileRadius,
+        ),
+        side: BorderSide(
+          color: lay.isClassic ? accent.withValues(alpha: 0.35) : st.hairline,
+        ),
       ),
     ),
     appBarTheme: AppBarTheme(
@@ -562,30 +692,26 @@ ThemeData nyxThemeData(
     dialogTheme: DialogThemeData(
       backgroundColor: amoled ? const Color(0xFF07080B) : st.cardBottom,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: BorderSide(color: accent.withValues(alpha: 0.5)),
+        borderRadius: BorderRadius.circular(lay.cardRadius),
+        side: BorderSide(
+          color: accent.withValues(alpha: lay.isClassic ? 0.5 : 0.3),
+        ),
       ),
     ),
-    switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? Colors.white : null,
-      ),
-      trackColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? accent : null,
-      ),
-    ),
+    switchTheme: _switchTheme(st, accent),
     sliderTheme: SliderThemeData(
       activeTrackColor: accent,
-      thumbColor: accent,
+      thumbColor: st.layout == NyxLayout.amoledPulse ? st.text : accent,
       inactiveTrackColor: line,
       overlayColor: accent.withValues(alpha: 0.2),
+      trackHeight: st.layout == NyxLayout.dynamicAurora ? 6 : null,
     ),
     snackBarTheme: SnackBarThemeData(
       backgroundColor: amoled ? const Color(0xFF0C0E12) : st.cardTop,
       contentTextStyle: TextStyle(color: text),
       behavior: SnackBarBehavior.floating,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(control),
         side: BorderSide(color: accent.withValues(alpha: 0.5)),
       ),
     ),
@@ -593,17 +719,75 @@ ThemeData nyxThemeData(
       filled: true,
       fillColor: fill,
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(control),
         borderSide: BorderSide(color: line),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(control),
         borderSide: BorderSide(color: line),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(control),
         borderSide: BorderSide(color: accent, width: 1.6),
       ),
     ),
   );
+}
+
+/// The switches: the NX themes' white thumb on the accent; Neon Glass the
+/// same in its violet; AMOLED Pulse a lavender thumb on a magenta-lit
+/// track; Dynamic Aurora Material You's dark thumb with a check.
+SwitchThemeData _switchTheme(NyxSpec st, Color accent) {
+  bool on(Set<WidgetState> s) => s.contains(WidgetState.selected);
+  switch (st.layout) {
+    case NyxLayout.amoledPulse:
+      return SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? st.text : st.muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? st.partner.withValues(alpha: 0.55) : Colors.black,
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? st.partner : st.hairline,
+        ),
+      );
+    case NyxLayout.dynamicAurora:
+      return SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? const Color(0xFF1A1030) : st.muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? accent : accent.withValues(alpha: 0.14),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? accent : Colors.transparent,
+        ),
+        thumbIcon: WidgetStateProperty.resolveWith(
+          (s) =>
+              on(s) ? Icon(Icons.check_rounded, size: 16, color: accent) : null,
+        ),
+      );
+    case NyxLayout.neonGlass:
+      return SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? Colors.white : st.muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? accent : Colors.white.withValues(alpha: 0.06),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? accent : st.hairline,
+        ),
+      );
+    case NyxLayout.classic:
+      return SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? Colors.white : null,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? accent : null,
+        ),
+      );
+  }
 }

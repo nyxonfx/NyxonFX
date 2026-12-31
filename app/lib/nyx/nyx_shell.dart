@@ -21,6 +21,8 @@ import 'nyx_marks.dart';
 import 'nyx_mode_hub.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
+import 'nyx_layout_home.dart';
+import 'nyx_layout_widgets.dart';
 import 'nyx_widgets.dart';
 import 'onboarding.dart';
 import 'public_configs.dart';
@@ -408,16 +410,90 @@ class _NyxShellState extends State<NyxShell> {
         builder: (context, connected, _) => _homeFor(context, store, connected),
       );
 
-  /// Home. While a mode is connected ([connected]) it shows only that
-  /// mode's status, server, speed and list: the mode switch and what
-  /// cannot change while connected are hidden.
   Widget _homeFor(
     BuildContext context,
     PublicConfigStore store,
     int? connected,
-  ) {
+  ) => NyxHomeView(
+    core: widget.core,
+    settings: widget.settings,
+    store: store,
+    profiles: _profiles,
+    mode: _mode,
+    connected: connected,
+    noCore: widget.noCore,
+    onMode: (m) {
+      if (mounted) setState(() => _mode = m);
+    },
+    onOpenConfigs: () => setState(() => _tab = 1),
+    onOpenAccounts: _openAccounts,
+    onOpenServers: _openServers,
+  );
+}
+
+/// Home (NyxShell's first tab): the header, the mode switch (or a
+/// designed layout's tabs) and the chosen mode's half. While a mode is
+/// connected ([connected]) it shows only that mode's status, server, speed
+/// and list: the mode switch and what cannot change while connected are
+/// hidden.
+class NyxHomeView extends StatelessWidget {
+  const NyxHomeView({
+    super.key,
+    required this.core,
+    required this.settings,
+    required this.store,
+    required this.profiles,
+    required this.mode,
+    required this.connected,
+    required this.onMode,
+    required this.onOpenConfigs,
+    required this.onOpenAccounts,
+    required this.onOpenServers,
+    this.noCore,
+  });
+
+  final CoreController core;
+  final AppSettings settings;
+  final PublicConfigStore store;
+  final TunnelProfileStore? profiles;
+
+  /// The chosen mode: 0 Public Configs, 1 Firefox 50GB, 2 Proton VPN.
+  final int mode;
+  final int? connected;
+  final ValueChanged<int> onMode;
+  final VoidCallback onOpenConfigs;
+  final VoidCallback onOpenAccounts;
+  final VoidCallback onOpenServers;
+  final Widget? noCore;
+
+  @override
+  Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final mode = connected ?? _mode;
+    final mode = connected ?? this.mode;
+    final look = NyxScope.of(context).look;
+    final designed = layoutHome(look);
+    Widget smart() => ListenableBuilder(
+      listenable: SmartPortal.instance,
+      builder: (context, _) {
+        final smart = SmartPortal.instance;
+        return NyxButton(
+          filled: true,
+          icon: Icons.auto_awesome_rounded,
+          label: smartStepLabel(l, smart.step),
+          onPressed: smart.busy
+              ? null
+              : () => runSmartActivate(
+                  context,
+                  core: core,
+                  store: store,
+                  onMode: (m) {
+                    onMode(m);
+                  },
+                ),
+        );
+      },
+    );
+    void openConfigs() => onOpenConfigs();
     // Only the Firefox half follows the core's polls (every 2 s): the
     // header, the mode switch and the public half are not rebuilt by them.
     return RepaintBoundary(
@@ -430,32 +506,39 @@ class _NyxShellState extends State<NyxShell> {
             ? NyxModeColors.protonLavender
             : NyxModeColors.firefox,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(14, 8, 14, 120),
+          padding: EdgeInsets.fromLTRB(
+            designed ? 16 : 14,
+            8,
+            designed ? 16 : 14,
+            120,
+          ),
           children: [
-            NyxHeader(trailing: NyxLanguageSwitch(settings: widget.settings)),
-            const SizedBox(height: 16),
-            if (connected == null) ...[
-              ListenableBuilder(
-                listenable: SmartPortal.instance,
-                builder: (context, _) {
-                  final smart = SmartPortal.instance;
-                  return NyxButton(
-                    filled: true,
-                    icon: Icons.auto_awesome_rounded,
-                    label: smartStepLabel(l, smart.step),
-                    onPressed: smart.busy
-                        ? null
-                        : () => runSmartActivate(
-                            context,
-                            core: widget.core,
-                            store: store,
-                            onMode: (m) {
-                              if (mounted) setState(() => _mode = m);
-                            },
-                          ),
-                  );
-                },
+            NyxHeader(
+              leading: designed
+                  ? IconButton(
+                      tooltip: l.nyxConfigs,
+                      onPressed: openConfigs,
+                      icon: Icon(
+                        Icons.grid_view_rounded,
+                        color: NyxColors.text,
+                      ),
+                    )
+                  : null,
+              trailing: NyxLanguageSwitch(settings: settings),
+            ),
+            SizedBox(height: designed ? 6 : 16),
+            if (designed && connected == null)
+              NyxLayoutModeTabs(
+                index: mode,
+                items: [
+                  (Icons.hub_rounded, l.nyxPublicConfigs),
+                  (Icons.bolt_rounded, l.nyxFirefox50),
+                  (Icons.shield_moon_rounded, 'Proton VPN'),
+                ],
+                onChanged: (i) => onMode(i),
               ),
+            if (!designed && connected == null) ...[
+              smart(),
               const SizedBox(height: 12),
               NyxModeHub(
                 index: mode,
@@ -483,45 +566,49 @@ class _NyxShellState extends State<NyxShell> {
                     NyxModeColors.proton,
                   ),
                 ],
-                onChanged: (i) => setState(() => _mode = i),
+                onChanged: (i) => onMode(i),
               ),
               const SizedBox(height: 10),
             ],
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 250),
-              child: mode == 0
-                  ? PublicHome(
-                      key: const ValueKey('public'),
-                      store: store,
-                      onOpenConfigs: () => setState(() => _tab = 1),
-                    )
-                  : mode == 2
-                  ? (_profiles == null
-                        ? const SizedBox(
-                            key: ValueKey('proton-loading'),
-                            height: 320,
-                            child: Center(child: CircularProgressIndicator()),
-                          )
-                        : ProtonHome(
-                            key: const ValueKey('proton'),
-                            profiles: _profiles!,
-                          ))
-                  : widget.noCore != null
-                  ? SizedBox(
-                      key: const ValueKey('nocore'),
-                      height: 320,
-                      child: widget.noCore,
-                    )
-                  : ListenableBuilder(
-                      key: const ValueKey('firefox'),
-                      listenable: widget.core,
-                      builder: (context, _) => FirefoxHome(
-                        core: widget.core,
-                        settings: widget.settings,
-                        onOpenAccounts: _openAccounts,
-                        onOpenServers: _openServers,
+            NyxHomeSlot(
+              smart: designed && connected == null ? smart() : null,
+              onOpenConfigs: designed ? openConfigs : null,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                child: mode == 0
+                    ? PublicHome(
+                        key: const ValueKey('public'),
+                        store: store,
+                        onOpenConfigs: onOpenConfigs,
+                      )
+                    : mode == 2
+                    ? (profiles == null
+                          ? const SizedBox(
+                              key: ValueKey('proton-loading'),
+                              height: 320,
+                              child: Center(child: CircularProgressIndicator()),
+                            )
+                          : ProtonHome(
+                              key: const ValueKey('proton'),
+                              profiles: profiles!,
+                            ))
+                    : noCore != null
+                    ? SizedBox(
+                        key: const ValueKey('nocore'),
+                        height: 320,
+                        child: noCore,
+                      )
+                    : ListenableBuilder(
+                        key: const ValueKey('firefox'),
+                        listenable: core,
+                        builder: (context, _) => FirefoxHome(
+                          core: core,
+                          settings: settings,
+                          onOpenAccounts: onOpenAccounts,
+                          onOpenServers: onOpenServers,
+                        ),
                       ),
-                    ),
+              ),
             ),
           ],
         ),
@@ -552,6 +639,17 @@ class NyxNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final accent = NyxScope.of(context).accent;
+    final look = NyxScope.of(context).look;
+    final spec = look.spec;
+    if (!spec.layout.isClassic) {
+      return LayoutNavBar(
+        spec: spec,
+        look: look,
+        index: index,
+        items: items,
+        onTap: onTap,
+      );
+    }
     if (!tiles) return _bar(context, accent);
     return SafeArea(
       top: false,

@@ -76,6 +76,7 @@ void main() {
 
   test('the custom theme is saved and restored', () {
     final look = NyxLook.fresh
+        .copyWith(layout: 'classic')
         .withStyle(NyxStyle.custom)
         .copyWith(
           customAccent: 0xFFFF2D55,
@@ -152,23 +153,34 @@ void main() {
 
   test('Auto picks an icon for every theme', () {
     expect(
-      NyxAppIcon.forLook(const NyxLook(style: 'nxFireGold')),
+      NyxAppIcon.forLook(const NyxLook(layout: 'classic', style: 'nxFireGold')),
       NyxAppIcon.gold,
     );
     expect(
-      NyxAppIcon.forLook(const NyxLook(style: 'nxLight')),
+      NyxAppIcon.forLook(const NyxLook(layout: 'classic', style: 'nxLight')),
       NyxAppIcon.violet,
     );
-    expect(NyxAppIcon.forLook(const NyxLook(style: 'nxDark')), NyxAppIcon.nx);
+    expect(
+      NyxAppIcon.forLook(const NyxLook(layout: 'classic', style: 'nxDark')),
+      NyxAppIcon.nx,
+    );
     expect(
       NyxAppIcon.forLook(
-        const NyxLook(style: 'custom', customAccent: 0xFFFF8D28),
+        const NyxLook(
+          layout: 'classic',
+          style: 'custom',
+          customAccent: 0xFFFF8D28,
+        ),
       ),
       NyxAppIcon.gold,
     );
     expect(
       NyxAppIcon.forLook(
-        const NyxLook(style: 'custom', customAccent: 0xFFCB30E0),
+        const NyxLook(
+          layout: 'classic',
+          style: 'custom',
+          customAccent: 0xFFCB30E0,
+        ),
       ),
       NyxAppIcon.violet,
     );

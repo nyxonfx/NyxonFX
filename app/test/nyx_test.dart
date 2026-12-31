@@ -121,6 +121,7 @@ void main() {
     // A look saved with an older style, palette, wallpaper color or
     // AMOLED black is NX Teal now (a custom color is kept for Custom).
     final old = NyxLook.fromJson({
+      'layout': 'classic',
       'style': 'obsidian',
       'palette': 'obsidianMagenta',
       'custom_accent': 0xFFFF2BD6,
@@ -133,11 +134,11 @@ void main() {
     expect(old.amoled, isFalse);
     expect(old.dynamicColor, isFalse);
     // The accent is the theme's; cards stand upright.
-    final violet = NyxLook.fresh.withStyle(NyxStyle.nxViolet);
+    final violet = NyxLook.fresh.copyWith(layout: 'classic').withStyle(NyxStyle.nxViolet);
     expect(violet.accent, NyxStyle.nxViolet.accent);
     expect(violet.is3d, isFalse);
     expect(
-      NyxLook.fresh.withStyle(NyxStyle.nxGold).iconPreset,
+      NyxLook.fresh.copyWith(layout: 'classic').withStyle(NyxStyle.nxGold).iconPreset,
       NyxPreset.solarGold,
     );
   });

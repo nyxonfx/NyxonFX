@@ -12,10 +12,10 @@ namespace legacy {
 
 namespace {
 
-constexpr wchar_t kOldExe[] = L"firefox-vpn.exe";
-constexpr wchar_t kNewExe[] = L"arman-vpn.exe";
-constexpr wchar_t kOldShortcut[] = L"Firefox VPN.lnk";
-constexpr wchar_t kNewShortcut[] = L"Arman VPN.lnk";
+constexpr wchar_t kOldExe[] = L"arman-vpn.exe";
+constexpr wchar_t kNewExe[] = L"nyxonfx.exe";
+constexpr wchar_t kOldShortcut[] = L"Arman VPN.lnk";
+constexpr wchar_t kNewShortcut[] = L"NyxonFX.lnk";
 
 // This executable's path, and its folder with a trailing backslash.
 std::wstring SelfPath() {
@@ -123,7 +123,7 @@ void Migrate() {
   }
   const std::wstring old_exe = FolderOf(self) + kOldExe;
   if (!Exists(old_exe)) return;
-  // Setup's shortcuts, under the new name: stage 1 of the rename (1.0.9)
+  // Setup's shortcuts, under the new name: stage 1 of the rename (1.0.27)
   // renamed some of them already.
   for (const KNOWNFOLDERID* id : {&FOLDERID_Programs, &FOLDERID_Desktop}) {
     const std::wstring folder = KnownFolder(*id);

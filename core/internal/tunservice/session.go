@@ -10,11 +10,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/egress"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/tun"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunapi"
-	"github.com/armanlife/arman-vpn-client/core/internal/tunstack"
+	"github.com/nyxonfx/NyxonFX/core/internal/egress"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/tun"
+	"github.com/nyxonfx/NyxonFX/core/internal/tunapi"
+	"github.com/nyxonfx/NyxonFX/core/internal/tunstack"
 )
 
 // session is one core's TUN: the adapter, then its routes and stack and

@@ -5,10 +5,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/netcheck"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/netcheck"
+	"github.com/nyxonfx/NyxonFX/core/internal/proxy"
+	"github.com/nyxonfx/NyxonFX/core/internal/resolver"
 )
 
 // A failure that may be the device's own is checked against the internet:

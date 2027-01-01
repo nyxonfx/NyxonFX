@@ -8,11 +8,15 @@ import '../ui/format.dart';
 import '../ui/widgets.dart' show CountryFlag;
 import 'nyx_layout.dart';
 import 'nyx_layout_art.dart';
+import 'nyx_proton_core.dart';
 import 'nyx_layout_widgets.dart';
 import 'nyx_look.dart';
 import 'nyx_theme.dart';
 import 'nyx_tools.dart';
 import 'nyx_widgets.dart';
+
+part 'nyx_layout_home_orbit_mint.dart';
+part 'nyx_layout_home_ember.dart';
 
 /// What the home's shell hands each mode's hero in a designed layout:
 /// Smart Activate (shown under the power button while not connected) and
@@ -46,6 +50,7 @@ class NyxLocationCardData {
     this.icon,
     this.active = false,
     this.onTap,
+    this.pingMs,
   });
 
   final String title;
@@ -54,6 +59,10 @@ class NyxLocationCardData {
   final IconData? icon;
   final bool active;
   final VoidCallback? onTap;
+
+  /// The place's last measured delay, when there is one (Mint Shield's
+  /// server cards show it large).
+  final int? pingMs;
 }
 
 /// The home of a designed layout, as on its board: the speed stats with
@@ -115,7 +124,11 @@ class NyxLayoutHero extends StatelessWidget {
     final layout = spec.layout;
     final slot = NyxHomeSlot.of(context);
     final width = MediaQuery.sizeOf(context).width;
+    final captionText = on
+        ? l.nyxHeroProtected
+        : (busy ? l.nyxConnecting : l.nyxHeroTapToConnect);
     final power = NyxLayoutPower(
+      label: layout == NyxLayout.emberOrbit ? captionText : null,
       on: on,
       busy: busy,
       onTap: onTap,
@@ -123,6 +136,11 @@ class NyxLayoutHero extends StatelessWidget {
       size: switch (layout) {
         NyxLayout.neonGlass => math.min(width - 40, 340.0),
         NyxLayout.amoledPulse => math.min(width - 90, 272.0),
+        NyxLayout.earthOrbit => math.min(width - 96, 290.0),
+        NyxLayout.mintShield => math.min(width - 160, 216.0),
+        NyxLayout.protonCore => math.min(width - 110, 256.0),
+        NyxLayout.emberOrbit => math.min(width * 0.58, 232.0),
+        NyxLayout.daylight => math.min(width - 130, 236.0),
         _ => math.min(width - 150, 214.0),
       },
       load: _load,
@@ -147,17 +165,28 @@ class NyxLayoutHero extends StatelessWidget {
       place: place,
     );
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final captionText = on
-        ? l.nyxHeroProtected
-        : (busy ? l.nyxConnecting : l.nyxHeroTapToConnect);
     final caption = Text(
-      layout == NyxLayout.dynamicAurora || rtl
+      layout == NyxLayout.dynamicAurora || layout.isMint || rtl
           ? captionText
           : captionText.toUpperCase(),
       textAlign: TextAlign.center,
       style: _caption(context, spec, on),
     );
     final chips = _QuickChips(spec: spec, onGrid: slot?.onOpenConfigs);
+    if (layout == NyxLayout.earthOrbit || layout.isMint) {
+      final parts = _HeroParts(
+        power: power,
+        clock: clock,
+        chips: chips,
+        caption: caption,
+        smart: !on && !busy ? slot?.smart : null,
+      );
+      return layout == NyxLayout.earthOrbit
+          ? _orbitHero(context, l, spec, parts)
+          : layout == NyxLayout.emberOrbit
+          ? _emberHero(context, l, spec, parts)
+          : _mintHero(context, l, spec, parts);
+    }
     final children = <Widget>[
       switch (layout) {
         NyxLayout.amoledPulse => Column(
@@ -249,6 +278,20 @@ class NyxLayoutHero extends StatelessWidget {
         fontWeight: FontWeight.w600,
         color: on ? NyxColors.text : NyxColors.muted,
       ),
+      NyxLayout.earthOrbit => TextStyle(
+        fontSize: 10.5,
+        letterSpacing: rtl ? 0 : 3,
+        fontWeight: FontWeight.w400,
+        color: on ? spec.accent : NyxColors.muted,
+      ),
+      NyxLayout.mintShield ||
+      NyxLayout.protonCore ||
+      NyxLayout.emberOrbit ||
+      NyxLayout.daylight => TextStyle(
+        fontSize: 12.5,
+        fontWeight: FontWeight.w500,
+        color: on ? spec.accent : NyxColors.muted,
+      ),
       _ => TextStyle(
         fontSize: 10,
         letterSpacing: rtl ? 0 : 2.4,
@@ -323,14 +366,31 @@ class _LayoutClockState extends State<_LayoutClock> {
       fontSize: switch (layout) {
         NyxLayout.amoledPulse => 48,
         NyxLayout.dynamicAurora => 52,
+        NyxLayout.earthOrbit => 40,
+        NyxLayout.mintShield ||
+        NyxLayout.protonCore ||
+        NyxLayout.emberOrbit ||
+        NyxLayout.daylight => 58,
         _ => 50,
       },
       height: 1.05,
-      letterSpacing: layout == NyxLayout.amoledPulse ? 0 : -1.2,
+      letterSpacing: switch (layout) {
+        NyxLayout.amoledPulse => 0,
+        NyxLayout.earthOrbit => 0.5,
+        _ => -1.2,
+      },
       fontFeatures: const [FontFeature.tabularFigures()],
-      color: live ? NyxColors.text : NyxColors.text.withValues(alpha: 0.42),
+      color: layout == NyxLayout.earthOrbit
+          // The board's warm, pale numerals.
+          ? const Color(0xFFE2D8C4).withValues(alpha: live ? 1 : 0.5)
+          : live
+          ? NyxColors.text
+          : NyxColors.text.withValues(alpha: 0.42),
       shadows: [
-        if (live && layout != NyxLayout.dynamicAurora)
+        if (live &&
+            layout != NyxLayout.dynamicAurora &&
+            layout != NyxLayout.earthOrbit &&
+            !layout.isMint)
           Shadow(color: spec.accent.withValues(alpha: 0.55), blurRadius: 22),
       ],
     );
@@ -347,6 +407,9 @@ class _LayoutClockState extends State<_LayoutClock> {
                       color: spec.partner,
                       shadows: [Shadow(color: spec.partner, blurRadius: 14)],
                     )
+                  // Mint Shield greys the seconds.
+                  : layout.isMint
+                  ? TextStyle(color: NyxColors.muted)
                   : null,
             ),
           ],
@@ -433,9 +496,15 @@ class _StatusLine extends StatelessWidget {
 }
 
 /// The green of "connected" in a layout: the HUD's mint, the boards' teal.
-Color _good(NyxSpec spec) => spec.layout == NyxLayout.amoledPulse
-    ? const Color(0xFF33FFB4)
-    : const Color(0xFF3DF5A0);
+Color _good(NyxSpec spec) => switch (spec.layout) {
+  NyxLayout.amoledPulse => const Color(0xFF33FFB4),
+  NyxLayout.earthOrbit ||
+  NyxLayout.mintShield ||
+  NyxLayout.protonCore ||
+  NyxLayout.emberOrbit ||
+  NyxLayout.daylight => spec.accent,
+  _ => const Color(0xFF3DF5A0),
+};
 
 /// The power button of a designed layout. Animations run only while
 /// connecting (the ring's 1.2 s sweep) and, with full effects, the globe's
@@ -451,7 +520,11 @@ class NyxLayoutPower extends StatefulWidget {
     this.load = 0.6,
     this.hudLeft,
     this.hudRight,
+    this.label,
   });
+
+  /// A line inside the button under its icon (Ember Orbit's orb).
+  final String? label;
 
   final bool on;
   final bool busy;
@@ -523,6 +596,18 @@ class _NyxLayoutPowerState extends State<NyxLayoutPower>
     final Widget art = switch (spec.layout) {
       NyxLayout.amoledPulse => _pulse(spec, look.depth3d),
       NyxLayout.dynamicAurora => _aurora(spec),
+      NyxLayout.earthOrbit => _orbit(spec),
+      NyxLayout.daylight => _daylight(spec),
+      NyxLayout.protonCore || NyxLayout.emberOrbit => NyxAtomOrb(
+        size: s,
+        accent: spec.accent,
+        partner: spec.partner,
+        on: widget.on,
+        busy: widget.busy,
+        orbits: spec.layout == NyxLayout.emberOrbit ? 3 : 2,
+        label: widget.label,
+      ),
+      NyxLayout.mintShield => _mint(spec),
       _ => _neon(spec),
     };
     return Semantics(
@@ -811,6 +896,178 @@ class _NyxLayoutPowerState extends State<NyxLayoutPower>
                 ],
               ),
             ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Earth Orbit: the dark planet with its rim of light. The hero writes
+  /// the place, the timer and the address on it.
+  Widget _orbit(NyxSpec spec) => RepaintBoundary(
+    child: CustomPaint(
+      painter: NyxPlanetPainter(
+        accent: spec.accent,
+        lit: widget.on || widget.busy,
+      ),
+    ),
+  );
+
+  /// Mint Shield: a mint disc in a dark ring, in a soft halo of dots;
+  /// dimmed while off.
+  Widget _mint(NyxSpec spec) {
+    final s = widget.size;
+    final lit = widget.on || widget.busy;
+    final a = spec.accent;
+    final disc = s * 0.52;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Container(
+          width: s,
+          height: s,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [
+                a.withValues(alpha: lit ? 0.2 : 0.08),
+                a.withValues(alpha: lit ? 0.08 : 0.03),
+                a.withValues(alpha: 0),
+              ],
+              stops: const [0.4, 0.7, 1],
+            ),
+          ),
+        ),
+        Positioned.fill(
+          child: CustomPaint(
+            painter: NyxDotHaloPainter(color: lit ? a : spec.muted),
+          ),
+        ),
+        // The dark ring.
+        Container(
+          width: s * 0.7,
+          height: s * 0.7,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: const Color(0xFF0C0E0F),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+            boxShadow: const [
+              BoxShadow(color: Color(0xCC000000), blurRadius: 24),
+            ],
+          ),
+        ),
+        Container(
+          width: disc,
+          height: disc,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: lit
+                  ? [
+                      Color.lerp(a, Colors.white, 0.1)!,
+                      Color.lerp(a, const Color(0xFF2FD3E6), 0.35)!,
+                    ]
+                  : [
+                      Color.lerp(a, const Color(0xFF2A2D30), 0.62)!,
+                      Color.lerp(a, const Color(0xFF1E2123), 0.72)!,
+                    ],
+            ),
+            border: Border.all(
+              color: Colors.black.withValues(alpha: 0.5),
+              width: 3,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: a.withValues(alpha: lit ? 0.55 : 0.15),
+                blurRadius: lit ? 34 : 14,
+              ),
+            ],
+          ),
+          child: Icon(
+            Icons.power_settings_new_rounded,
+            size: disc * 0.42,
+            color: lit
+                ? const Color(0xFF0B3A30)
+                : Color.lerp(a, Colors.white, 0.3),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Daylight: a big teal disc with a white power icon in a soft halo,
+  /// under a thin teal arc, over a faint dotted world; paler while off.
+  Widget _daylight(NyxSpec spec) {
+    final s = widget.size;
+    final lit = widget.on || widget.busy;
+    final a = spec.accent;
+    final disc = s * 0.56;
+    return Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: CustomPaint(
+            painter: NyxDottedMapPainter(
+              color: const Color(0xFF8A93A6),
+              step: 6,
+            ),
+          ),
+        ),
+        Container(
+          width: s * 0.86,
+          height: s * 0.86,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: RadialGradient(
+              colors: [
+                a.withValues(alpha: lit ? 0.28 : 0.14),
+                a.withValues(alpha: lit ? 0.10 : 0.05),
+                a.withValues(alpha: 0),
+              ],
+              stops: const [0.45, 0.75, 1],
+            ),
+          ),
+        ),
+        Positioned(
+          top: 0,
+          child: SizedBox(
+            width: s * 0.78,
+            height: s * 0.2,
+            child: CustomPaint(
+              painter: _ThinArcPainter(color: a, lit: lit),
+            ),
+          ),
+        ),
+        Container(
+          width: disc,
+          height: disc,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: lit
+                  ? [spec.partner, a]
+                  : [
+                      Color.lerp(spec.partner, Colors.white, 0.35)!,
+                      Color.lerp(a, Colors.white, 0.3)!,
+                    ],
+            ),
+            border: Border.all(color: Colors.white, width: 4),
+            boxShadow: [
+              BoxShadow(
+                color: a.withValues(alpha: lit ? 0.45 : 0.25),
+                blurRadius: lit ? 30 : 18,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Icon(
+            Icons.power_settings_new_rounded,
+            size: disc * 0.42,
+            color: Colors.white,
           ),
         ),
       ],
@@ -1153,6 +1410,8 @@ class _Chip extends StatelessWidget {
       NyxLayout.dynamicAurora => 10.0,
       _ => 999.0,
     });
+    final orbit = layout == NyxLayout.earthOrbit;
+    final mint = layout.isMint;
     final color = on ? (pulse ? spec.partner : spec.accent) : NyxColors.text;
     Widget chip = Material(
       type: MaterialType.transparency,
@@ -1169,10 +1428,23 @@ class _Chip extends StatelessWidget {
               NyxLayout.dynamicAurora => spec.accent.withValues(
                 alpha: on ? 0.28 : 0.12,
               ),
+              NyxLayout.earthOrbit => spec.cardTop,
+              NyxLayout.mintShield ||
+              NyxLayout.protonCore ||
+              NyxLayout.emberOrbit ||
+              NyxLayout.daylight =>
+                on
+                    ? Color.alphaBlend(
+                        spec.accent.withValues(alpha: 0.12),
+                        spec.cardTop,
+                      )
+                    : spec.cardTop,
               _ => Colors.white.withValues(alpha: on ? 0.1 : 0.05),
             },
             border: Border.all(
-              color: on
+              color: orbit && !on
+                  ? Colors.white.withValues(alpha: 0.035)
+                  : on
                   ? color.withValues(alpha: 0.75)
                   : (pulse
                         ? spec.accent.withValues(alpha: 0.4)
@@ -1184,6 +1456,13 @@ class _Chip extends StatelessWidget {
                 BoxShadow(
                   color: spec.partner.withValues(alpha: 0.4),
                   blurRadius: 10,
+                ),
+              if (orbit) ...orbitShadows(k: 0.4),
+              if (on && mint)
+                BoxShadow(
+                  color: spec.accent.withValues(alpha: 0.3),
+                  blurRadius: 12,
+                  spreadRadius: -4,
                 ),
             ],
           ),
@@ -1268,9 +1547,19 @@ class _LocationCard extends StatelessWidget {
     final pulse = layout == NyxLayout.amoledPulse;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final r = BorderRadius.circular(layout.tileRadius);
+    final orbit = layout == NyxLayout.earthOrbit;
     final Gradient? fill = !active
         ? null
         : switch (layout) {
+            // Earth Orbit: a raised slate card, the accent only in its rim.
+            NyxLayout.earthOrbit => LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(spec.cardTop, spec.accent, 0.12)!,
+                spec.cardBottom,
+              ],
+            ),
             NyxLayout.amoledPulse => LinearGradient(
               colors: [spec.text, Color.lerp(spec.text, spec.accent, 0.25)!],
             ),
@@ -1291,8 +1580,8 @@ class _LocationCard extends StatelessWidget {
               ],
             ),
           };
-    final ink = active ? const Color(0xFF1A0E2E) : NyxColors.text;
-    final sub = active
+    final ink = active && !orbit ? const Color(0xFF1A0E2E) : NyxColors.text;
+    final sub = active && !orbit
         ? const Color(0xFF1A0E2E).withValues(alpha: 0.65)
         : NyxColors.muted;
     final flag = data.country != null && data.country!.length == 2
@@ -1336,9 +1625,10 @@ class _LocationCard extends StatelessWidget {
             Container(
               width: 5,
               height: 5,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color(0xFF3DF5A0),
+                // Earth Orbit's tiny orange indicator.
+                color: orbit ? spec.third : const Color(0xFF3DF5A0),
               ),
             ),
             const SizedBox(width: 4),
@@ -1365,13 +1655,21 @@ class _LocationCard extends StatelessWidget {
             : switch (layout) {
                 NyxLayout.amoledPulse => Colors.black,
                 NyxLayout.dynamicAurora => spec.cardBottom,
+                NyxLayout.earthOrbit => spec.cardTop,
                 _ => Colors.white.withValues(alpha: 0.05),
               },
-        border: active
+        border: orbit
+            ? Border.all(
+                color: active
+                    ? spec.accent.withValues(alpha: 0.4)
+                    : Colors.white.withValues(alpha: 0.035),
+              )
+            : active
             ? null
             : Border.all(color: pulse ? spec.hairline : spec.hairline),
         boxShadow: [
-          if (active)
+          if (orbit) ...orbitShadows(k: 0.55),
+          if (active && !orbit)
             BoxShadow(
               color: (pulse ? spec.text : spec.partner).withValues(alpha: 0.45),
               offset: const Offset(0, 10),
@@ -1457,3 +1755,37 @@ class NyxLayoutModeTabs extends StatelessWidget {
 
 /// Whether [look] is a designed layout (the hero replaces the stage).
 bool layoutHome(NyxLook look) => !look.layoutValue.isClassic;
+
+/// Daylight's thin teal arc over the power button.
+class _ThinArcPainter extends CustomPainter {
+  const _ThinArcPainter({required this.color, required this.lit});
+
+  final Color color;
+  final bool lit;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Rect.fromLTWH(0, 0, size.width, size.height * 3.2);
+    canvas.drawArc(
+      rect,
+      math.pi * 1.12,
+      math.pi * 0.76,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..strokeCap = StrokeCap.round
+        ..shader = LinearGradient(
+          colors: [
+            color.withValues(alpha: 0),
+            color.withValues(alpha: lit ? 1 : 0.5),
+            color.withValues(alpha: 0),
+          ],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ThinArcPainter old) =>
+      old.color != color || old.lit != lit;
+}

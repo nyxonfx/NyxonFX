@@ -10,6 +10,7 @@ import '../ui/widgets.dart' show CountryFlag, countryName;
 import 'config_badges.dart';
 import 'compat_test_ui.dart';
 import 'config_share.dart';
+import 'nx_luxe_test_dialog.dart';
 import 'nyx_accordion.dart';
 import 'nyx_layout_home.dart';
 import 'nyx_liquid_orb.dart';
@@ -215,7 +216,25 @@ class ConfigTile extends StatelessWidget {
           ),
           if (!locked) ...[
             ServiceTestChip(uri: c.uri, name: displayConfigName(l, c)),
-            const SizedBox(width: 2),
+            IconButton(
+              key: const ValueKey('nx-luxe-open'),
+              tooltip: l.nxLuxeTitle,
+              visualDensity: VisualDensity.compact,
+              padding: EdgeInsets.zero,
+              constraints: const BoxConstraints.tightFor(width: 30, height: 30),
+              iconSize: 17,
+              color: NxLuxe.gold,
+              icon: const Icon(Icons.vpn_key_outlined),
+              onPressed: () => showNxLuxeTestDialog(
+                context,
+                uri: c.uri,
+                subtitle: nxLuxeSubtitle(
+                  protocol: c.protocol.label,
+                  country: country != null ? countryName(l, country) : null,
+                  pingMs: measured ? c.pingMs : null,
+                ),
+              ),
+            ),
           ],
           InkWell(
             onTap: onPing,
@@ -706,6 +725,7 @@ class PublicHome extends StatelessWidget {
       icon: Icons.dns_rounded,
       active: connected ? c.uri == st.uri : c.id == store.selectedId,
       onTap: () => _choose(context, c),
+      pingMs: ms != null && ms > 0 ? ms : null,
     );
   }
 

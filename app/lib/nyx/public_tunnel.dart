@@ -482,6 +482,7 @@ Map<String, Object?> remotePublicChanges(
       : remote.perCountry;
   final builtIn =
       listEquals(remote.sources, RemotePublic.defaultSources) ||
+      listEquals(remote.sources, RemotePublic.previousDefaultSources) ||
       listEquals(remote.sources, RemotePublic.legacyDefaultSources);
   final want = <String, Object?>{
     'max_delay_ms': switchMs,

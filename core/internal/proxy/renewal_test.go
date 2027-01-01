@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/fxa"
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
+	"github.com/nyxonfx/NyxonFX/core/internal/fxa"
+	"github.com/nyxonfx/NyxonFX/core/internal/guardian"
 )
 
 func TestRenewalTunnelRefusalDoesNotRebuildItsOwnSession(t *testing.T) {

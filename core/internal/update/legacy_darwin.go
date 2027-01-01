@@ -4,16 +4,16 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
 )
 
 // The macOS tar.gz's bundle holds links under the old names in
-// Contents/MacOS (Firefox VPN, firefox-vpn-core), which stay: the bundle is
+// Contents/MacOS, which stay: the bundle is
 // sealed by its signature.
 func init() { relocate = renameBundle }
 
-// renameBundle moves a bundle of a version before 1.0.9 (Firefox VPN.app)
-// to Arman VPN.app beside it, once an update replaced its contents and
+// renameBundle moves a bundle of a version before 1.0.27 (oldAppName.app)
+// to NyxonFX.app beside it, once an update replaced its contents and
 // while nothing of the app runs; it stays where it is when that name is
 // taken or the move fails.
 func renameBundle(appDir string) string {

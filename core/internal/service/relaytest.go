@@ -19,8 +19,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/resolver"
 )
 
 const relayTestTimeout = 30 * time.Second

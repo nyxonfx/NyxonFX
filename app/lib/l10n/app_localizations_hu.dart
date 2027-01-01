@@ -1313,7 +1313,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String updateDeniedMac(String version) {
-    return 'A macOS nem engedte, hogy az alkalmazás frissítse magát a(z) $version verzióra. Engedélyezze az Arman VPN-t itt: System Settings › Privacy & Security › App Management, vagy töltse le az új verziót.';
+    return 'A macOS nem engedte, hogy az alkalmazás frissítse magát a(z) $version verzióra. Engedélyezze az NyxonFX-t itt: System Settings › Privacy & Security › App Management, vagy töltse le az új verziót.';
   }
 
   @override
@@ -1761,8 +1761,7 @@ class AppLocalizationsHu extends AppLocalizations {
       'A TUN-szolgáltatás újabb, mint ez az alkalmazás. A TUN mód használatához frissítse az alkalmazást.';
 
   @override
-  String get tunBusy =>
-      'Az Arman VPN egy másik példánya használja a TUN módot.';
+  String get tunBusy => 'Az NyxonFX egy másik példánya használja a TUN módot.';
 
   @override
   String get tunNoDriver =>
@@ -1789,11 +1788,11 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get tunInstallPrompt =>
-      'Az Arman VPN telepíteni szeretné a TUN mód szolgáltatását.';
+      'Az NyxonFX telepíteni szeretné a TUN mód szolgáltatását.';
 
   @override
   String get tunRemovePrompt =>
-      'Az Arman VPN el szeretné távolítani a TUN mód szolgáltatását.';
+      'Az NyxonFX el szeretné távolítani a TUN mód szolgáltatását.';
 
   @override
   String tunRemoveFailed(String error) {
@@ -2247,7 +2246,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get nyxCredits =>
-      'Based on Arman VPN (armanlife/arman-vpn-client). Free software under the GNU GPL-3.0: the source stays open.';
+      'Created & designed by Ramin. Based on an open-source GPL-3.0 VPN client. Free software under the GNU GPL-3.0: the source stays open.';
 
   @override
   String get nyxCustomColor => 'Custom color';
@@ -4379,7 +4378,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get nyxLayoutsHint =>
-      'The design of every screen. Each layout has its own color combinations; Classic keeps the NX themes.';
+      'The design of every screen. Each layout has its own color combinations.';
 
   @override
   String get nyxLayoutClassic => 'Classic';
@@ -4494,4 +4493,148 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get nyxPalWallpaper => 'Wallpaper';
+
+  @override
+  String get nxLuxeTitle => 'Connection key test';
+
+  @override
+  String get nxLuxeRetest => 'Retest';
+
+  @override
+  String get nxLuxeGood => 'Excellent';
+
+  @override
+  String get nxLuxeUncertain => 'Unclear';
+
+  @override
+  String get nxLuxeFail => 'Failed';
+
+  @override
+  String get nyxLayoutEarthOrbit => 'Earth Orbit';
+
+  @override
+  String get nyxLayoutEarthOrbitHint =>
+      'Muted slate, soft raised cards and a dark planet with thin numerals.';
+
+  @override
+  String get nyxLayoutMintShield => 'Mint Shield';
+
+  @override
+  String get nyxLayoutMintShieldHint =>
+      'Pure black, rounded grey cards and a glowing mint power button.';
+
+  @override
+  String get nyxLayoutProtonCore => 'Proton Secure Core';
+
+  @override
+  String get nyxLayoutProtonCoreHint =>
+      'Charcoal under an emerald aurora, glowing corner-bracket cards and an atom orb connect button.';
+
+  @override
+  String get nyxPalNorthernGreen => 'Northern Green';
+
+  @override
+  String get nyxPalEmeraldIce => 'Emerald Ice';
+
+  @override
+  String get nyxPalJade => 'Jade';
+
+  @override
+  String get nyxPalToxicLime => 'Toxic Lime';
+
+  @override
+  String get nyxPalArcticTeal => 'Arctic Teal';
+
+  @override
+  String get nyxHeroTunnelActive => 'Secure Tunnel Active';
+
+  @override
+  String get nyxLayoutEmberOrbit => 'Ember Orbit';
+
+  @override
+  String get nyxLayoutEmberOrbitHint =>
+      'Black round a molten-orange glow, copper brackets and an amber orb among your servers.';
+
+  @override
+  String get nyxPalEmber => 'Ember';
+
+  @override
+  String get nyxPalCopper => 'Copper';
+
+  @override
+  String get nyxPalLava => 'Lava';
+
+  @override
+  String get nyxPalSolarGold => 'Solar Gold';
+
+  @override
+  String get nyxPalRoseEmber => 'Rose Ember';
+
+  @override
+  String get nyxFeatSecure => 'Secure connection';
+
+  @override
+  String get nyxFeatProtocol => 'Protocol';
+
+  @override
+  String get nyxFeatNoLogs => 'No logging';
+
+  @override
+  String get nyxLayoutDaylight => 'Daylight';
+
+  @override
+  String get nyxLayoutDaylightHint =>
+      'Light: white cards on a lavender-to-mint sky, teal accents and dark text.';
+
+  @override
+  String get nyxPalDaylightTeal => 'Teal';
+
+  @override
+  String get nyxPalDaylightLilac => 'Lilac';
+
+  @override
+  String get nyxPalDaylightForest => 'Forest';
+
+  @override
+  String get nyxPalDaylightCoral => 'Coral';
+
+  @override
+  String get nyxFollowSystem => 'Follow system';
+
+  @override
+  String get nyxFollowSystemHint =>
+      'Daylight while the phone is in light mode; your chosen layout in dark mode.';
+
+  @override
+  String get nyxPalSlateTeal => 'Slate teal';
+
+  @override
+  String get nyxPalSlateViolet => 'Slate violet';
+
+  @override
+  String get nyxPalGraphite => 'Graphite';
+
+  @override
+  String get nyxPalMidnightBlue => 'Midnight blue';
+
+  @override
+  String get nyxPalWarmAsh => 'Warm ash';
+
+  @override
+  String get nyxPalAqua => 'Aqua';
+
+  @override
+  String get nyxPalLime => 'Lime';
+
+  @override
+  String get nyxPalViolet => 'Violet';
+
+  @override
+  String get nyxHeroConnectionTime => 'Connection time';
+
+  @override
+  String get nyxHeroStaySafe => 'Connect to stay safe';
+
+  @override
+  String get nyxHeroStop => 'Stop';
 }

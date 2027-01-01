@@ -1,22 +1,33 @@
 package tunservice
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
 )
 
-// The folder of the service of the versions before 1.0.9, when the program
-// was called Firefox VPN. Its launchd job has the same label as the new
-// one's, so installing the new service stops and replaces it; the folder
-// goes then, and when the new service is removed.
-const legacyFolder = "/Library/Application Support/Firefox VPN TUN"
+// The service of the versions before 1.0.27, under the program's earlier
+// name: its launchd job and its folder. Installing or removing the new
+// service (another label) unloads the old job and removes its file and
+// folder.
+const (
+	legacyLabel  = "com.arman.firefoxvpn.tun"
+	legacyFolder = "/Library/Application Support/Arman VPN TUN"
+)
 
-// removeLegacy removes the old service's folder, if it is there; a failure
-// is logged, not returned.
+// removeLegacy stops and removes the old service and its folder, if they
+// are there; a failure is logged, not returned.
 func removeLegacy() {
-	if _, err := os.Stat(filepath.Join(legacyFolder, "firefox-vpn-tun")); err == nil {
+	file := "/Library/LaunchDaemons/" + legacyLabel + ".plist"
+	if _, err := os.Stat(file); err == nil {
+		_ = run("launchctl", "bootout", "system/"+legacyLabel)
+		if err := os.Remove(file); err != nil && !errors.Is(err, os.ErrNotExist) {
+			logx.Warn("TUN service: removing the old service failed err=%s", logx.Err(err))
+		}
+	}
+	if _, err := os.Stat(filepath.Join(legacyFolder, "arman-vpn-tun")); err == nil {
 		if err := os.RemoveAll(legacyFolder); err != nil {
 			logx.Warn("TUN service: removing the old service's folder failed err=%s", logx.Err(err))
 		}

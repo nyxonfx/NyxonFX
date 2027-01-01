@@ -2,8 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:arman_vpn/nyx/nyx_app_icon.dart';
-import 'package:arman_vpn/nyx/nyx_look.dart';
+import 'package:nyxonfx/nyx/nyx_app_icon.dart';
+import 'package:nyxonfx/nyx/nyx_look.dart';
 
 /// The launcher icons: every choice has its alias in the manifest and in
 /// NyxBridge, its picker image, and a retired choice becomes the NX shield.
@@ -11,7 +11,7 @@ void main() {
   final manifest = File('android/app/src/main/AndroidManifest.xml')
       .readAsStringSync();
   final bridge = File(
-    'android/app/src/main/kotlin/com/arman/firefoxvpn/NyxBridge.kt',
+    'android/app/src/main/kotlin/com/nyxonfx/vpn/NyxBridge.kt',
   ).readAsStringSync();
   const res = 'android/app/src/main/res';
 

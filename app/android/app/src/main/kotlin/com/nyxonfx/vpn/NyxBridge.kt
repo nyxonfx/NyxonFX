@@ -1,4 +1,4 @@
-package com.arman.firefoxvpn
+package com.nyxonfx.vpn
 
 import android.Manifest
 import android.app.Activity
@@ -110,7 +110,7 @@ class NyxBridge(private val activity: Activity, messenger: BinaryMessenger) {
 
     /**
      * An alias of MainActivity. The class name is in the Kotlin namespace
-     * (com.arman.firefoxvpn), the package is the application id: the two
+     * (com.nyxonfx.vpn), the package is the application id: the two
      * differ since the application id is NyxonFX's own.
      */
     private fun component(alias: String) =

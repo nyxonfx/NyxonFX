@@ -10,9 +10,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/egress"
-	"github.com/armanlife/arman-vpn-client/core/internal/update"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/egress"
+	"github.com/nyxonfx/NyxonFX/core/internal/update"
 )
 
 // maxWarpSNI bounds the server names taken from the manifest.

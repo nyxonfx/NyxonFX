@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/config_share.dart';
-import 'package:arman_vpn/ui/app.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/config_share.dart';
+import 'package:nyxonfx/ui/app.dart';
 
 void main() {
   test('a config link makes a square QR code', () {

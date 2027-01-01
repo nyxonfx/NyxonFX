@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/proxy"
+	"github.com/nyxonfx/NyxonFX/core/internal/securefile"
 )
 
 // Data usage: what the proxy's clients sent and received each day, through

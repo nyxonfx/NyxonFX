@@ -59,29 +59,59 @@ jobs:
           fi
       # The apps read .github/updates.json from the default branch as soon
       # as it is pushed (app/lib/app_info.dart): the version each system's
-      # app offers.
+      # app offers. It is either the version-only object of the older apps
+      # ({"android": "1.0.26", ...}) or a rich manifest ({"platforms": {...}},
+      # app/lib/update_manifest.dart) whose records name each file by its
+      # explicit URL. .github/updates-<version>.json is the next release's
+      # rich manifest, copied over updates.json once that release's files
+      # are published.
       - name: Update notice
         run: |
-          jq -e 'type == "object"
-            and all(keys[]; IN("android", "linux", "macos", "windows"))
-            and all(.[]; type == "string" and test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' .github/updates.json >/dev/null || {
-            echo "::error::updates.json must be an object whose keys are android, linux, macos, or windows, each with a \"major.minor.patch\" version"
-            exit 1
+          # versions FILE: "system version" lines, from either format.
+          versions() {
+            jq -r 'if has("platforms") then
+                .platforms | to_entries[] | .key as $k | .value
+                | (if has("stable") or has("latest") then (.stable, .latest) else . end)
+                | select(. != null) | "\($k) \(.version)"
+              else to_entries[] | "\(.key) \(.value)" end' "$1"
           }
+          for f in .github/updates.json .github/updates-*.json; do
+            [ -f "$f" ] || continue
+            jq -e '
+              def ver: type == "string" and test("^[0-9]+\\.[0-9]+\\.[0-9]+$");
+              def https: type == "string" and startswith("https://");
+              def record: (.version | ver)
+                and (.downloads | type == "object" and length > 0
+                  and all(.[]; (.file | type == "string") and (.url | https)))
+                and (.checksums_url | https) and (.signature_url | https) and (.release_url | https);
+              type == "object" and
+              if has("platforms") then
+                (.platforms | type == "object"
+                  and all(keys[]; IN("android", "linux", "macos", "windows"))
+                  and all(.[]; if has("stable") or has("latest")
+                    then all((.stable, .latest) | select(. != null); record) else record end))
+              else
+                all(keys[]; IN("android", "linux", "macos", "windows")) and all(.[]; ver)
+              end' "$f" >/dev/null || {
+              echo "::error::$f must be the version-only object (android, linux, macos, windows: \"major.minor.patch\") or a rich manifest whose platform records name https download, checksum and signature URLs"
+              exit 1
+            }
+          done
           # A version that is never released would stop that system's
           # updates without a word.
           v="${{ steps.version.outputs.version }}"
-          ahead="$(jq -r --arg v "$v" '($v | split(".") | map(tonumber)) as $app
-            | to_entries[] | select((.value | split(".") | map(tonumber)) > $app) | "\(.key) \(.value)"' .github/updates.json | xargs)"
+          ahead="$(versions .github/updates.json | while read -r sys ver; do
+            if [ "$(printf '%s\n%s\n' "$v" "$ver" | sort -V | tail -n1)" != "$v" ]; then echo "$sys $ver"; fi
+          done | xargs)"
           if [ -n "$ahead" ]; then
             echo "::error::updates.json names versions newer than app/pubspec.yaml ($v): $ahead"
             exit 1
           fi
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then
             v="${GITHUB_REF_NAME#v}"
-            systems="$(jq -r --arg v "$v" 'to_entries[] | select(.value == $v) | .key' .github/updates.json | xargs)"
+            systems="$(versions .github/updates.json | awk -v v="$v" '$2 == v { print $1 }' | xargs)"
             if [ -z "$systems" ]; then
-              echo "::warning::updates.json gives $v to no system: the apps that read it do not offer this release"
+              echo "::notice::updates.json gives $v to no system yet: once this release is published, copy .github/updates-$v.json over it"
             else
               echo "updates.json offers $v to: $systems"
             fi
@@ -157,17 +187,17 @@ jobs:
           # The key updates are signed with (scripts/signing-key.ps1): the
           # core and the TUN service take only updates it signed; without
           # it they take none.
-          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          NYXONFX_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
-          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          NYXONFX_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: ./scripts/build-windows.ps1
       - name: Release names
         shell: pwsh
         run: |
           $v = '${{ needs.test.outputs.version }}'
           New-Item -ItemType Directory out | Out-Null
-          Move-Item "dist/Arman-VPN-$v-Windows-x64.zip" out/Arman-VPN-Windows-x64.zip
-          Move-Item "dist/Arman-VPN-$v-Windows-Setup-x64.exe" out/Arman-VPN-Windows-Setup-x64.exe
+          Move-Item "dist/NyxonFX-$v-Windows-x64.zip" out/NyxonFX-Windows-x64.zip
+          Move-Item "dist/NyxonFX-$v-Windows-Setup-x64.exe" out/NyxonFX-Windows-Setup-x64.exe
       - uses: actions/upload-artifact@v7
         with:
           name: windows
@@ -240,11 +270,11 @@ jobs:
       - name: Build
         env:
           # The key the build profile is built with, when there is one.
-          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          NYXONFX_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: |
           v='${{ needs.test.outputs.version }}'
           mkdir -p app/android/app/libs
-          flags="-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=$v"
+          flags="-s -w -X github.com/nyxonfx/NyxonFX/core/internal/version.Current=$v"
           # The build scripts' optional local settings (scripts/build-local.sh,
           # which the step above puts there when there is a profile). Without
           # it the ordinary library is built, which is what this repository's
@@ -292,10 +322,10 @@ jobs:
           mkdir -p ../out
           flutter build apk --release --split-per-abi --dart-define=APP_VERSION=$v
           for abi in arm64-v8a armeabi-v7a x86_64; do
-            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/Arman-VPN-Android-$abi.apk"
+            cp "build/app/outputs/flutter-apk/app-$abi-release.apk" "../out/NyxonFX-Android-$abi.apk"
           done
           flutter build apk --release --dart-define=APP_VERSION=$v
-          cp build/app/outputs/flutter-apk/app-release.apk ../out/Arman-VPN-Android-universal.apk
+          cp build/app/outputs/flutter-apk/app-release.apk ../out/NyxonFX-Android-universal.apk
       - name: Remove the key
         if: always()
         run: rm -f app/android/release.jks app/android/key.properties
@@ -326,12 +356,12 @@ jobs:
       - name: Build
         env:
           # The key the build profile is built with, when there is one.
-          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          NYXONFX_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux-core.sh
       - uses: actions/upload-artifact@v7
         with:
           name: linux
-          path: dist/arman-vpn-core-linux-*.tar.gz
+          path: dist/nyxonfx-core-linux-*.tar.gz
           if-no-files-found: error
 
   linux-desktop:
@@ -382,14 +412,14 @@ jobs:
       - name: TUN service with systemd
         working-directory: core
         run: |
-          go build -tags with_gvisor -o "$RUNNER_TEMP/arman-vpn-tun" ./cmd/arman-vpn-tun
-          sudo "$RUNNER_TEMP/arman-vpn-tun" install
-          systemctl is-active arman-vpn-tun
-          "$RUNNER_TEMP/arman-vpn-tun" uninstall
-          for i in $(seq 20); do systemctl is-active --quiet arman-vpn-tun || break; sleep 0.5; done
-          if systemctl is-active --quiet arman-vpn-tun; then echo "the service still runs"; exit 1; fi
-          test ! -e /etc/systemd/system/arman-vpn-tun.service
-          test ! -e /opt/arman-vpn-tun
+          go build -tags with_gvisor -o "$RUNNER_TEMP/nyxonfx-tun" ./cmd/nyxonfx-tun
+          sudo "$RUNNER_TEMP/nyxonfx-tun" install
+          systemctl is-active nyxonfx-tun
+          "$RUNNER_TEMP/nyxonfx-tun" uninstall
+          for i in $(seq 20); do systemctl is-active --quiet nyxonfx-tun || break; sleep 0.5; done
+          if systemctl is-active --quiet nyxonfx-tun; then echo "the service still runs"; exit 1; fi
+          test ! -e /etc/systemd/system/nyxonfx-tun.service
+          test ! -e /opt/nyxonfx-tun
       # The optional build profile, when this repository has the secrets for
       # one; without them this does nothing and the ordinary client is built.
       # The WARP engine for this platform, pinned (.github/actions/warp-engine).
@@ -407,9 +437,9 @@ jobs:
         env:
           # The key updates are signed with: the core and the TUN service
           # take only updates it signed; without it they take none.
-          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          NYXONFX_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
           # The key the build profile is built with, when there is one.
-          ARMAN_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
+          NYXONFX_PROFILE_KEY: ${{ secrets.PROFILE_RELAY_KEY }}
         run: bash scripts/build-linux.sh
       # The same app as one AppImage file (scripts/build-appimage.sh).
       - name: AppImage
@@ -419,10 +449,10 @@ jobs:
       - name: AppImage contents
         working-directory: ${{ runner.temp }}
         run: |
-          image="$GITHUB_WORKSPACE/dist/Arman-VPN-${{ needs.test.outputs.version }}-Linux-${{ matrix.arch == 'amd64' && 'x86_64' || 'aarch64' }}.AppImage"
+          image="$GITHUB_WORKSPACE/dist/NyxonFX-${{ needs.test.outputs.version }}-Linux-${{ matrix.arch == 'amd64' && 'x86_64' || 'aarch64' }}.AppImage"
           "$image" --appimage-extract >/dev/null
-          got="$(squashfs-root/arman-vpn/core/arman-vpn-core -version)"
-          test -x squashfs-root/AppRun -a -x squashfs-root/arman-vpn/arman-vpn -a -x squashfs-root/arman-vpn/core/arman-vpn-tun
+          got="$(squashfs-root/nyxonfx/core/nyxonfx-core -version)"
+          test -x squashfs-root/AppRun -a -x squashfs-root/nyxonfx/nyxonfx -a -x squashfs-root/nyxonfx/core/nyxonfx-tun
           test -f squashfs-root/usr/lib/tray/libayatana-appindicator3.so.1
           rm -rf squashfs-root
           [ "$got" = "${{ needs.test.outputs.version }}" ] || { echo "the AppImage's core is $got"; exit 1; }
@@ -434,30 +464,30 @@ jobs:
       - name: deb and rpm contents
         run: |
           v="${{ needs.test.outputs.version }}"
-          deb="$PWD/dist/Arman-VPN-$v-Linux-${{ matrix.arch }}.deb"
-          rpm="$PWD/dist/Arman-VPN-$v-Linux-${{ matrix.arch == 'amd64' && 'x86_64' || 'aarch64' }}.rpm"
+          deb="$PWD/dist/NyxonFX-$v-Linux-${{ matrix.arch }}.deb"
+          rpm="$PWD/dist/NyxonFX-$v-Linux-${{ matrix.arch == 'amd64' && 'x86_64' || 'aarch64' }}.rpm"
           sudo apt-get install -y -qq "$deb"
-          [ "$(cat /opt/arman-vpn/package)" = deb ]
-          [ "$(readlink /usr/bin/arman-vpn)" = /opt/arman-vpn/arman-vpn ]
-          test -x /opt/arman-vpn/arman-vpn -a -x /opt/arman-vpn/core/arman-vpn-tun
-          test -f /usr/share/applications/com.arman.firefoxvpn.desktop -a -f /usr/share/icons/hicolor/256x256/apps/arman-vpn.png
-          got="$(/opt/arman-vpn/core/arman-vpn-core -version)"
+          [ "$(cat /opt/nyxonfx/package)" = deb ]
+          [ "$(readlink /usr/bin/nyxonfx)" = /opt/nyxonfx/nyxonfx ]
+          test -x /opt/nyxonfx/nyxonfx -a -x /opt/nyxonfx/core/nyxonfx-tun
+          test -f /usr/share/applications/com.nyxonfx.vpn.desktop -a -f /usr/share/icons/hicolor/256x256/apps/nyxonfx.png
+          got="$(/opt/nyxonfx/core/nyxonfx-core -version)"
           [ "$got" = "$v" ] || { echo "the package's core is $got"; exit 1; }
-          sudo apt-get remove -y -qq arman-vpn
-          test ! -e /opt/arman-vpn -a ! -e /usr/bin/arman-vpn
+          sudo apt-get remove -y -qq nyxonfx
+          test ! -e /opt/nyxonfx -a ! -e /usr/bin/nyxonfx
           sudo apt-get install -y -qq rpm
           rpm -qp --requires "$rpm" | grep -q 'libgtk-3.so.0'
-          rpm -qlp "$rpm" | grep -qx /opt/arman-vpn/package
+          rpm -qlp "$rpm" | grep -qx /opt/nyxonfx/package
           [ "$(rpm -qp --queryformat '%{VERSION}' "$rpm")" = "$v" ]
       - name: Release name
         run: |
           mkdir out
           v="${{ needs.test.outputs.version }}"
           image_arch="${{ matrix.arch == 'amd64' && 'x86_64' || 'aarch64' }}"
-          mv "dist/Arman-VPN-$v-Linux-${{ matrix.arch }}.tar.gz" "out/Arman-VPN-Linux-${{ matrix.arch }}.tar.gz"
-          mv "dist/Arman-VPN-$v-Linux-$image_arch.AppImage" "out/Arman-VPN-Linux-$image_arch.AppImage"
-          mv "dist/Arman-VPN-$v-Linux-${{ matrix.arch }}.deb" "out/Arman-VPN-Linux-${{ matrix.arch }}.deb"
-          mv "dist/Arman-VPN-$v-Linux-$image_arch.rpm" "out/Arman-VPN-Linux-$image_arch.rpm"
+          mv "dist/NyxonFX-$v-Linux-${{ matrix.arch }}.tar.gz" "out/NyxonFX-Linux-${{ matrix.arch }}.tar.gz"
+          mv "dist/NyxonFX-$v-Linux-$image_arch.AppImage" "out/NyxonFX-Linux-$image_arch.AppImage"
+          mv "dist/NyxonFX-$v-Linux-${{ matrix.arch }}.deb" "out/NyxonFX-Linux-${{ matrix.arch }}.deb"
+          mv "dist/NyxonFX-$v-Linux-$image_arch.rpm" "out/NyxonFX-Linux-$image_arch.rpm"
       - uses: actions/upload-artifact@v7
         with:
           name: linux-desktop-${{ matrix.arch }}
@@ -483,40 +513,16 @@ jobs:
         with:
           path: release
           merge-multiple: true
-      # The files keep their fixed names only. Releases up to 1.0.22 also
-      # carried versioned copies (Arman-VPN-<version>-*) and the names
-      # before 1.0.9 (Firefox-VPN-*) for the apps of 1.0.14 and earlier,
-      # which read .github/updates.json and look for those names. 1.0.23 is
-      # their bridge: a pre-release (so releases/latest stays on the last
-      # full release) with those names only; updates.json names it, and
-      # from it they follow the manifest.
-      - id: bridge
-        name: Bridge release
-        run: |
-          case "${GITHUB_REF_NAME#v}" in
-            1.0.23) echo "bridge=true" >> "$GITHUB_OUTPUT" ;;
-            *) echo "bridge=false" >> "$GITHUB_OUTPUT" ;;
-          esac
-      - name: Names of the apps of 1.0.14 and earlier
-        if: steps.bridge.outputs.bridge == 'true'
-        working-directory: release
-        run: |
-          v="${GITHUB_REF_NAME#v}"
-          for f in *; do
-            case "$f" in
-              Arman-VPN-*)
-                rest="${f#Arman-VPN-}"
-                cp "$f" "Arman-VPN-$v-$rest"
-                cp "$f" "Firefox-VPN-$rest"
-                mv "$f" "Firefox-VPN-$v-$rest" ;;
-              arman-vpn-core-*) mv "$f" "arman-vpn-core-$v-${f#arman-vpn-core-}" ;;
-            esac
-          done
-          ls
+      # The files keep their fixed names only (NyxonFX-*, nyxonfx-core-*).
       - name: Checksums
         working-directory: release
         run: |
           sha256sum * > SHA256SUMS.txt
+          printf '# NyxonFX version: %s\n' "${GITHUB_REF_NAME#v}" >> SHA256SUMS.txt
+          # The same comment under the program's name before 1.0.27: the
+          # desktop cores of those versions install a fixed-name package
+          # only with it (core/internal/update/legacy.go). Drop it once no
+          # such version is in use.
           printf '# Arman VPN version: %s\n' "${GITHUB_REF_NAME#v}" >> SHA256SUMS.txt
           cat SHA256SUMS.txt
       # The Windows app installs a new version only when the release key
@@ -524,10 +530,10 @@ jobs:
       - name: Sign the checksums
         working-directory: core
         env:
-          ARMAN_VPN_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
+          NYXONFX_SIGNING_KEY: ${{ secrets.FIREFOX_VPN_SIGNING_KEY }}
         run: |
-          if [ -z "$ARMAN_VPN_SIGNING_KEY" ]; then
-            echo "::error::no release key (the secret ARMAN_VPN_SIGNING_KEY): the apps could not install this release"
+          if [ -z "$NYXONFX_SIGNING_KEY" ]; then
+            echo "::error::no release key (the secret FIREFOX_VPN_SIGNING_KEY): the apps could not install this release"
             exit 1
           fi
           go run ./tools/sign ../release/SHA256SUMS.txt
@@ -538,14 +544,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ steps.bridge.outputs.bridge }}" = true ]; then
-            echo "This pre-release only brings the apps of version 1.0.14 and earlier up to date, under the file names they look for. To download Arman VPN, take the [latest release](https://github.com/$GITHUB_REPOSITORY/releases/latest)." > notes.md
-            pre=--prerelease
-          else
-            bash scripts/release-notes.sh > notes.md
-            pre=
-          fi
-          gh release create "$GITHUB_REF_NAME" release/* $pre \
+          bash scripts/release-notes.sh > notes.md
+          gh release create "$GITHUB_REF_NAME" release/* \
             --repo "$GITHUB_REPOSITORY" \
-            --title "Arman VPN ${{ needs.test.outputs.version }}" \
+            --title "NyxonFX v${{ needs.test.outputs.version }}" \
             --notes-file notes.md

@@ -15,7 +15,7 @@ val releaseKey = Properties().apply {
 }
 
 android {
-    namespace = "com.arman.firefoxvpn"
+    namespace = "com.nyxonfx.vpn"
     compileSdk = flutter.compileSdkVersion
     // The NDK installed here (Flutter's default, 28.x, is not).
     ndkVersion = "30.0.16248370"
@@ -44,10 +44,9 @@ android {
     }
 
     defaultConfig {
-        // NyxonFX's own application id, so it installs beside Arman VPN.
-        // The Kotlin package and the namespace stay com.arman.firefoxvpn
-        // (the native tun2socks binds to that class path, PKGNAME below);
-        // an application id is independent of both.
+        // The application id installed copies update by: never change it.
+        // The Kotlin package and the namespace are com.nyxonfx.vpn too
+        // (the native tun2socks binds to that class path, PKGNAME below).
         applicationId = "com.nyxonfx.vpn"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
@@ -66,7 +65,7 @@ android {
                 // REV_ID: its version, which it would ask Git for.
                 arguments += listOf("REV_ID=2.21.0", "APP_SUPPORT_FLEXIBLE_PAGE_SIZES=true")
                 // The class its native methods bind to.
-                cFlags += listOf("-O3", "-DPKGNAME=com/arman/firefoxvpn", "-DCLSNAME=Tun2Socks")
+                cFlags += listOf("-O3", "-DPKGNAME=com/nyxonfx/vpn", "-DCLSNAME=Tun2Socks")
             }
         }
     }

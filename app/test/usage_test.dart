@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/core_controller.dart';
-import 'package:arman_vpn/core/models.dart';
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/usage_page.dart';
-import 'package:arman_vpn/ui/app.dart';
+import 'package:nyxonfx/core/core_api.dart';
+import 'package:nyxonfx/core/core_controller.dart';
+import 'package:nyxonfx/core/models.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/usage_page.dart';
+import 'package:nyxonfx/ui/app.dart';
 
 void main() {
   test('Firefox left comes from the active account', () {

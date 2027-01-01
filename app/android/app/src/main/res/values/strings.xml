@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- NyxonFX: an unofficial client based on Arman VPN (GPL-3.0). -->
+    <!-- NyxonFX: an unofficial client based on an open-source GPL-3.0 VPN client. -->
     <string name="app_name">NyxonFX</string>
     <string name="notification_channel">VPN</string>
     <string name="notification_connecting">Connecting…</string>

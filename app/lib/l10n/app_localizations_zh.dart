@@ -1261,7 +1261,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String updateDeniedMac(String version) {
-    return 'macOS 不允许应用自行更新到版本 $version。请在System Settings › Privacy & Security › App Management中允许 Arman VPN，或下载新版本。';
+    return 'macOS 不允许应用自行更新到版本 $version。请在System Settings › Privacy & Security › App Management中允许 NyxonFX，或下载新版本。';
   }
 
   @override
@@ -1676,7 +1676,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunAppOutdated => 'TUN 服务比此应用新。请更新应用以使用 TUN 模式。';
 
   @override
-  String get tunBusy => '另一个 Arman VPN 副本正在使用 TUN 模式。';
+  String get tunBusy => '另一个 NyxonFX 副本正在使用 TUN 模式。';
 
   @override
   String get tunNoDriver => '系统的 TUN 驱动不可用。请重启电脑后重试。';
@@ -1700,10 +1700,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunServiceRemoved => '已移除 TUN 服务。';
 
   @override
-  String get tunInstallPrompt => 'Arman VPN 想要安装 TUN 模式的服务。';
+  String get tunInstallPrompt => 'NyxonFX 想要安装 TUN 模式的服务。';
 
   @override
-  String get tunRemovePrompt => 'Arman VPN 想要移除 TUN 模式的服务。';
+  String get tunRemovePrompt => 'NyxonFX 想要移除 TUN 模式的服务。';
 
   @override
   String tunRemoveFailed(String error) {
@@ -2144,7 +2144,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nyxCredits =>
-      'Based on Arman VPN (armanlife/arman-vpn-client). Free software under the GNU GPL-3.0: the source stays open.';
+      'Created & designed by Ramin. Based on an open-source GPL-3.0 VPN client. Free software under the GNU GPL-3.0: the source stays open.';
 
   @override
   String get nyxCustomColor => 'Custom color';
@@ -4276,7 +4276,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nyxLayoutsHint =>
-      'The design of every screen. Each layout has its own color combinations; Classic keeps the NX themes.';
+      'The design of every screen. Each layout has its own color combinations.';
 
   @override
   String get nyxLayoutClassic => 'Classic';
@@ -4391,6 +4391,150 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nyxPalWallpaper => 'Wallpaper';
+
+  @override
+  String get nxLuxeTitle => 'Connection key test';
+
+  @override
+  String get nxLuxeRetest => 'Retest';
+
+  @override
+  String get nxLuxeGood => 'Excellent';
+
+  @override
+  String get nxLuxeUncertain => 'Unclear';
+
+  @override
+  String get nxLuxeFail => 'Failed';
+
+  @override
+  String get nyxLayoutEarthOrbit => 'Earth Orbit';
+
+  @override
+  String get nyxLayoutEarthOrbitHint =>
+      'Muted slate, soft raised cards and a dark planet with thin numerals.';
+
+  @override
+  String get nyxLayoutMintShield => 'Mint Shield';
+
+  @override
+  String get nyxLayoutMintShieldHint =>
+      'Pure black, rounded grey cards and a glowing mint power button.';
+
+  @override
+  String get nyxLayoutProtonCore => 'Proton Secure Core';
+
+  @override
+  String get nyxLayoutProtonCoreHint =>
+      'Charcoal under an emerald aurora, glowing corner-bracket cards and an atom orb connect button.';
+
+  @override
+  String get nyxPalNorthernGreen => 'Northern Green';
+
+  @override
+  String get nyxPalEmeraldIce => 'Emerald Ice';
+
+  @override
+  String get nyxPalJade => 'Jade';
+
+  @override
+  String get nyxPalToxicLime => 'Toxic Lime';
+
+  @override
+  String get nyxPalArcticTeal => 'Arctic Teal';
+
+  @override
+  String get nyxHeroTunnelActive => 'Secure Tunnel Active';
+
+  @override
+  String get nyxLayoutEmberOrbit => 'Ember Orbit';
+
+  @override
+  String get nyxLayoutEmberOrbitHint =>
+      'Black round a molten-orange glow, copper brackets and an amber orb among your servers.';
+
+  @override
+  String get nyxPalEmber => 'Ember';
+
+  @override
+  String get nyxPalCopper => 'Copper';
+
+  @override
+  String get nyxPalLava => 'Lava';
+
+  @override
+  String get nyxPalSolarGold => 'Solar Gold';
+
+  @override
+  String get nyxPalRoseEmber => 'Rose Ember';
+
+  @override
+  String get nyxFeatSecure => 'Secure connection';
+
+  @override
+  String get nyxFeatProtocol => 'Protocol';
+
+  @override
+  String get nyxFeatNoLogs => 'No logging';
+
+  @override
+  String get nyxLayoutDaylight => 'Daylight';
+
+  @override
+  String get nyxLayoutDaylightHint =>
+      'Light: white cards on a lavender-to-mint sky, teal accents and dark text.';
+
+  @override
+  String get nyxPalDaylightTeal => 'Teal';
+
+  @override
+  String get nyxPalDaylightLilac => 'Lilac';
+
+  @override
+  String get nyxPalDaylightForest => 'Forest';
+
+  @override
+  String get nyxPalDaylightCoral => 'Coral';
+
+  @override
+  String get nyxFollowSystem => 'Follow system';
+
+  @override
+  String get nyxFollowSystemHint =>
+      'Daylight while the phone is in light mode; your chosen layout in dark mode.';
+
+  @override
+  String get nyxPalSlateTeal => 'Slate teal';
+
+  @override
+  String get nyxPalSlateViolet => 'Slate violet';
+
+  @override
+  String get nyxPalGraphite => 'Graphite';
+
+  @override
+  String get nyxPalMidnightBlue => 'Midnight blue';
+
+  @override
+  String get nyxPalWarmAsh => 'Warm ash';
+
+  @override
+  String get nyxPalAqua => 'Aqua';
+
+  @override
+  String get nyxPalLime => 'Lime';
+
+  @override
+  String get nyxPalViolet => 'Violet';
+
+  @override
+  String get nyxHeroConnectionTime => 'Connection time';
+
+  @override
+  String get nyxHeroStaySafe => 'Connect to stay safe';
+
+  @override
+  String get nyxHeroStop => 'Stop';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5648,7 +5792,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String updateDeniedMac(String version) {
-    return 'macOS 不允許應用程式自行更新至版本 $version。請在System Settings › Privacy & Security › App Management中允許 Arman VPN，或下載新版本。';
+    return 'macOS 不允許應用程式自行更新至版本 $version。請在System Settings › Privacy & Security › App Management中允許 NyxonFX，或下載新版本。';
   }
 
   @override
@@ -6066,7 +6210,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tunAppOutdated => 'TUN 服務比此應用程式新。請更新應用程式以使用 TUN 模式。';
 
   @override
-  String get tunBusy => '另一個 Arman VPN 副本正在使用 TUN 模式。';
+  String get tunBusy => '另一個 NyxonFX 副本正在使用 TUN 模式。';
 
   @override
   String get tunNoDriver => '系統的 TUN 驅動程式無法使用。請重新啟動電腦後再試一次。';
@@ -6090,10 +6234,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tunServiceRemoved => '已移除 TUN 服務。';
 
   @override
-  String get tunInstallPrompt => 'Arman VPN 想要安裝 TUN 模式的服務。';
+  String get tunInstallPrompt => 'NyxonFX 想要安裝 TUN 模式的服務。';
 
   @override
-  String get tunRemovePrompt => 'Arman VPN 想要移除 TUN 模式的服務。';
+  String get tunRemovePrompt => 'NyxonFX 想要移除 TUN 模式的服務。';
 
   @override
   String tunRemoveFailed(String error) {

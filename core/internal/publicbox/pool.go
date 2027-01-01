@@ -40,7 +40,15 @@ var DefaultSources = []Source{
 	gh("mahdibland/V2RayAggregator", "master", "Eternity.txt"),
 	gh("roosterkid/openproxylist", "main", "V2RAY_BASE64.txt"),
 	gh("Pawdroid/Free-servers", "main", "sub"),
+	// About 8,000 configs, refreshed hourly: maxPerSource bounds what one
+	// refresh takes from it.
+	gh("AriyanMLZM/github-v2ray-configs", "main", "All/All_Configs_Sub.txt"),
 }
+
+// maxPerSource bounds the configs one refresh takes from one source: a
+// random sample of its new ones, so a list of thousands neither crowds the
+// others out of the tested sample nor holds the phone's CPU and memory.
+const maxPerSource = 600
 
 // gh is a file on GitHub with its mirrors: jsDelivr's CDNs (cdn, fastly,
 // gcore, testingcf), two GitHub proxies, and github.com's own raw link.
@@ -332,13 +340,13 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 
 	seen := map[string]bool{}
 	var tcp, udp []*Link
-	add := func(l *Link) {
+	add := func(l *Link) bool {
 		if l.UDP() && !QUICSupported {
-			return
+			return false
 		}
 		k := l.Key()
 		if seen[k] {
-			return
+			return false
 		}
 		seen[k] = true
 		if l.UDP() {
@@ -346,6 +354,7 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 		} else {
 			tcp = append(tcp, l)
 		}
+		return true
 	}
 	// The pool's own configs first: they worked last time.
 	var oldLinks []*Link
@@ -358,7 +367,7 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 	for _, t := range texts {
 		links := ParseList(t)
 		rep.Fetched += len(links)
-		for _, l := range links {
+		for _, l := range sampleLinks(links, maxPerSource, seen) {
 			add(l)
 		}
 	}
@@ -421,6 +430,7 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 	rep.Tested = len(candidates)
 
 	next := PoolData{UpdatedAt: time.Now(), Countries: map[string][]Entry{}}
+	var slow []Entry
 	// The full tests run in batches; after each one the pool so far is
 	// published.
 	batch := max(s.Concurrency*2, 16)
@@ -435,14 +445,18 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 				continue
 			}
 			rep.Working++
+			if r.DelayMS > s.MaxDelayMS {
+				// Slower than the switch limit: kept aside, used only when
+				// nothing is under it (slow beats none).
+				l := part[i]
+				slow = append(slow, Entry{
+					URI: l.URI, Name: l.Name, Protocol: l.Protocol, Country: countryOf(r.Country, l.Name),
+					DelayMS: r.DelayMS, TestedAt: time.Now(),
+				})
+				continue
+			}
 			l := part[i]
-			c := r.Country
-			if c == "" {
-				c = FlagCountry(l.Name)
-			}
-			if c == "" {
-				c = "ZZ" // unknown
-			}
+			c := countryOf(r.Country, l.Name)
 			next.Countries[c] = append(next.Countries[c], Entry{
 				URI: l.URI, Name: l.Name, Protocol: l.Protocol, Country: c,
 				DelayMS: r.DelayMS, TestedAt: time.Now(),
@@ -452,15 +466,62 @@ func refreshPool(ctx context.Context, s Settings, sources []Source, old PoolData
 			publish(mergePools(old, next, s.PerCountry))
 		}
 	}
-	for c, list := range next.Countries {
-		sort.SliceStable(list, func(i, j int) bool { return list[i].DelayMS < list[j].DelayMS })
-		if len(list) > s.PerCountry {
-			list = list[:s.PerCountry]
-		}
-		next.Countries[c] = list
-		rep.Kept += len(list)
-	}
+	rep.Kept = trimPool(&next, slow, s.PerCountry)
 	return next, rep
+}
+
+// trimPool keeps each country's fastest perCountry of p, which holds the
+// configs under the switch limit; when it holds none, the slower ones
+// (slow) stand in, so the pool is never empty while some configs work.
+// It returns how many it kept.
+func trimPool(p *PoolData, slow []Entry, perCountry int) int {
+	if p.Count() == 0 {
+		for _, e := range slow {
+			p.Countries[e.Country] = append(p.Countries[e.Country], e)
+		}
+	}
+	kept := 0
+	for c, list := range p.Countries {
+		sort.SliceStable(list, func(i, j int) bool { return list[i].DelayMS < list[j].DelayMS })
+		if len(list) > perCountry {
+			list = list[:perCountry]
+		}
+		p.Countries[c] = list
+		kept += len(list)
+	}
+	return kept
+}
+
+// countryOf is the exit country a test found, else the one the name's flag
+// names, else "ZZ" (unknown).
+func countryOf(tested, name string) string {
+	if tested != "" {
+		return tested
+	}
+	if c := FlagCountry(name); c != "" {
+		return c
+	}
+	return "ZZ"
+}
+
+// sampleLinks is at most limit of links that seen does not hold yet, each
+// key once, chosen at random when there are more; links keeps its order.
+func sampleLinks(links []*Link, limit int, seen map[string]bool) []*Link {
+	fresh := make([]*Link, 0, min(len(links), limit))
+	keys := map[string]bool{}
+	for _, l := range links {
+		k := l.Key()
+		if seen[k] || keys[k] {
+			continue
+		}
+		keys[k] = true
+		fresh = append(fresh, l)
+	}
+	if len(fresh) <= limit {
+		return fresh
+	}
+	rand.Shuffle(len(fresh), func(i, j int) { fresh[i], fresh[j] = fresh[j], fresh[i] })
+	return fresh[:limit]
 }
 
 // mergePools is fresh's results over old's: a config in both takes its

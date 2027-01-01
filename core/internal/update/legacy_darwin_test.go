@@ -6,16 +6,16 @@ import (
 	"testing"
 )
 
-// After an update, the bundle of a version before 1.0.9 takes the new
+// After an update, the bundle of a version before 1.0.27 takes the new
 // name; one of another name, or one whose new name is taken, stays.
 func TestTheOldBundleIsRenamedAfterAnUpdate(t *testing.T) {
 	dir := t.TempDir()
-	old := filepath.Join(dir, "Firefox VPN.app")
+	old := filepath.Join(dir, "Arman VPN.app")
 	os.MkdirAll(filepath.Join(old, "Contents"), 0o755)
-	if got := renameBundle(old); got != filepath.Join(dir, "Arman VPN.app") {
+	if got := renameBundle(old); got != filepath.Join(dir, "NyxonFX.app") {
 		t.Fatalf("renamed to %s", got)
 	}
-	if _, err := os.Stat(filepath.Join(dir, "Arman VPN.app", "Contents")); err != nil {
+	if _, err := os.Stat(filepath.Join(dir, "NyxonFX.app", "Contents")); err != nil {
 		t.Fatal(err)
 	}
 	other := filepath.Join(dir, "Mine.app")

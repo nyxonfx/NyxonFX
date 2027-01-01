@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/routing"
+	"github.com/nyxonfx/NyxonFX/core/internal/securefile"
 )
 
 // writeTestGeoSite writes a geosite.dat holding only the given tags (the

@@ -9,11 +9,8 @@ import 'nyx_widgets.dart';
 /// NyxonFX's own source, which GPL-3.0 keeps open.
 const nyxSourceUrl = 'https://github.com/$githubRepo';
 
-/// The upstream project NyxonFX is built on.
-const upstreamSourceUrl = 'https://github.com/armanlife/arman-vpn-client';
-
 /// Who made what: NyxonFX is an unofficial client, not Mozilla's, built on
-/// Arman VPN, under the GPL-3.0 like it.
+/// an open-source GPL-3.0 VPN client, under the GPL-3.0 like it.
 class NyxAboutCard extends StatelessWidget {
   const NyxAboutCard({super.key});
 
@@ -52,14 +49,6 @@ class NyxAboutCard extends StatelessWidget {
                 onPressed: () => openLink(context, nyxSourceUrl),
                 icon: const Icon(Icons.code_rounded, size: 18),
                 label: Text(l.nyxSourceCode),
-              ),
-              TextButton.icon(
-                onPressed: () => openLink(context, upstreamSourceUrl),
-                icon: const Icon(Icons.favorite_outline_rounded, size: 18),
-                label: const Text(
-                  'Arman VPN',
-                  textDirection: TextDirection.ltr,
-                ),
               ),
             ],
           ),

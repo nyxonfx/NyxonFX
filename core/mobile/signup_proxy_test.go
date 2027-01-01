@@ -3,7 +3,7 @@ package mobile
 import (
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/publicbox"
+	"github.com/nyxonfx/NyxonFX/core/internal/publicbox"
 )
 
 func signupLink(server string) *publicbox.Link {

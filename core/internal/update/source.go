@@ -59,7 +59,7 @@ func validMirror(raw string) bool {
 }
 
 const packageFile = "package.json"
-const versionPrefix = "# Arman VPN version: "
+const versionPrefix = "# NyxonFX version: "
 
 func (m *Manager) defaultSource(v string) Source {
 	base := m.baseURL + "v" + v + "/"
@@ -114,18 +114,25 @@ func checkedPackageHash(sums, sig []byte, name, v string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	var signedVersion string
+	// The version comment under this name and, for the apps before 1.0.27
+	// that the same list serves, under the name before (legacy.go): each at
+	// most once, and each the version asked for.
+	signed := map[string]string{}
 	for _, line := range strings.Split(string(sums), "\n") {
-		if value, ok := strings.CutPrefix(strings.TrimSpace(line), versionPrefix); ok {
-			if signedVersion != "" {
-				return "", bad("the release's checksum list repeats its version")
+		for _, prefix := range []string{versionPrefix, legacyVersionPrefix} {
+			if value, ok := strings.CutPrefix(strings.TrimSpace(line), prefix); ok {
+				if _, seen := signed[prefix]; seen {
+					return "", bad("the release's checksum list repeats its version")
+				}
+				signed[prefix] = value
 			}
-			signedVersion = value
 		}
 	}
-	if signedVersion != "" {
-		if signedVersion != v {
-			return "", bad("the signed release version does not match %s", v)
+	if len(signed) > 0 {
+		for _, signedVersion := range signed {
+			if signedVersion != v {
+				return "", bad("the signed release version does not match %s", v)
+			}
 		}
 	} else if ParseSums(sums)[AssetName(v)] != want {
 		return "", bad("the signed checksum list does not bind the package to version %s", v)

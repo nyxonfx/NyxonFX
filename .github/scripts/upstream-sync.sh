@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Reports new Arman VPN commits in one GitHub issue. Read-only on code:
+# Reports new upstream commits in one GitHub issue. Read-only on code:
 # it never merges, pushes or opens a pull request.
 #
-# Env: GH_TOKEN (GITHUB_TOKEN), GITHUB_REPOSITORY, optional UPSTREAM_REPO,
-# OUR_BRANCH, GITHUB_STEP_SUMMARY, GITHUB_SERVER_URL.
+# Env: GH_TOKEN (GITHUB_TOKEN), GITHUB_REPOSITORY, UPSTREAM_REPO (owner/name),
+# optional OUR_BRANCH, GITHUB_STEP_SUMMARY, GITHUB_SERVER_URL.
 set -euo pipefail
 
-UPSTREAM_REPO="${UPSTREAM_REPO:-armanlife/arman-vpn-client}"
+UPSTREAM_REPO="${UPSTREAM_REPO:?UPSTREAM_REPO is not set (owner/name of the upstream repository)}"
 OUR_BRANCH="${OUR_BRANCH:-nyxonfx-redesign}"
 REPO="${GITHUB_REPOSITORY:?GITHUB_REPOSITORY is not set}"
 SERVER="${GITHUB_SERVER_URL:-https://github.com}"
-TITLE="Upstream Arman update available"
+TITLE="Upstream update available"
 MARKER="upstream-sha"
 MAX_LIST=200
 # Paths or subjects that may touch the Firefox / Mozilla account, login or
@@ -69,8 +69,8 @@ while IFS=$'\t' read -r sha date author subject; do
   files="$(git diff-tree --no-commit-id --name-only -r "$sha" | tr '\n' ' ')"
   short="${sha:0:7}"
   line="- [\`$short\`]($SERVER/$UPSTREAM_REPO/commit/$sha) $subject (${author}, ${date})"
-  # The Android package is com.arman.firefoxvpn; that name alone is not a hit.
-  hits="$(tr ' ' '\n' <<<"$files" | awk -v re="$HOT" 'NF { g = $0; gsub("com/arman/firefoxvpn/", "", g); if (tolower(g) ~ re) print }')"
+  # Upstream's Android package path holds "firefoxvpn"; that name alone is not a hit.
+  hits="$(tr ' ' '\n' <<<"$files" | awk -v re="$HOT" 'NF { g = $0; gsub("com/[a-z0-9_]+/firefoxvpn/", "", g); if (tolower(g) ~ re) print }')"
   if [ -n "$hits" ] || grep -qiE "$HOT" <<<"$subject"; then
     hot=$((hot + 1))
     # shellcheck disable=SC2016 # literal backticks for Markdown

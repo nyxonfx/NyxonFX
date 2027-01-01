@@ -24,8 +24,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/publicbox"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/publicbox"
 )
 
 var (

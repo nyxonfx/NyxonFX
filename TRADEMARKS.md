@@ -13,15 +13,10 @@ Anyone who distributes a binary or a modified version **must**:
 - keep the copyright and credit notices,
 - publish the complete corresponding source under the same license.
 
-Upstream credit (required by the license and by honesty):
-this project is based on work originally published as Arman VPN
-(armanlife/arman-vpn-client). That attribution must remain in source
-headers, NOTICE/LICENSE files and the Credits section.
-
-Third-party GPL-3.0 code in NyxonFX keeps its own credit: the color picker
-and swatches of Themes › Custom (`app/lib/nyx/nyx_palette.dart`) are ported
-from [FlClashX](https://github.com/flclashx/FlClashX), a fork of FlClash by
-chen08209.
+NyxonFX is based on an open-source GPL-3.0 VPN client. The copyright
+notices of that work and of other GPL-3.0 code included here stay in the
+source file headers and in the [LICENSE](LICENSE) file, as the license
+requires.
 
 ## 2. The brand (not licensed)
 

@@ -26,9 +26,8 @@ remote config (`remote/config.json`).
 
 Out of scope:
 
-- problems in the upstream Arman VPN code that NyxonFX has not changed:
-  please report those to [Arman VPN](https://github.com/armanlife/arman-vpn-client)
-  as well;
+- problems in the upstream open-source code that NyxonFX has not changed:
+  please report those to that project as well;
 - the public, third-party VPN servers and subscription lists the app can
   use: they are run by people we do not know, and the app says so;
 - Mozilla's, Proton's or other providers' own services.

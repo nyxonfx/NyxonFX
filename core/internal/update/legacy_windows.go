@@ -13,11 +13,11 @@ import (
 // (the app starts the one under the new name instead, and then removes
 // it: app/windows/runner/main.cpp) and an empty file for the core.
 const (
-	legacyApp  = "firefox-vpn.exe"
-	legacyCore = `core\firefox-vpn-core.exe`
+	legacyApp  = "arman-vpn.exe"
+	legacyCore = `core\arman-vpn-core.exe`
 )
 
-// Migrate puts a copy of the app that a version before 1.0.9 installed in
+// Migrate puts a copy of the app that a version before 1.0.27 installed in
 // appDir on the new name: Setup's entry in Windows' list of installed apps
 // gets the new name and icon (the app's own update swaps files only, so
 // the entry keeps what the old Setup wrote), and the empty file the

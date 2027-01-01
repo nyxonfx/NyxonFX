@@ -15,11 +15,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/update"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/controlplane"
+	"github.com/nyxonfx/NyxonFX/core/internal/guardian"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/update"
 )
 
 const (

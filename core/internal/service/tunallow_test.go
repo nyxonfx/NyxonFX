@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/proxy"
+	"github.com/nyxonfx/NyxonFX/core/internal/routing"
 )
 
 // The phone's VPN refuses at once what Mozilla would refuse, unless the

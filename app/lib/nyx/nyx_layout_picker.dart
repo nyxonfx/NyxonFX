@@ -16,6 +16,11 @@ String layoutName(AppLocalizations l, NyxLayout x) => switch (x) {
   NyxLayout.neonGlass => l.nyxLayoutNeonGlass,
   NyxLayout.amoledPulse => l.nyxLayoutAmoledPulse,
   NyxLayout.dynamicAurora => l.nyxLayoutDynamicAurora,
+  NyxLayout.earthOrbit => l.nyxLayoutEarthOrbit,
+  NyxLayout.mintShield => l.nyxLayoutMintShield,
+  NyxLayout.protonCore => l.nyxLayoutProtonCore,
+  NyxLayout.emberOrbit => l.nyxLayoutEmberOrbit,
+  NyxLayout.daylight => l.nyxLayoutDaylight,
 };
 
 String layoutHint(AppLocalizations l, NyxLayout x) => switch (x) {
@@ -23,6 +28,11 @@ String layoutHint(AppLocalizations l, NyxLayout x) => switch (x) {
   NyxLayout.neonGlass => l.nyxLayoutNeonGlassHint,
   NyxLayout.amoledPulse => l.nyxLayoutAmoledPulseHint,
   NyxLayout.dynamicAurora => l.nyxLayoutDynamicAuroraHint,
+  NyxLayout.earthOrbit => l.nyxLayoutEarthOrbitHint,
+  NyxLayout.mintShield => l.nyxLayoutMintShieldHint,
+  NyxLayout.protonCore => l.nyxLayoutProtonCoreHint,
+  NyxLayout.emberOrbit => l.nyxLayoutEmberOrbitHint,
+  NyxLayout.daylight => l.nyxLayoutDaylightHint,
 };
 
 /// A color combination's name.
@@ -42,6 +52,29 @@ String paletteName(AppLocalizations l, String id) => switch (id) {
   'ocean' => l.nyxPalOcean,
   'flame' => l.nyxPalFlame,
   'candy' => l.nyxPalCandy,
+  'slateTeal' => l.nyxPalSlateTeal,
+  'slateViolet' => l.nyxPalSlateViolet,
+  'graphite' => l.nyxPalGraphite,
+  'midnightBlue' => l.nyxPalMidnightBlue,
+  'warmAsh' => l.nyxPalWarmAsh,
+  'aqua' => l.nyxPalAqua,
+  'lime' => l.nyxPalLime,
+  'violet' => l.nyxPalViolet,
+  'northernGreen' => l.nyxPalNorthernGreen,
+  'emeraldIce' => l.nyxPalEmeraldIce,
+  'jade' => l.nyxPalJade,
+  'toxicLime' => l.nyxPalToxicLime,
+  'arcticTeal' => l.nyxPalArcticTeal,
+  'ember' => l.nyxPalEmber,
+  'copper' => l.nyxPalCopper,
+  'lava' => l.nyxPalLava,
+  'solarGold' => l.nyxPalSolarGold,
+  'roseEmber' => l.nyxPalRoseEmber,
+  'daylightTeal' => l.nyxPalDaylightTeal,
+  'daylightOcean' => l.nyxPalOcean,
+  'daylightLilac' => l.nyxPalDaylightLilac,
+  'daylightForest' => l.nyxPalDaylightForest,
+  'daylightCoral' => l.nyxPalDaylightCoral,
   _ => l.nyxPalWallpaper,
 };
 
@@ -87,7 +120,7 @@ class LayoutSection extends StatelessWidget {
               spacing: 12,
               runSpacing: 12,
               children: [
-                for (final x in NyxLayout.values)
+                for (final x in NyxLayout.designed)
                   SizedBox(
                     width: w,
                     child: _LayoutTile(
@@ -101,7 +134,23 @@ class LayoutSection extends StatelessWidget {
             );
           },
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
+        // Follow system: Daylight while the phone is in light mode, the
+        // chosen layout otherwise.
+        NyxGroup(
+          title: l.nyxFollowSystem,
+          children: [
+            NyxRow(
+              icon: Icons.brightness_auto_rounded,
+              title: l.nyxFollowSystem,
+              subtitle: l.nyxFollowSystemHint,
+              toggle: look.followSystem,
+              onToggle: (v) =>
+                  applyLook(settings, look.copyWith(followSystem: v)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 4),
         if (!current.isClassic) _LayoutControls(settings: settings),
       ],
     );
@@ -291,9 +340,14 @@ class _LayoutTile extends StatelessWidget {
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         borderRadius: r,
-        color: spec.layout == NyxLayout.amoledPulse
-            ? Colors.black
-            : spec.cardBottom.withValues(alpha: 0.8),
+        color: switch (spec.layout) {
+          NyxLayout.amoledPulse => Colors.black,
+          NyxLayout.mintShield ||
+          NyxLayout.protonCore ||
+          NyxLayout.emberOrbit => const Color(0xFF111314),
+          NyxLayout.daylight => Colors.white,
+          _ => spec.cardBottom.withValues(alpha: 0.8),
+        },
         border: Border.all(color: spec.hairline),
       ),
       child: Row(
@@ -302,7 +356,30 @@ class _LayoutTile extends StatelessWidget {
             width: 34,
             decoration: BoxDecoration(
               borderRadius: r,
-              gradient: LinearGradient(colors: [spec.accent, spec.partner]),
+              gradient: LinearGradient(
+                colors: switch (spec.layout) {
+                  // A raised slate tile; a lit mint pill.
+                  NyxLayout.earthOrbit => [
+                    Color.lerp(spec.cardTop, spec.accent, 0.35)!,
+                    Color.lerp(spec.cardTop, spec.accent, 0.2)!,
+                  ],
+                  NyxLayout.mintShield ||
+                  NyxLayout.protonCore ||
+                  NyxLayout.emberOrbit ||
+                  NyxLayout.daylight => [
+                    spec.accent,
+                    Color.lerp(spec.accent, Colors.white, 0.2)!,
+                  ],
+                  _ => [spec.accent, spec.partner],
+                },
+              ),
+              boxShadow: [
+                if (spec.layout.isMint)
+                  BoxShadow(
+                    color: spec.accent.withValues(alpha: 0.6),
+                    blurRadius: 8,
+                  ),
+              ],
             ),
           ),
           for (var i = 0; i < 3; i++)

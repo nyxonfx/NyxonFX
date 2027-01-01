@@ -100,15 +100,22 @@ class _NyxAccordionState extends State<NyxAccordion>
                   gradient: LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [
-                      Color.lerp(
-                        accent,
-                        Colors.white,
-                        0.25,
-                      )!.withValues(alpha: open ? 0.5 : 0.3),
-                      accent.withValues(alpha: open ? 0.2 : 0.1),
-                      Colors.black.withValues(alpha: 0.35),
-                    ],
+                    // On a light theme, a pale tint of the color.
+                    colors: NyxColors.light
+                        ? [
+                            accent.withValues(alpha: open ? 0.2 : 0.12),
+                            accent.withValues(alpha: open ? 0.1 : 0.06),
+                            Colors.white,
+                          ]
+                        : [
+                            Color.lerp(
+                              accent,
+                              Colors.white,
+                              0.25,
+                            )!.withValues(alpha: open ? 0.5 : 0.3),
+                            accent.withValues(alpha: open ? 0.2 : 0.1),
+                            Colors.black.withValues(alpha: 0.35),
+                          ],
                   ),
                   border: Border.all(
                     color: accent.withValues(alpha: open ? 0.7 : 0.35),
@@ -118,8 +125,8 @@ class _NyxAccordionState extends State<NyxAccordion>
                       color: accent.withValues(alpha: open ? 0.45 : 0.22),
                       blurRadius: open ? 16 : 9,
                     ),
-                    const BoxShadow(
-                      color: Color(0x66000000),
+                    BoxShadow(
+                      color: Color(NyxColors.light ? 0x14000000 : 0x66000000),
                       offset: Offset(0, 3),
                       blurRadius: 4,
                     ),
@@ -127,7 +134,9 @@ class _NyxAccordionState extends State<NyxAccordion>
                 ),
                 child: Icon(
                   widget.icon,
-                  color: Color.lerp(accent, Colors.white, 0.12),
+                  color: NyxColors.light
+                      ? accent
+                      : Color.lerp(accent, Colors.white, 0.12),
                   size: 21,
                   shadows: [
                     Shadow(

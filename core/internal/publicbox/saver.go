@@ -13,7 +13,7 @@ import (
 	"net"
 	"sync/atomic"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/saver"
+	"github.com/nyxonfx/NyxonFX/core/internal/saver"
 	"github.com/sagernet/sing-box/adapter"
 	"github.com/sagernet/sing-tun"
 	"github.com/sagernet/sing/common/bufio"

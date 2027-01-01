@@ -14,7 +14,7 @@ import (
 
 	"golang.org/x/net/dns/dnsmessage"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/egress"
+	"github.com/nyxonfx/NyxonFX/core/internal/egress"
 )
 
 const (

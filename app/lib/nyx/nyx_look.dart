@@ -1,3 +1,5 @@
+import 'dart:ui' show Brightness;
+
 /// NyxonFX's look: the style (the whole look: background, card shape,
 /// glow), the neon preset, a curated palette or a custom accent, and the
 /// glass settings of the Themes page. Kept in app-settings.json (AppSettings,
@@ -14,11 +16,26 @@ const nxThemeNames = {
 };
 
 /// The saved names of the layouts (NyxLayout): the whole screen's design.
-const nxLayoutNames = {'classic', 'neonGlass', 'amoledPulse', 'dynamicAurora'};
+const nxLayoutNames = {
+  'classic',
+  'neonGlass',
+  'amoledPulse',
+  'dynamicAurora',
+  'earthOrbit',
+  'mintShield',
+  'protonCore',
+  'emberOrbit',
+  'daylight',
+};
+
+/// The layouts the Themes page no longer offers (Classic, the NX themes,
+/// and AMOLED Pulse): a saved choice of one becomes the main design,
+/// Proton Secure Core, when the look is loaded.
+const retiredLayoutNames = {'classic', 'amoledPulse'};
 
 class NyxLook {
   const NyxLook({
-    this.layout = 'neonGlass',
+    this.layout = 'protonCore',
     this.layoutPalettes = const {},
     this.preset = 'cyberCyan',
     this.customAccent,
@@ -36,7 +53,19 @@ class NyxLook {
     this.customRadius = 0.9,
     this.customGlow = 0.55,
     this.textScale = 1.0,
+    this.followSystem = false,
   });
+
+  /// Follow system: Daylight while the phone is in light mode, [layout]
+  /// otherwise ([forBrightness]).
+  final bool followSystem;
+
+  /// The look to show under the phone's [brightness]: Daylight in light
+  /// mode when [followSystem] is on, this look otherwise.
+  NyxLook forBrightness(Brightness brightness) =>
+      followSystem && brightness == Brightness.light && layout != 'daylight'
+      ? copyWith(layout: 'daylight')
+      : this;
 
   /// The layout's name (NyxLayout.name): Classic (the NX themes) or one of
   /// the three designs (Neon Glass, AMOLED Pulse, Dynamic Aurora).
@@ -111,7 +140,7 @@ class NyxLook {
   /// Whether the background really drifts: only with full effects.
   bool get liveBackground => fullEffects && animatedBackground;
 
-  /// A new install's look: NX Teal, the first theme on the Themes page.
+  /// A new install's look: Proton Secure Core, the app's main design.
   static const fresh = NyxLook();
 
   static const minOpacity = 0.1, maxOpacity = 0.95;
@@ -138,6 +167,7 @@ class NyxLook {
     double? customRadius,
     double? customGlow,
     double? textScale,
+    bool? followSystem,
   }) => NyxLook(
     layout: layout ?? this.layout,
     layoutPalettes: layoutPalettes ?? this.layoutPalettes,
@@ -164,6 +194,7 @@ class NyxLook {
     ),
     customGlow: (customGlow ?? this.customGlow).clamp(0.0, maxGlow),
     textScale: (textScale ?? this.textScale).clamp(minTextScale, maxTextScale),
+    followSystem: followSystem ?? this.followSystem,
   );
 
   Map<String, Object?> toJson() => {
@@ -185,6 +216,7 @@ class NyxLook {
     'custom_radius': customRadius,
     'custom_glow': customGlow,
     'text_scale': textScale,
+    if (followSystem) 'follow_system': true,
   };
 
   static NyxLook fromJson(Object? j) {
@@ -198,20 +230,15 @@ class NyxLook {
     final custom = j['custom_accent'];
     final layout = j['layout'];
     final palettes = j['layout_palettes'];
-    // AMOLED black and the wallpaper's color belong to the layouts: the
-    // Classic look (the NX themes) never kept them.
-    final designed =
+    // No saved layout (a new install, or a save from before layouts), an
+    // unknown one, or a retired one (Classic, AMOLED Pulse): Proton Secure
+    // Core, the app's main design.
+    final kept =
         layout is String &&
-        layout != 'classic' &&
-        nxLayoutNames.contains(layout);
+        nxLayoutNames.contains(layout) &&
+        !retiredLayoutNames.contains(layout);
     return const NyxLook().copyWith(
-      // No saved layout (a new install, or a save from before layouts):
-      // Neon Glass, the app's main design. A saved Classic stays Classic.
-      layout: layout == null
-          ? 'neonGlass'
-          : designed
-          ? layout
-          : 'classic',
+      layout: kept ? layout : 'protonCore',
       layoutPalettes: palettes is Map
           ? {
               for (final e in palettes.entries)
@@ -219,8 +246,10 @@ class NyxLook {
                   e.key as String: e.value as String,
             }
           : const {},
-      amoled: designed && j['amoled'] == true,
-      dynamicColor: designed && j['dynamic_color'] == true,
+      // AMOLED black and the wallpaper's color belong to the designed
+      // layouts: a look migrated from Classic starts without them.
+      amoled: kept && j['amoled'] == true,
+      dynamicColor: kept && j['dynamic_color'] == true,
       customAccent: custom is int ? custom : null,
       customLight: j['custom_light'] == true,
       customShade: number(j['custom_shade'], 0.5),
@@ -234,6 +263,7 @@ class NyxLook {
       animatedBackground: j['animated_background'] != false,
       style: style is String && nxThemeNames.contains(style) ? style : 'nxTeal',
       fullEffects: j['full_effects'] == true,
+      followSystem: j['follow_system'] == true,
     );
   }
 }

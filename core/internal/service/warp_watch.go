@@ -6,11 +6,11 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/egress"
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/proxy"
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/nyxonfx/NyxonFX/core/internal/egress"
+	"github.com/nyxonfx/NyxonFX/core/internal/evasion"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/proxy"
+	"github.com/nyxonfx/NyxonFX/core/internal/warp"
 )
 
 // The way to Mozilla is watched while a session runs on it. A WARP tunnel

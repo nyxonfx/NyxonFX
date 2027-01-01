@@ -15,8 +15,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/controlplane"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/controlplane"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
 )
 
 var errProxyHTTP1Unavailable = errors.New("proxy did not take HTTP/1.1")

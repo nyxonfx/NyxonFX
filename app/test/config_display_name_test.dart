@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/public_configs.dart';
-import 'package:arman_vpn/nyx/public_configs_ui.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/public_configs.dart';
+import 'package:nyxonfx/nyx/public_configs_ui.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {

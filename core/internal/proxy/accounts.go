@@ -10,10 +10,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/accounts"
-	"github.com/armanlife/arman-vpn-client/core/internal/fxa"
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/accounts"
+	"github.com/nyxonfx/NyxonFX/core/internal/fxa"
+	"github.com/nyxonfx/NyxonFX/core/internal/guardian"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
 )
 
 // unavailableAccountRetry spaces retries of an account Guardian rejected

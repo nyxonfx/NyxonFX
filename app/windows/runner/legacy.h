@@ -3,8 +3,8 @@
 
 #include <string>
 
-// Up to 1.0.8 the program was called Firefox VPN and the app was
-// firefox-vpn.exe. The update of those versions starts the app by that
+// Up to 1.0.26 the program and its app had an earlier name (kOldExe in
+// legacy.cpp). The update of those versions starts the app by that
 // name, so the Windows zip also carries a copy of the app under it
 // (core/internal/update/legacy.go).
 namespace legacy {

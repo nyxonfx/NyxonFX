@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arman_vpn/app_settings.dart';
-import 'package:arman_vpn/core/models.dart';
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/ui/accounts_page.dart';
-import 'package:arman_vpn/ui/format.dart';
+import 'package:nyxonfx/app_settings.dart';
+import 'package:nyxonfx/core/models.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/ui/accounts_page.dart';
+import 'package:nyxonfx/ui/format.dart';
 
 void main() {
   test('the system locale picks the app language', () {

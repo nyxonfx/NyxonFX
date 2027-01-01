@@ -21,7 +21,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
 )
 
 const edgeFixtureHost = "relay.workers.dev"

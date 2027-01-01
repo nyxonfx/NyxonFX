@@ -6,21 +6,21 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/app_settings.dart';
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/core_controller.dart';
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/nyx_layout.dart';
-import 'package:arman_vpn/nyx/nyx_look.dart';
-import 'package:arman_vpn/nyx/nyx_settings_page.dart';
-import 'package:arman_vpn/nyx/nyx_shell.dart';
-import 'package:arman_vpn/nyx/nyx_theme.dart';
-import 'package:arman_vpn/nyx/nyx_widgets.dart';
-import 'package:arman_vpn/nyx/public_configs.dart';
-import 'package:arman_vpn/nyx/public_configs_ui.dart';
-import 'package:arman_vpn/nyx/public_tunnel.dart';
-import 'package:arman_vpn/nyx/themes_page.dart';
-import 'package:arman_vpn/ui/app.dart';
+import 'package:nyxonfx/app_settings.dart';
+import 'package:nyxonfx/core/core_api.dart';
+import 'package:nyxonfx/core/core_controller.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/nyx_layout.dart';
+import 'package:nyxonfx/nyx/nyx_look.dart';
+import 'package:nyxonfx/nyx/nyx_settings_page.dart';
+import 'package:nyxonfx/nyx/nyx_shell.dart';
+import 'package:nyxonfx/nyx/nyx_theme.dart';
+import 'package:nyxonfx/nyx/nyx_widgets.dart';
+import 'package:nyxonfx/nyx/public_configs.dart';
+import 'package:nyxonfx/nyx/public_configs_ui.dart';
+import 'package:nyxonfx/nyx/public_tunnel.dart';
+import 'package:nyxonfx/nyx/themes_page.dart';
+import 'package:nyxonfx/ui/app.dart';
 
 /// Renders each layout's screens at 412 × 915 logical pixels with the real
 /// fonts, as PNGs, for comparing with the design boards. Runs only when
@@ -102,7 +102,7 @@ Future<void> _loadFonts() async {
       '$fonts/JetBrainsMono/JetBrainsMono-$w.ttf',
   ]);
   await family('Sora', [
-    for (final w in ['SemiBold', 'Bold', 'ExtraBold'])
+    for (final w in ['Light', 'Regular', 'SemiBold', 'Bold', 'ExtraBold'])
       '$fonts/Sora/Sora-$w.ttf',
   ]);
   await family('Orbitron', ['$fonts/Orbitron/Orbitron.ttf']);

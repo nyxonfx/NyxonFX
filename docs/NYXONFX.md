@@ -1,10 +1,9 @@
 # NyxonFX developer notes
 
-NyxonFX is an unofficial fork of [Arman VPN](https://github.com/armanlife/arman-vpn-client)
-(GPL-3.0). The Go core (`core/`), the Android VPN service and the Firefox
+NyxonFX is based on an open-source GPL-3.0 VPN client. The Go core (`core/`), the Android VPN service and the Firefox
 (Mozilla VPN) engine are upstream's; NyxonFX adds its own Android UI in
 `app/lib/nyx/` and a few native calls in
-`app/android/app/src/main/kotlin/com/arman/firefoxvpn/NyxBridge.kt`
+`app/android/app/src/main/kotlin/com/nyxonfx/vpn/NyxBridge.kt`
 (channel `nyx/android`). Desktop builds keep the upstream layout.
 
 ## Layout
@@ -248,7 +247,7 @@ named in `app/android/app/build.gradle.kts`, a JDK 21, and gomobile.
 ```bash
 cd core
 gomobile bind -target=android -androidapi 24 -trimpath -tags "with_quic with_utls" \
-  -ldflags "-s -w -X github.com/armanlife/arman-vpn-client/core/internal/version.Current=1.0.24" \
+  -ldflags "-s -w -X github.com/nyxonfx/NyxonFX/core/internal/version.Current=1.0.24" \
   -o ../app/android/app/libs/core.aar ./mobile
 cd ../app
 flutter pub get
@@ -283,7 +282,7 @@ flutter build apk --release --split-per-abi \
 Keep `build/symbols` (not in Git) to read crash traces:
 `flutter symbolize -i <trace> -d build/symbols/app.android-arm64.symbols`.
 
-**What it does and does not do.** NyxonFX is GPL-3.0 because Arman VPN is:
+**What it does and does not do.** NyxonFX is GPL-3.0 because the client it is based on is:
 anyone who gets the app may ask for, read, change and share its full source,
 and this repository is that source. Obfuscation only makes the *compiled
 APK* harder to read back; it does not and cannot make the project

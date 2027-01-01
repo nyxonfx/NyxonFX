@@ -1,7 +1,9 @@
-# Weekly check for new commits in Arman VPN (armanlife/arman-vpn-client),
-# the GPL-3.0 project NyxonFX is based on. When upstream has commits that
+# Weekly check for new commits in the GPL-3.0 project NyxonFX is based on.
+# The upstream repository ("owner/name") is the repository variable
+# UPSTREAM_REPO (Settings › Secrets and variables › Actions › Variables);
+# without it the check is skipped. When upstream has commits that
 # nyxonfx-redesign does not, it opens or updates ONE issue titled
-# "Upstream Arman update available", listing them and flagging the ones that
+# "Upstream update available", listing them and flagging the ones that
 # touch the Firefox / Mozilla account, login or IP Protection code.
 #
 # It never merges, pushes or opens a pull request: contents is read-only.
@@ -27,6 +29,7 @@ concurrency:
 
 jobs:
   check:
+    if: vars.UPSTREAM_REPO != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -37,6 +40,6 @@ jobs:
       - name: Compare with upstream and report
         env:
           GH_TOKEN: ${{ github.token }}
-          UPSTREAM_REPO: armanlife/arman-vpn-client
+          UPSTREAM_REPO: ${{ vars.UPSTREAM_REPO }}
           OUR_BRANCH: nyxonfx-redesign
         run: bash .github/scripts/upstream-sync.sh

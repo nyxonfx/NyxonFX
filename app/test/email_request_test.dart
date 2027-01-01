@@ -3,11 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/email_request.dart';
-import 'package:arman_vpn/nyx/email_request_ui.dart';
-import 'package:arman_vpn/nyx/remote_config.dart';
-import 'package:arman_vpn/ui/app.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/email_request.dart';
+import 'package:nyxonfx/nyx/email_request_ui.dart';
+import 'package:nyxonfx/nyx/remote_config.dart';
+import 'package:nyxonfx/ui/app.dart';
 
 const _relay = 'https://relay.example.workers.dev/request';
 

@@ -1297,7 +1297,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String updateDeniedMac(String version) {
-    return 'macOS اجازه نداد برنامه خودش را به نسخه $version به‌روز کند. در System Settings › Privacy & Security › App Management به Arman VPN اجازه دهید، یا نسخه جدید را دانلود کنید.';
+    return 'macOS اجازه نداد برنامه خودش را به نسخه $version به‌روز کند. در System Settings › Privacy & Security › App Management به NyxonFX اجازه دهید، یا نسخه جدید را دانلود کنید.';
   }
 
   @override
@@ -1735,7 +1735,7 @@ class AppLocalizationsFa extends AppLocalizations {
       'سرویس TUN از این برنامه جدیدتر است. برای استفاده از حالت TUN برنامه را به‌روز کنید.';
 
   @override
-  String get tunBusy => 'حالت TUN را نسخه دیگری از Arman VPN استفاده می‌کند.';
+  String get tunBusy => 'حالت TUN را نسخه دیگری از NyxonFX استفاده می‌کند.';
 
   @override
   String get tunNoDriver =>
@@ -1761,11 +1761,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get tunServiceRemoved => 'سرویس TUN حذف شد.';
 
   @override
-  String get tunInstallPrompt => 'برای حالت TUN، سرویس Arman VPN باید نصب شود.';
+  String get tunInstallPrompt => 'برای حالت TUN، سرویس NyxonFX باید نصب شود.';
 
   @override
   String get tunRemovePrompt =>
-      'برای حذف حالت TUN، سرویس Arman VPN باید حذف شود.';
+      'برای حذف حالت TUN، سرویس NyxonFX باید حذف شود.';
 
   @override
   String tunRemoveFailed(String error) {
@@ -2216,7 +2216,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxCredits =>
-      'بر پایه Arman VPN (armanlife/arman-vpn-client). نرم‌افزار آزاد تحت مجوز GNU GPL-3.0؛ کد منبع باز می‌ماند.';
+      'ساخت و طراحی: رامین. بر پایه یک کلاینت متن‌باز تحت GPL-3.0. نرم‌افزار آزاد تحت مجوز GNU GPL-3.0؛ کد منبع باز می‌ماند.';
 
   @override
   String get nyxCustomColor => 'رنگ دلخواه';
@@ -4339,7 +4339,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxLayoutsHint =>
-      'طراحی همه صفحه‌ها. هر قالب ترکیب‌های رنگ خودش را دارد؛ «کلاسیک» همان تم‌های NX است.';
+      'طراحی همه صفحه‌ها. هر قالب ترکیب‌های رنگ خودش را دارد.';
 
   @override
   String get nyxLayoutClassic => 'کلاسیک';
@@ -4453,4 +4453,148 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get nyxPalWallpaper => 'کاغذدیواری';
+
+  @override
+  String get nxLuxeTitle => 'تست کلید اتصال';
+
+  @override
+  String get nxLuxeRetest => 'تست دوباره';
+
+  @override
+  String get nxLuxeGood => 'عالی';
+
+  @override
+  String get nxLuxeUncertain => 'نامشخص';
+
+  @override
+  String get nxLuxeFail => 'ناموفق';
+
+  @override
+  String get nyxLayoutEarthOrbit => 'مدار زمین';
+
+  @override
+  String get nyxLayoutEarthOrbitHint =>
+      'تخته‌سنگی آرام، کارت‌های برجسته‌ی نرم و سیاره‌ای تیره با اعداد باریک.';
+
+  @override
+  String get nyxLayoutMintShield => 'سپر نعنایی';
+
+  @override
+  String get nyxLayoutMintShieldHint =>
+      'سیاه خالص، کارت‌های خاکستری گرد و دکمه‌ی روشن نعنایی.';
+
+  @override
+  String get nyxLayoutProtonCore => 'هسته‌ی امن پروتون';
+
+  @override
+  String get nyxLayoutProtonCoreHint =>
+      'زغالی زیر شفق زمردی، کارت‌هایی با گوشه‌های درخشان و دکمه‌ی اتصال گوی اتمی.';
+
+  @override
+  String get nyxPalNorthernGreen => 'سبز شمالی';
+
+  @override
+  String get nyxPalEmeraldIce => 'زمرد یخی';
+
+  @override
+  String get nyxPalJade => 'یشم';
+
+  @override
+  String get nyxPalToxicLime => 'لیمویی تند';
+
+  @override
+  String get nyxPalArcticTeal => 'فیروزه‌ای قطبی';
+
+  @override
+  String get nyxHeroTunnelActive => 'تونل امن فعال است';
+
+  @override
+  String get nyxLayoutEmberOrbit => 'مدار اخگر';
+
+  @override
+  String get nyxLayoutEmberOrbitHint =>
+      'سیاه با درخشش نارنجیِ مذاب، گوشه‌های مسی و گوی کهربایی میان سرورهایت.';
+
+  @override
+  String get nyxPalEmber => 'اخگر';
+
+  @override
+  String get nyxPalCopper => 'مسی';
+
+  @override
+  String get nyxPalLava => 'گدازه';
+
+  @override
+  String get nyxPalSolarGold => 'طلای خورشیدی';
+
+  @override
+  String get nyxPalRoseEmber => 'اخگر صورتی';
+
+  @override
+  String get nyxFeatSecure => 'اتصال امن';
+
+  @override
+  String get nyxFeatProtocol => 'پروتکل';
+
+  @override
+  String get nyxFeatNoLogs => 'بدون ثبت لاگ';
+
+  @override
+  String get nyxLayoutDaylight => 'روز روشن';
+
+  @override
+  String get nyxLayoutDaylightHint =>
+      'روشن: کارت‌های سفید روی آسمان یاسی تا نعنایی، رنگ فیروزه‌ای و متن تیره.';
+
+  @override
+  String get nyxPalDaylightTeal => 'فیروزه‌ای';
+
+  @override
+  String get nyxPalDaylightLilac => 'یاسی';
+
+  @override
+  String get nyxPalDaylightForest => 'جنگلی';
+
+  @override
+  String get nyxPalDaylightCoral => 'مرجانی';
+
+  @override
+  String get nyxFollowSystem => 'هماهنگ با گوشی';
+
+  @override
+  String get nyxFollowSystemHint =>
+      'وقتی گوشی روشن است «روز روشن»، در حالت تیره قالبی که انتخاب کرده‌ای.';
+
+  @override
+  String get nyxPalSlateTeal => 'سبزآبی تخته‌سنگی';
+
+  @override
+  String get nyxPalSlateViolet => 'بنفش تخته‌سنگی';
+
+  @override
+  String get nyxPalGraphite => 'گرافیتی';
+
+  @override
+  String get nyxPalMidnightBlue => 'آبی نیمه‌شب';
+
+  @override
+  String get nyxPalWarmAsh => 'خاکستری گرم';
+
+  @override
+  String get nyxPalAqua => 'آبی دریایی';
+
+  @override
+  String get nyxPalLime => 'لیمویی';
+
+  @override
+  String get nyxPalViolet => 'بنفش';
+
+  @override
+  String get nyxHeroConnectionTime => 'زمان اتصال';
+
+  @override
+  String get nyxHeroStaySafe => 'وصل شو، امن بمون';
+
+  @override
+  String get nyxHeroStop => 'توقف';
 }

@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:material_ui/material_ui.dart';
 
 import 'nyx_layout.dart';
+import 'nyx_proton_core.dart';
 
 /// The painted art of the designed layouts: their skies, Neon Glass's
 /// dotted globe and glowing ring, AMOLED Pulse's tick-mark HUD and corner
@@ -102,9 +103,64 @@ class NyxLayoutSkyPainter extends CustomPainter {
           0.16,
         );
         blob(Offset(w * 0.75, h * 1.02), w * 0.95, tertiary, 0.40);
+      case NyxLayout.earthOrbit:
+        // A faint cold light from the upper right and the ghost of a map.
+        blob(Offset(w * 0.9, h * 0.1), w * 0.9, Colors.white, 0.045);
+        blob(Offset(w * 0.1, h * 0.95), w * 0.9, partner, 0.05);
+        _ghostMap(canvas, size);
+      case NyxLayout.daylight:
+        // Lavender into mint, a white haze at the top and a faint teal
+        // light low down.
+        blob(Offset(w * 0.5, h * 0.05), w * 0.9, Colors.white, 0.55);
+        blob(Offset(w * 0.9, h * 0.75), w * 0.8, accent, 0.10);
+        blob(Offset(w * 0.05, h * 0.45), w * 0.7, tertiary, 0.08);
+      case NyxLayout.emberOrbit:
+        // Black round a molten-orange glow at the middle.
+        blob(Offset(w * 0.5, h * 0.42), w * 0.8, accent, 0.22);
+        blob(Offset(w * 0.5, h * 0.42), w * 0.35, partner, 0.12);
+        blob(Offset(w * 0.5, h * 1.02), w * 0.6, accent, 0.08);
+      case NyxLayout.protonCore:
+        // Charcoal under an emerald aurora and wireframe mountains, a
+        // faint glow rising from the bottom bar.
+        paintProtonSky(
+          canvas,
+          size,
+          accent: accent,
+          partner: partner,
+          k: k,
+          t: t,
+        );
+        blob(Offset(w * 0.5, h * 1.02), w * 0.6, accent, 0.10);
+      case NyxLayout.mintShield:
+        // Black, with a mint glow rising from the bottom bar.
+        blob(Offset(w * 0.5, h * 1.02), w * 0.62, accent, 0.16);
+        blob(Offset(w * 0.5, h * 0.36), w * 0.7, accent, 0.045);
       case NyxLayout.classic:
         break;
     }
+  }
+
+  /// Earth Orbit's sky: the continents as soft darker patches, barely
+  /// there (the board's faded map).
+  void _ghostMap(Canvas canvas, Size size) {
+    if (amoled) return;
+    final paint = Paint()
+      ..color = Colors.black.withValues(alpha: 0.12)
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = size.width * 0.03
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+    final pts = <Offset>[];
+    const step = 5.0;
+    for (var lat = -56.0; lat <= 80; lat += step) {
+      for (var lon = -170.0; lon <= 180; lon += step) {
+        if (!NyxGlobePainter.isLand(lon, lat)) continue;
+        // Equirectangular, the map zoomed so Eurasia fills the screen.
+        final x = (lon + 20) / 160 * size.width;
+        final y = (75 - lat) / 110 * size.height;
+        pts.add(Offset(x, y));
+      }
+    }
+    canvas.drawPoints(ui.PointMode.points, pts, paint);
   }
 
   /// The HUD grid: 24 pt squares in faint violet, fading out from the
@@ -234,6 +290,9 @@ class NyxGlobePainter extends CustomPainter {
     }
     return out;
   }
+
+  /// Whether ([lon], [lat]) in degrees is on land (the coarse outline).
+  static bool isLand(double lon, double lat) => _isLand(lon, lat);
 
   static bool _isLand(double lon, double lat) {
     for (final poly in _continents) {
@@ -672,6 +731,220 @@ class NyxGlobePainter extends CustomPainter {
       -19,
     ],
   ];
+}
+
+// ---------------------------------------------------------------- planet
+
+/// Earth Orbit's planet: a dark sphere lit from the upper right, its
+/// continents a shade lighter, a soft white rim of light and, while the
+/// tunnel is up ([lit]), a thin atmosphere in the accent.
+class NyxPlanetPainter extends CustomPainter {
+  const NyxPlanetPainter({required this.accent, this.lit = false});
+
+  final Color accent;
+  final bool lit;
+
+  static final List<(double, double, double)> _land = NyxGlobePainter._land;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 * 0.86;
+    final ball = Rect.fromCircle(center: c, radius: r);
+    // The glow beyond the rim, brightest upper right.
+    final halo = Rect.fromCircle(
+      center: c + Offset(r * 0.2, -r * 0.2),
+      radius: r * 0.95,
+    );
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            Colors.white.withValues(alpha: lit ? 0.13 : 0.08),
+            Colors.white.withValues(alpha: 0),
+          ],
+        ).createShader(halo),
+    );
+    // The body.
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(0.42, -0.48),
+          radius: 1.15,
+          colors: [
+            Color(0xFF59616E),
+            Color(0xFF2E343E),
+            Color(0xFF181C22),
+            Color(0xFF0C0E12),
+          ],
+          stops: [0, 0.3, 0.68, 1],
+        ).createShader(ball),
+    );
+    // The continents: soft lighter dots, lit toward the upper right.
+    canvas.save();
+    canvas.clipPath(Path()..addOval(ball));
+    const lon0 = 40 * math.pi / 180;
+    const tilt = 22 * math.pi / 180;
+    const light = (0.55, 0.6, 0.58);
+    final dots = List.generate(4, (_) => <Offset>[]);
+    for (final (lat, lon, _) in _land) {
+      final l = lon - lon0;
+      final x = math.cos(lat) * math.sin(l);
+      final y0 = math.sin(lat);
+      final z0 = math.cos(lat) * math.cos(l);
+      final y = y0 * math.cos(tilt) - z0 * math.sin(tilt);
+      final z = y0 * math.sin(tilt) + z0 * math.cos(tilt);
+      if (z <= 0.05) continue;
+      final lam = (x * light.$1 + y * light.$2 + z * light.$3).clamp(0.0, 1.0);
+      final b = (lam * 4).clamp(0, 3.999).floor();
+      dots[b].add(Offset(c.dx + x * r, c.dy - y * r));
+    }
+    for (var b = 0; b < 4; b++) {
+      canvas.drawPoints(
+        ui.PointMode.points,
+        dots[b],
+        Paint()
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = r * 0.055
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.012 + 0.4)
+          ..color = const Color(0xFF8E96A2).withValues(alpha: 0.05 + 0.07 * b),
+      );
+    }
+    // The night side, lower left.
+    canvas.drawCircle(
+      c,
+      r,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(-0.7, 0.75),
+          radius: 1.1,
+          colors: [
+            Colors.black.withValues(alpha: 0.55),
+            Colors.black.withValues(alpha: 0),
+          ],
+        ).createShader(ball),
+    );
+    canvas.restore();
+    // The rim of light, upper right.
+    canvas.drawCircle(
+      c,
+      r - 1,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.035
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.03)
+        ..shader = SweepGradient(
+          // 0 is three o'clock, clockwise: brightest at half past one.
+          colors: [
+            Colors.white.withValues(alpha: 0.5),
+            Colors.white.withValues(alpha: 0),
+            Colors.white.withValues(alpha: 0),
+            Colors.white.withValues(alpha: 0.9),
+            Colors.white.withValues(alpha: 0.5),
+          ],
+          stops: const [0, 0.1, 0.6, 0.875, 1],
+        ).createShader(ball),
+    );
+    if (lit) {
+      canvas.drawCircle(
+        c,
+        r + r * 0.03,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.2
+          ..color = accent.withValues(alpha: 0.35),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(NyxPlanetPainter old) =>
+      old.accent != accent || old.lit != lit;
+}
+
+// ---------------------------------------------------------------- mint
+
+/// Mint Shield's dotted world: land as a grid of small grey dots
+/// (equirectangular), fading out from the middle.
+class NyxDottedMapPainter extends CustomPainter {
+  const NyxDottedMapPainter({required this.color, this.step = 7});
+
+  final Color color;
+
+  /// The grid's pitch in logical pixels.
+  final double step;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final buckets = List.generate(4, (_) => <Offset>[]);
+    final c = size.center(Offset.zero);
+    final reach = size.longestSide * 0.62;
+    for (var y = step / 2; y < size.height; y += step) {
+      for (var x = step / 2; x < size.width; x += step) {
+        // The map spans the box's width; latitudes 80 N to 56 S.
+        final lon = -180 + x / size.width * 360;
+        final lat = 80 - y / size.height * 136;
+        if (!NyxGlobePainter.isLand(lon, lat)) continue;
+        final d = ((Offset(x, y) - c).distance / reach).clamp(0.0, 1.0);
+        final b = ((1 - d) * 4).clamp(0, 3.999).floor();
+        buckets[b].add(Offset(x, y));
+      }
+    }
+    for (var b = 0; b < 4; b++) {
+      canvas.drawPoints(
+        ui.PointMode.points,
+        buckets[b],
+        Paint()
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = step * 0.42
+          ..color = color.withValues(alpha: 0.05 + 0.07 * b),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(NyxDottedMapPainter old) =>
+      old.color != color || old.step != step;
+}
+
+/// Mint Shield's halo: a ring of dots round the power button.
+class NyxDotHaloPainter extends CustomPainter {
+  const NyxDotHaloPainter({required this.color});
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r0 = size.shortestSide / 2;
+    for (var ring = 0; ring < 3; ring++) {
+      final r = r0 * (0.78 + ring * 0.1);
+      final n = (2 * math.pi * r / 7).floor();
+      final pts = [
+        for (var i = 0; i < n; i++)
+          c +
+              Offset(
+                    math.cos(i * 2 * math.pi / n),
+                    math.sin(i * 2 * math.pi / n),
+                  ) *
+                  r,
+      ];
+      canvas.drawPoints(
+        ui.PointMode.points,
+        pts,
+        Paint()
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 2.2
+          ..color = color.withValues(alpha: 0.22 - ring * 0.06),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(NyxDotHaloPainter old) => old.color != color;
 }
 
 /// Neon Glass's power ring: a soft halo, a thin track, and a glowing arc

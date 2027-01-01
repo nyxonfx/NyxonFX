@@ -1,0 +1,87 @@
+{
+  "platforms": {
+    "android": {
+      "version": "1.0.27",
+      "release_url": "https://github.com/nyxonfx/NyxonFX/releases/tag/v1.0.27",
+      "mandatory": false,
+      "checksums_url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/SHA256SUMS.txt",
+      "signature_url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/SHA256SUMS.txt.sig",
+      "downloads": {
+        "universal": {
+          "file": "NyxonFX-Android-universal.apk",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Android-universal.apk"
+        },
+        "arm64-v8a": {
+          "file": "NyxonFX-Android-arm64-v8a.apk",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Android-arm64-v8a.apk"
+        },
+        "armeabi-v7a": {
+          "file": "NyxonFX-Android-armeabi-v7a.apk",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Android-armeabi-v7a.apk"
+        },
+        "x86_64": {
+          "file": "NyxonFX-Android-x86_64.apk",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Android-x86_64.apk"
+        }
+      }
+    },
+    "windows": {
+      "version": "1.0.27",
+      "release_url": "https://github.com/nyxonfx/NyxonFX/releases/tag/v1.0.27",
+      "mandatory": false,
+      "checksums_url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/SHA256SUMS.txt",
+      "signature_url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/SHA256SUMS.txt.sig",
+      "downloads": {
+        "archive-x64": {
+          "file": "NyxonFX-Windows-x64.zip",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Windows-x64.zip"
+        },
+        "installer-x64": {
+          "file": "NyxonFX-Windows-Setup-x64.exe",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Windows-Setup-x64.exe"
+        }
+      }
+    },
+    "linux": {
+      "version": "1.0.27",
+      "release_url": "https://github.com/nyxonfx/NyxonFX/releases/tag/v1.0.27",
+      "mandatory": false,
+      "checksums_url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/SHA256SUMS.txt",
+      "signature_url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/SHA256SUMS.txt.sig",
+      "downloads": {
+        "amd64": {
+          "file": "NyxonFX-Linux-amd64.tar.gz",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-amd64.tar.gz"
+        },
+        "arm64": {
+          "file": "NyxonFX-Linux-arm64.tar.gz",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-arm64.tar.gz"
+        },
+        "appimage-amd64": {
+          "file": "NyxonFX-Linux-x86_64.AppImage",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-x86_64.AppImage"
+        },
+        "appimage-arm64": {
+          "file": "NyxonFX-Linux-aarch64.AppImage",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-aarch64.AppImage"
+        },
+        "deb-amd64": {
+          "file": "NyxonFX-Linux-amd64.deb",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-amd64.deb"
+        },
+        "deb-arm64": {
+          "file": "NyxonFX-Linux-arm64.deb",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-arm64.deb"
+        },
+        "rpm-amd64": {
+          "file": "NyxonFX-Linux-x86_64.rpm",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-x86_64.rpm"
+        },
+        "rpm-arm64": {
+          "file": "NyxonFX-Linux-aarch64.rpm",
+          "url": "https://github.com/nyxonfx/NyxonFX/releases/download/v1.0.27/NyxonFX-Linux-aarch64.rpm"
+        }
+      }
+    }
+  }
+}

@@ -15,10 +15,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/publicbox"
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
-	"github.com/armanlife/arman-vpn-client/core/internal/saver"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/publicbox"
+	"github.com/nyxonfx/NyxonFX/core/internal/routing"
+	"github.com/nyxonfx/NyxonFX/core/internal/saver"
 )
 
 var (

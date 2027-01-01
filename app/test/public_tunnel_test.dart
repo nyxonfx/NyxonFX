@@ -1,5 +1,8 @@
-import 'package:arman_vpn/nyx/public_tunnel.dart';
-import 'package:arman_vpn/nyx/remote_config.dart';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:nyxonfx/nyx/public_tunnel.dart';
+import 'package:nyxonfx/nyx/remote_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -60,6 +63,19 @@ void main() {
       sources: RemotePublic.legacyDefaultSources,
     );
     expect(remotePublicChanges(legacy, current, {}), isEmpty);
+    // The built-in list before 1.0.27 stands for the built-in one too.
+    final previous = RemotePublic(sources: RemotePublic.previousDefaultSources);
+    expect(remotePublicChanges(previous, current, {}), isEmpty);
+    // The published remote file names the built-in list, 200 ms and 8 per
+    // country: nothing to send to this version's engine.
+    final published = RemotePublic.fromJson(
+      (jsonDecode(File('../remote/config.json').readAsStringSync())
+          as Map<String, Object?>)['public'],
+    );
+    expect(published.sources, RemotePublic.defaultSources);
+    expect(published.switchMs, 200);
+    expect(published.perCountry, 8);
+    expect(remotePublicChanges(published, current, {}), isEmpty);
     // Defaults everywhere: nothing to send.
     expect(remotePublicChanges(const RemotePublic(), current, {}), isEmpty);
     // A remote list of its own replaces the built-in one.

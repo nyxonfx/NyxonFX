@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/evasion"
+	"github.com/nyxonfx/NyxonFX/core/internal/evasion"
 	"time"
 )
 

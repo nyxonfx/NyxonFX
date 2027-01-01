@@ -5,8 +5,8 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/warp"
 )
 
 // The fingerprints the settings take are the ones the engine has, and one

@@ -118,12 +118,16 @@ class VpnApp extends StatelessWidget {
         };
         // NyxonFX on Android: the NX glass theme the user chose (dark or
         // light, whatever the system's brightness), in its accent.
-        final spec = settings.look.spec;
+        // Follow system: Daylight while the phone is in light mode.
+        final look = settings.look.forBrightness(
+          MediaQuery.platformBrightnessOf(context),
+        );
+        final spec = look.spec;
         final theme = Platform.isAndroid
             ? nyxThemeData(
-                settings.look.accent,
+                look.accent,
                 font: languageFont(locale.languageCode),
-                amoled: settings.look.amoled,
+                amoled: look.amoled,
                 spec: spec,
               )
             : _theme(dark ? Brightness.dark : Brightness.light, locale);
@@ -146,7 +150,7 @@ class VpnApp extends StatelessWidget {
           );
         }
         return NyxScope(
-          look: settings.look,
+          look: look,
           child: Theme(
             data: theme,
             // A clear ring around what a remote or the keyboard chose.

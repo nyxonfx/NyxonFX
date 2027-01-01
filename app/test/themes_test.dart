@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/nyx/nyx_app_icon.dart';
-import 'package:arman_vpn/nyx/nyx_look.dart';
-import 'package:arman_vpn/nyx/nyx_theme.dart';
+import 'package:nyxonfx/nyx/nyx_app_icon.dart';
+import 'package:nyxonfx/nyx/nyx_look.dart';
+import 'package:nyxonfx/nyx/nyx_theme.dart';
 
 /// The NX themes: readable (WCAG AA), light and dark, and the custom
 /// theme saved and restored.
@@ -87,7 +87,12 @@ void main() {
           glassOpacity: 0.4,
           textScale: 1.15,
         );
-    final back = NyxLook.fromJson(look.toJson());
+    // Classic is no longer offered: it loads as the main design, with the
+    // custom theme's settings kept for the classic pages that still use
+    // them.
+    final loaded = NyxLook.fromJson(look.toJson());
+    expect(loaded.layout, 'protonCore');
+    final back = loaded.copyWith(layout: 'classic');
     expect(back.styleValue, NyxStyle.custom);
     expect(back.customAccent, 0xFFFF2D55);
     expect(back.customLight, isTrue);

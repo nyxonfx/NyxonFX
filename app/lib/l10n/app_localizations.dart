@@ -1053,7 +1053,7 @@ abstract class AppLocalizations {
   /// No description provided for @unofficialNote.
   ///
   /// In en, this message translates to:
-  /// **'Unofficial NyxonFX client, based on Arman VPN. Not affiliated with Mozilla.'**
+  /// **'Unofficial NyxonFX client, based on an open-source GPL-3.0 VPN client. Not affiliated with Mozilla.'**
   String get unofficialNote;
 
   /// No description provided for @closeTitle.
@@ -2361,7 +2361,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateDeniedMac.
   ///
   /// In en, this message translates to:
-  /// **'macOS didn\'t let the app update itself to version {version}. Allow Arman VPN in System Settings › Privacy & Security › App Management, or download the new version.'**
+  /// **'macOS didn\'t let the app update itself to version {version}. Allow NyxonFX in System Settings › Privacy & Security › App Management, or download the new version.'**
   String updateDeniedMac(String version);
 
   /// No description provided for @repoNotSet.
@@ -3039,7 +3039,7 @@ abstract class AppLocalizations {
   /// No description provided for @tunBusy.
   ///
   /// In en, this message translates to:
-  /// **'Another copy of Arman VPN is using TUN mode.'**
+  /// **'Another copy of NyxonFX is using TUN mode.'**
   String get tunBusy;
 
   /// No description provided for @tunNoDriver.
@@ -3087,13 +3087,13 @@ abstract class AppLocalizations {
   /// macOS: the reason its administrator password prompt shows when the app installs the TUN mode's service.
   ///
   /// In en, this message translates to:
-  /// **'Arman VPN wants to install the service for TUN mode.'**
+  /// **'NyxonFX wants to install the service for TUN mode.'**
   String get tunInstallPrompt;
 
   /// macOS: the reason its administrator password prompt shows when the app removes the TUN mode's service while the service does not run.
   ///
   /// In en, this message translates to:
-  /// **'Arman VPN wants to remove the service for TUN mode.'**
+  /// **'NyxonFX wants to remove the service for TUN mode.'**
   String get tunRemovePrompt;
 
   /// No description provided for @tunRemoveFailed.
@@ -3927,7 +3927,7 @@ abstract class AppLocalizations {
   /// NyxonFX
   ///
   /// In en, this message translates to:
-  /// **'Based on Arman VPN (armanlife/arman-vpn-client). Free software under the GNU GPL-3.0: the source stays open.'**
+  /// **'Created & designed by Ramin. Based on an open-source GPL-3.0 VPN client. Free software under the GNU GPL-3.0: the source stays open.'**
   String get nyxCredits;
 
   /// NyxonFX
@@ -7755,7 +7755,7 @@ abstract class AppLocalizations {
   /// NyxonFX layouts
   ///
   /// In en, this message translates to:
-  /// **'The design of every screen. Each layout has its own color combinations; Classic keeps the NX themes.'**
+  /// **'The design of every screen. Each layout has its own color combinations.'**
   String get nyxLayoutsHint;
 
   /// NyxonFX layouts
@@ -7967,6 +7967,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wallpaper'**
   String get nyxPalWallpaper;
+
+  /// NyxonFX NX Luxe connection-key test
+  ///
+  /// In en, this message translates to:
+  /// **'Connection key test'**
+  String get nxLuxeTitle;
+
+  /// NyxonFX NX Luxe connection-key test
+  ///
+  /// In en, this message translates to:
+  /// **'Retest'**
+  String get nxLuxeRetest;
+
+  /// NyxonFX NX Luxe connection-key test
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent'**
+  String get nxLuxeGood;
+
+  /// NyxonFX NX Luxe connection-key test
+  ///
+  /// In en, this message translates to:
+  /// **'Unclear'**
+  String get nxLuxeUncertain;
+
+  /// NyxonFX NX Luxe connection-key test
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get nxLuxeFail;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Earth Orbit'**
+  String get nyxLayoutEarthOrbit;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Muted slate, soft raised cards and a dark planet with thin numerals.'**
+  String get nyxLayoutEarthOrbitHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Mint Shield'**
+  String get nyxLayoutMintShield;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Pure black, rounded grey cards and a glowing mint power button.'**
+  String get nyxLayoutMintShieldHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Proton Secure Core'**
+  String get nyxLayoutProtonCore;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Charcoal under an emerald aurora, glowing corner-bracket cards and an atom orb connect button.'**
+  String get nyxLayoutProtonCoreHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Green'**
+  String get nyxPalNorthernGreen;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Emerald Ice'**
+  String get nyxPalEmeraldIce;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Jade'**
+  String get nyxPalJade;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Toxic Lime'**
+  String get nyxPalToxicLime;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Arctic Teal'**
+  String get nyxPalArcticTeal;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Secure Tunnel Active'**
+  String get nyxHeroTunnelActive;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Ember Orbit'**
+  String get nyxLayoutEmberOrbit;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Black round a molten-orange glow, copper brackets and an amber orb among your servers.'**
+  String get nyxLayoutEmberOrbitHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Ember'**
+  String get nyxPalEmber;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Copper'**
+  String get nyxPalCopper;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Lava'**
+  String get nyxPalLava;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Gold'**
+  String get nyxPalSolarGold;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Rose Ember'**
+  String get nyxPalRoseEmber;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Secure connection'**
+  String get nyxFeatSecure;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Protocol'**
+  String get nyxFeatProtocol;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'No logging'**
+  String get nyxFeatNoLogs;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight'**
+  String get nyxLayoutDaylight;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Light: white cards on a lavender-to-mint sky, teal accents and dark text.'**
+  String get nyxLayoutDaylightHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Teal'**
+  String get nyxPalDaylightTeal;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Lilac'**
+  String get nyxPalDaylightLilac;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Forest'**
+  String get nyxPalDaylightForest;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Coral'**
+  String get nyxPalDaylightCoral;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Follow system'**
+  String get nyxFollowSystem;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight while the phone is in light mode; your chosen layout in dark mode.'**
+  String get nyxFollowSystemHint;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Slate teal'**
+  String get nyxPalSlateTeal;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Slate violet'**
+  String get nyxPalSlateViolet;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Graphite'**
+  String get nyxPalGraphite;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight blue'**
+  String get nyxPalMidnightBlue;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Warm ash'**
+  String get nyxPalWarmAsh;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Aqua'**
+  String get nyxPalAqua;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Lime'**
+  String get nyxPalLime;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Violet'**
+  String get nyxPalViolet;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Connection time'**
+  String get nyxHeroConnectionTime;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to stay safe'**
+  String get nyxHeroStaySafe;
+
+  /// NyxonFX layouts
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get nyxHeroStop;
 }
 
 class _AppLocalizationsDelegate

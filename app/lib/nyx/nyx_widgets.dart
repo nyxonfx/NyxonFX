@@ -560,10 +560,20 @@ class NyxHeader extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: layout == NyxLayout.amoledPulse ? 19 : 24,
-                  fontWeight: layout == NyxLayout.dynamicAurora
-                      ? FontWeight.w800
-                      : FontWeight.w700,
-                  letterSpacing: rtl ? 0 : -0.3,
+                  fontWeight: switch (layout) {
+                    NyxLayout.dynamicAurora => FontWeight.w800,
+                    NyxLayout.earthOrbit => FontWeight.w300,
+                    NyxLayout.mintShield ||
+                    NyxLayout.protonCore ||
+                    NyxLayout.emberOrbit ||
+                    NyxLayout.daylight => FontWeight.w400,
+                    _ => FontWeight.w700,
+                  },
+                  letterSpacing: rtl
+                      ? 0
+                      : layout == NyxLayout.earthOrbit
+                      ? 0.6
+                      : -0.3,
                   fontFamily: rtl ? null : layout.displayFont,
                   fontFamilyFallback: layoutFallback,
                   color: NyxColors.text,
@@ -571,6 +581,42 @@ class NyxHeader extends StatelessWidget {
               ),
             ),
             ?trailing,
+          ],
+        ),
+      );
+    }
+    if (layout == NyxLayout.earthOrbit) {
+      // The board's wordmark: thin, wide-spaced capitals, FX in the accent.
+      return SizedBox(
+        height: 52,
+        child: Row(
+          children: [
+            SizedBox(width: 48, child: leading),
+            const Spacer(),
+            Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(text: 'NYXON'),
+                  TextSpan(
+                    text: 'FX',
+                    style: TextStyle(color: spec.accent),
+                  ),
+                ],
+              ),
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w300,
+                letterSpacing: 6,
+                fontFamily: 'Sora',
+                color: NyxColors.text.withValues(alpha: 0.82),
+              ),
+            ),
+            const Spacer(),
+            ConstrainedBox(
+              constraints: const BoxConstraints(minWidth: 48),
+              child: trailing ?? const SizedBox.shrink(),
+            ),
           ],
         ),
       );
@@ -583,8 +629,19 @@ class NyxHeader extends StatelessWidget {
           const Spacer(),
           const NyxNMark(size: 26),
           const SizedBox(width: 8),
-          Text(
-            'NyxonFX',
+          Text.rich(
+            TextSpan(
+              text: 'Nyxon',
+              children: [
+                TextSpan(
+                  text: 'FX',
+                  // Ember Orbit's wordmark: FX in its orange.
+                  style: layout == NyxLayout.emberOrbit
+                      ? TextStyle(color: spec.accent)
+                      : null,
+                ),
+              ],
+            ),
             textDirection: TextDirection.ltr,
             style: TextStyle(
               fontSize: 16.5,
@@ -1205,6 +1262,8 @@ class NyxGroup extends StatelessWidget {
     if (spec.layout.isClassic) return _classic(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final pulse = spec.layout == NyxLayout.amoledPulse;
+    final orbit = spec.layout == NyxLayout.earthOrbit;
+    final mint = spec.layout.isMint;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Column(
@@ -1213,16 +1272,38 @@ class NyxGroup extends StatelessWidget {
           Padding(
             padding: const EdgeInsetsDirectional.only(start: 8, bottom: 8),
             child: Text(
-              pulse && !rtl ? '// ${title.toUpperCase()}' : title,
+              pulse && !rtl
+                  ? '// ${title.toUpperCase()}'
+                  : orbit && !rtl
+                  ? title.toUpperCase()
+                  : title,
               style: TextStyle(
-                fontSize: pulse ? 11 : 14,
-                fontWeight: FontWeight.w700,
-                letterSpacing: pulse && !rtl ? 1.2 : 0,
+                fontSize: pulse
+                    ? 11
+                    : orbit && !rtl
+                    ? 11.5
+                    : mint
+                    ? 16
+                    : 14,
+                fontWeight: orbit
+                    ? FontWeight.w400
+                    : mint
+                    ? FontWeight.w500
+                    : FontWeight.w700,
+                letterSpacing: pulse && !rtl
+                    ? 1.2
+                    : orbit && !rtl
+                    ? 2.4
+                    : 0,
                 fontFamily: rtl
                     ? null
                     : (pulse ? 'JetBrainsMono' : spec.layout.displayFont),
                 fontFamilyFallback: layoutFallback,
-                color: pulse ? spec.partner : NyxColors.muted,
+                color: pulse
+                    ? spec.partner
+                    : mint
+                    ? NyxColors.text
+                    : NyxColors.muted,
               ),
             ),
           ),

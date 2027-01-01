@@ -4,7 +4,7 @@
 # only what is reached by name from native code or reflection.
 
 # hev-socks5-tunnel binds its native methods to this class by name.
--keep class com.arman.firefoxvpn.Tun2Socks { *; }
+-keep class com.nyxonfx.vpn.Tun2Socks { *; }
 
 # The Go core (gomobile bind): Go calls back into these classes through
 # JNI by name. gomobile's aar carries the same rules; kept here too so a

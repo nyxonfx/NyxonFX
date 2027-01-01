@@ -71,7 +71,14 @@ class RemotePublic {
     'https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt',
     'https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt',
     'https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub',
+    'https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/All_Configs_Sub.txt',
   ];
+
+  /// The built-in list before 1.0.27 (defaultSources without its last
+  /// source): a remote file that still carries it stands for the built-in
+  /// one too.
+  static List<String> get previousDefaultSources =>
+      defaultSources.sublist(0, defaultSources.length - 1);
 
   /// The list older remote files carry: taken as the built-in one too, so
   /// such a file does not hold the engine to it.

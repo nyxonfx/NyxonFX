@@ -5,10 +5,10 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:arman_vpn/app_settings.dart';
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/remote_flags.dart';
-import 'package:arman_vpn/ui/widgets.dart';
+import 'package:nyxonfx/app_settings.dart';
+import 'package:nyxonfx/core/core_api.dart';
+import 'package:nyxonfx/core/remote_flags.dart';
+import 'package:nyxonfx/ui/widgets.dart';
 
 /// A core that has the flag of Hong Kong only.
 class _FlagCore implements CoreApi {

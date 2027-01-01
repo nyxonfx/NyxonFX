@@ -1,13 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/app_settings.dart';
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/core_controller.dart';
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/nyx_settings_page.dart';
-import 'package:arman_vpn/nyx/public_configs.dart';
-import 'package:arman_vpn/ui/app.dart';
+import 'package:nyxonfx/app_settings.dart';
+import 'package:nyxonfx/core/core_api.dart';
+import 'package:nyxonfx/core/core_controller.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/nyx_settings_page.dart';
+import 'package:nyxonfx/nyx/public_configs.dart';
+import 'package:nyxonfx/ui/app.dart';
 
 Future<AppLocalizations> _pump(
   WidgetTester tester, {

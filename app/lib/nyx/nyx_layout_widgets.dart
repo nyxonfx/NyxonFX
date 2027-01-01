@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'nyx_layout.dart';
 import 'nyx_layout_art.dart';
 import 'nyx_look.dart';
+import 'nyx_proton_core.dart';
 import 'nyx_theme.dart';
 
 /// The building blocks of the designed layouts (NyxSpec.layout): the card
@@ -22,6 +23,11 @@ Color layoutSolidInk(NyxSpec spec, Color neon) => switch (spec.layout) {
   NyxLayout.neonGlass => Colors.white,
   NyxLayout.amoledPulse => Color.lerp(neon, Colors.white, 0.45)!,
   NyxLayout.dynamicAurora => const Color(0xFF1A1030),
+  NyxLayout.earthOrbit => spec.text,
+  NyxLayout.mintShield ||
+  NyxLayout.protonCore ||
+  NyxLayout.emberOrbit ||
+  NyxLayout.daylight => const Color(0xFF07110E),
 };
 
 /// The fill of a filled surface: Neon Glass's accent-to-partner gradient,
@@ -54,10 +60,49 @@ Gradient layoutSolidFill(NyxSpec spec, Color neon) {
           Color.lerp(neon, Colors.white, 0.25)!,
         ],
       );
+    case NyxLayout.earthOrbit:
+      // A raised slate pill, only touched by the color.
+      return LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color.lerp(Color.lerp(spec.cardTop, Colors.white, 0.06)!, neon, 0.2)!,
+          Color.lerp(spec.cardBottom, neon, 0.1)!,
+        ],
+      );
+    case NyxLayout.mintShield ||
+        NyxLayout.protonCore ||
+        NyxLayout.emberOrbit ||
+        NyxLayout.daylight:
+      return LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [
+          Color.lerp(neon, Colors.white, 0.08)!,
+          Color.lerp(neon, const Color(0xFF2FD3E6), 0.3)!,
+        ],
+      );
     case NyxLayout.classic:
       return LinearGradient(colors: [neon, neon]);
   }
 }
+
+/// Earth Orbit's soft shadows: a dark drop to the lower right and a faint
+/// light lift to the upper left (neumorphism on slate).
+List<BoxShadow> orbitShadows({double k = 1}) => [
+  BoxShadow(
+    color: Colors.black.withValues(alpha: 0.42 * k),
+    offset: Offset(6 * k, 8 * k),
+    blurRadius: 18 * k,
+    spreadRadius: -2,
+  ),
+  BoxShadow(
+    color: Colors.white.withValues(alpha: 0.035 * k),
+    offset: Offset(-4 * k, -4 * k),
+    blurRadius: 12 * k,
+    spreadRadius: -2,
+  ),
+];
 
 /// A NyxGlass card in a designed layout.
 Widget layoutGlass({
@@ -223,6 +268,71 @@ Widget layoutGlass({
           ),
         );
       }
+    case NyxLayout.earthOrbit:
+      // Opaque slate, raised by soft shadows rather than outlined.
+      fill = solid
+          ? layoutSolidFill(spec, neon)
+          : LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(
+                  spec.cardTop,
+                  neon,
+                  selected ? 0.1 : 0,
+                )!.withValues(alpha: 0.75 + 0.25 * o),
+                Color.lerp(
+                  spec.cardBottom,
+                  neon,
+                  selected ? 0.05 : 0,
+                )!.withValues(alpha: 0.75 + 0.25 * o),
+              ],
+            );
+      rim = selected
+          ? neon.withValues(alpha: 0.45)
+          : tinted
+          ? neon.withValues(alpha: 0.22)
+          : Colors.white.withValues(alpha: 0.035);
+      shadows.addAll(orbitShadows(k: 0.8));
+    case NyxLayout.mintShield ||
+        NyxLayout.protonCore ||
+        NyxLayout.emberOrbit ||
+        NyxLayout.daylight:
+      // Flat dark grey with a hairline; a chosen card's rim glows mint.
+      fill = solid
+          ? layoutSolidFill(spec, neon)
+          : LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.alphaBlend(
+                  neon.withValues(alpha: selected ? 0.08 : 0),
+                  spec.cardTop,
+                ).withValues(alpha: 0.7 + 0.3 * o),
+                Color.alphaBlend(
+                  neon.withValues(alpha: selected ? 0.04 : 0),
+                  spec.cardBottom,
+                ).withValues(alpha: 0.7 + 0.3 * o),
+              ],
+            );
+      rim = solid
+          ? Colors.transparent
+          : selected
+          ? neon.withValues(alpha: 0.6)
+          : tinted
+          ? neon.withValues(alpha: 0.3)
+          : layout.isBracketed
+          ? neon.withValues(alpha: 0.14)
+          : spec.hairline;
+      if (solid || selected) {
+        shadows.add(
+          BoxShadow(
+            color: neon.withValues(alpha: 0.35 * glow.clamp(0.4, 1.0)),
+            blurRadius: 22,
+            spreadRadius: -6,
+          ),
+        );
+      }
     case NyxLayout.classic:
       fill = LinearGradient(colors: [spec.cardTop, spec.cardBottom]);
       rim = spec.hairline;
@@ -262,8 +372,22 @@ Widget layoutGlass({
       child: surface,
     );
   }
+  if (layout.isBracketed) {
+    // Proton Secure Core: glowing metallic brackets at the four corners,
+    // full strength on a chosen or filled card.
+    surface = NyxBracketFrame(
+      color: bracketColor(layout, neon),
+      radius: radius,
+      strength: solid || selected ? 1 : (tinted ? 0.75 : 0.55),
+      child: surface,
+    );
+  }
   final blur = look.liveBlur;
-  final glass = blur > 0.5 && layout != NyxLayout.amoledPulse
+  final glass =
+      blur > 0.5 &&
+          layout != NyxLayout.amoledPulse &&
+          layout != NyxLayout.earthOrbit &&
+          !layout.isMint
       ? BackdropFilter(
           filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
           child: surface,
@@ -362,10 +486,18 @@ class LayoutButton extends StatelessWidget {
     final shape = BorderRadius.circular(r);
     final fg = filled ? layoutSolidInk(spec, neon) : NyxColors.text;
     final pulse = layout == NyxLayout.amoledPulse;
+    final orbit = layout == NyxLayout.earthOrbit;
+    final mint = layout.isMint;
     final decoration = BoxDecoration(
       borderRadius: shape,
       gradient: filled
           ? layoutSolidFill(spec, neon)
+          : orbit || mint
+          ? LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [spec.cardTop, spec.cardBottom],
+            )
           : LinearGradient(
               colors: [
                 Color.alphaBlend(
@@ -388,7 +520,11 @@ class LayoutButton extends StatelessWidget {
               ],
             ),
       border: Border.all(
-        color: filled
+        color: orbit
+            ? Colors.white.withValues(alpha: 0.04)
+            : mint && filled
+            ? Colors.transparent
+            : filled
             ? (pulse ? neon : Colors.white.withValues(alpha: 0.2))
             : (pulse ? neon.withValues(alpha: 0.45) : spec.hairline),
         width: filled && pulse ? 1.5 : 1,
@@ -408,6 +544,14 @@ class LayoutButton extends StatelessWidget {
             color: neon.withValues(alpha: 0.3),
             offset: const Offset(0, 6),
             blurRadius: 18,
+            spreadRadius: -6,
+          ),
+        if (orbit) ...orbitShadows(k: 0.7),
+        if (filled && mint)
+          BoxShadow(
+            color: neon.withValues(alpha: 0.45),
+            offset: const Offset(0, 6),
+            blurRadius: 22,
             spreadRadius: -6,
           ),
       ],
@@ -445,9 +589,13 @@ class LayoutButton extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           color: fg,
-                          fontWeight: pulse ? FontWeight.w600 : FontWeight.w700,
+                          fontWeight: pulse
+                              ? FontWeight.w600
+                              : orbit
+                              ? FontWeight.w400
+                              : FontWeight.w700,
                           fontSize: compact ? 13 : 15,
-                          letterSpacing: pulse && !rtl ? 1.2 : 0,
+                          letterSpacing: (pulse || orbit) && !rtl ? 1.0 : 0,
                           fontFamily: rtl ? null : spec.layout.displayFont,
                           fontFamilyFallback: layoutFallback,
                         ),
@@ -599,6 +747,103 @@ class LayoutSegmented extends StatelessWidget {
                   ),
                 ),
               ],
+            ],
+          ),
+        );
+      case NyxLayout.earthOrbit:
+      case NyxLayout.mintShield ||
+          NyxLayout.protonCore ||
+          NyxLayout.emberOrbit ||
+          NyxLayout.daylight:
+        // Earth Orbit: a recessed slate track with the chosen tab raised.
+        // Mint Shield: a dark pill track, the chosen tab a lighter pill.
+        final orbit = spec.layout == NyxLayout.earthOrbit;
+        final proton = spec.layout.isBracketed;
+        final ember = spec.layout == NyxLayout.emberOrbit;
+        return Container(
+          height: 44,
+          padding: const EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            color: orbit
+                ? Colors.black.withValues(alpha: 0.22)
+                : spec.light
+                ? const Color(0xFFEEF1F6)
+                : const Color(0xFF131516),
+            border: Border.all(
+              color: orbit
+                  ? Colors.white.withValues(alpha: 0.03)
+                  : spec.hairline,
+            ),
+          ),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: tap(
+                    i,
+                    AnimatedContainer(
+                      duration: const Duration(milliseconds: 220),
+                      alignment: Alignment.center,
+                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(999),
+                        gradient: i != index
+                            ? null
+                            : LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: orbit
+                                    ? [spec.cardTop, spec.cardBottom]
+                                    : ember
+                                    ? [
+                                        Color.lerp(a, Colors.black, 0.1)!,
+                                        Color.lerp(a, spec.partner, 0.5)!,
+                                      ]
+                                    : [
+                                        spec.light
+                                            ? Colors.white
+                                            : const Color(0xFF2A2D30),
+                                        spec.light
+                                            ? const Color(0xFFF7F9FB)
+                                            : const Color(0xFF222527),
+                                      ],
+                              ),
+                        border: i == index
+                            ? Border.all(
+                                color: orbit
+                                    ? Colors.white.withValues(alpha: 0.05)
+                                    : proton
+                                    ? a.withValues(alpha: 0.55)
+                                    : spec.light
+                                    ? spec.hairline
+                                    : Colors.white.withValues(alpha: 0.1),
+                              )
+                            : null,
+                        boxShadow: [
+                          if (i == index && orbit) ...orbitShadows(k: 0.45),
+                          // Proton Secure Core: the chosen segment glows.
+                          if (i == index && proton)
+                            BoxShadow(
+                              color: a.withValues(alpha: 0.35),
+                              blurRadius: 14,
+                              spreadRadius: -4,
+                            ),
+                        ],
+                      ),
+                      child: label(
+                        i,
+                        i == index
+                            ? (orbit
+                                  ? a
+                                  : ember
+                                  ? const Color(0xFF1A0E05)
+                                  : NyxColors.text)
+                            : NyxColors.muted,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         );
@@ -785,6 +1030,141 @@ class LayoutNavBar extends StatelessWidget {
               ),
           ],
         );
+      case NyxLayout.earthOrbit:
+        // Thin and quiet: the chosen tab a raised slate tile in the accent.
+        bar = Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: item(
+                    i,
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 220),
+                          width: 46,
+                          height: 34,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            gradient: i == index
+                                ? LinearGradient(
+                                    begin: Alignment.topLeft,
+                                    end: Alignment.bottomRight,
+                                    colors: [
+                                      Color.lerp(
+                                        spec.cardTop,
+                                        Colors.white,
+                                        0.04,
+                                      )!,
+                                      spec.cardBottom,
+                                    ],
+                                  )
+                                : null,
+                            boxShadow: i == index
+                                ? orbitShadows(k: 0.5)
+                                : const [],
+                          ),
+                          child: Icon(
+                            items[i].$1,
+                            size: 20,
+                            color: i == index ? a : NyxColors.muted,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          items[i].$2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 10.5,
+                            letterSpacing: rtl ? 0 : 0.4,
+                            fontWeight: FontWeight.w400,
+                            color: i == index
+                                ? NyxColors.text
+                                : NyxColors.muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      case NyxLayout.mintShield ||
+          NyxLayout.protonCore ||
+          NyxLayout.emberOrbit ||
+          NyxLayout.daylight:
+        // The chosen tab a glowing mint disc in a dark ring (the board's
+        // centre Connect), the others grey icons with their names.
+        bar = Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 7),
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: item(
+                    i,
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 220),
+                          width: 40,
+                          height: 40,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: i == index
+                                ? (spec.light
+                                      ? Color.lerp(a, Colors.white, 0.88)
+                                      : const Color(0xFF0B0D0E))
+                                : Colors.transparent,
+                            border: i == index
+                                ? Border.all(
+                                    color: a.withValues(alpha: 0.55),
+                                    width: 1.4,
+                                  )
+                                : null,
+                            boxShadow: [
+                              if (i == index)
+                                BoxShadow(
+                                  color: a.withValues(alpha: 0.45),
+                                  blurRadius: 18,
+                                  spreadRadius: -2,
+                                ),
+                            ],
+                          ),
+                          child: Icon(
+                            items[i].$1,
+                            size: 21,
+                            color: i == index ? a : NyxColors.muted,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          items[i].$2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: i == index
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                            color: i == index
+                                ? NyxColors.text
+                                : NyxColors.muted,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
       case NyxLayout.neonGlass:
       case NyxLayout.classic:
         bar = Padding(
@@ -849,23 +1229,34 @@ class LayoutNavBar extends StatelessWidget {
     final r = BorderRadius.circular(spec.layout.navRadius);
     final o = look.glassOpacity;
     final pulse = spec.layout == NyxLayout.amoledPulse;
+    final flat = spec.layout == NyxLayout.earthOrbit || spec.layout.isMint;
     Widget surface = DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: r,
         color: pulse
             ? Colors.black.withValues(alpha: 0.85 + 0.15 * o)
+            : spec.layout.isMint
+            ? (spec.light ? Colors.white : const Color(0xFF111314)).withValues(
+                alpha: 0.9 + 0.1 * o,
+              )
+            : spec.layout == NyxLayout.earthOrbit
+            ? spec.cardBottom.withValues(alpha: 0.9 + 0.1 * o)
             : Color.alphaBlend(
                 Colors.white.withValues(
                   alpha: spec.layout == NyxLayout.neonGlass ? 0.06 : 0.0,
                 ),
                 spec.cardBottom.withValues(alpha: 0.55 + 0.4 * o),
               ),
-        border: Border.all(color: pulse ? spec.hairline : spec.hairline),
+        border: Border.all(
+          color: spec.layout.isBracketed
+              ? spec.accent.withValues(alpha: 0.22)
+              : spec.hairline,
+        ),
       ),
       child: Material(type: MaterialType.transparency, child: bar),
     );
     final blur = look.liveBlur;
-    if (blur > 0.5 && !pulse) {
+    if (blur > 0.5 && !pulse && !flat) {
       surface = BackdropFilter(
         filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
         child: surface,
@@ -904,6 +1295,11 @@ class LayoutNavBar extends StatelessWidget {
 Widget layoutRowIcon(NyxSpec spec, IconData icon, Color accent) {
   final (BoxShape shape, BorderRadius? r) = switch (spec.layout) {
     NyxLayout.dynamicAurora => (BoxShape.circle, null),
+    NyxLayout.earthOrbit => (BoxShape.rectangle, BorderRadius.circular(12)),
+    NyxLayout.mintShield ||
+    NyxLayout.protonCore ||
+    NyxLayout.emberOrbit ||
+    NyxLayout.daylight => (BoxShape.rectangle, BorderRadius.circular(12)),
     NyxLayout.amoledPulse => (BoxShape.rectangle, BorderRadius.circular(4)),
     _ => (BoxShape.rectangle, BorderRadius.circular(11)),
   };
@@ -916,8 +1312,16 @@ Widget layoutRowIcon(NyxSpec spec, IconData icon, Color accent) {
       color: switch (spec.layout) {
         NyxLayout.dynamicAurora => accent.withValues(alpha: 0.18),
         NyxLayout.amoledPulse => Colors.black,
+        NyxLayout.earthOrbit => Color.lerp(spec.cardTop, Colors.white, 0.04),
+        NyxLayout.mintShield ||
+        NyxLayout.protonCore ||
+        NyxLayout.emberOrbit => const Color(0xFF232628),
+        NyxLayout.daylight => accent.withValues(alpha: 0.12),
         _ => accent.withValues(alpha: 0.14),
       },
+      boxShadow: spec.layout == NyxLayout.earthOrbit
+          ? orbitShadows(k: 0.35)
+          : null,
       border: spec.layout == NyxLayout.amoledPulse
           ? Border.all(color: accent.withValues(alpha: 0.45))
           : spec.layout == NyxLayout.neonGlass

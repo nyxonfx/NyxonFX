@@ -18,13 +18,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/netstate"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
-	"github.com/armanlife/arman-vpn-client/core/internal/service"
-	"github.com/armanlife/arman-vpn-client/core/internal/tun"
-	"github.com/armanlife/arman-vpn-client/core/internal/warp"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/netstate"
+	"github.com/nyxonfx/NyxonFX/core/internal/securefile"
+	"github.com/nyxonfx/NyxonFX/core/internal/service"
+	"github.com/nyxonfx/NyxonFX/core/internal/tun"
+	"github.com/nyxonfx/NyxonFX/core/internal/warp"
 )
 
 var (

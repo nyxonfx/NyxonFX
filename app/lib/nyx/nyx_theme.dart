@@ -263,6 +263,11 @@ class NyxSpec {
     NyxLayout.neonGlass => Colors.white.withValues(alpha: 0.09),
     NyxLayout.amoledPulse => accent.withValues(alpha: 0.22),
     NyxLayout.dynamicAurora => Colors.white.withValues(alpha: 0.06),
+    NyxLayout.earthOrbit => Colors.white.withValues(alpha: 0.055),
+    NyxLayout.mintShield ||
+    NyxLayout.protonCore ||
+    NyxLayout.emberOrbit => Colors.white.withValues(alpha: 0.07),
+    NyxLayout.daylight => const Color(0xFF1E2433).withValues(alpha: 0.09),
     NyxLayout.classic =>
       light
           ? const Color(0xFF1A2030).withValues(alpha: 0.12)
@@ -355,9 +360,32 @@ abstract final class NyxColors {
     return true;
   }
 
+  /// The app's own spec (the chosen theme) and the one a scope on screen
+  /// stands in with ([scopeSpec]); the scope's wins while it is set.
+  static NyxSpec? _base;
+  static NyxSpec? _scoped;
+
   /// Switches [text] and [muted] to [spec]'s (a designed layout has inks
   /// of its own). Returns whether they changed.
   static bool useSpec(NyxSpec spec) {
+    _base = spec;
+    return _apply();
+  }
+
+  /// A part of the app shown in a look of its own (the Firefox and Proton
+  /// homes in Dynamic Aurora) takes its inks while it is on screen; null
+  /// gives the app's own back. Returns whether they changed.
+  static bool scopeSpec(NyxSpec? spec) {
+    _scoped = spec;
+    return _apply();
+  }
+
+  /// The spec a scope stands in with, if any.
+  static NyxSpec? get scoped => _scoped;
+
+  static bool _apply() {
+    final spec = _scoped ?? _base;
+    if (spec == null) return false;
     final changed = useLight(spec.light);
     if (spec.ink == _ink && spec.inkMuted == _inkMuted) return changed;
     _ink = spec.ink;
@@ -494,7 +522,9 @@ NyxSpec layoutSpec(NyxLook look) {
       ? dynamicPalette(seed)
       : layout.palette(look.layoutPalettes[layout.name]);
   final a = p.accent;
-  final amoled = look.amoled || layout == NyxLayout.amoledPulse;
+  final amoled =
+      (look.amoled || layout == NyxLayout.amoledPulse) &&
+      layout != NyxLayout.daylight;
   Color tint(Color c, double k) => Color.lerp(c, a, k)!;
   final (
     Color baseTop,
@@ -522,6 +552,58 @@ NyxSpec layoutSpec(NyxLook look) {
       tint(const Color(0xFF0A080E), 0.04),
       const Color(0xFF040305),
     ),
+    // Earth Orbit: the board's slate, barely touched by the accent.
+    NyxLayout.earthOrbit =>
+      amoled
+          ? (
+              tint(const Color(0xFF0A0C10), 0.02),
+              Colors.black,
+              tint(const Color(0xFF1A1D23), 0.03),
+              tint(const Color(0xFF14171C), 0.02),
+            )
+          : (
+              tint(const Color(0xFF1E222A), 0.02),
+              const Color(0xFF161A21),
+              tint(const Color(0xFF2A2F38), 0.03),
+              tint(const Color(0xFF252A33), 0.02),
+            ),
+    // Proton Secure Core: near-black charcoal with a breath of emerald,
+    // charcoal cards.
+    // Daylight: lavender into mint behind white cards.
+    NyxLayout.daylight => (
+      const Color(0xFFEAE6FB),
+      const Color(0xFFDDF3EC),
+      Colors.white,
+      const Color(0xFFF8FAFC),
+    ),
+    // Ember Orbit: pure black with a warm breath, smoked cards.
+    NyxLayout.emberOrbit => (
+      tint(const Color(0xFF0A0604), 0.03),
+      Colors.black,
+      tint(const Color(0xFF1A1310), 0.03),
+      tint(const Color(0xFF120D0B), 0.02),
+    ),
+    NyxLayout.protonCore =>
+      amoled
+          ? (
+              tint(const Color(0xFF040807), 0.03),
+              Colors.black,
+              tint(const Color(0xFF121816), 0.03),
+              tint(const Color(0xFF0C110F), 0.02),
+            )
+          : (
+              tint(const Color(0xFF08110E), 0.04),
+              const Color(0xFF050807),
+              tint(const Color(0xFF141C19), 0.035),
+              tint(const Color(0xFF0E1412), 0.025),
+            ),
+    // Mint Shield: pure black, dark-grey cards.
+    NyxLayout.mintShield => (
+      tint(const Color(0xFF060708), 0.03),
+      Colors.black,
+      const Color(0xFF1C1E20),
+      const Color(0xFF161819),
+    ),
     _ =>
       amoled
           ? (
@@ -537,9 +619,19 @@ NyxSpec layoutSpec(NyxLook look) {
               tint(const Color(0xFF110E18), 0.085),
             ),
   };
-  final muted = Color.lerp(p.ink, const Color(0xFF8C8399), 0.55)!;
+  final muted = switch (layout) {
+    NyxLayout.earthOrbit => Color.lerp(p.ink, const Color(0xFF8E97A4), 0.5)!,
+    NyxLayout.mintShield => Color.lerp(p.ink, const Color(0xFF8B9094), 0.5)!,
+    NyxLayout.protonCore => Color.lerp(p.ink, const Color(0xFF7F9890), 0.5)!,
+    NyxLayout.emberOrbit => Color.lerp(p.ink, const Color(0xFF9C8F86), 0.5)!,
+    NyxLayout.daylight => const Color(0xFF545D70),
+    _ => Color.lerp(p.ink, const Color(0xFF8C8399), 0.55)!,
+  };
   return NyxSpec(
-    accent: readableAccent(a, cardBottom),
+    // Daylight's teal also stands 3:1 on the pale sky behind the cards.
+    accent: layout == NyxLayout.daylight
+        ? readableAccent(readableAccent(a, cardBottom), baseBottom)
+        : readableAccent(a, cardBottom),
     partner: p.partner,
     tertiary: p.tertiary,
     baseTop: baseTop,
@@ -550,8 +642,14 @@ NyxSpec layoutSpec(NyxLook look) {
     glow: switch (layout) {
       NyxLayout.neonGlass => 0.8,
       NyxLayout.amoledPulse => 1.0,
+      NyxLayout.earthOrbit => 0.2,
+      NyxLayout.mintShield ||
+      NyxLayout.protonCore ||
+      NyxLayout.emberOrbit ||
+      NyxLayout.daylight => 0.9,
       _ => 0.5,
     },
+    light: layout == NyxLayout.daylight,
     layout: layout,
     ink: p.ink,
     inkMuted: muted,
@@ -571,8 +669,10 @@ Color readableAccent(Color accent, Color card) {
   return hsl.toColor();
 }
 
-/// The look and its accent for the widgets below it.
-class NyxScope extends InheritedWidget {
+/// The look and its accent for the widgets below it. A dialog or sheet
+/// opened below a scope keeps its look (an InheritedTheme), so a home
+/// mode's own look reaches its pop-ups too; a section's tint does not.
+class NyxScope extends InheritedTheme {
   const NyxScope({
     super.key,
     required this.look,
@@ -591,6 +691,10 @@ class NyxScope extends InheritedWidget {
   static NyxScope of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<NyxScope>() ??
       const NyxScope(look: NyxLook(), child: SizedBox.shrink());
+
+  @override
+  Widget wrap(BuildContext context, Widget child) =>
+      NyxScope(look: look, child: child);
 
   @override
   bool updateShouldNotify(NyxScope old) =>
@@ -766,6 +870,41 @@ SwitchThemeData _switchTheme(NyxSpec st, Color accent) {
         thumbIcon: WidgetStateProperty.resolveWith(
           (s) =>
               on(s) ? Icon(Icons.check_rounded, size: 16, color: accent) : null,
+        ),
+      );
+    case NyxLayout.earthOrbit:
+      // Soft and raised: a pale thumb on a muted track.
+      return SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? st.text : st.muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => on(s)
+              ? accent.withValues(alpha: 0.55)
+              : Colors.black.withValues(alpha: 0.25),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? Colors.transparent : st.hairline,
+        ),
+      );
+    case NyxLayout.mintShield ||
+        NyxLayout.protonCore ||
+        NyxLayout.emberOrbit ||
+        NyxLayout.daylight:
+      // The mint track with a black thumb.
+      return SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (s) => on(s)
+              ? (st.light ? Colors.white : const Color(0xFF0B0D0E))
+              : st.muted,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (s) => on(s)
+              ? accent
+              : (st.light ? const Color(0xFFD9DEE6) : const Color(0xFF232628)),
+        ),
+        trackOutlineColor: WidgetStateProperty.resolveWith(
+          (s) => on(s) ? accent : Colors.transparent,
         ),
       );
     case NyxLayout.neonGlass:

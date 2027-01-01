@@ -114,8 +114,10 @@ class _ProtonHomeState extends State<ProtonHome> {
         final busy = mine && (engine.busy || st.starting);
         final chosen = _chosen;
         final files = _files;
-        const purple = NyxModeColors.proton;
         final designed = layoutHome(NyxScope.of(context).look);
+        // In a designed layout (Dynamic Aurora, Northern Green, on this
+        // home) Proton's purple gives way to the layout's own colors.
+        final (purple, lavender) = _modeColors(context);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -251,9 +253,7 @@ class _ProtonHomeState extends State<ProtonHome> {
                 child: NyxGlass(
                   skew: -0.04,
                   selected: false,
-                  color: p.id == chosen?.id
-                      ? purple
-                      : NyxModeColors.protonLavender,
+                  color: p.id == chosen?.id ? purple : lavender,
                   glow: p.id == chosen?.id ? 0.9 : 0.3,
                   bevel: p.id == chosen?.id ? 0.8 : 0,
                   padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
@@ -264,7 +264,7 @@ class _ProtonHomeState extends State<ProtonHome> {
                         p.source == 'proton'
                             ? Icons.shield_moon_rounded
                             : Icons.vpn_key_rounded,
-                        color: NyxModeColors.protonLavender,
+                        color: lavender,
                       ),
                       const SizedBox(width: 10),
                       Expanded(
@@ -324,9 +324,9 @@ class _ProtonHomeState extends State<ProtonHome> {
             const SizedBox(height: 10),
             // Support makes the account's email when Proton's page cannot
             // be reached.
-            const EmailRequestCard(
+            EmailRequestCard(
               service: EmailRequestService.proton,
-              color: NyxModeColors.proton,
+              color: purple,
             ),
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -363,14 +363,15 @@ class _SignupRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final (purple, lavender) = _modeColors(context);
     return NyxGlass(
       skew: -0.04,
-      color: NyxModeColors.protonLavender,
+      color: lavender,
       glow: 0.35,
       padding: const EdgeInsets.fromLTRB(12, 8, 6, 8),
       child: Row(
         children: [
-          Icon(icon, color: NyxModeColors.protonLavender),
+          Icon(icon, color: lavender),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -388,7 +389,7 @@ class _SignupRow extends StatelessWidget {
               signup,
               guide: guide,
               links: protonSignupLinks,
-              color: NyxModeColors.proton,
+              color: purple,
             ),
             child: Text(l.nyxWgSignUp),
           ),
@@ -399,7 +400,7 @@ class _SignupRow extends StatelessWidget {
               config,
               guide: guide,
               links: protonSignupLinks,
-              color: NyxModeColors.proton,
+              color: purple,
             ),
             child: Text(l.nyxWgGetConfig),
           ),
@@ -408,4 +409,13 @@ class _SignupRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The Proton home's two colors, purple and lavender; a designed layout's
+/// accent and partner in their place (Northern Green's green and teal).
+(Color, Color) _modeColors(BuildContext context) {
+  final spec = NyxScope.of(context).look.spec;
+  return spec.layout.isClassic
+      ? (NyxModeColors.proton, NyxModeColors.protonLavender)
+      : (spec.accent, spec.partner);
 }

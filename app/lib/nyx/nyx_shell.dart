@@ -19,12 +19,13 @@ import 'nyx_app_icon.dart';
 import 'nyx_settings_page.dart';
 import 'nyx_marks.dart';
 import 'nyx_mode_hub.dart';
+import 'nyx_mode_look.dart';
 import 'nyx_stage.dart';
 import 'nyx_theme.dart';
-import 'nyx_layout.dart';
 import 'nyx_layout_home.dart';
 import 'nyx_layout_widgets.dart';
 import 'nyx_widgets.dart';
+import 'nyx_video_splash.dart';
 import 'onboarding.dart';
 import 'public_configs.dart';
 import 'remote_config.dart';
@@ -41,7 +42,7 @@ import 'themes_page.dart';
 
 /// NyxonFX's phone layout: the splash, the first-run screens, then four
 /// tabs (Home, Configs, Themes, Settings). Home has two halves: Public
-/// Configs and Firefox 50GB (Arman VPN's engine).
+/// Configs and Firefox 50GB (the core's engine).
 class NyxShell extends StatefulWidget {
   const NyxShell({
     super.key,
@@ -285,7 +286,8 @@ class _NyxShellState extends State<NyxShell> {
   Widget build(BuildContext context) {
     final settings = widget.settings;
     if (!_splashDone) {
-      return NyxSplash(
+      // The launch video, or the painted splash where it cannot play.
+      return NyxLaunchSplash(
         onDone: () {
           setState(() => _splashDone = true);
           _remoteNotice();
@@ -294,7 +296,7 @@ class _NyxShellState extends State<NyxShell> {
     }
     if (!settings.nyxOnboarded) return NyxRulesPage(settings: settings);
     if (settings.firstRun && widget.core.status != null) {
-      // Arman VPN's own first run: the country whose sites go directly.
+      // NyxonFX's own first run: the country whose sites go directly.
       return ListenableBuilder(
         listenable: widget.core,
         builder: (context, _) =>
@@ -366,39 +368,48 @@ class _NyxShellState extends State<NyxShell> {
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) setState(() => _tab = 0);
       },
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        extendBody: true,
-        body: NyxBackground(
-          child: SafeArea(
-            bottom: false,
-            child: AnnouncementOverlay(
-              settings: settings,
-              onOpenUpdates: () =>
-                  _push(l.checkUpdates, () => AboutPage(core: widget.core)),
-              child: Column(
-                children: [
-                  ?widget.banner,
-                  Expanded(child: page),
-                ],
+      // Home's Firefox and Proton modes wear Dynamic Aurora, the whole
+      // screen (sky, bar, cards); the other tabs keep the chosen look.
+      child: ValueListenableBuilder<int?>(
+        valueListenable: _connectedMode,
+        builder: (context, connected, scaffold) => NyxModeLook(
+          mode: _tab == 0 ? connected ?? _mode : 0,
+          child: scaffold!,
+        ),
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          extendBody: true,
+          body: NyxBackground(
+            child: SafeArea(
+              bottom: false,
+              child: AnnouncementOverlay(
+                settings: settings,
+                onOpenUpdates: () =>
+                    _push(l.checkUpdates, () => AboutPage(core: widget.core)),
+                child: Column(
+                  children: [
+                    ?widget.banner,
+                    Expanded(child: page),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-        bottomNavigationBar: NyxModeTint(
-          firefox: _tab == 0 && _mode != 0,
-          tintColor: _mode == 2
-              ? NyxModeColors.proton
-              : NyxModeColors.firefoxViolet,
-          washColor: _mode == 2
-              ? NyxModeColors.protonLavender
-              : NyxModeColors.firefox,
-          wash: false,
-          child: NyxNavBar(
-            tiles: _tab == 0 && _mode == 1,
-            index: _tab,
-            items: pages,
-            onTap: (i) => setState(() => _tab = i),
+          bottomNavigationBar: NyxModeTint(
+            firefox: _tab == 0 && _mode != 0,
+            tintColor: _mode == 2
+                ? NyxModeColors.proton
+                : NyxModeColors.firefoxViolet,
+            washColor: _mode == 2
+                ? NyxModeColors.protonLavender
+                : NyxModeColors.firefox,
+            wash: false,
+            child: NyxNavBar(
+              tiles: _tab == 0 && _mode == 1,
+              index: _tab,
+              items: pages,
+              onTap: (i) => setState(() => _tab = i),
+            ),
           ),
         ),
       ),
@@ -589,9 +600,9 @@ class NyxHomeView extends StatelessWidget {
                               height: 320,
                               child: Center(child: CircularProgressIndicator()),
                             )
-                          : _ModeLook(
+                          : ProtonHome(
                               key: const ValueKey('proton'),
-                              child: ProtonHome(profiles: profiles!),
+                              profiles: profiles!,
                             ))
                     : noCore != null
                     ? SizedBox(
@@ -602,13 +613,11 @@ class NyxHomeView extends StatelessWidget {
                     : ListenableBuilder(
                         key: const ValueKey('firefox'),
                         listenable: core,
-                        builder: (context, _) => _ModeLook(
-                          child: FirefoxHome(
-                            core: core,
-                            settings: settings,
-                            onOpenAccounts: onOpenAccounts,
-                            onOpenServers: onOpenServers,
-                          ),
+                        builder: (context, _) => FirefoxHome(
+                          core: core,
+                          settings: settings,
+                          onOpenAccounts: onOpenAccounts,
+                          onOpenServers: onOpenServers,
                         ),
                       ),
               ),
@@ -868,25 +877,6 @@ class _NavTile extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Firefox 50 GB and Proton VPN wear their own look, charcoal with electric
-/// teal (the NX Teal design), so they read apart from Public Configs, which
-/// keeps the chosen layout (Neon Glass by default). The user's other
-/// settings (text size, effects) carry over.
-class _ModeLook extends StatelessWidget {
-  const _ModeLook({super.key, required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final look = NyxScope.of(context).look;
-    return NyxScope(
-      look: look.withLayout(NyxLayout.classic).withStyle(NyxStyle.nxTeal),
-      child: child,
     );
   }
 }

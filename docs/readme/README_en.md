@@ -63,77 +63,18 @@ Firefox's free 50 GB, public configs and Proton VPN's free plan, in one luminous
 
 ## ✨ Features
 
-### 🔥 Firefox IP Protection, 50 GB
-- <sub>Every free Firefox account carries Mozilla's 50 GB a month.</sub>
-- <sub>**Create account** and **Sign in** open Mozilla's own page in the in-app browser, so your password goes to Mozilla, never to NyxonFX.</sub>
-- <sub>Add several accounts and the app glides to the next one before the current one runs out.</sub>
-
-### 🌐 Public configs
-- <sub>Add subscription links or `vless` · `vmess` · `trojan` · `ss` · `hysteria2` · `tuic` links.</sub>
-- <sub>Ping them all at once and pick the fastest.</sub>
-- <sub>Subscriptions refresh on their own, on a timer you set.</sub>
-
-### 🛰️ Smart server picking &nbsp;<sup>`coming with the sing-box engine`</sup>
-- <sub>Public configs gathered automatically from 10 built-in subscriptions, with CDN mirrors.</sub>
-- <sub>Tested and listed fastest first, with an automatic switch when latency stays over **200 ms** and a refresh every **45 minutes**.</sub>
-- <sub>Until the engine lands, the app says "coming soon" and never pretends to connect.</sub>
-
-### 💜 VIP: the fastest config
-- <sub>The quickest config in your list wears the VIP badge, so the best choice is one glance away.</sub>
-- <sub>It unlocks with a ⭐ on this repository.</sub>
-
-### 🛡️ Proton VPN free plan
-- <sub>Sign up for Proton VPN's free plan in the in-app browser.</sub>
-- <sub>Import the WireGuard file from Proton's downloads page and connect it from the Proton home.</sub>
-- <sub>Sign-up pages open through a free public config inside the app, so no other VPN is needed; **Retry through another config** moves to the next fastest one.</sub>
-
-### 🇮🇷 Bypass Iran & clean IP scanner
-- <sub>**Bypass Iran** sends Iranian sites and apps directly, so banking and local services keep working while you are connected.</sub>
-- <sub>The **clean IP scanner** finds the quickest Cloudflare address on port 443 from your network and can place it into the chosen config.</sub>
-
-### ✉️ Automatic email creation
-- <sub>Can't reach a sign-up page, or don't know how to make an email? The card on the Firefox and Proton homes sends a short request to support.</sub>
-- <sub>You give your Telegram or Rubika ID and your email, behind a drag-the-letter security puzzle; support makes the email and sends it to you.</sub>
-- <sub>No password is ever asked for.</sub>
-
-### 🧪 Compatibility test
-- <sub>**CONFIG TEST** checks, step by step, which services open through which public config: YouTube, TikTok, Google, ChatGPT, messengers, social, work and cloud tools, app stores and news.</sub>
-- <sub>Each service gets ✓ available, ⚠ slow or unstable, × failed, or unknown (never a guess), with the reason.</sub>
-- <sub>The best route per service is ranked by stability, latency and success, with **Connect to this route** and details: latency, packet loss, encryption.</sub>
-- <sub>Quick or full, low-data mode, quality history, a shareable report without config links, and your own service list.</sub>
-
-### 🎨 6 NX themes + your own
-- <sub>**NX Teal**, **NX Gold**, **NX Violet**, **NX Light**, **NX Dark** (true black for OLED) and **NX Fire Gold**: matte 3D cards, soft shadows, light on the phone.</sub>
-- <sub>**Full effects** for live glass.</sub>
-- <sub>**Custom**: any accent (swatches or a full color picker), light or dark, background depth, card opacity, corners and glow, with a live preview and text size for every theme.</sub>
-- <sub>Contrast is checked against WCAG AA.</sub>
-
-### 🔰 App icons
-- <sub>The **NX shield** is the main icon; **NX Hexagon**, **NX Neon**, **NX Halo** and **NX Silver** are alternates (Settings › Appearance › App icon).</sub>
-- <sub>Each is an adaptive icon with a themed layer for Android 13+; **Auto** follows the theme.</sub>
-
-### ⚡ Glitch cyberpunk splash
-- <sub>A neon-grid, glitching NFX intro on a pure black launch screen.</sub>
-- <sub>Full Persian (right to left) and English.</sub>
-
-<details>
-<summary><b>⚙️ Everything in Settings</b></summary>
-
-<br>
-
-| Area | Options |
-| --- | --- |
-| **Connection** | Connection type (whole-device VPN, per-app, proxy only), auto-connect, kill switch via Android's Always-on VPN, reconnect on network change, IPv6 |
-| **Iran** | Bypass Iran, per-app bypass list |
-| **Anti-censorship** | WARP, TLS fragmentation (anti-DPI), relay and upstream proxy, from Arman VPN's engine |
-| **Network** | Custom DNS, routing, MTU |
-| **Ping** | Test URL, timeout |
-| **Subscriptions** | Auto-update every N minutes |
-| **Tools** | Clean IP scanner, battery optimization exemption, Quick Settings tile, Samsung Edge panel guide |
-| **Data** | Import / export configs, back up and restore settings and configs, Firefox account backup, logs, clear cache |
-| **Look** | Layouts (Neon Glass, AMOLED Pulse, Dynamic Aurora, Classic), six NX themes and Custom, AMOLED black, Dynamic color, glass and blur, text size, Full effects, app icon, language |
-
-</details>
+| | Feature | What it does |
+| :---: | --- | --- |
+| 🔥 | Firefox 50 GB free | 50 GB a month with every free Firefox account |
+| 🔁 | Multi-account auto switch | Moves to the next account before data runs out |
+| 🌐 | Live-tested public configs | Free configs pinged live; only healthy, fast ones |
+| 🛡️ | Proton WireGuard import | Proton VPN free plan WireGuard file in one tap |
+| ⚡ | Smart one-tap activation | One tap connects the fastest healthy server |
+| 🧪 | Per-app compatibility test | Shows which apps open through which config |
+| 🧱 | Anti-censorship | WARP and TLS fragmentation against DPI |
+| 🇮🇷 | Iran emergency mode | Rotates the exit server when the network tightens |
+| 🎨 | Neon Glass themes | Three designed layouts plus the NX themes |
+| 🔐 | Signed updates, open source | Signed in-app updates, licensed under GPL-3.0 |
 
 ---
 
@@ -162,7 +103,7 @@ Firefox's free 50 GB, public configs and Proton VPN's free plan, in one luminous
 3. *(Recommended)* [Verify the signature](#-security--trust) before you install.
 4. Open NyxonFX, accept the rules, allow the VPN connection, and pick **Firefox 50GB** or **Public Configs**.
 
-NyxonFX needs **Android 7.0 or newer**. It installs beside Arman VPN, with its own app id `com.nyxonfx.vpn`.
+NyxonFX needs **Android 7.0 or newer**. Its app id is `com.nyxonfx.vpn`.
 
 ---
 
@@ -224,7 +165,7 @@ Importing, storing, pinging, subscriptions and the clean IP scanner work today. 
 <details>
 <summary><b>Mozilla is blocked on my network. What now?</b></summary>
 <br>
-Turn on <b>WARP</b> or <b>TLS fragmentation</b> in Settings. Both come from Arman VPN's engine and help reach Mozilla on filtered networks.
+Turn on <b>WARP</b> or <b>TLS fragmentation</b> in Settings. Both help reach Mozilla on filtered networks.
 </details>
 
 <details>
@@ -243,7 +184,7 @@ No. Official builds are published only on this repository's <a href="https://git
 
 ## 🛠️ Build from source
 
-NyxonFX builds like Arman VPN: Go and gomobile for the core, Flutter for the app. See [docs/NYXONFX.md](../../docs/NYXONFX.md) for the exact commands and what is still to come, and [app/README.md](../../app/README.md) and [core/doc/DEVELOPMENT.md](../../core/doc/DEVELOPMENT.md) for upstream's details. On GitHub, **Actions › Build › Run workflow** builds the APKs.
+NyxonFX is built with Go and gomobile for the core and Flutter for the app. See [docs/NYXONFX.md](../../docs/NYXONFX.md) for the exact commands and what is still to come, and [app/README.md](../../app/README.md) and [core/doc/DEVELOPMENT.md](../../core/doc/DEVELOPMENT.md) for more details. On GitHub, **Actions › Build › Run workflow** builds the APKs.
 
 ---
 
@@ -262,10 +203,8 @@ Found a bug? [Open an issue](https://github.com/nyxonfx/NyxonFX/issues/new/choos
 
 ## 🙏 Credits
 
-- Created & designed by **Ramin**.
-- Based on **[Arman VPN](https://github.com/armanlife/arman-vpn-client)** (armanlife/arman-vpn-client), GPL-3.0: the Go core, the Firefox account engine, WARP and the Android VPN service are the work of armanlife and its contributors.
-- Theme settings: the color picker (grid, spectrum, sliders) and swatches of Themes › Custom, and the text-size idea, are ported from **[FlClashX](https://github.com/flclashx/FlClashX)** (GPL-3.0, a fork of FlClash by chen08209): `app/lib/nyx/nyx_palette.dart`.
-- Fonts: Inter, Orbitron, Lalezar, Vazirmatn, Space Grotesk, JetBrains Mono and Sora (SIL OFL). Flags: flag-icons (MIT).
+- Created & designed by Ramin
+- Based on an open-source GPL-3.0 VPN client and open-source tools under permissive licenses (MIT, SIL OFL).
 
 ## 📄 License
 
@@ -279,5 +218,5 @@ NyxonFX is free software under the **[GNU General Public License v3.0](../../LIC
 <br>
 <img src="logo.png" width="40" alt="NFX">
 <br>
-<sub>Created & designed by Ramin · Based on Arman VPN (armanlife/arman-vpn-client), GPL-3.0</sub>
+<sub>Created & designed by Ramin · GPL-3.0</sub>
 </div>

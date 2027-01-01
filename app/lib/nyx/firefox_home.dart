@@ -19,7 +19,7 @@ import 'nyx_stage.dart';
 import 'nyx_theme.dart';
 import 'nyx_widgets.dart';
 
-/// The Firefox 50GB half of the home page: Arman VPN's own engine. The
+/// The Firefox 50GB half of the home page: the core's own engine. The
 /// power button, the active account's quota as a ring, the accounts with
 /// auto-switch, and the buttons that open Mozilla's page in the in-app
 /// browser to create an account or sign in (the user fills Mozilla's form
@@ -64,6 +64,9 @@ class FirefoxHome extends StatelessWidget {
         ? l.nyxMs(test.responseMs)
         : '—';
     final designed = layoutHome(NyxScope.of(context).look);
+    // In a designed layout (Dynamic Aurora on this home) the Firefox
+    // orange and violet give way to the layout's own colors.
+    final (violet, orange) = _modeColors(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -147,7 +150,7 @@ class FirefoxHome extends StatelessWidget {
           // no other VPN needed where it is filtered.
           NyxButton(
             filled: true,
-            color: NyxColors.firefox,
+            color: orange,
             icon: Icons.vpn_lock_rounded,
             label: l.nyxNoVpnSignup,
             onPressed: () => openFirefoxAccountBrowser(
@@ -174,7 +177,7 @@ class FirefoxHome extends StatelessWidget {
                 flex: 3,
                 child: NyxButton(
                   filled: true,
-                  color: NyxColors.firefoxViolet,
+                  color: violet,
                   icon: Icons.person_add_alt_1_rounded,
                   label: l.nyxCreateFirefoxAccount,
                   onPressed: () =>
@@ -209,10 +212,7 @@ class FirefoxHome extends StatelessWidget {
             ),
           const SizedBox(height: 10),
           // Support makes the email when the page cannot be reached.
-          const EmailRequestCard(
-            service: EmailRequestService.firefox,
-            color: NyxColors.firefoxViolet,
-          ),
+          EmailRequestCard(service: EmailRequestService.firefox, color: violet),
         ],
         const SizedBox(height: 12),
         _AccountsCard(
@@ -386,9 +386,10 @@ class _QuotaCard extends StatelessWidget {
         ? null
         : reset.difference(DateTime.now()).inHours / 24;
     final fraction = usage == null || usage.unlimited ? 0.0 : used / limit;
+    final (violet, orange) = _modeColors(context);
     return NyxGlass(
       skew: -0.12,
-      color: NyxColors.firefoxViolet,
+      color: violet,
       bevel: 1,
       onTap: onTap,
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
@@ -397,9 +398,9 @@ class _QuotaCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
+              Icon(
                 Icons.local_fire_department_rounded,
-                color: NyxColors.firefox,
+                color: orange,
                 size: 22,
               ),
               const SizedBox(width: 8),
@@ -419,7 +420,7 @@ class _QuotaCard extends StatelessWidget {
           NyxRing(
             fraction: fraction,
             size: 220,
-            colors: const [NyxColors.firefoxViolet, NyxColors.firefox],
+            colors: [violet, orange],
             child: account == null
                 ? Padding(
                     padding: const EdgeInsets.all(28),
@@ -704,4 +705,13 @@ class _AccountRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// The Firefox home's two colors, violet and orange; a designed layout's
+/// accent and partner in their place (Dynamic Aurora's own colors).
+(Color, Color) _modeColors(BuildContext context) {
+  final spec = NyxScope.of(context).look.spec;
+  return spec.layout.isClassic
+      ? (NyxColors.firefoxViolet, NyxColors.firefox)
+      : (spec.accent, spec.partner);
 }

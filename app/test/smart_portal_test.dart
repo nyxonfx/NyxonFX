@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:arman_vpn/core/core_api.dart';
-import 'package:arman_vpn/core/core_controller.dart';
-import 'package:arman_vpn/nyx/nyx_tools.dart';
-import 'package:arman_vpn/nyx/public_configs.dart';
-import 'package:arman_vpn/nyx/public_tunnel.dart';
-import 'package:arman_vpn/nyx/smart_portal.dart';
+import 'package:nyxonfx/core/core_api.dart';
+import 'package:nyxonfx/core/core_controller.dart';
+import 'package:nyxonfx/nyx/nyx_tools.dart';
+import 'package:nyxonfx/nyx/public_configs.dart';
+import 'package:nyxonfx/nyx/public_tunnel.dart';
+import 'package:nyxonfx/nyx/smart_portal.dart';
 
 class _Fake extends SmartBackend {
   _Fake(this.delays, {this.poolUris = const []});

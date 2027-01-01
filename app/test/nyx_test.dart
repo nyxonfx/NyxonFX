@@ -2,12 +2,13 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:arman_vpn/app_settings.dart';
-import 'package:arman_vpn/nyx/nyx_look.dart';
-import 'package:arman_vpn/nyx/nyx_theme.dart';
-import 'package:arman_vpn/nyx/config_badges.dart';
-import 'package:arman_vpn/nyx/public_configs.dart';
-import 'package:arman_vpn/nyx/tunnel_profiles.dart';
+import 'package:nyxonfx/app_settings.dart';
+import 'package:nyxonfx/nyx/nyx_layout.dart';
+import 'package:nyxonfx/nyx/nyx_look.dart';
+import 'package:nyxonfx/nyx/nyx_theme.dart';
+import 'package:nyxonfx/nyx/config_badges.dart';
+import 'package:nyxonfx/nyx/public_configs.dart';
+import 'package:nyxonfx/nyx/tunnel_profiles.dart';
 
 void main() {
   test('config links of each protocol are read', () {
@@ -130,15 +131,22 @@ void main() {
       'preset': 'iceBlue',
     });
     expect(old.styleValue, NyxStyle.nxTeal);
-    expect(old.accent, NyxStyle.nxTeal.accent);
+    // Classic is retired: the look loads as the main design.
+    expect(old.layoutValue, NyxLayout.protonCore);
+    expect(old.copyWith(layout: 'classic').accent, NyxStyle.nxTeal.accent);
     expect(old.amoled, isFalse);
     expect(old.dynamicColor, isFalse);
     // The accent is the theme's; cards stand upright.
-    final violet = NyxLook.fresh.copyWith(layout: 'classic').withStyle(NyxStyle.nxViolet);
+    final violet = NyxLook.fresh
+        .copyWith(layout: 'classic')
+        .withStyle(NyxStyle.nxViolet);
     expect(violet.accent, NyxStyle.nxViolet.accent);
     expect(violet.is3d, isFalse);
     expect(
-      NyxLook.fresh.copyWith(layout: 'classic').withStyle(NyxStyle.nxGold).iconPreset,
+      NyxLook.fresh
+          .copyWith(layout: 'classic')
+          .withStyle(NyxStyle.nxGold)
+          .iconPreset,
       NyxPreset.solarGold,
     );
   });

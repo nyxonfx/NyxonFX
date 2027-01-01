@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
 )
 
 // The ways the Firefox (Mozilla) engine reaches Mozilla: the front hop.

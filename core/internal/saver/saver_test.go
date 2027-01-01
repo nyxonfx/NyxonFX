@@ -1,7 +1,7 @@
 package saver
 
 import (
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
 	"net/netip"
 	"testing"
 	"time"

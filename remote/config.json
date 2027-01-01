@@ -20,7 +20,8 @@
       "https://raw.githubusercontent.com/MhdiTaheri/V2rayCollector/main/sub/mix",
       "https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/Eternity.txt",
       "https://raw.githubusercontent.com/roosterkid/openproxylist/main/V2RAY_BASE64.txt",
-      "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub"
+      "https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub",
+      "https://raw.githubusercontent.com/AriyanMLZM/github-v2ray-configs/main/All/All_Configs_Sub.txt"
     ],
     "switch_ms": 200,
     "refresh_min": 45,

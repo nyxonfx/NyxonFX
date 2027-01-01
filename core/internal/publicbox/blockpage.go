@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/saver"
+	"github.com/nyxonfx/NyxonFX/core/internal/saver"
 )
 
 // errBlockPage is a test's error for a name that resolves to the block page.

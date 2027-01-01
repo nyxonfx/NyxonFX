@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:arman_vpn/nyx/connection_doctor.dart';
-import 'package:arman_vpn/nyx/nyx_safety.dart';
-import 'package:arman_vpn/nyx/remote_config.dart';
+import 'package:nyxonfx/nyx/connection_doctor.dart';
+import 'package:nyxonfx/nyx/nyx_safety.dart';
+import 'package:nyxonfx/nyx/remote_config.dart';
 
 void main() {
   test('the error report hides what could identify the user', () {

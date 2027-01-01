@@ -1,4 +1,4 @@
-package com.arman.firefoxvpn
+package com.nyxonfx.vpn
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -290,8 +290,8 @@ class PublicVpnService : VpnService() {
     companion object {
         private const val TAG = "NyxPublicVpn"
         private const val OWNER = "public"
-        private const val ACTION_START = "com.arman.firefoxvpn.PUBLIC_START"
-        private const val ACTION_STOP = "com.arman.firefoxvpn.PUBLIC_STOP"
+        private const val ACTION_START = "com.nyxonfx.vpn.PUBLIC_START"
+        private const val ACTION_STOP = "com.nyxonfx.vpn.PUBLIC_STOP"
         private const val EXTRA_URI = "uri"
         private const val EXTRA_OUTBOUND = "outbound"
         private const val EXTRA_AUTO = "auto"

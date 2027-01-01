@@ -1,8 +1,8 @@
-name: arman_vpn
+name: nyxonfx
 description: "Cross-platform shell for the Go VPN core"
 publish_to: 'none'
 
-version: 1.0.26+287
+version: 1.0.27+288
 
 environment:
   sdk: ^3.13.5
@@ -21,6 +21,8 @@ dependencies:
   dynamic_color: ^2.1.0
   material_color_utilities: ^0.13.0
   qr: ^4.0.1
+  # The launch splash's video (assets/splash/nyx_splash.mp4).
+  video_player: ^2.14.0
 
 dev_dependencies:
   flutter_test:
@@ -38,6 +40,8 @@ flutter:
     # NyxonFX's shield in each neon preset (tool/nyx/nyx_icons.py).
     - assets/nyx/
     - assets/tray/
+    # The launch splash's 7 s video, played once on a cold start.
+    - assets/splash/nyx_splash.mp4
     # Country flags from flag-icons (MIT, assets/flags/LICENSE), the same
     # SVG files as the core's web dashboard.
     - assets/flags/
@@ -72,7 +76,8 @@ flutter:
         - asset: assets/fonts/Lalezar/Lalezar-Regular.ttf
     # The layouts' faces (SIL Open Font License 1.1, OFL.txt beside each;
     # static instances, SOURCE.txt): Space Grotesk for Neon Glass,
-    # JetBrains Mono for AMOLED Pulse's numerals, Sora for Dynamic Aurora.
+    # JetBrains Mono for AMOLED Pulse's numerals, Sora for Dynamic Aurora
+    # (and, in its light weights, Earth Orbit and Mint Shield).
     - family: SpaceGrotesk
       fonts:
         - asset: assets/fonts/SpaceGrotesk/SpaceGrotesk-Medium.ttf
@@ -91,6 +96,10 @@ flutter:
           weight: 600
     - family: Sora
       fonts:
+        - asset: assets/fonts/Sora/Sora-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Sora/Sora-Regular.ttf
+          weight: 400
         - asset: assets/fonts/Sora/Sora-SemiBold.ttf
           weight: 600
         - asset: assets/fonts/Sora/Sora-Bold.ttf

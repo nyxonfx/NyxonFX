@@ -3,10 +3,10 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:arman_vpn/l10n/app_localizations.dart';
-import 'package:arman_vpn/nyx/compat_test.dart';
-import 'package:arman_vpn/nyx/compat_test_ui.dart';
-import 'package:arman_vpn/ui/app.dart';
+import 'package:nyxonfx/l10n/app_localizations.dart';
+import 'package:nyxonfx/nyx/compat_test.dart';
+import 'package:nyxonfx/nyx/compat_test_ui.dart';
+import 'package:nyxonfx/ui/app.dart';
 
 /// The core's answer for one route: [states] by service id, as
 /// (state, delay, reason).

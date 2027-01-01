@@ -8,12 +8,12 @@ import (
 
 // The links under the old names in the Linux tar.gz.
 const (
-	legacyApp  = "firefox-vpn"
-	legacyCore = "core/firefox-vpn-core"
+	legacyApp  = "arman-vpn"
+	legacyCore = "core/arman-vpn-core"
 )
 
 // desktopFile is the applications menu's entry that install.sh writes
-// (com.arman.firefoxvpn.desktop in the user's data folder); tests set it.
+// (com.nyxonfx.vpn.desktop in the user's data folder); tests set it.
 var desktopFile = func() string {
 	base := os.Getenv("XDG_DATA_HOME")
 	if base == "" {
@@ -23,10 +23,10 @@ var desktopFile = func() string {
 		}
 		base = filepath.Join(home, ".local", "share")
 	}
-	return filepath.Join(base, "applications", "com.arman.firefoxvpn.desktop")
+	return filepath.Join(base, "applications", "com.nyxonfx.vpn.desktop")
 }
 
-// Migrate puts a copy of the app that a version before 1.0.9 installed in
+// Migrate puts a copy of the app that a version before 1.0.27 installed in
 // appDir on the new name: the applications menu's entry starts the app by
 // its new name, and the links the package carries under the old names go.
 func Migrate(appDir string) error {

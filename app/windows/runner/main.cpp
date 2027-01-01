@@ -64,7 +64,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   // plugins.
   ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
 
-  // The copy under the old name, which an update of a version before 1.0.9
+  // The copy under the old name, which an update of a version before 1.0.27
   // started: the app under the new name takes over.
   if (legacy::HandOff(command_line ? command_line : L"")) {
     ::CoUninitialize();
@@ -108,7 +108,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   FlutterWindow window(project, static_cast<WPARAM>(std::stoul(key)), start_hidden);
   Win32Window::Size size(820, 680);
   Win32Window::Point origin = CenteredOrigin(size);
-  if (!window.Create(L"Arman VPN", origin, size)) {
+  if (!window.Create(L"NyxonFX", origin, size)) {
     return EXIT_FAILURE;
   }
   window.SetQuitOnClose(true);

@@ -21,11 +21,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/guardian"
-	"github.com/armanlife/arman-vpn-client/core/internal/hellosplit"
-	"github.com/armanlife/arman-vpn-client/core/internal/resolver"
-	"github.com/armanlife/arman-vpn-client/core/internal/routing"
-	"github.com/armanlife/arman-vpn-client/core/internal/securefile"
+	"github.com/nyxonfx/NyxonFX/core/internal/guardian"
+	"github.com/nyxonfx/NyxonFX/core/internal/hellosplit"
+	"github.com/nyxonfx/NyxonFX/core/internal/resolver"
+	"github.com/nyxonfx/NyxonFX/core/internal/routing"
+	"github.com/nyxonfx/NyxonFX/core/internal/securefile"
 )
 
 // CurrentVersion is the config schema version written by this build.
@@ -152,7 +152,7 @@ func CleanTunPrograms(programs []TunProgram) []TunProgram {
 //	clear  turn the system proxy off, once when chosen (a setting this
 //	       program made is restored first)
 //	tun    leave the setting alone (restoring this program's) and send every
-//	       app's TCP through the TUN service (cmd/arman-vpn-tun) while the
+//	       app's TCP through the TUN service (cmd/nyxonfx-tun) while the
 //	       proxy is on; only the desktop app's core does it
 type SystemProxy struct {
 	Mode string `json:"mode"`
@@ -1004,14 +1004,14 @@ const DataDirName = "user-data"
 // (inside the macOS bundle). A core started from either place uses the
 // app's data folder, so it sees the app's accounts and settings.
 const (
-	AppFolder      = "Arman VPN"
+	AppFolder      = "NyxonFX"
 	PortableMarker = "portable"
 	CoreFolder     = "core"
 )
 
 // appExecutables are the desktop app's executables: Windows, Linux, and
-// macOS (inside Arman VPN.app/Contents/MacOS).
-var appExecutables = []string{"arman-vpn.exe", "arman-vpn", "Arman VPN"}
+// macOS (inside NyxonFX.app/Contents/MacOS).
+var appExecutables = []string{"nyxonfx.exe", "nyxonfx", "NyxonFX"}
 
 // DefaultDataDir returns the data folder: DataDirName next to the running
 // executable (symlinks resolved, so a linked binary still uses its real
@@ -1026,11 +1026,11 @@ func DefaultDataDir() (string, error) {
 	return data, nil
 }
 
-// The app's data folder on macOS and Linux before 1.0.9, when the program
-// was called Firefox VPN: beside the new one, by its new name.
-var legacyDataFolders = map[string]string{AppFolder: "Firefox VPN Client", linuxDataFolder: "firefox-vpn-client"}
+// The app's data folder on macOS and Linux before 1.0.27, when the program
+// had its earlier name: beside the new one, by its new name.
+var legacyDataFolders = map[string]string{AppFolder: "Arman VPN", linuxDataFolder: "arman-vpn"}
 
-// MoveLegacyDataDir moves the app's data folder of a version before 1.0.9
+// MoveLegacyDataDir moves the app's data folder of a version before 1.0.27
 // to dir, the app's data folder now, when the old one exists and the new
 // one does not yet (the app does the same: app/lib/core/core_api.dart).
 // Other folders (Windows' and a portable copy's user-data beside the app)
@@ -1124,7 +1124,7 @@ func defaultDataDirFor(exeDir, goos string, getenv func(string) string, exists f
 }
 
 // linuxDataFolder is the app's data folder on Linux, in XDG_DATA_HOME.
-const linuxDataFolder = "arman-vpn"
+const linuxDataFolder = "nyxonfx"
 
 // CheckWritable verifies that dir can be created and written, so a
 // read-only installation folder fails with a clear message at startup.

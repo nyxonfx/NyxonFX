@@ -3,7 +3,7 @@ package tunservice
 import (
 	"io"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/wfp"
+	"github.com/nyxonfx/NyxonFX/core/internal/wfp"
 )
 
 // startFilters keeps DNS (and, for an adapter without IPv6, IPv6) inside

@@ -19,10 +19,10 @@ import (
 	"os"
 	"sync"
 
-	"github.com/armanlife/arman-vpn-client/core/internal/config"
-	"github.com/armanlife/arman-vpn-client/core/internal/logx"
-	"github.com/armanlife/arman-vpn-client/core/internal/publicbox"
-	"github.com/armanlife/arman-vpn-client/core/internal/saver"
+	"github.com/nyxonfx/NyxonFX/core/internal/config"
+	"github.com/nyxonfx/NyxonFX/core/internal/logx"
+	"github.com/nyxonfx/NyxonFX/core/internal/publicbox"
+	"github.com/nyxonfx/NyxonFX/core/internal/saver"
 )
 
 var (
